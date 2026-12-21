@@ -14,7 +14,11 @@ DNS staat bij Cloud86: vier A- en vier AAAA-records voor `@` naar GitHub Pages e
 | `/vacatures/`, `/vacatures/bediening/`, `/bar/`, `/allround-runner/`, `/keukenhulp/` | overzicht en één pagina per vacature (met JobPosting voor Google) |
 | `/bijbaan/`, `/tussenjaar/`, `/horecaliefhebbers/` | per doelgroep |
 | `/loon/`, `/groeien/`, `/solliciteren/`, `/over-tribecrew/` | loontabel, groeipad, zo werkt solliciteren, over Bradley en TribeCrew |
-| `/werkgebied/`, `/werkgebied/oss/`, `/den-bosch/`, `/veghel/`, `/uden/` | lokale pagina's |
+| `/werkgebied/` | heel Brabant, met kaarten naar de regio's |
+| `/werkgebied/den-bosch/`, `/eindhoven/`, `/tilburg/`, `/breda/`, `/oss-uden-veghel/` | regiopagina's (elk eigen tekst) |
+| `/werkgebied/oss/`, `/uden/`, `/veghel/` | oude adressen, sturen door naar `/werkgebied/oss-uden-veghel/` (noindex, niet in de sitemap) |
+
+Elke landingspagina heeft dezelfde opbouw: kop met foto, h1 en korte lead → info (wat is het, wat doe je, wat krijg je, hoe gaat het) → de vraag die de pagina beantwoordt → 6 tot 10 veelgestelde vragen (ook als FAQPage) → WhatsApp. Alle tekst staat in `tools/inhoud.py`. Regio is heel Brabant; Oss is alleen thuisbasis en adres.
 | `/privacy/` | privacy voor sollicitanten (oude links met `#privacy` sturen hierheen door) |
 | `404.html` | pagina voor links die niet bestaan |
 

@@ -59,7 +59,7 @@ class Pagina(HTMLParser):
         elif tag == "title":
             self._in = "title"
         elif tag == "meta":
-            k = a.get("name") or a.get("property")
+            k = a.get("name") or a.get("property") or a.get("http-equiv")
             if k:
                 self.meta[k] = a.get("content", "")
         elif tag == "link":
@@ -166,7 +166,8 @@ def check_job(r, j, url):
     if not org.get("name"):
         r.regel("X", "JobPosting: hiringOrganization.name ontbreekt")
     adr = ((j.get("jobLocation") or {}).get("address") or {})
-    for k in ("addressLocality", "addressRegion", "addressCountry"):
+    # plaats is niet verplicht: we werven in heel Noord-Brabant, dus regio + land
+    for k in ("addressRegion", "addressCountry"):
         if not adr.get(k):
             r.regel("X", f"JobPosting: jobLocation.address.{k} ontbreekt")
     sal = j.get("baseSalary") or {}
@@ -200,6 +201,14 @@ def main():
         is404 = p.name == "404.html"
         noindex = "noindex" in pg.meta.get("robots", "")
         print(f"\n{p.relative_to(ROOT).as_posix()}  ({url})")
+
+        # oud adres dat doorstuurt: alleen de doorverwijzing controleren
+        if "refresh" in pg.meta:
+            doel = pg.meta["refresh"].split("url=")[-1].strip()
+            can = [h for rel, h in pg.links if rel == "canonical"]
+            ok = noindex and can == [SITE + doel] and bestand_van(doel) is not None and bestand_van(doel).exists()
+            r.regel("✓" if ok else "X", f"doorverwijzing naar {doel}" + ("" if ok else " (moet noindex, canonical naar het doel en een bestaand doel hebben)"))
+            continue
 
         # taal
         r.regel("✓" if pg.lang == "nl" else "X", f'lang="{pg.lang}"' + ("" if pg.lang == "nl" else ' (moet "nl" zijn)'))

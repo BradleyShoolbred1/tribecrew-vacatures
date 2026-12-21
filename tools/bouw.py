@@ -20,7 +20,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inhoud import DOELGROEPEN, GEG, LEVELS, LOON, LOON_MAX, LOON_MIN, PLAATSEN, STAPPEN, VAC  # noqa: E402
+from inhoud import (DOELGROEPEN, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN,  # noqa: E402
+                    OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tribecrew.nl"
@@ -67,12 +68,12 @@ ORG = {
     "url": SITE + "/",
     "logo": SITE + "/img/logo-512.png",
     "image": SITE + OG_IMG,
-    "description": "Nieuwe crew voor festivals, evenementen en horeca uit Oss. Start in januari 2027 en zoekt scholieren, mensen met een tussenjaar en horecaliefhebbers.",
+    "description": "Nieuwe crew voor festivals, evenementen en horeca in Brabant, met de thuisbasis in Oss. Start in januari 2027 en zoekt scholieren, mensen met een tussenjaar en horecaliefhebbers uit heel Brabant.",
     "email": GEG["email"],
     "telephone": GEG["tel"],
     "address": {"@type": "PostalAddress", "streetAddress": GEG["straat"], "postalCode": GEG["postcode"],
                 "addressLocality": GEG["plaats"], "addressRegion": GEG["provincie"], "addressCountry": "NL"},
-    "areaServed": [{"@type": "City", "name": n} for n in ("Oss", "'s-Hertogenbosch", "Uden", "Veghel")],
+    "areaServed": {"@type": "State", "name": GEG["provincie"]},
     "founder": {"@type": "Person", "name": GEG["oprichter"]},
     "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": GEG["kvk"]},
     "contactPoint": {"@type": "ContactPoint", "contactType": "recruitment", "telephone": GEG["tel"],
@@ -107,13 +108,13 @@ def header(aan):
 
 def footer():
     vac = "".join(f'<li><a href="/vacatures/{v["slug"]}/">{e(v["f"])}</a></li>' for v in VAC)
-    plaatsen = " · ".join(f'<a href="/werkgebied/{p["slug"]}/">{e(p["naam"])}</a>' for p in PLAATSEN)
+    plaatsen = " · ".join(f'<a href="/werkgebied/{r["slug"]}/">{e(r["naam"])}</a>' for r in REGIOS)
     return f'''<footer id="contact"><div class="w">
   <div class="fg">
-    <div><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="117" style="display:block;margin-bottom:16px" loading="lazy"><p style="max-width:24em">Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p></div>
+    <div><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="117" style="display:block;margin-bottom:16px" loading="lazy"><p style="max-width:24em">Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p></div>
     <div><h4>Vacatures</h4><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li></ul></div>
     <div><h4>Meer weten</h4><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="{e(wa())}" target="_blank" rel="noopener">WhatsApp {GEG["whatsapp"]}</a></li><li><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></li><li class="plaatsen">{plaatsen}</li><li><a href="/werkgebied/">Ons werkgebied</a></li><li><a href="/privacy/">Privacy voor sollicitanten</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="{e(wa())}" target="_blank" rel="noopener">WhatsApp {GEG["whatsapp"]}</a></li><li><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></li><li class="plaatsen">{plaatsen}</li><li><a href="/werkgebied/">Werken in heel Brabant</a></li><li><a href="/privacy/">Privacy voor sollicitanten</a></li></ul></div>
   </div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</span></div>
 </div></footer>'''
@@ -249,7 +250,7 @@ def kop(p):
 <meta property="og:image" content="{SITE}{OG_IMG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TribeCrew: kom bij de crew. Bijbaan in horeca en op festivals in Oss.">
+<meta property="og:image:alt" content="TribeCrew: kom bij de crew. Bijbaan in horeca en op festivals in Brabant.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(p.get("og_title", p["title"]))}">
 <meta name="twitter:description" content="{e(p["desc"])}">
@@ -294,6 +295,41 @@ def pagina(p, v):
 '''
 
 
+# ------------------------------------------------------------------ landingspagina's: vaste opbouw
+def info_grid(items):
+    k = "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in items)
+    return f'<div class="grid2 info">{k}</div>'
+
+
+def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), wa_=None, onder="", eby=False):
+    """Kop (foto, h1, lead) -> info -> de vraag -> extra secties -> veelgestelde vragen -> WhatsApp."""
+    vraag, paras = p["vraag"]
+    body = (phero(cr, eb, e(p["h1"]), e(p["lead"]), knop if knop is not None else knoppen(tweede=("/vacatures/", "Bekijk de vacatures")),
+                  (p["img"], p["alt"]), onder, eby=eby)
+            + sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"]), eb="Zo zit het", na=False)
+            + extra
+            + blok("Kort antwoord", e(vraag), [e(x) for x in paras], "", id_="antwoord")
+            + na_vraag
+            + faq(p["faq"]))
+    d = dict(pad=pad, nav=nav, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}',
+             ld=[*ld_extra, kruimel_ld(cr), faq_ld(p["faq"])], body=body)
+    if wa_:
+        d["wa"] = wa_
+    return d
+
+
+def regio_rel(behalve=None):
+    return rel([("Brabant", r["naam"], e(r["kort"]), f'/werkgebied/{r["slug"]}/', f'Werken in {r["naam"]}') for r in REGIOS if r["slug"] != behalve])
+
+
+def loonblok():
+    return f'''<div class="loon"><div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
+      <p style="margin:0">All-in betekent: je uurloon plus 8% vakantiegeld plus je vakantie-uren. Dat komt elke week gewoon mee met je loon.</p></div>
+      <div class="lijst"><div class="kaart"><span class="ic">1</span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald.</p></div></div>
+      <div class="kaart"><span class="ic">2</span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca.</p></div></div>
+      <div class="kaart klik"><span class="ic">3</span><div><h3><a href="/loon/">Alles over je loon</a></h3><p>Hoe all-in werkt en wat er gebeurt als de nieuwe cao komt.</p></div></div></div></div>'''
+
+
 # ------------------------------------------------------------------ alle pagina's
 def paginas():
     P = []
@@ -301,31 +337,31 @@ def paginas():
 
     # vacatures-overzicht
     cr = [H, ("Vacatures", "/vacatures/")]
-    P.append(dict(pad="vacatures/", nav="Vacatures", title="Vacatures horeca en evenementen in Oss | TribeCrew",
-                  desc="Vier vacatures bij TribeCrew in Oss en omgeving: bediening, bar, allround/runner en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
-                  ld=[kruimel_ld(cr)],
-                  body=phero(cr, "Vacatures", "Kies je plek", "Bediening, bar, allround en runner of keukenhulp. Je hebt geen ervaring nodig, je loon volgt de Horeca-cao en je krijgt het elke week uitbetaald. Klik op een vacature voor alles wat je wilt weten.",
-                             onder=cijfers(STD_CIJFERS))
-                  + sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>', eb="Vacatures", na=False,
-                           kop_p="Tik op de knop bij de functie die je leuk lijkt. Je bericht staat dan al klaar in WhatsApp, je zet er alleen nog je naam onder.")
-                  + sectie("Welke past bij jou?", rel([(d["nr"], d["kaarttitel"], e(d["kaarttekst"]), f'/{d["slug"]}/', "Lees meer") for d in DOELGROEPEN]), eb="Voor wie")))
+    P.append(landing("vacatures/", "Vacatures", VACATURES, cr, "Vacatures", knop=knoppen(), onder=cijfers(STD_CIJFERS),
+                     extra=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>', eb="Vacatures",
+                                  kop_p="Tik op de knop bij de functie die je leuk lijkt. Je bericht staat dan al klaar in WhatsApp, je zet er alleen nog je naam onder."),
+                     na_vraag=sectie("Welke past bij jou?", rel([(d["nr"], d["kaarttitel"], e(d["kaarttekst"]), f'/{d["slug"]}/', "Lees meer") for d in DOELGROEPEN]), eb="Voor wie")))
 
     # per vacature
     for v in VAC:
         cr = [H, ("Vacatures", "/vacatures/"), (v["f"], f'/vacatures/{v["slug"]}/')]
         cf = list(STD_CIJFERS)
         if v["extra"]:
-            cf[2] = (v["extra"][0], v["extra"][1], "/loon/")
-        beschrijving = "".join(f"<p>{x}</p>" for x in [v["lead"]] + v["tekst"]) + "<p><strong>Wat ga je doen</strong></p><ul>" + "".join(f"<li>{e(t)}</li>" for t in v["taken"]) + "</ul><p><strong>Wie ben jij</strong></p><ul>" + "".join(f"<li>{e(t)}</li>" for t in v["jij"]) + "</ul><p>Loon volgens de KHN Horeca-cao, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. TribeCrew start in januari 2027.</p>"
+            cf[2] = (v["extra"][0], v["extra"][1], "")
+        taken = "".join(f"<li>{e(t)}</li>" for t in v["taken"])
+        jij = "".join(f"<li>{e(t)}</li>" for t in v["jij"])
+        beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + v["vraag"][1])
+                        + f"<p><strong>Wat ga je doen</strong></p><ul>{taken}</ul><p><strong>Wie ben jij</strong></p><ul>{jij}</ul>"
+                        + "<p>Loon volgens de KHN Horeca-cao, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
+                          "We zoeken mensen uit heel Brabant. TribeCrew start in januari 2027.</p>")
         job = {
             "@context": "https://schema.org", "@type": "JobPosting",
             "title": v["functie"], "description": beschrijving,
             "identifier": {"@type": "PropertyValue", "name": "TribeCrew", "value": v["slug"]},
             "datePosted": GEPLAATST, "employmentType": "PART_TIME",
             "hiringOrganization": {"@type": "Organization", "@id": ORG_ID, "name": "TribeCrew", "sameAs": SITE + "/", "logo": SITE + "/img/logo-512.png"},
-            "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": GEG["straat"], "postalCode": GEG["postcode"],
-                                                          "addressLocality": GEG["plaats"], "addressRegion": GEG["provincie"], "addressCountry": "NL"}},
-            "applicantLocationRequirements": {"@type": "Country", "name": "NL"},
+            "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressRegion": GEG["provincie"], "addressCountry": "NL"}},
+            "applicantLocationRequirements": {"@type": "State", "name": GEG["provincie"]},
             "baseSalary": {"@type": "MonetaryAmount", "currency": "EUR",
                            "value": {"@type": "QuantitativeValue", "minValue": LOON_MIN, "maxValue": LOON_MAX, "unitText": "HOUR"}},
             "directApply": False,
@@ -333,52 +369,25 @@ def paginas():
             "industry": "Horeca en evenementen", "workHours": "Avonden en weekenden, in overleg",
             "url": f'{SITE}/vacatures/{v["slug"]}/',
         }
-        lijsten = f'''<div class="kaart" style="margin-top:26px"><h4>Wat ga je doen</h4><ul class="zonlijst">{"".join(f"<li>{e(t)}</li>" for t in v["taken"])}</ul>
-      <h4 style="margin-top:24px">Wie ben jij</h4><ul class="zonlijst">{"".join(f"<li>{e(t)}</li>" for t in v["jij"])}</ul></div>'''
-        weten = f'''<div class="grid3">
-    <div class="kaart klik"><h3><a href="/bijbaan/">Werken als het jou uitkomt</a></h3><p>Je werkt op avonden en in het weekend. Jij geeft door wanneer je kunt, wij plannen daaromheen.</p><span class="meer">Bijbaan naast school</span></div>
-    <div class="kaart klik"><h3><a href="/loon/">Loon volgens de cao</a></h3><p>Je loon volgt de KHN Horeca-cao en hangt af van je leeftijd. Vakantiegeld en vakantie-uren krijg je elke week mee.</p><span class="meer">Bekijk de loontabel</span></div>
-    <div class="kaart klik"><h3><a href="/groeien/">Doorgroeien</a></h3><p>Je begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je door naar Core Crew, Captain of Chief.</p><span class="meer">Zo werkt het groeipad</span></div>
-  </div>'''
-        P.append(dict(pad=f'vacatures/{v["slug"]}/', nav="Vacatures", title=v["title"], desc=v["desc"],
-                      ld=[job, kruimel_ld(cr)], preload=f'/img/{v["img"]}', wa=dict(f=v["f"], h2=v["wa_h2"],
-                                                                                       p="Tik op de knop. Je bericht staat al klaar, je zet er alleen nog je naam onder."),
-                      body=phero(cr, f'Vacature · {v["tag"]}', e(v["h1"]), e(v["lead"]), knoppen(v["f"]), (v["img"], v["alt"]), cijfers(cf))
-                      + blok("Het werk", "Wat je doet", [e(x) for x in v["tekst"]], lijsten, na=False)
-                      + sectie("Goed om te weten", weten, eb="Bij TribeCrew")
-                      + sectie("Andere vacatures", vac_rel(v["slug"]), eb="Vacatures")))
+        lijsten = sectie("Wat je doet en wie je bent", f'''<div class="grid2">
+    <div class="kaart"><h3>Wat ga je doen</h3><ul class="zonlijst">{taken}</ul></div>
+    <div class="kaart"><h3>Wie ben jij</h3><ul class="zonlijst">{jij}</ul></div>
+  </div>''', eb="Het werk")
+        P.append(landing(f'vacatures/{v["slug"]}/', "Vacatures", v, cr, f'Vacature · {v["tag"]}', knop=knoppen(v["f"]), onder=cijfers(cf),
+                         extra=lijsten, ld_extra=[job],
+                         na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), eb="Vacatures"),
+                         wa_=dict(f=v["f"], h2=v["wa_h2"], p="Tik op de knop. Je bericht staat al klaar, je zet er alleen nog je naam onder.")))
 
     # doelgroepen
     for d in DOELGROEPEN:
         cr = [H, (d["h1"], f'/{d["slug"]}/')]
-        secties = "".join(blok(d["eb"], h2, paras, "", na=i > 0) for i, (h2, paras) in enumerate(d["secties"]))
-        loon = f'''<div class="loon"><div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
-      <p style="margin:0">All-in betekent: je uurloon plus 8% vakantiegeld plus je vakantie-uren. Dat komt elke week gewoon mee met je loon.</p></div>
-      <div class="lijst"><div class="kaart"><span class="ic">1</span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald.</p></div></div>
-      <div class="kaart"><span class="ic">2</span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca.</p></div></div>
-      <div class="kaart klik"><span class="ic">3</span><div><h3><a href="/loon/">Alles over je loon</a></h3><p>Hoe all-in werkt en wat er gebeurt als de nieuwe cao komt.</p></div></div></div></div>'''
-        P.append(dict(pad=f'{d["slug"]}/', nav="Voor wie", title=d["title"], desc=d["desc"], preload=f'/img/{d["img"]}',
-                      ld=[kruimel_ld(cr), faq_ld(d["faq"])],
-                      body=phero(cr, d["eb"], e(d["h1"]), e(d["lead"]), knoppen(tweede=("/vacatures/", "Bekijk de vacatures")), (d["img"], d["alt"]), cijfers(STD_CIJFERS))
-                      + secties
-                      + sectie("Wat je verdient", loon, eb="Loon")
-                      + sectie("Kies je plek", vac_rel(), eb="Vacatures")
-                      + faq(d["faq"])))
+        P.append(landing(f'{d["slug"]}/', "Voor wie", d, cr, d["eb"], onder=cijfers(STD_CIJFERS),
+                         extra=sectie("Wat je verdient", loonblok(), eb="Loon"),
+                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")))
 
     # loon
     cr = [H, ("Loon", "/loon/")]
-    loonfaq = [
-        ("Wat betekent all-in?", "Je uurloon plus 8% vakantiegeld plus 9,61% voor je vakantie-uren. Dat sparen we niet voor je op, het komt elke week meteen mee met je loon."),
-        ("Wanneer krijg ik mijn loon?", "Elke week. De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten."),
-        ("Waarom hangt mijn loon van mijn leeftijd af?", "Zo werkt het in de Horeca-cao en bij het wettelijk minimumloon. We betalen per leeftijd het hoogste van die twee."),
-        ("Wat als de nieuwe cao komt?", "De nieuwe cao voor 2027 is nog niet bekend. Gaan de bedragen daardoor omhoog, dan krijg jij dat ook."),
-    ]
-    P.append(dict(pad="loon/", nav="Loon", title="Loon en uitbetaling volgens de Horeca-cao | TribeCrew",
-                  desc="Wat verdien je bij TribeCrew? Uurloon per leeftijd volgens de KHN Horeca-cao, tot €17,98 all-in per uur en elke week uitbetaald.",
-                  ld=[kruimel_ld(cr), faq_ld(loonfaq)], preload="/img/crew.webp",
-                  body=phero(cr, "Loon", "Wat je verdient", "Geen verrassingen: je loon volgt de KHN Horeca-cao, net als in de rest van de horeca. Vakantiegeld en vakantie-uren krijg je meteen mee, en je krijgt alles elke week uitbetaald.",
-                             knoppen(tweede=("/vacatures/", "Bekijk de vacatures")), ("crew.webp", "Medewerker met een dienblad vol glazen"), eby=True)
-                  + f'''<section><div class="w">
+    loontab = f'''<section class="na"><div class="w">
   <div class="kop"><div><span class="eb y">Loontabel</span><h2>Per uur, per leeftijd</h2></div>
     <p>Bruto bedragen vanaf 1 januari 2027, voor werk zonder vakdiploma.</p></div>
   <div class="loon">
@@ -392,58 +401,31 @@ def paginas():
   </div>
   <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren volgens de Horeca-cao. We betalen per leeftijd het hoogste van het wettelijk minimumloon en het jeugdloon uit de Horeca-cao. De nieuwe cao voor 2027 is nog niet bekend; gaan de bedragen daardoor omhoog, dan krijg jij dat ook.</p>
 </div></section>'''
-                  + blok("Rekenvoorbeeld", "Zo kom je op all-in", [
-                      "Neem het uurloon voor 21 jaar en ouder: €15,29. Daar komt 8% vakantiegeld bij en 9,61% voor je vakantie-uren. Samen is dat €17,98 per uur.",
-                      "Bij de meeste werkgevers spaar je vakantiegeld op en krijg je het één keer per jaar. Bij ons zit het gewoon elke week in je loon. Ook je vakantie-uren worden meteen uitbetaald, dus je weet precies waar je staat."], "")
-                  + sectie("Kies je plek", vac_rel(), eb="Vacatures")
-                  + faq(loonfaq)))
+    P.append(landing("loon/", "Loon", LOONPAGINA, cr, "Loon", eby=True, extra=loontab,
+                     na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")))
 
     # groeien
     cr = [H, ("Groeien", "/groeien/")]
     pad = "".join(f'<div class="lvl klik"><span class="dot">{i + 1}</span><div class="kaart"><small>Level {i + 1}</small><h3><a href="#{s}">{n}</a></h3><p>{k}</p></div></div>' for i, (s, n, k, _) in enumerate(LEVELS))
     lv = "".join(f'''<div class="kaart" id="{s}"><span class="eb{" y" if i % 2 == 0 else ""}">Level {i + 1}</span><h3 style="font:900 40px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:10px 0 12px">{n}</h3><p>{k}</p><p>{l}</p></div>''' for i, (s, n, k, l) in enumerate(LEVELS))
-    groeifaq = [("Begint iedereen als Crew?", "Ja. Je begint als Crew, ook als je al ervaring hebt. Met ervaring zetten we je wel graag in op de plek waar je die hebt."),
-                ("Hoe snel kan ik doorgroeien?", "In je eigen tempo. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap.")]
-    P.append(dict(pad="groeien/", nav="Groeien", title="Doorgroeien van Crew tot Chief | TribeCrew",
-                  desc="Bij TribeCrew begin je als Crew en groei je door naar Core Crew, Captain en Chief. Zo werkt het groeipad, stap voor stap en in je eigen tempo.",
-                  ld=[kruimel_ld(cr), faq_ld(groeifaq)],
-                  body=phero(cr, "Groeien", "Van Crew tot Chief", "Je begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap, in je eigen tempo.",
-                             knoppen(tweede=("/horecaliefhebbers/", "Horeca is je ding?")))
-                  + f'<section><div class="w"><div class="pad">{pad}</div></div></section>'
-                  + sectie("Wat elk level inhoudt", f'<div class="grid2">{lv}</div>', eb="De levels")
-                  + blok("Eerlijk is eerlijk", "Wie nu instapt, groeit mee", [
-                      "TribeCrew start in januari 2027 en we bouwen nu onze eerste crew op. Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.",
-                      "Je bent er vanaf het begin bij. Je denkt mee over hoe we het doen en kent iedereen die er na jou bij komt."], "")
-                  + faq(groeifaq)))
+    P.append(landing("groeien/", "Groeien", GROEIPAGINA, cr, "Groeien", knop=knoppen(tweede=("/horecaliefhebbers/", "Horeca is je ding?")),
+                     extra=f'<section class="na"><div class="w"><div class="pad">{pad}</div></div></section>'
+                     + sectie("Wat elk level inhoudt", f'<div class="grid2">{lv}</div>', eb="De levels")))
 
     # solliciteren
     cr = [H, ("Solliciteren", "/solliciteren/")]
     st = "".join(f'<div class="kaart stap" id="stap-{i + 1}"><b>0{i + 1}</b><h3>{n}</h3><p>{k}</p><p style="margin-top:12px;color:var(--mut)">{l}</p></div>' for i, (n, k, l) in enumerate(STAPPEN))
-    solfaq = [("Heb ik een cv nodig?", "Nee. Een appje met je naam en de functie die je leuk vindt is genoeg."),
-              ("Wanneer vragen jullie om mijn ID of BSN?", "Pas als je echt bij ons in dienst komt, niet tijdens het solliciteren."),
-              ("Wat gebeurt er met mijn gegevens?", "We gebruiken ze alleen voor je sollicitatie. Hoe lang we ze bewaren en wat je rechten zijn, lees je in onze <a href=\"/privacy/\">privacyverklaring</a>.")]
-    P.append(dict(pad="solliciteren/", nav="", title="Solliciteren bij TribeCrew: van appje tot eerste dienst",
-                  desc="Solliciteren bij TribeCrew gaat via WhatsApp. Stuur je naam en de functie die je leuk vindt, wij bellen terug. Geen cv nodig, geen examen.",
-                  ld=[kruimel_ld(cr), faq_ld(solfaq)],
-                  body=phero(cr, "Zo werkt het", "Van appje tot eerste dienst", "Solliciteren bij TribeCrew is simpel. Je stuurt een appje, we bellen terug en maken kennis. Geen cv, geen examen.",
-                             knoppen(tweede=("/vacatures/", "Bekijk de vacatures")), eby=True)
-                  + f'<section><div class="w"><div class="grid4">{st}</div></div></section>'
-                  + faq(solfaq)))
+    P.append(landing("solliciteren/", "", SOLPAGINA, cr, "Zo werkt het", eby=True,
+                     extra=sectie("In vier stappen", f'<div class="grid4">{st}</div>', eb="Stappen"),
+                     na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")))
 
     # over
     cr = [H, ("Over TribeCrew", "/over-tribecrew/")]
-    P.append(dict(pad="over-tribecrew/", nav="Wie zijn wij", title="Over TribeCrew en oprichter Bradley Shoolbred | TribeCrew",
-                  desc="TribeCrew is een nieuwe crew voor festivals, evenementen en horeca uit Oss, opgericht door Bradley Shoolbred. Hij staat zelf sinds 2019 op de vloer.",
-                  ld=[dict(ORG), kruimel_ld(cr)], preload="/img/bradley.webp",
-                  body=phero(cr, "Wie zijn wij", "Eén tribe, ontstaan op de vloer", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca uit Oss. Opgericht door Bradley Shoolbred, die zelf al sinds 2019 op de vloer staat.",
-                             knoppen(tweede=("/vacatures/", "Bekijk de vacatures")), ("bradley.webp", "Bradley Shoolbred, oprichter van TribeCrew, aan het werk op een festival"), eby=True,
-                             onder=cijfers([("2019", "Sinds dan staat Bradley op de vloer", ""), ("Oss", "Onze thuisbasis in Brabant", "/werkgebied/oss/"),
-                                            ("Jan 2027", "Start van TribeCrew", "#we-beginnen-net"), ("Elke week", "Je loon op je rekening", "/loon/#elke-week")]))
-                  + blok("Bradley", "Wie er achter zit", [
-                      "Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
-                      "Na al die jaren op de vloer weet hij wat een dienst goed maakt: de juiste mensen die op elkaar kunnen rekenen. Een ploeg die elkaar kent, elkaar helpt als het druk wordt en samen zorgt dat de gast een topavond heeft.",
-                      "Met TribeCrew bouwt hij precies zo'n ploeg. Je bent geen nummer op een lijst, je hoort erbij. Daar staat \"Eén tribe\" voor."], "", na=False)
-                  + f'''<section class="na" id="we-beginnen-net"><div class="w"><div class="start">
+    over_extra = (blok("Bradley", "Wie er achter zit", [
+        "Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
+        "Na al die jaren op de vloer weet hij wat een dienst goed maakt: de juiste mensen die op elkaar kunnen rekenen. Een ploeg die elkaar kent, elkaar helpt als het druk wordt en samen zorgt dat de gast een topavond heeft.",
+        "Met TribeCrew bouwt hij precies zo'n ploeg. Je bent geen nummer op een lijst, je hoort erbij. Daar staat \"Eén tribe\" voor."], "")
+        + '''<section class="na" id="we-beginnen-net"><div class="w"><div class="start">
     <div><span class="eb y">Eerlijk is eerlijk</span><h3>We beginnen net</h3></div>
     <ul>
       <li><span><b>We zijn nieuw.</b> TribeCrew start in januari 2027 en we bouwen nu onze eerste crew op.</span></li>
@@ -451,39 +433,36 @@ def paginas():
       <li><span><b>Wie nu instapt, groeit mee.</b> Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.</span></li>
     </ul>
   </div></div></section>'''
-                  + sectie("Waar we voor staan", '''<div class="grid3 waarden">
+        + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
     <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp.</p></div>
     <div class="kaart"><h3>Vaste gezichten</h3><p>We bouwen een vaste groep. Zo werk je vaker met dezelfde collega's, ken je de plekken en weet je wat je aan elkaar hebt.</p></div>
     <div class="kaart"><h3>Je leert het vak</h3><p>Geen ervaring? Dan leer je het van mensen die het zelf elke week doen.</p></div>
     <div class="kaart"><h3>Zelf op de vloer</h3><p>We weten hoe een drukke dienst voelt, want we staan er zelf ook.</p></div>
     <div class="kaart klik"><h3><a href="/loon/">Eerlijk en duidelijk</a></h3><p>Loon volgens de Horeca-cao, elke week uitbetaald, en één aanspreekpunt via WhatsApp.</p><span class="meer">Over je loon</span></div>
-  </div>''', eb="Waarden")
-                  + sectie("Bedrijfsgegevens", f'''<div class="kaart" style="max-width:720px"><dl class="gegevens">
+  </div>''', eb="Waarden"))
+    gegevens = sectie("Bedrijfsgegevens", f'''<div class="kaart" style="max-width:720px"><dl class="gegevens">
     <dt>Naam</dt><dd>{e(GEG["handelsnaam"])}</dd><dt>KvK-nummer</dt><dd>{GEG["kvk"]}</dd>
     <dt>Adres</dt><dd>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</dd>
     <dt>WhatsApp</dt><dd><a href="{e(wa())}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></dd><dt>E-mail</dt><dd><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></dd>
-  </dl></div>''', eb="Contact")))
+  </dl></div>''', eb="Contact")
+    P.append(landing("over-tribecrew/", "Wie zijn wij", OVERPAGINA, cr, "Wie zijn wij", eby=True, ld_extra=[dict(ORG)],
+                     onder=cijfers([("2019", "Sinds dan staat Bradley op de vloer", ""), ("Brabant", "Daar zoeken we mensen", ""),
+                                    ("Jan 2027", "Start van TribeCrew", ""), ("Elke week", "Je loon op je rekening", "")]),
+                     extra=over_extra, na_vraag=gegevens))
 
-    # werkgebied
+    # werkgebied: Brabant
     cr = [H, ("Werkgebied", "/werkgebied/")]
-    P.append(dict(pad="werkgebied/", nav="", title="Werkgebied: Oss, Den Bosch, Uden en Veghel | TribeCrew",
-                  desc="TribeCrew komt uit Oss en zoekt crew in de regio: Oss, Den Bosch, Uden en Veghel. Lees hoe werken bij TribeCrew er vanuit jouw woonplaats uitziet.",
-                  ld=[kruimel_ld(cr)],
-                  body=phero(cr, "Werkgebied", "Oss en omgeving", "We komen uit Oss en werken op festivals, feesten en in de horeca in de regio. We zoeken crew in Oss, Den Bosch, Uden en Veghel.",
-                             knoppen(tweede=("/vacatures/", "Bekijk de vacatures")))
-                  + sectie("Waar woon jij?", rel([("Werkgebied", p["naam"], e(p["kort"]), f'/werkgebied/{p["slug"]}/', f'Werken in {p["naam"]}') for p in PLAATSEN], vier=True), eb="Plaatsen", na=False)))
-    for pl in PLAATSEN:
-        cr = [H, ("Werkgebied", "/werkgebied/"), (pl["naam"], f'/werkgebied/{pl["slug"]}/')]
-        secties = "".join(blok(pl["naam"], h2, paras, "", na=i > 0) for i, (h2, paras) in enumerate(pl["secties"]))
-        andere = rel([("Werkgebied", p["naam"], e(p["kort"]), f'/werkgebied/{p["slug"]}/', f'Werken in {p["naam"]}') for p in PLAATSEN if p["slug"] != pl["slug"]])
-        P.append(dict(pad=f'werkgebied/{pl["slug"]}/', nav="", title=pl["title"], desc=pl["desc"],
-                      ld=[kruimel_ld(cr), faq_ld(pl["faq"])],
-                      body=phero(cr, f'Werkgebied · {pl["naam"]}', e(pl["h1"]), e(pl["lead"]), knoppen(tweede=("/vacatures/", "Bekijk de vacatures")), onder=cijfers(STD_CIJFERS))
-                      + secties
-                      + sectie("Kies je plek", vac_rel(), eb="Vacatures")
-                      + faq(pl["faq"])
-                      + sectie("Ook in de buurt", andere, eb="Werkgebied")))
+    P.append(landing("werkgebied/", "", WERKGEBIED, cr, "Werkgebied · Brabant", onder=cijfers(STD_CIJFERS),
+                     extra=sectie("Waar woon jij?", regio_rel(), eb="Regio's",
+                                  kop_p="Per regio lees je hoe werken bij TribeCrew er vanuit jouw woonplaats uitziet."),
+                     na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")))
+    for r in REGIOS:
+        cr = [H, ("Werkgebied", "/werkgebied/"), (r["naam"], f'/werkgebied/{r["slug"]}/')]
+        r = dict(r, info_h2=f'Zo werkt het vanuit {r["naam"]}')
+        P.append(landing(f'werkgebied/{r["slug"]}/', "", r, cr, f'Werkgebied · {r["naam"]}', onder=cijfers(STD_CIJFERS),
+                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")
+                         + sectie("Andere regio's in Brabant", regio_rel(r["slug"]), eb="Werkgebied")))
 
     # privacy
     cr = [H, ("Privacy", "/privacy/")]
@@ -526,7 +505,7 @@ def paginas():
 def band_html():
     items = [("Barmedewerkers gezocht", "", "/vacatures/bar/"), ("Vanaf 17 jaar", "g", "/loon/"),
              ("Bediening gezocht", "", "/vacatures/bediening/"), ("Start januari 2027", "p", "/over-tribecrew/#we-beginnen-net"),
-             ("Allrounders gezocht", "", "/vacatures/allround-runner/"), ("Oss en omgeving", "g", "/werkgebied/"),
+             ("Allrounders gezocht", "", "/vacatures/allround-runner/"), ("Heel Brabant", "g", "/werkgebied/"),
              ("Keukenhulp gezocht", "", "/vacatures/keukenhulp/"), ("Geen ervaring? Kom toch", "p", "/bijbaan/")]
 
     def ul(verborgen):
@@ -536,9 +515,9 @@ def band_html():
 
 
 def home_kop():
-    p = dict(pad="", title="TribeCrew: bijbaan in de horeca en op festivals in Oss",
-             og_title="Kom bij de crew | TribeCrew uit Oss",
-             desc="Kom bij de crew van TribeCrew uit Oss. Werk in de bediening, achter de bar, als runner of in de keuken. Ervaring niet nodig, elke week uitbetaald.",
+    p = dict(pad="", title="TribeCrew: bijbaan in de horeca en op festivals in Brabant",
+             og_title="Kom bij de crew | TribeCrew in Brabant",
+             desc="Kom bij de crew van TribeCrew in heel Brabant. Werk in de bediening, achter de bar, als runner of in de keuken. Ervaring niet nodig, elke week uitbetaald.",
              preload="/img/hero.webp",
              ld=[{"@context": "https://schema.org", "@graph": [
                  {k: v for k, v in ORG.items() if k != "@context"},
@@ -572,6 +551,22 @@ def bouw_home():
 GEWIJZIGD = []
 
 
+def omleiding(naar):
+    """Oud adres: stuurt door naar de nieuwe pagina, staat niet in de sitemap."""
+    return f'''<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Deze pagina is verhuisd | TribeCrew</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{SITE}{naar}">
+<meta http-equiv="refresh" content="0; url={naar}">
+</head>
+<body><p>Deze pagina is verhuisd naar <a href="{naar}">{SITE}{naar}</a>.</p></body>
+</html>
+'''
+
+
 def schrijf(pad, inhoud):
     pad.parent.mkdir(parents=True, exist_ok=True)
     oud = pad.read_text(encoding="utf-8") if pad.exists() else None
@@ -603,6 +598,8 @@ def main():
         schrijf(doel, pagina(p, v))
         if not p.get("noindex"):
             urls.append((SITE + "/" + p["pad"], doel.relative_to(ROOT).as_posix()))
+    for oud, nieuw in OMLEIDINGEN.items():
+        schrijf(ROOT / oud / "index.html", omleiding(nieuw))
     sitemap(urls)
     schrijf(ROOT / "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n")
     schrijf(ROOT / f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
