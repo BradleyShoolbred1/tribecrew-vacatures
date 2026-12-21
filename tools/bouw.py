@@ -210,7 +210,8 @@ def loontabel():
 
 
 def cijfers(items):
-    d = "".join(f'<div><a href="{h}"><b>{b}</b><span>{s}</span></a></div>' if h else f"<div><b>{b}</b><span>{s}</span></div>" for b, s, h in items)
+    # cijfers zijn feiten om te lezen, geen links (wens gebruiker); het derde veld wordt genegeerd
+    d = "".join(f"<div><b>{b}</b><span>{s}</span></div>" for b, s, _ in items)
     return f'<div class="cijfers">{d}</div>'
 
 
