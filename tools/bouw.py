@@ -522,10 +522,10 @@ def paginas():
 
 # ------------------------------------------------------------------ homepage (alleen gemarkeerde stukken)
 def band_html():
-    items = [("Festivals", "", "/vacatures/"), ("Elke week uitbetaald", "g", "/loon/#elke-week"), ("Ervaring niet nodig", "", "/bijbaan/"),
-             ("Loon volgens Horeca-cao", "p", "/loon/"), ("Bediening", "", "/vacatures/bediening/"), ("Bar", "", "/vacatures/bar/"),
-             ("Oss en omgeving", "g", "/werkgebied/"), ("€17,98 per uur all-in (21+)", "p", "/loon/"), ("Allround", "", "/vacatures/allround-runner/"),
-             ("Keuken", "", "/vacatures/keukenhulp/"), ("Van Crew tot Chief", "g", "/groeien/"), ("Nieuw: start januari 2027", "p", "/over-tribecrew/#we-beginnen-net")]
+    items = [("Barmedewerkers gezocht", "", "/vacatures/bar/"), ("Vanaf 17 jaar", "g", "/loon/"),
+             ("Bediening gezocht", "", "/vacatures/bediening/"), ("Start januari 2027", "p", "/over-tribecrew/#we-beginnen-net"),
+             ("Allrounders gezocht", "", "/vacatures/allround-runner/"), ("Oss en omgeving", "g", "/werkgebied/"),
+             ("Keukenhulp gezocht", "", "/vacatures/keukenhulp/"), ("Geen ervaring? Kom toch", "p", "/bijbaan/")]
 
     def ul(verborgen):
         ti = ' tabindex="-1"' if verborgen else ""
