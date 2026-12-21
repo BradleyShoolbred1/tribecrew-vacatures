@@ -49,4 +49,17 @@
   addEventListener('scroll',vraag,{passive:true});
   addEventListener('resize',vraag);
   tik();
+
+  /* inzoomen: het aangeklikte stuk wordt de bovenkant van de nieuwe pagina */
+  if('onpagereveal' in window||document.startViewTransition){
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;
+      const u=new URL(a.href,location.href);
+      if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;
+      document.querySelectorAll('.zoombron').forEach(x=>x.classList.remove('zoombron'));
+      document.querySelectorAll('[data-zoom]').forEach(x=>x.style.viewTransitionName='none');
+      (a.closest('.kaart,.vac,.lvl,.stap,.cijfers>div')||a).classList.add('zoombron');
+    });
+    addEventListener('pageshow',()=>{document.querySelectorAll('.zoombron').forEach(x=>x.classList.remove('zoombron'));document.querySelectorAll('[data-zoom]').forEach(x=>x.style.viewTransitionName='');});
+  }
 })();

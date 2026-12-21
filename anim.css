@@ -44,3 +44,22 @@ html.anim .lvl:hover small{color:var(--y)}
 /* ---------- band: zonnetjes draaien mee met scrollen ---------- */
 .rij li::after{transform:rotate(var(--rot,0deg))}
 
+
+/* ---------- inzoomen naar een landingspagina (één geheel) ----------
+   Werkt in Chrome/Edge (en nieuwere Safari); andere browsers openen de pagina gewoon. */
+@view-transition{navigation:auto}
+[data-zoom]{view-transition-name:zoom}
+.zoombron{view-transition-name:zoom}
+::view-transition-group(zoom){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(zoom),::view-transition-new(zoom){height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(root){animation:.45s cubic-bezier(.4,0,.2,1) both zoomweg}
+::view-transition-new(root){animation:.5s cubic-bezier(.2,.8,.2,1) both zoomin}
+@keyframes zoomweg{to{opacity:0;transform:scale(1.06);filter:blur(3px)}}
+@keyframes zoomin{from{opacity:0;transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* klikbare tags en items */
+.tags a{border:1px solid rgba(255,255,255,.18);background:rgba(10,7,8,.45);backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--ink);text-decoration:none;transition:border-color .25s,background .25s,transform .25s}
+.tags a:hover{border-color:var(--y);background:rgba(255,209,1,.12);transform:translateY(-2px)}
+.tags a::after{content:" →";opacity:.55;transition:opacity .25s}
+.tags a:hover::after{opacity:1}
