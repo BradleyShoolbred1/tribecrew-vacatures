@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0a0708;--bg2:#131012;--line:rgba(255,255,255,.09);--ink:#f7f2ef;--txt:#ddd4d1;--mut:#a99d99;--y:#ffd101;--y2:#f5a524;--o:#f07a1a;--p:#fe2e7c;--p2:#d8336f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--txt);font:17.5px/1.7 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;text-transform:uppercase;color:var(--ink);letter-spacing:.005em}
@@ -24,8 +24,8 @@ a{color:var(--y)}
 .eb.y::before{background:var(--y)}
 .lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--ink)}
 /* menu */
-header{position:fixed;top:14px;left:0;right:0;z-index:20;padding:0 clamp(12px,3vw,40px)}
-main[data-view=privacy]{padding-top:90px}
+header{position:absolute;top:14px;left:0;right:0;z-index:20;padding:0 clamp(12px,3vw,40px)}
+main[data-view=privacy]{padding-top:110px}
 .naarboven{position:fixed;right:clamp(14px,2.5vw,32px);bottom:clamp(14px,2.5vw,32px);z-index:25;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
  background:linear-gradient(180deg,#ffd84a,var(--y2));color:#141012;text-decoration:none;font:900 26px/1 "Barlow Condensed",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5);
  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
@@ -57,30 +57,30 @@ main[data-view=privacy]{padding-top:90px}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.btn,.wabtn,.vac{transition:transform .2s}.btn:hover{transform:translateY(-2px)}}
 /* hero */
-.hero{position:relative;padding:170px 0 90px;min-height:min(94vh,880px);display:flex;flex-direction:column;justify-content:flex-end;
+.hero{position:relative;padding:150px 0 clamp(56px,9vh,90px);min-height:min(90vh,820px);display:flex;flex-direction:column;justify-content:flex-end;
  background:linear-gradient(90deg,rgba(10,7,8,.95) 0%,rgba(10,7,8,.78) 40%,rgba(10,7,8,.2) 72%,rgba(10,7,8,.45) 100%),linear-gradient(0deg,#0a0708 0%,transparent 35%),radial-gradient(45% 60% at 20% 80%,rgba(254,46,124,.25),transparent 70%),url(img/hero.jpg) 70% 30%/cover no-repeat,#1a0f0a}
 .hero .w{width:100%}
 .nieuw{display:inline-flex;align-items:center;gap:10px;background:var(--y);color:#141012;border-radius:999px;padding:6px 16px 6px 8px;font-weight:700;font-size:14.5px;margin-bottom:18px}
 .nieuw b{background:#141012;color:var(--y);border-radius:999px;padding:2px 10px;font:900 14px/1.4 "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase}
-.hero h1{font-size:clamp(60px,9.5vw,128px);margin:14px 0 18px;max-width:7em}
+.hero h1{font-size:clamp(56px,min(8.5vw,13vh),116px);margin:14px 0 18px;max-width:7em}
 .hero .lead{max-width:31em;margin-bottom:30px}
 .knoppen{display:flex;flex-wrap:wrap;gap:14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .tags span{border:1px solid rgba(255,255,255,.18);background:rgba(10,7,8,.45);backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--ink)}
 /* band */
 .band{position:relative;background:#000;border-block:1px solid var(--line);padding:24px 0}
-.band .clip{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.band .clip{max-width:1228px;margin:0 auto;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .rij{display:flex;width:max-content;animation:loop 60s linear infinite}
 .rij ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
-.rij li{display:flex;align-items:center;font:900 clamp(28px,3.8vw,48px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+.rij li{display:flex;align-items:center;font:900 clamp(26px,3.2vw,42px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
 .rij li.g{color:var(--y)}.rij li.p{color:var(--p)}
 .rij li::after{content:"";width:44px;height:23px;margin:0 28px;background:url(img/zon.svg) center/contain no-repeat;flex:none}
 @keyframes loop{to{transform:translateX(-50%)}}
 .band:hover .rij{animation-play-state:paused}
 /* secties */
-section{padding:110px 0}
+section{padding:clamp(72px,11vh,110px) 0}
 .kop{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap;margin-bottom:44px}
-.kop h2,.over h2{font-size:clamp(46px,6.4vw,84px);margin-top:14px}
+.kop h2,.over h2{font-size:clamp(42px,min(5.6vw,9vh),76px);margin-top:14px}
 .kop p{max-width:30em;margin:0}
 .kaart{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:24px;padding:28px}
 .kaart p:last-child{margin-bottom:0}
@@ -99,18 +99,18 @@ section{padding:110px 0}
 .over{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 .over p{max-width:36em}
 .over h2{margin-bottom:24px}
-.over figure{margin:0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5}
-.over figure>img{width:100%;height:100%;object-fit:cover;display:block}
+.over figure{margin:0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:min(640px,80vh);width:100%}
+.over figure>img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .over figcaption{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(10,7,8,.82);backdrop-filter:blur(8px);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px}
 .over figcaption img{width:54px;height:auto;flex:none}
 .over figcaption span{font:900 26px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--y)}
 .cijfers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
 .cijfers div{border-top:3px solid var(--y);padding-top:14px}
-.cijfers b{display:block;font:900 clamp(34px,4.4vw,54px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.cijfers b{display:block;font:900 clamp(32px,min(3.8vw,6vh),50px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
 .cijfers span{color:var(--mut);font-size:15.5px}
 .start{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px 40px;align-items:center;border-radius:28px;padding:36px;
  background:radial-gradient(70% 140% at 0% 0%,rgba(255,209,1,.25),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,209,1,.35)}
-.start h3{font:900 clamp(38px,4.6vw,58px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0 0}
+.start h3{font:900 clamp(36px,min(4vw,7vh),52px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0 0}
 .start ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .start li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
 .start li::before{content:"";width:22px;height:12px;margin-top:8px;background:url(img/zon.svg) center/contain no-repeat}
@@ -135,7 +135,7 @@ section{padding:110px 0}
 /* loon */
 .loon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .loon .groot{background:radial-gradient(90% 120% at 100% 0%,rgba(255,209,1,.22),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-color:rgba(255,209,1,.35);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.bedrag{font:900 clamp(64px,8vw,104px)/.9 "Barlow Condensed",Impact,sans-serif;color:var(--y)}
+.bedrag{font:900 clamp(60px,min(7vw,12vh),96px)/.9 "Barlow Condensed",Impact,sans-serif;color:var(--y)}
 .bedrag small{display:block;font:600 16px "Bricolage Grotesque";color:var(--txt);margin-top:10px}
 .tabel{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tabel th{font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:right;padding:0 0 10px}
@@ -166,7 +166,7 @@ section{padding:110px 0}
 /* whatsapp */
 .waband{background:linear-gradient(120deg,var(--p2),var(--o) 55%,var(--y2))}
 .waband .w{display:flex;justify-content:space-between;align-items:center;gap:28px 40px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px}
-.waband h2{font-size:clamp(42px,5.6vw,72px);color:#141012}
+.waband h2{font-size:clamp(40px,min(5vw,8vh),64px);color:#141012}
 .waband p{color:#1d1215;font-size:18px;max-width:30em;margin:12px 0 0}
 .waband .bouw{flex-basis:100%;font-size:15px;color:#2a1a1e;margin:0}
 .wabtn{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-decoration:none;background:#141012;color:#fff;border-radius:999px;padding:14px 34px 14px 18px;box-shadow:0 12px 34px rgba(20,16,18,.35)}
@@ -191,6 +191,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
 .todo{background:var(--p);color:#fff;border-radius:4px;padding:0 6px;font-weight:600}
 #warn{background:var(--p);color:#fff;padding:10px 24px;text-align:center;font-size:15px;position:relative;z-index:30}
 [hidden]{display:none!important}
+@media(min-width:761px) and (max-height:820px){body{font-size:16.5px}.lead{font-size:18px}.kaart{padding:24px}.hero{padding-top:130px}}
 @media(max-width:1080px){.menuknop{display:block}
  .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:#f4f0f2;isolation:isolate;border-radius:20px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
  .links.open{display:flex}.links a{padding:15px 18px;border-radius:12px;font-size:14px}.links a.on{background:linear-gradient(180deg,#ffd84a,var(--y2))}.vacs,.grid4,.pad{grid-template-columns:repeat(2,minmax(0,1fr))}.pad::before{display:none}}
@@ -246,7 +247,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
       <p>Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.</p>
       <p>Met TribeCrew bouwt hij aan een vaste crew. Mensen die elkaar kennen, weten wat er van ze verwacht wordt en samen een goede dienst draaien. Je bent geen nummer, je hoort erbij. Daar staat "Eén tribe" voor.</p>
     </div>
-    <figure><img src="img/crew.jpg" alt="Crew met een dienblad vol glazen op een evenement" loading="lazy"><figcaption><img src="img/logo.svg" alt=""><span>Altijd gastvrij,<br>altijd paraat</span></figcaption></figure>
+    <figure><img src="img/bradley.jpg" alt="Bradley Shoolbred, oprichter van TribeCrew, aan het werk op een festival" loading="lazy"><figcaption><img src="img/logo.svg" alt=""><span>Altijd gastvrij,<br>altijd paraat</span></figcaption></figure>
   </div>
   <div class="cijfers">
     <div><b>2019</b><span>Sinds dan staat Bradley op de vloer</span></div>

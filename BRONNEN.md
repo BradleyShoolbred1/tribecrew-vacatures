@@ -12,3 +12,5 @@ Stockfoto's met de Unsplash- of Pexels-licentie (gratis commercieel te gebruiken
 | `img/keuken.jpg` | Bron niet vastgelegd (was `bediening-team.jpg`), nog nagaan | – |
 
 Logo (`logo.svg`, `logo-donker.svg`, `zon.svg`): eigen beeld uit de TribeCrew Brand-Guide.
+
+- `img/bradley.jpg`: eigen foto (Amsterdamse Zomer 2026, #281, set "Foto`s Your"), bijgesneden.
