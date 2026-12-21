@@ -206,6 +206,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
  .cijfers{grid-template-columns:repeat(2,minmax(0,1fr))}.over figure{aspect-ratio:4/3}
  .ervaring{flex-direction:column;align-items:flex-start}}
 </style>
+<link rel="stylesheet" href="anim.css">
 </head>
 <body>
 <div id="warn" hidden>Nog niet delen: vul eerst de roze gemarkeerde gegevens in.</div>
@@ -233,8 +234,8 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
     <p class="lead">Of je nu een bijbaan zoekt, een jaar wilt werken of gewoon niet zonder horeca kunt: bij TribeCrew is er plek voor je.</p></div>
   <div class="grid3">
     <article class="kaart wie"><img src="img/bediening.jpg" alt="Medewerker bediening met een dienblad" loading="lazy"><div><span class="nr">Je zit op school</span><h3>Een bijbaan die past</h3><p>Werk op avonden en in het weekend, naast je studie of school. Jij geeft door wanneer je kunt, wij plannen daaromheen.</p></div></article>
-    <article class="kaart wie"><img src="img/festivalcrew.jpg" alt="Crew op weg naar hun plek op een festival" loading="lazy"><div><span class="nr">Je hebt een tussenjaar</span><h3>Veel draaien, goed verdienen</h3><p>Pak zoveel diensten als je wilt, spaar voor je reis of je studie en doe ondertussen ervaring op waar je later nog wat aan hebt.</p></div></article>
-    <article class="kaart wie"><img src="img/doorgroeien.jpg" alt="Bradley geeft de crew aanwijzingen achter de schermen van een festival" loading="lazy"><div><span class="nr">Je bent gek op horeca</span><h3>Doorgroeien in het vak</h3><p>Hou je van de sfeer, de drukte en het team? Dan kun je bij ons doorgroeien van Crew naar Captain of zelfs Chief.</p></div></article>
+    <article class="kaart wie"><img src="img/runner.jpg" alt="Crew bereidt glaswerk voor op een evenement" loading="lazy"><div><span class="nr">Je hebt een tussenjaar</span><h3>Veel draaien, goed verdienen</h3><p>Pak zoveel diensten als je wilt, spaar voor je reis of je studie en doe ondertussen ervaring op waar je later nog wat aan hebt.</p></div></article>
+    <article class="kaart wie"><img src="img/bar.jpg" alt="Twee barmedewerkers achter de bar" loading="lazy"><div><span class="nr">Je bent gek op horeca</span><h3>Doorgroeien in het vak</h3><p>Hou je van de sfeer, de drukte en het team? Dan kun je bij ons doorgroeien van Crew naar Captain of zelfs Chief.</p></div></article>
   </div>
   <div class="ervaring"><b>Ervaring?</b><p>Niet nodig, wij leren het je. Heb je al eens achter de bar gestaan of in de bediening gewerkt? Dan is dat mooi meegenomen en zetten we je daar ook graag op in.</p></div>
 </div></section>
@@ -447,5 +448,6 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
   navs.forEach(n=>n.classList.toggle('on',n.getAttribute('href')==='#top'));}));
 }
 </script>
+<script src="anim.js" defer></script>
 </body>
 </html>

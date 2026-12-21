@@ -1,0 +1,46 @@
+/* TribeCrew animaties: alleen bij aanraken en scrollen, niets bij het laden.
+   Werkt alleen als anim.js draait (html.anim) en niet bij "minder beweging". */
+
+/* ---------- knoppen ---------- */
+html.anim .btn{position:relative;overflow:hidden;isolation:isolate}
+html.anim .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+html.anim .btn:hover::before{transform:translateX(120%)}
+html.anim .btn::after{transition:transform .45s cubic-bezier(.34,1.6,.5,1)}
+html.anim .btn:hover::after{transform:translateX(4px) rotate(-45deg)}
+html.anim .btn:active{transform:scale(.96)!important}
+
+/* WhatsApp-knop: ring die uitdijt */
+html.anim .wabtn{position:relative}
+html.anim .wabtn svg{transition:transform .45s cubic-bezier(.34,1.6,.5,1)}
+html.anim .wabtn:hover svg{transform:rotate(-12deg) scale(1.08)}
+html.anim .wabtn::after{content:"";position:absolute;left:18px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:2px solid #25d366;opacity:0;pointer-events:none}
+html.anim .wabtn:hover::after{animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+
+/* magnetische knoppen (alleen met muis) */
+.mag{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.mag.hov{transition:transform .12s linear}
+
+/* ---------- groeipad: levels ---------- */
+html.anim .pad::before{transform:scaleX(var(--vul,0));transform-origin:left center;opacity:1}
+html.anim .lvl .dot{transform:scale(.6);background:#2a2226;color:var(--mut);transition:transform .6s cubic-bezier(.34,1.8,.5,1),background .3s,color .3s,box-shadow .3s}
+html.anim .lvl.aan .dot{transform:none;background:var(--y);color:#141012}
+html.anim .lvl:nth-child(4).aan .dot{background:var(--p);color:#fff}
+html.anim .lvl .kaart{transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}
+html.anim .lvl small{transition:color .3s}
+html.anim .lvl:hover .kaart{transform:translateY(-8px);border-color:rgba(255,209,1,.5);background:linear-gradient(180deg,rgba(255,209,1,.09),rgba(255,255,255,.015))}
+html.anim .lvl:hover .dot{transform:scale(1.14);box-shadow:0 0 0 6px var(--bg),0 0 0 9px rgba(255,209,1,.35)}
+html.anim .lvl:hover small{color:var(--y)}
+@media(max-width:1080px){html.anim .pad::before{display:none}}
+
+/* ---------- kaarten kantelen licht onder de muis ---------- */
+.tilt{position:relative;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
+.tilt.hov{transition:transform .1s linear,box-shadow .45s,border-color .3s;box-shadow:0 26px 60px rgba(0,0,0,.5);border-color:rgba(255,209,1,.35)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,209,1,.1),transparent 45%);opacity:0;transition:opacity .3s}
+.tilt.hov::after{opacity:1}
+.wie img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.wie.hov img{transform:scale(1.06)}
+
+/* ---------- band: zonnetjes draaien mee met scrollen ---------- */
+.rij li::after{transform:rotate(var(--rot,0deg))}
+
