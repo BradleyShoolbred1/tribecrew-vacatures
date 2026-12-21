@@ -273,6 +273,7 @@ def pagina(p, v):
 <link rel="stylesheet" href="/css/pagina.css?v={v}">
 <link rel="stylesheet" href="/anim.css">
 <link rel="stylesheet" href="/licht.css">
+<script src="/thema.js"></script>
 </head>
 <body data-p="{p.get("key", "sub")}">
 {header(p.get("nav", ""))}

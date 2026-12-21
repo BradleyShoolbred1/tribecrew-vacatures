@@ -1,0 +1,27 @@
+/* TribeCrew thema: donker is standaard, licht is een keuze die onthouden wordt.
+   Staat in de <head> (zonder defer) zodat de pagina meteen in het goede thema verschijnt. */
+(()=>{
+  const h=document.documentElement;
+  let t='donker';try{t=localStorage.getItem('tc-thema')||'donker';}catch(e){}
+  if(t==='licht')h.dataset.thema='licht';
+
+  const zet=n=>{
+    if(n==='licht')h.dataset.thema='licht';else delete h.dataset.thema;
+    try{localStorage.setItem('tc-thema',n);}catch(e){}
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=n==='licht'?'#fbf8f5':'#0a0708';
+    const b=document.querySelector('.themaknop');
+    if(b){b.setAttribute('aria-pressed',String(n==='licht'));b.setAttribute('aria-label',n==='licht'?'Donkere weergave':'Lichte weergave');b.title=b.getAttribute('aria-label');}
+  };
+
+  const knop=()=>{
+    const r=document.querySelector('.nav .rechts');if(!r||r.querySelector('.themaknop'))return;
+    const b=document.createElement('button');b.type='button';b.className='themaknop';
+    b.innerHTML='<svg class="zon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="maan" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+    b.addEventListener('click',()=>{
+      const n=h.dataset.thema==='licht'?'donker':'licht';
+      if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('wissel');document.startViewTransition(()=>zet(n)).finished.finally(()=>h.classList.remove('wissel'));}else zet(n);
+    });
+    r.prepend(b);zet(h.dataset.thema==='licht'?'licht':'donker');
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',knop);else knop();
+})();
