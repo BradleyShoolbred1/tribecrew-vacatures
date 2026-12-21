@@ -14,3 +14,4 @@ Stockfoto's met de Unsplash- of Pexels-licentie (gratis commercieel te gebruiken
 Logo (`logo.svg`, `logo-donker.svg`, `zon.svg`): eigen beeld uit de TribeCrew Brand-Guide.
 
 - `img/bradley.jpg`: eigen foto (Amsterdamse Zomer 2026, #281, set "Foto`s Your"), bijgesneden.
+- `img/doorgroeien.jpg` (#134) en `img/festivalcrew.jpg` (#69): eigen foto's, set "Foto`s Your", bijgesneden.
