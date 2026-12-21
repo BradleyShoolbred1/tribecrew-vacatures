@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TribeCrew</title>
+<meta name="claude:search" content="Tijdelijke one-page website van TribeCrew, een nieuwe festival-, evenementen- en horecacrew uit Oss die in januari 2027 start, gericht op scholieren, mensen met een tussenjaar en horecaliefhebbers. Bezoekers lezen wie TribeCrew is, zien de vacatures voor bediening, bar, allround/runner en keukenhulp, het loon volgens de Horeca-cao met wekelijkse uitbetaling en het groeipad van Crew naar Chief, en reageren met één tik via WhatsApp. Donkere festivalsfeer met geel en roze, zonlogo en een bewegende band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0708;--bg2:#131012;--line:rgba(255,255,255,.09);--ink:#f7f2ef;--txt:#ddd4d1;--mut:#a99d99;--y:#ffd101;--y2:#f5a524;--o:#f07a1a;--p:#fe2e7c;--p2:#d8336f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--txt);font:17.5px/1.7 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;text-transform:uppercase;color:var(--ink);letter-spacing:.005em}
+h3{font:700 21px/1.25 "Bricolage Grotesque",sans-serif;margin:0 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+a{color:var(--y)}
+.w{max-width:1228px;margin:0 auto;padding:0 clamp(22px,4.5vw,56px)}
+.eb{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.eb::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--p)}
+.eb.y::before{background:var(--y)}
+.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--ink)}
+/* menu */
+header{position:fixed;top:14px;left:0;right:0;z-index:20;padding:0 clamp(12px,3vw,40px)}
+main[data-view=privacy]{padding-top:90px}
+.naarboven{position:fixed;right:clamp(14px,2.5vw,32px);bottom:clamp(14px,2.5vw,32px);z-index:25;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(180deg,#ffd84a,var(--y2));color:#141012;text-decoration:none;font:900 26px/1 "Barlow Condensed",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5);
+ opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.naarboven.zie{opacity:1;transform:none;pointer-events:auto}
+.nav{max-width:1148px;margin:0 auto;display:flex;align-items:stretch;justify-content:space-between;gap:12px;background:rgba(244,240,242,.94);backdrop-filter:blur(10px);color:#141012;border-radius:22px;border-bottom:2px solid var(--p);box-shadow:0 10px 40px rgba(0,0,0,.45);min-height:72px;position:relative}
+.brand{display:flex;align-items:center;gap:12px;padding:9px 20px;text-decoration:none;color:#141012}
+.brand img{height:52px;width:auto;display:block}
+.brand small{font-size:13px;line-height:1.2;max-width:7em;color:#3b3236}
+.links{display:flex;align-items:stretch;flex:1;justify-content:center}
+.menuknop{display:none;position:relative;align-self:center;width:46px;height:46px;border:0;border-radius:14px;background:rgba(0,0,0,.07);cursor:pointer;flex:none}
+.menuknop span{position:absolute;left:13px;top:22px;width:20px;height:2px;border-radius:2px;background:#141012;transition:transform .2s}
+.menuknop span:first-child{transform:translateY(-4px)}.menuknop span:last-child{transform:translateY(4px)}
+.menuknop[aria-expanded=true] span:first-child{transform:rotate(45deg)}.menuknop[aria-expanded=true] span:last-child{transform:rotate(-45deg)}
+.links a{display:flex;align-items:center;padding:0 15px;color:#141012;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.links a:hover{background:rgba(0,0,0,.06)}
+.links a.on{background:linear-gradient(180deg,var(--y2),var(--o))}
+.brand{border-radius:22px 0 0 22px}
+.nav .cta{align-self:center;margin-right:12px}
+.rechts{display:flex;align-items:center;gap:8px;margin-right:12px}.rechts .cta{margin:0}
+/* knoppen */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:8px 8px 8px 24px;border-radius:999px;text-decoration:none;border:0;font:600 17px "Bricolage Grotesque",sans-serif;cursor:pointer;white-space:nowrap}
+.btn::after{flex:none;content:"→";display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:15px}
+.btn.y{background:linear-gradient(180deg,#ffd84a,var(--y2));color:#141012;box-shadow:0 6px 24px rgba(255,190,40,.3)}
+.btn.y::after{background:#5a3a12;color:var(--y)}
+.btn.p{background:linear-gradient(180deg,#ff5a95,var(--p2));color:#fff;box-shadow:0 6px 24px rgba(254,46,124,.3)}
+.btn.p::after{background:#7a1a40;color:#fff}
+.btn.ol{background:transparent;color:var(--ink);border:1.5px solid rgba(255,255,255,.2);padding-right:24px}.btn.ol::after{display:none}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.btn,.wabtn,.vac{transition:transform .2s}.btn:hover{transform:translateY(-2px)}}
+/* hero */
+.hero{position:relative;padding:170px 0 90px;min-height:min(94vh,880px);display:flex;flex-direction:column;justify-content:flex-end;
+ background:linear-gradient(90deg,rgba(10,7,8,.95) 0%,rgba(10,7,8,.78) 40%,rgba(10,7,8,.2) 72%,rgba(10,7,8,.45) 100%),linear-gradient(0deg,#0a0708 0%,transparent 35%),radial-gradient(45% 60% at 20% 80%,rgba(254,46,124,.25),transparent 70%),url(img/hero.jpg) 70% 30%/cover no-repeat,#1a0f0a}
+.hero .w{width:100%}
+.nieuw{display:inline-flex;align-items:center;gap:10px;background:var(--y);color:#141012;border-radius:999px;padding:6px 16px 6px 8px;font-weight:700;font-size:14.5px;margin-bottom:18px}
+.nieuw b{background:#141012;color:var(--y);border-radius:999px;padding:2px 10px;font:900 14px/1.4 "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(60px,9.5vw,128px);margin:14px 0 18px;max-width:7em}
+.hero .lead{max-width:31em;margin-bottom:30px}
+.knoppen{display:flex;flex-wrap:wrap;gap:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.tags span{border:1px solid rgba(255,255,255,.18);background:rgba(10,7,8,.45);backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--ink)}
+/* band */
+.band{position:relative;background:#000;border-block:1px solid var(--line);padding:24px 0}
+.band .clip{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.rij{display:flex;width:max-content;animation:loop 60s linear infinite}
+.rij ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.rij li{display:flex;align-items:center;font:900 clamp(28px,3.8vw,48px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+.rij li.g{color:var(--y)}.rij li.p{color:var(--p)}
+.rij li::after{content:"";width:44px;height:23px;margin:0 28px;background:url(img/zon.svg) center/contain no-repeat;flex:none}
+@keyframes loop{to{transform:translateX(-50%)}}
+.band:hover .rij{animation-play-state:paused}
+/* secties */
+section{padding:110px 0}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap;margin-bottom:44px}
+.kop h2,.over h2{font-size:clamp(46px,6.4vw,84px);margin-top:14px}
+.kop p{max-width:30em;margin:0}
+.kaart{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:24px;padding:28px}
+.kaart p:last-child{margin-bottom:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+/* voor wie */
+.wie{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.wie img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.wie div{padding:24px 26px 28px}
+.wie .nr{font:900 15px "Barlow Condensed";letter-spacing:.12em;color:var(--y);text-transform:uppercase}
+.wie h3{font-size:24px;margin-top:6px}
+.ervaring{margin-top:22px;display:flex;gap:18px;align-items:center;border-radius:24px;padding:22px 28px;background:linear-gradient(90deg,rgba(254,46,124,.16),rgba(245,165,36,.1));border:1px solid rgba(254,46,124,.3)}
+.ervaring b{flex:none;font:900 28px/1 "Barlow Condensed";text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.ervaring p{margin:0}
+/* over */
+.over{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.over p{max-width:36em}
+.over h2{margin-bottom:24px}
+.over figure{margin:0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.over figure>img{width:100%;height:100%;object-fit:cover;display:block}
+.over figcaption{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(10,7,8,.82);backdrop-filter:blur(8px);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.over figcaption img{width:54px;height:auto;flex:none}
+.over figcaption span{font:900 26px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--y)}
+.cijfers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.cijfers div{border-top:3px solid var(--y);padding-top:14px}
+.cijfers b{display:block;font:900 clamp(34px,4.4vw,54px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.cijfers span{color:var(--mut);font-size:15.5px}
+.start{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px 40px;align-items:center;border-radius:28px;padding:36px;
+ background:radial-gradient(70% 140% at 0% 0%,rgba(255,209,1,.25),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,209,1,.35)}
+.start h3{font:900 clamp(38px,4.6vw,58px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0 0}
+.start ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.start li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.start li::before{content:"";width:22px;height:12px;margin-top:8px;background:url(img/zon.svg) center/contain no-repeat}
+.start li b{color:var(--ink)}
+.waarden{margin-top:22px}
+.waarden .kaart{border-left:3px solid var(--p)}
+/* vacatures */
+.vacs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.vac{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.vac img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.vac .in{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.vac .t{color:var(--mut);font-size:14px}
+.vac h3{font:900 38px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--y);margin:4px 0 14px}
+.vac h4{margin:12px 0 4px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+.vac ul{margin:0;padding-left:18px;font-size:16px;line-height:1.6}
+.vac li{margin:2px 0}
+.vac .sp{flex:1;min-height:20px}
+.vac .btn{width:100%;justify-content:center;gap:10px;padding:10px 18px;font-size:16px;white-space:normal;text-align:center;line-height:1.2}
+.vac .btn::after{display:none}
+.vac .btn svg{width:20px;height:20px;flex:none}
+@media(prefers-reduced-motion:no-preference){.vac:hover{transform:translateY(-4px)}}
+/* loon */
+.loon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.loon .groot{background:radial-gradient(90% 120% at 100% 0%,rgba(255,209,1,.22),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-color:rgba(255,209,1,.35);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.bedrag{font:900 clamp(64px,8vw,104px)/.9 "Barlow Condensed",Impact,sans-serif;color:var(--y)}
+.bedrag small{display:block;font:600 16px "Bricolage Grotesque";color:var(--txt);margin-top:10px}
+.tabel{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tabel th{font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:right;padding:0 0 10px}
+.tabel th:first-child,.tabel td:first-child{text-align:left}
+.tabel td{padding:13px 0;border-top:1px solid var(--line);text-align:right;font-size:17px}
+.tabel td:first-child{font-weight:600;color:var(--ink)}
+.tabel td.inc{font:900 30px/1 "Barlow Condensed",Impact,sans-serif;color:var(--y);padding-left:18px}
+.tabel tr.top td.inc{font-size:38px}
+.lijst{display:grid;gap:12px}
+.lijst .kaart{padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.lijst .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(254,46,124,.15);color:var(--p);font:900 20px "Barlow Condensed"}
+.lijst h3{margin-bottom:2px;font-size:19px}
+.lijst p{margin:0;font-size:16px}
+.klein{font-size:14px;color:var(--mut);margin-top:14px}
+/* groeipad */
+.pad{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pad::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:3px;background:linear-gradient(90deg,var(--y),var(--o),var(--p));border-radius:3px;opacity:.7}
+.lvl{display:flex;flex-direction:column}
+.lvl .dot{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:900 22px "Barlow Condensed";color:#141012;background:var(--y);box-shadow:0 0 0 6px var(--bg)}
+.lvl:nth-child(2) .dot{background:var(--y2)}.lvl:nth-child(3) .dot{background:var(--o)}.lvl:nth-child(4) .dot{background:var(--p);color:#fff}
+.lvl .kaart{margin-top:18px;flex:1}
+.lvl small{font-weight:600;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.lvl h3{font:900 36px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:6px 0 10px}
+.lvl p{font-size:16px}
+/* stappen */
+.stap b{display:block;font:900 56px/1 "Barlow Condensed";color:transparent;-webkit-text-stroke:1.5px var(--y);margin-bottom:10px}
+.stap p{margin:0;font-size:16.5px}
+/* whatsapp */
+.waband{background:linear-gradient(120deg,var(--p2),var(--o) 55%,var(--y2))}
+.waband .w{display:flex;justify-content:space-between;align-items:center;gap:28px 40px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px}
+.waband h2{font-size:clamp(42px,5.6vw,72px);color:#141012}
+.waband p{color:#1d1215;font-size:18px;max-width:30em;margin:12px 0 0}
+.waband .bouw{flex-basis:100%;font-size:15px;color:#2a1a1e;margin:0}
+.wabtn{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-decoration:none;background:#141012;color:#fff;border-radius:999px;padding:14px 34px 14px 18px;box-shadow:0 12px 34px rgba(20,16,18,.35)}
+.wabtn svg{grid-row:span 2;width:50px;height:50px;padding:10px;border-radius:50%;background:#25d366;color:#fff}
+.wabtn span{font:900 34px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.wabtn small{color:var(--y);font-weight:600;font-size:14px;letter-spacing:.04em}
+@media(prefers-reduced-motion:no-preference){.wabtn:hover{transform:translateY(-3px)}}
+/* footer */
+footer{background:#000;border-top:1px solid var(--line);padding:60px 0 96px;color:var(--mut);font-size:15.5px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer h4{color:var(--ink);margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin:5px 0}
+footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
+.onder{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:14px}
+/* privacy */
+#privacy{max-width:780px}
+#privacy h1{font-size:clamp(48px,8vw,88px);margin:18px 0 12px}
+#privacy h2{font-size:32px;margin:36px 0 8px;color:var(--y)}
+.termijn{display:grid;gap:10px;margin:14px 0}
+.termijn div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg2);border-radius:14px;padding:12px 18px}
+.termijn b{color:var(--y);font-family:"Barlow Condensed";font-size:26px;white-space:nowrap}
+.todo{background:var(--p);color:#fff;border-radius:4px;padding:0 6px;font-weight:600}
+#warn{background:var(--p);color:#fff;padding:10px 24px;text-align:center;font-size:15px;position:relative;z-index:30}
+[hidden]{display:none!important}
+@media(max-width:1080px){.menuknop{display:block}
+ .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:#f4f0f2;isolation:isolate;border-radius:20px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+ .links.open{display:flex}.links a{padding:15px 18px;border-radius:12px;font-size:14px}.links a.on{background:linear-gradient(180deg,#ffd84a,var(--y2))}.vacs,.grid4,.pad{grid-template-columns:repeat(2,minmax(0,1fr))}.pad::before{display:none}}
+@media(max-width:760px){
+ body{font-size:17px}
+ .w{padding:0 22px}header{padding:0 12px}.brand small{display:none}.nav{min-height:64px}
+ section{padding:80px 0}
+ .hero{padding-top:120px;min-height:0;background:linear-gradient(0deg,#0a0708 2%,rgba(10,7,8,.75) 45%,rgba(10,7,8,.35) 100%),url(img/hero.jpg) 62% 30%/cover no-repeat,#1a0f0a}
+ .grid3,.grid4,.vacs,.over,.loon,.fg,.pad,.start{grid-template-columns:minmax(0,1fr)}
+ .start{padding:26px}
+ .cijfers{grid-template-columns:repeat(2,minmax(0,1fr))}.over figure{aspect-ratio:4/3}
+ .ervaring{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="warn" hidden>Nog niet delen: vul eerst de roze gemarkeerde gegevens in.</div>
+
+<header><nav class="nav" aria-label="Hoofdmenu">
+  <a class="brand" href="#top" aria-label="TribeCrew, naar boven"><img src="img/logo-donker.svg" alt="TribeCrew" width="42" height="52"><small>event and hospitality crew</small></a>
+  <div class="links" id="menu"><a href="#top" class="on">Home</a><a href="#voor-wie">Voor wie</a><a href="#over">Wie zijn wij</a><a href="#vacatures">Vacatures</a><a href="#loon">Loon</a><a href="#groeien">Groeien</a><a href="#contact">Contact</a></div>
+  <div class="rechts"><a class="btn y cta wa" data-f="" href="#">App ons</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
+</nav></header>
+
+<main data-view="home" id="top">
+<div class="hero"><div class="w">
+  <span class="nieuw"><b>Nieuw</b>We starten in januari 2027</span><br>
+  <span class="eb">Bijbaan · Tussenjaar · Horecafan</span>
+  <h1>Kom bij de crew</h1>
+  <p class="lead">Werk achter de bar, in de bediening, als allrounder of in de keuken. Op festivals, feesten en plekken zoals De Kaap en Noordkade Veghel. Je loon volgt de Horeca-cao en je krijgt het elke week uitbetaald.</p>
+  <div class="knoppen"><a class="btn p" href="#vacatures">Bekijk de vacatures</a><a class="btn y wa" data-f="" href="#">App ons</a></div>
+  <div class="tags"><span>Ervaring niet nodig</span><span>Elke week uitbetaald</span><span>Loon volgens Horeca-cao</span><span>Oss en omgeving</span></div>
+</div></div>
+
+<div class="band" role="region" aria-label="In het kort"><div class="clip"><div class="rij" id="rij"></div></div></div>
+
+<section id="voor-wie"><div class="w">
+  <div class="kop"><div><span class="eb y">Voor wie</span><h2>Herken je jezelf?</h2></div>
+    <p class="lead">Of je nu een bijbaan zoekt, een jaar wilt werken of gewoon niet zonder horeca kunt: bij TribeCrew is er plek voor je.</p></div>
+  <div class="grid3">
+    <article class="kaart wie"><img src="img/bediening.jpg" alt="Medewerker bediening met een dienblad" loading="lazy"><div><span class="nr">Je zit op school</span><h3>Een bijbaan die past</h3><p>Werk op avonden en in het weekend, naast je studie of school. Jij geeft door wanneer je kunt, wij plannen daaromheen.</p></div></article>
+    <article class="kaart wie"><img src="img/runner.jpg" alt="Crew bereidt glaswerk voor op een evenement" loading="lazy"><div><span class="nr">Je hebt een tussenjaar</span><h3>Veel draaien, goed verdienen</h3><p>Pak zoveel diensten als je wilt, spaar voor je reis of je studie en doe ondertussen ervaring op waar je later nog wat aan hebt.</p></div></article>
+    <article class="kaart wie"><img src="img/bar.jpg" alt="Twee barmedewerkers achter de bar" loading="lazy"><div><span class="nr">Je bent gek op horeca</span><h3>Doorgroeien in het vak</h3><p>Hou je van de sfeer, de drukte en het team? Dan kun je bij ons doorgroeien van Crew naar Captain of zelfs Chief.</p></div></article>
+  </div>
+  <div class="ervaring"><b>Ervaring?</b><p>Niet nodig, wij leren het je. Heb je al eens achter de bar gestaan of in de bediening gewerkt? Dan is dat mooi meegenomen en zetten we je daar ook graag op in.</p></div>
+</div></section>
+
+<section id="over" style="padding-top:0"><div class="w">
+  <div class="over">
+    <div>
+      <span class="eb y">Wie zijn wij</span>
+      <h2>Eén tribe, ontstaan op de vloer</h2>
+      <p class="lead">TribeCrew is een nieuwe crew voor festivals, evenementen en horeca uit Oss. Opgericht door Bradley Shoolbred, die zelf al sinds 2019 op de vloer staat.</p>
+      <p>Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.</p>
+      <p>Met TribeCrew bouwt hij aan een vaste crew. Mensen die elkaar kennen, weten wat er van ze verwacht wordt en samen een goede dienst draaien. Je bent geen nummer, je hoort erbij. Daar staat "Eén tribe" voor.</p>
+    </div>
+    <figure><img src="img/crew.jpg" alt="Crew met een dienblad vol glazen op een evenement" loading="lazy"><figcaption><img src="img/logo.svg" alt=""><span>Altijd gastvrij,<br>altijd paraat</span></figcaption></figure>
+  </div>
+  <div class="cijfers">
+    <div><b>2019</b><span>Sinds dan staat Bradley op de vloer</span></div>
+    <div><b>Oss</b><span>Onze thuisbasis in Brabant</span></div>
+    <div><b>Jan 2027</b><span>Start van TribeCrew</span></div>
+    <div><b>Elke week</b><span>Je loon op je rekening</span></div>
+  </div>
+  <div class="start">
+    <div><span class="eb y">Eerlijk is eerlijk</span><h3>We beginnen net</h3></div>
+    <ul>
+      <li><span><b>We zijn nieuw.</b> TribeCrew start in januari 2027 en we bouwen nu onze eerste crew op.</span></li>
+      <li><span><b>Je bent er vanaf het begin bij.</b> Je denkt mee over hoe we het doen en kent iedereen die er na jou bij komt.</span></li>
+      <li><span><b>Wie nu instapt, groeit mee.</b> Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.</span></li>
+    </ul>
+  </div>
+  <div class="grid3 waarden">
+    <div class="kaart"><h3>Zelf op de vloer</h3><p>We weten hoe een drukke dienst voelt, want we staan er zelf ook. Je werkt met mensen die het vak kennen.</p></div>
+    <div class="kaart"><h3>Vaste gezichten</h3><p>We bouwen een vaste groep. Zo werk je vaker met dezelfde collega's en weet je wat je aan elkaar hebt.</p></div>
+    <div class="kaart"><h3>Eén aanspreekpunt</h3><p>Vragen over je rooster, je dienst of je loon? Je appt gewoon met ons.</p></div>
+  </div>
+</div></section>
+
+<section id="vacatures" style="padding-top:0"><div class="w">
+  <div class="kop"><div><span class="eb">Vacatures</span><h2>Kies je plek</h2></div>
+    <p>Tik op de knop bij de functie die je leuk lijkt. Je bericht staat dan al klaar in WhatsApp, je zet er alleen nog je naam onder.</p></div>
+  <div class="vacs" id="lijst"></div>
+</div></section>
+
+<section id="loon" style="padding-top:0"><div class="w">
+  <div class="kop"><div><span class="eb y">Loon</span><h2>Wat je verdient</h2></div>
+    <p>Geen verrassingen: je loon volgt de KHN Horeca-cao, net als in de rest van de horeca. En je krijgt het elke week.</p></div>
+  <div class="loon">
+    <div class="kaart groot">
+      <div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>
+      <table class="tabel" style="margin-top:18px">
+        <thead><tr><th>Leeftijd</th><th>Uurloon</th><th>All-in</th></tr></thead>
+        <tbody>
+          <tr class="top"><td>21 jaar en ouder</td><td>€15,29</td><td class="inc">€17,98</td></tr>
+          <tr><td>20 jaar</td><td>€13,38</td><td class="inc">€15,73</td></tr>
+          <tr><td>19 jaar</td><td>€11,47</td><td class="inc">€13,49</td></tr>
+          <tr><td>18 jaar</td><td>€9,94</td><td class="inc">€11,69</td></tr>
+          <tr><td>17 jaar</td><td>€8,41</td><td class="inc">€9,89</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin:0">All-in betekent: je uurloon plus 8% vakantiegeld plus je vakantie-uren. Dat sparen we niet voor je op, het komt elke week gewoon mee met je loon. Ben je 17? Dan kun je ook gewoon achter de bar.</p>
+    </div>
+    <div class="lijst">
+      <div class="kaart"><span class="ic">1</span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten.</p></div></div>
+      <div class="kaart"><span class="ic">2</span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca. Zo weet je dat het klopt.</p></div></div>
+      <div class="kaart"><span class="ic">3</span><div><h3>Vakantiegeld en vakantie-uren erbij</h3><p>Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom staat in de tabel het all-in bedrag.</p></div></div>
+    </div>
+  </div>
+  <p class="klein">Bedragen voor werk zonder vakdiploma, bruto per uur. All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren volgens de Horeca-cao. We betalen per leeftijd het hoogste van het wettelijk minimumloon en het jeugdloon uit de Horeca-cao. De nieuwe cao voor 2027 is nog niet bekend; gaan de bedragen daardoor omhoog, dan krijg jij dat ook.</p>
+</div></section>
+
+<section id="groeien" style="padding-top:0"><div class="w">
+  <div class="kop"><div><span class="eb">Groeien</span><h2>Van Crew tot Chief</h2></div>
+    <p>Je begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap, in je eigen tempo.</p></div>
+  <div class="pad">
+    <div class="lvl"><span class="dot">1</span><div class="kaart"><small>Level 1</small><h3>Crew</h3><p>Je eerste diensten. Je leert hoe een bar, een zaal of een festivalterrein draait en wat er van je verwacht wordt.</p></div></div>
+    <div class="lvl"><span class="dot">2</span><div class="kaart"><small>Level 2</small><h3>Core Crew</h3><p>Je bent een vaste kracht. Je kent de plekken en de collega's, je pakt zelf dingen op en helpt nieuwe mensen op weg.</p></div></div>
+    <div class="lvl"><span class="dot">3</span><div class="kaart"><small>Level 3</small><h3>Captain</h3><p>Je stuurt een klein team aan op de vloer. Jij verdeelt de taken, houdt het overzicht en zorgt dat je team lekker draait.</p></div></div>
+    <div class="lvl"><span class="dot">4</span><div class="kaart"><small>Level 4</small><h3>Chief</h3><p>Je leidt de hele crew op een evenement. Je bent het aanspreekpunt op locatie en zorgt dat de dienst van begin tot eind goed loopt.</p></div></div>
+  </div>
+</div></section>
+
+<section id="hoe" style="padding-top:0"><div class="w">
+  <div class="kop"><div><span class="eb y">Zo werkt het</span><h2>Van appje tot eerste dienst</h2></div></div>
+  <div class="grid4">
+    <div class="kaart stap"><b>01</b><h3>App ons</h3><p>Stuur een berichtje met je naam en de functie die je leuk vindt.</p></div>
+    <div class="kaart stap"><b>02</b><h3>Even bellen</h3><p>We bellen of appen je terug voor een kort gesprek. Gewoon kennismaken, geen examen.</p></div>
+    <div class="kaart stap"><b>03</b><h3>Kennismaken</h3><p>We bespreken wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan regelen we de rest.</p></div>
+    <div class="kaart stap"><b>04</b><h3>Aan de slag</h3><p>Je krijgt uitleg voor je eerste dienst en een vast aanspreekpunt. Je uren krijg je elke week uitbetaald.</p></div>
+  </div>
+</div></section>
+
+<div class="waband" id="aanmelden"><div class="w">
+  <div><h2>Zin om erbij te komen?</h2><p>Stuur ons een appje met je naam en wat je leuk lijkt. Dan nemen we contact met je op.</p></div>
+  <a class="wabtn wa" data-f="" href="#"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp ons</span><small>06 11 16 81 59</small></a>
+  <p class="bouw">Onze nieuwe website is nog in de maak. Tot die tijd vind je hier alles en kun je ons direct bereiken.</p>
+</div></div>
+</main>
+
+<main data-view="privacy" hidden>
+<section style="padding-top:60px"><div class="w" id="privacy">
+  <a href="#top" class="btn ol">← Terug naar de site</a>
+  <h1>Privacy voor sollicitanten</h1>
+  <p style="color:var(--mut)">Versie december 2026</p>
+  <p>Als je op een vacature van TribeCrew reageert, krijgen we gegevens van je. Hier lees je wat we daarmee doen. Kort en zonder kleine lettertjes.</p>
+  <h2>Wie zijn wij</h2>
+  <p><span data-c="naam"></span><br><span data-c="adres"></span><br>KvK-nummer: <span data-c="kvk"></span><br>Vragen over je gegevens: <span data-c="privcontact"></span></p>
+  <h2>Welke gegevens</h2>
+  <p>Alleen wat we nodig hebben om te kijken of je bij ons past: je naam, telefoonnummer en e-mailadres, je woonplaats, je leeftijd, wanneer je kunt werken, je ervaring, en wat je ons zelf vertelt in berichten of in het gesprek. Om een kopie van je ID of je BSN vragen we pas als je echt bij ons in dienst komt, niet tijdens het solliciteren.</p>
+  <h2>Waarvoor</h2>
+  <p>We gebruiken je gegevens om je sollicitatie te behandelen: contact met je houden, een gesprek plannen en beslissen of we je een plek kunnen bieden. Niet voor reclame, en we verkopen ze aan niemand. Je leeftijd vragen we omdat er voor jongeren onder de 18 regels gelden over werktijden en soort werk, en omdat je loon van je leeftijd afhangt.</p>
+  <h2>Hoe lang we ze bewaren</h2>
+  <div class="termijn">
+    <div><span>Na afloop van de sollicitatie, als het niets wordt</span><b>4 weken</b></div>
+    <div><span>In onze talentpool, alleen als je daar ja op zegt</span><b>max. 1 jaar</b></div>
+  </div>
+  <p>Talentpool betekent dat we je benaderen als er later wel een plek is. Dat doen we alleen als jij daar zelf toestemming voor geeft, en die kun je altijd weer intrekken. Dan halen we je eruit. Kom je bij ons werken, dan bewaren we je gegevens zolang dat voor je werk en de wet nodig is.</p>
+  <h2>Wie kan erbij</h2>
+  <p>Alleen de mensen van TribeCrew die met werving bezig zijn. We gebruiken WhatsApp, e-mail en een eigen systeem om sollicitaties bij te houden. De bedrijven achter die diensten slaan je gegevens voor ons op, maar gebruiken ze niet voor zichzelf. Aan een opdrachtgever geven we je gegevens pas door als je daar zelf mee akkoord bent.</p>
+  <h2>Jouw rechten</h2>
+  <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten aanpassen of ze laten verwijderen. Ook kun je je toestemming voor de talentpool intrekken. Stuur een berichtje naar <span data-c="privcontact"></span>. Je krijgt binnen een maand antwoord, en meestal veel sneller.</p>
+  <p>Ben je het niet eens met hoe we met je gegevens omgaan? Laat het ons eerst weten, dan lossen we het samen op. Lukt dat niet, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens: <a href="https://www.autoriteitpersoonsgegevens.nl">autoriteitpersoonsgegevens.nl</a>.</p>
+</div></section>
+</main>
+
+<a href="#top" class="naarboven" aria-label="Terug naar boven">↑</a>
+
+<footer id="contact"><div class="w">
+  <div class="fg">
+    <div><img src="img/logo.svg" alt="TribeCrew, één tribe" width="92" height="117" style="display:block;margin-bottom:16px"><p style="max-width:24em">Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p></div>
+    <div><h4>Contact</h4><ul><li id="f-wa"></li><li id="f-mail"></li><li>Oss · Den Bosch · Uden · Veghel</li></ul></div>
+    <div><h4>Snel naar</h4><ul><li><a href="#voor-wie">Voor wie</a></li><li><a href="#over">Wie zijn wij</a></li><li><a href="#vacatures">Vacatures</a></li><li><a href="#loon">Loon</a></li><li><a href="#groeien">Groeien</a></li><li><a href="#privacy">Privacy voor sollicitanten</a></li></ul></div>
+  </div>
+  <div class="onder"><span><span data-c="naam"></span> · KvK <span data-c="kvk"></span></span></div>
+</div></footer>
+
+<script>
+{
+/* ===== Gegevens. Leeg = staat roze gemarkeerd op de pagina. ===== */
+const GEG={
+  whatsapp:'06 11 16 81 59',
+  email:'info@tribecrew.nl',
+  naam:'TribeCrew, een handelsnaam van Shoolbred Freelance',
+  kvk:'74853589',
+  adres:'Grutto 178, 5348 VP Oss'
+};
+
+const BAND=[['Festivals',''],['Elke week uitbetaald','g'],['De Kaap',''],['Loon volgens Horeca-cao','p'],['Bediening',''],['Bar',''],['Noordkade Veghel','g'],['€17,98 per uur all-in (21+)','p'],['Allround',''],['Keuken',''],['Van Crew tot Chief','g'],['Nieuw: start januari 2027','p']];
+
+const VAC=[
+ {f:'Bediening',img:'bediening.jpg',alt:'Medewerker bediening met een dienblad',tag:'Horeca en evenementen',taken:['Gasten ontvangen en een plek geven','Drankjes en gerechten serveren','Tafels afruimen en de zaal netjes houden','Afrekenen met pin of kassa'],
+  jij:['Je bent gastvrij en houdt overzicht als het druk wordt','Ervaring is mooi meegenomen, maar we leren het je ook']},
+ {f:'Bar',img:'bar.jpg',alt:'Twee barmedewerkers achter de bar',tag:'Festivals en horeca',taken:['Bier tappen en drankjes maken','Snel en vriendelijk afrekenen','Bar en koeling op peil houden','Leeftijd checken bij twijfel (NIX18)'],
+  jij:['Barervaring is mooi meegenomen; tappen leer je bij ons snel','Je houdt het hoofd koel als het drie rijen dik staat']},
+ {f:'Allround / runner',img:'runner.jpg',alt:'Crew bereidt glaswerk voor op een evenement',tag:'Festivals en evenementen',taken:['Helpen bij opbouw en afbouw','Runnen: glazen, voorraad en materiaal op de juiste plek','Bijspringen waar het druk is','Opruimen en schoonhouden'],
+  jij:['Je steekt de handen uit de mouwen, ook bij tillen en sjouwen','Je ziet zelf wat er moet gebeuren']},
+ {f:'Keukenhulp',img:'keuken.jpg',alt:'Borden worden uitgeserveerd bij een diner',tag:'Catering en evenementen',taken:['Helpen met eenvoudige voorbereiding','Afwas en spoelkeuken draaiend houden','Keuken en werkplek schoonhouden','Helpen bij de uitgifte'],
+  jij:['Keukenervaring is fijn, maar we leggen je alles uit','Je werkt netjes en hygiënisch, ook als het druk is']}
+];
+
+const WAI=document.querySelector('.wabtn svg').outerHTML.replace('width="30" height="30"','width="20" height="20"');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todo=t=>`<span class="todo">nog invullen: ${t}</span>`;
+const nr=GEG.whatsapp.replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'31');
+const bericht=f=>f?`Hoi TribeCrew! Ik heb interesse in de vacature ${f}. Mijn naam is `:'Hoi TribeCrew! Ik wil graag bij jullie werken. Mijn naam is ';
+const link=f=>nr?`https://wa.me/${nr}?text=${encodeURIComponent(bericht(f))}`:GEG.email?`mailto:${GEG.email}?subject=${encodeURIComponent('Sollicitatie '+(f||'TribeCrew'))}&body=${encodeURIComponent(bericht(f))}`:'';
+
+const ul=BAND.map(([t,c])=>`<li${c?` class="${c}"`:''}>${esc(t)}</li>`).join('');
+document.getElementById('rij').innerHTML=`<ul>${ul}</ul><ul aria-hidden="true">${ul}</ul>`;
+
+document.getElementById('lijst').innerHTML=VAC.map(v=>`<article class="kaart vac"><img src="img/${v.img}" alt="${esc(v.alt)}" loading="lazy"><div class="in">
+  <span class="t">${esc(v.tag)}</span><h3>${esc(v.f)}</h3>
+  <h4>Wat ga je doen</h4><ul>${v.taken.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <h4>Wie ben jij</h4><ul>${v.jij.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="sp"></div><a class="btn p wa" data-f="${esc(v.f)}" href="#">${WAI}<span>Reageer via WhatsApp</span></a></div></article>`).join('');
+
+document.querySelectorAll('.wa').forEach(a=>{
+  const l=link(a.dataset.f);
+  if(l){a.href=l;a.target='_blank';a.rel='noopener'}
+  else{a.setAttribute('aria-disabled','true');a.removeAttribute('href');a.textContent='Reageren kan binnenkort'}
+  if(l&&!nr&&a.textContent.includes('WhatsApp'))a.textContent='Reageer via e-mail';
+  if(a.classList.contains('wabtn')&&nr)a.querySelector('small').textContent=GEG.whatsapp;
+});
+
+document.getElementById('f-wa').innerHTML=nr?`<a href="${esc(link(''))}" target="_blank" rel="noopener">WhatsApp ${esc(GEG.whatsapp)}</a>`:todo('WhatsApp-nummer');
+document.getElementById('f-mail').innerHTML=GEG.email?`<a href="mailto:${esc(GEG.email)}">${esc(GEG.email)}</a>`:todo('e-mailadres');
+
+const C={naam:GEG.naam?esc(GEG.naam):todo('bedrijfsnaam'),kvk:GEG.kvk?esc(GEG.kvk):todo('KvK-nummer'),adres:GEG.adres?esc(GEG.adres):todo('adres'),
+  privcontact:[nr&&('WhatsApp '+esc(GEG.whatsapp)),GEG.email&&`<a href="mailto:${esc(GEG.email)}">${esc(GEG.email)}</a>`].filter(Boolean).join(' of ')||todo('WhatsApp-nummer of e-mailadres')};
+document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=C[e.dataset.c]);
+document.getElementById('warn').hidden=!!((nr||GEG.email)&&GEG.naam&&GEG.kvk&&GEG.adres);
+
+const navs=[...document.querySelectorAll('.links a')];
+const mk=document.querySelector('.menuknop'),menu=document.getElementById('menu');
+const dicht=()=>{menu.classList.remove('open');mk.setAttribute('aria-expanded','false')};
+mk.addEventListener('click',()=>{const o=menu.classList.toggle('open');mk.setAttribute('aria-expanded',String(o))});
+navs.forEach(a=>a.addEventListener('click',dicht));
+addEventListener('keydown',e=>{if(e.key==='Escape')dicht()});
+addEventListener('click',e=>{if(menu.classList.contains('open')&&!e.target.closest('.nav'))dicht()});
+const show=()=>{const h=location.hash,p=h==='#privacy';
+  document.querySelectorAll('main[data-view]').forEach(m=>m.hidden=(m.dataset.view==='privacy')!==p);
+  navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===(h&&h!=='#privacy'?h:'#top')));
+  if(p)scrollTo(0,0);else if(h&&h!=='#top'){const t=document.querySelector(h);t&&t.scrollIntoView()}else scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+const nb=document.querySelector('.naarboven');
+const kijk=()=>nb.classList.toggle('zie',scrollY>500);
+addEventListener('scroll',kijk,{passive:true});kijk();
+document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{
+  if(location.hash==='#privacy')return;
+  e.preventDefault();history.replaceState(null,'',location.pathname+location.search);
+  scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  navs.forEach(n=>n.classList.toggle('on',n.getAttribute('href')==='#top'));}));
+}
+</script>
+</body>
+</html>
