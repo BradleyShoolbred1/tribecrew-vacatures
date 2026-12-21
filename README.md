@@ -2,6 +2,10 @@
 
 One-page site voor crew (bediening, bar, allround/runner, keukenhulp) zolang de officiële website nog niet af is. Kandidaten reageren met één tik via WhatsApp.
 
+Live op **https://tribecrew.nl** via GitHub Pages (branch `main`). Elke wijziging die je op `main` opslaat staat binnen een paar minuten live.
+
+DNS staat bij Cloud86: vier A- en vier AAAA-records voor `@` naar GitHub Pages en `www` als CNAME naar `bradleyshoolbred1.github.io`. Het bestand `CNAME` in deze repo moet blijven staan.
+
 ## Bestanden
 
 - `index.html`: de hele site (opmaak, tekst en script in één bestand)
