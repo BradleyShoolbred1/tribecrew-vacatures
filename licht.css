@@ -1,0 +1,75 @@
+/* TribeCrew lichte stijl. Laden NA de basisstijl en NA anim.css.
+   Licht en warm als basis, geel en roze als accent. De hero (foto), de band en de
+   WhatsApp-band blijven donker of in kleur, zodat het merk blijft knallen. */
+
+:root{color-scheme:light;
+ --bg:#faf7f3;--bg2:#f2ece6;--wit:#fff;
+ --line:rgba(20,16,18,.1);--ink:#141012;--txt:#3b3337;--mut:#73686c;
+ --amb:#9a6400;            /* geel als tekstkleur: donker genoeg om te lezen op licht */
+ --schaduw:0 1px 2px rgba(20,16,18,.04),0 10px 30px rgba(20,16,18,.06)}
+
+body{background:var(--bg)}
+a{color:var(--p2)}
+
+/* donkere blokken houden lichte tekst: variabelen terugzetten binnen die blokken */
+.hero,.band,.over figure{--ink:#f7f2ef;--txt:#ddd4d1;--mut:#b4a8a4;--line:rgba(255,255,255,.12)}
+
+/* menu */
+.nav{background:rgba(255,255,255,.92);box-shadow:0 8px 30px rgba(20,16,18,.12)}
+@media(max-width:1080px){.links{box-shadow:0 16px 40px rgba(20,16,18,.18)}}
+.naarboven{box-shadow:0 8px 24px rgba(20,16,18,.2)}
+
+/* knoppen */
+.btn.ol{color:var(--ink);border-color:rgba(20,16,18,.22)}
+.hero .btn.ol{color:#f7f2ef;border-color:rgba(255,255,255,.25)}
+
+/* hero blijft een fotokaart; onderkant laat los van de lichte pagina */
+.hero{background-color:#1a0f0a}
+@media(min-width:1260px){.hero{border-radius:0 0 32px 32px;box-shadow:0 30px 60px -30px rgba(20,16,18,.35)}}
+@media(max-width:1259px){.hero{border-radius:0 0 28px 28px}}
+
+/* band: donkere strook als accent */
+.band{background:#141012;border-color:transparent}
+@media(min-width:1260px){.band{border:0;box-shadow:var(--schaduw)}}
+
+/* kaarten: wit met zachte schaduw */
+.kaart{background:var(--wit);border:1px solid var(--line);box-shadow:var(--schaduw)}
+.waarden .kaart{border-left:3px solid var(--p)}
+.wie .nr{color:var(--amb)}
+.vac h3{color:var(--ink)}
+.vac h3::after{content:"";display:block;width:42px;height:4px;border-radius:2px;margin-top:10px;background:linear-gradient(90deg,var(--y),var(--p))}
+
+/* kleurvlakken iets steviger zodat ze op licht niet wegvallen */
+.start{background:radial-gradient(70% 140% at 0% 0%,rgba(255,209,1,.32),transparent 60%),var(--wit);border:1px solid rgba(245,165,36,.45);box-shadow:var(--schaduw)}
+.loon .groot{background:radial-gradient(90% 120% at 100% 0%,rgba(255,209,1,.3),transparent 60%),var(--wit);border-color:rgba(245,165,36,.45)}
+.ervaring{background:linear-gradient(90deg,rgba(254,46,124,.1),rgba(245,165,36,.1)),var(--wit);border-color:rgba(254,46,124,.28)}
+.cijfers div{border-top-color:var(--y2)}
+
+/* geel als tekst wordt amber of roze */
+.bedrag{color:var(--p2)}
+.tabel td.inc{color:var(--p2)}
+.termijn b,#privacy h2{color:var(--amb)}
+.termijn div{background:var(--wit);border:1px solid var(--line)}
+footer a:hover{color:var(--p2)}
+
+/* afspraken-bolletjes: witte binnenring */
+.afspraak li::before{box-shadow:inset 0 0 0 4px var(--wit),0 0 0 1px var(--y2);background:var(--y)}
+.afspraak .kaart+.kaart li::before{box-shadow:inset 0 0 0 4px var(--wit),0 0 0 1px var(--p)}
+
+/* groeipad */
+.lvl .dot{box-shadow:0 0 0 6px var(--bg)}
+html.anim .lvl .dot{background:#e8e0da;color:var(--mut)}
+html.anim .lvl.aan .dot{background:var(--y);color:#141012}
+html.anim .lvl:nth-child(4).aan .dot{background:var(--p);color:#fff}
+html.anim .lvl:hover .kaart{background:linear-gradient(180deg,rgba(255,209,1,.14),#fff 70%)}
+html.anim .lvl:hover small{color:var(--amb)}
+.tilt.hov{box-shadow:0 26px 60px rgba(20,16,18,.16)}
+
+/* footer licht */
+footer{background:var(--bg2);border-top:1px solid var(--line)}
+
+/* stapnummers: gevuld met de merkkleurverloop in plaats van een dunne gele rand */
+.stap b{color:transparent;-webkit-text-stroke:0;background:linear-gradient(90deg,var(--y2),var(--p));-webkit-background-clip:text;background-clip:text;width:max-content}
+
+/* footerlogo: donkere versie op licht */
+footer img[src$="logo.svg"]{content:url(/img/logo-donker.svg)}
