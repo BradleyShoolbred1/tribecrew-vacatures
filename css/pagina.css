@@ -1,0 +1,72 @@
+/* Extra stijl voor links naar landingspagina's en voor de subpagina's.
+   Komt na de stijl uit index.html (op subpagina's: css/basis.css). */
+img{height:auto}
+/* klikbare kaarten en links naar pagina's */
+.klik{position:relative}
+.klik h3 a{color:inherit;text-decoration:none}
+.klik h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.klik h3 a:focus-visible{outline:0}.klik:focus-within{outline:3px solid var(--y);outline-offset:3px}
+.klik .btn,.klik .wa{position:relative;z-index:2}
+.meer{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;color:var(--amb,var(--y));text-decoration:none}
+.meer::after{content:"→";transition:transform .2s}
+a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4px}
+.klik:hover .meer::after,a.meer:hover::after{transform:translateX(3px)}
+.klik.kaart,.lvl.klik .kaart{transition:border-color .2s,transform .2s}
+.klik.kaart:hover,.lvl.klik:hover .kaart{border-color:rgba(255,209,1,.4)}
+@media(prefers-reduced-motion:no-preference){.wie.klik:hover,.rel .klik:hover{transform:translateY(-4px)}}
+.wie .meer{margin-top:6px}
+.vac .meer{margin-bottom:14px}
+.lvl .meer{margin-top:4px}
+.kop .meer{margin-top:12px}
+/* subpagina's */
+.na{padding-top:0}
+.phero{position:relative;padding:150px 0 clamp(56px,9vh,88px);background:radial-gradient(55% 90% at 8% 100%,rgba(254,46,124,.22),transparent 70%),radial-gradient(45% 80% at 100% 0%,rgba(255,209,1,.12),transparent 70%),#0d090b}
+.phero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.phero .grid.solo{grid-template-columns:minmax(0,1fr)}
+.phero h1{font-size:clamp(50px,min(7vw,11vh),100px);margin:14px 0 18px;max-width:9em}
+.phero .lead{max-width:32em;margin-bottom:28px}
+.phero figure{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.phero figure img{width:100%;height:100%;object-fit:cover;display:block}
+.phero .cijfers{margin-top:44px}
+.kruimel ol{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:14px;color:var(--mut)}
+.kruimel li+li::before{content:"/";margin:0 10px;color:rgba(255,255,255,.3)}
+.kruimel a{color:var(--txt);text-decoration:none}.kruimel a:hover{color:var(--y)}
+.kruimel [aria-current]{color:var(--ink)}
+.tekst{max-width:44em}
+.tekst h2,.blok h2{font-size:clamp(38px,min(4.8vw,8vh),64px);margin:14px 0 22px}
+.tekst h3{margin-top:28px}
+.blok{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:start}
+.blok>div:first-child{position:sticky;top:32px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.zonlijst{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.zonlijst li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.zonlijst li::before{content:"";width:22px;height:12px;margin-top:9px;background:url(../img/zon.svg) center/contain no-repeat}
+.kaart h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+.faq{display:grid;gap:12px;max-width:52em}
+.faq details{background:var(--wit,linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)));box-shadow:var(--schaduw,none);border:1px solid var(--line);border-radius:20px;padding:0 24px}
+.faq details[open]{border-color:rgba(255,209,1,.35)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font:700 19px/1.35 "Bricolage Grotesque",sans-serif;color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:900 30px/1 "Barlow Condensed",sans-serif;color:var(--p)}
+.faq details[open] summary::after{content:"\2013"}
+.faq details>div{padding:0 0 20px}.faq details p:last-child{margin-bottom:0}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rel .kaart{display:flex;flex-direction:column;gap:6px}
+.rel .kaart p{margin:0 0 8px;font-size:16px}
+.rel .kaart .meer{margin-top:auto}
+.gegevens{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:0}
+.gegevens dt{color:var(--mut)}.gegevens dd{margin:0;color:var(--ink)}
+.plaatsen{display:flex;flex-wrap:wrap;gap:0 10px}
+.rij li a{color:inherit;text-decoration:none}.rij li a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.cijfers a{color:inherit;text-decoration:none;display:block}.cijfers a:hover b{color:var(--amb,var(--y))}
+.stap.klik h3 a:hover,.lvl.klik h3 a:hover{color:var(--amb,var(--y))}
+.rel.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fg{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
+.onder span+span{color:var(--mut)}
+#privacy h2,.tekst h2.klein2{font-size:32px;margin:36px 0 8px;color:var(--y)}
+@media(max-width:1080px){.fg,.rel,.rel.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.phero .grid,.blok{grid-template-columns:minmax(0,1fr)}.blok>div:first-child{position:static}.phero figure{max-width:640px}}
+@media(max-width:760px){.fg,.grid2,.rel,.rel.vier{grid-template-columns:minmax(0,1fr)}.phero{padding-top:120px}.gegevens{grid-template-columns:minmax(0,1fr);gap:0}.gegevens dd{margin-bottom:10px}}
+@media(min-width:1260px){.phero{max-width:1228px;margin:0 auto;border-radius:0 0 32px 32px;overflow:hidden}}
+/* donkere kop van subpagina's, net als de hero op de homepage (ook in de lichte stijl) */
+.phero{--ink:#f7f2ef;--txt:#ddd4d1;--mut:#b4a8a4;--line:rgba(255,255,255,.12);--amb:var(--y);color:var(--txt)}
+@media(max-width:1259px){.phero{border-radius:0 0 28px 28px}}
