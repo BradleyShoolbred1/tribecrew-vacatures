@@ -243,12 +243,12 @@ PLAATSEN = [
         "slug": "veghel", "naam": "Veghel",
         "title": "Bijbaan in de horeca en op evenementen in Veghel | TribeCrew",
         "desc": "Werken in de horeca of op evenementen vanuit Veghel en Meierijstad? TribeCrew uit Oss zoekt crew. Ervaring niet nodig, elke week betaald.",
-        "h1": "Werken vanuit Veghel", "kort": "Hier stond Bradley jarenlang op de vloer.",
-        "lead": "Veghel kennen we goed. Bradley stond jarenlang op de vloer bij Noordkade in Veghel, voordat hij TribeCrew begon.",
+        "h1": "Werken vanuit Veghel", "kort": "Midden in Meierijstad, tussen Oss, Uden en Den Bosch.",
+        "lead": "Woon je in Veghel of ergens anders in Meierijstad? Dan hoor je bij ons werkgebied. TribeCrew komt uit Oss en zoekt crew in de hele regio.",
         "secties": [
-            ("Bekend terrein", [
-                "Achter de bar, in de bediening en als supervisor: Bradley heeft in Veghel en op festivals in Brabant gezien hoe een goede dienst loopt, en wat er gebeurt als het team niet op elkaar is ingespeeld. Dat neemt hij mee in hoe TribeCrew werkt.",
-                "Woon je in Veghel of ergens anders in Meierijstad? Dan hoor je bij ons werkgebied en ben je van harte welkom.",
+            ("Werk in de regio", [
+                "Veghel ligt tussen Oss, Uden en Den Bosch in, en hoort daarmee gewoon bij de regio waar we crew zoeken. Je werkt op festivals, feesten en in de horeca, op avonden en in het weekend. Jij geeft door wanneer je kunt, wij plannen daaromheen.",
+                "Bradley, de oprichter, staat sinds 2019 zelf op de vloer in Brabant. Hij weet hoe een goede dienst loopt en wat er gebeurt als een team niet op elkaar is ingespeeld. Daarom bouwen we een vaste crew met vaste gezichten.",
             ]),
             ("Wat je kunt doen", [
                 "Je kiest zelf wat je leuk lijkt: bediening, bar, allround en runner of keukenhulp. Ervaring heb je niet nodig. Je loon volgt de Horeca-cao en je krijgt het elke week.",
