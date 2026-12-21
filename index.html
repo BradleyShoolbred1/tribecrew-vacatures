@@ -115,6 +115,14 @@ section{padding:clamp(72px,11vh,110px) 0}
 .start li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
 .start li::before{content:"";width:22px;height:12px;margin-top:8px;background:url(img/zon.svg) center/contain no-repeat}
 .start li b{color:var(--ink)}
+.verhaal{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 56px;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.verhaal h3{font:900 clamp(34px,min(3.8vw,6.5vh),50px)/.98 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);margin:12px 0 0}
+.verhaal p{max-width:38em}.verhaal .lead{margin-top:0}
+.afspraak{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.afspraak ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.afspraak li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--txt)}
+.afspraak li::before{content:"";width:16px;height:16px;margin-top:6px;border-radius:50%;background:var(--y);box-shadow:inset 0 0 0 4px #141012,0 0 0 1px var(--y)}
+.afspraak .kaart+.kaart li::before{background:var(--p);box-shadow:inset 0 0 0 4px #141012,0 0 0 1px var(--p)}
 .waarden{margin-top:22px}
 .waarden .kaart{border-left:3px solid var(--p)}
 /* vacatures */
@@ -201,7 +209,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
  .w{padding:0 22px}header{padding:0 12px}.brand small{display:none}.nav{min-height:64px}
  section{padding:80px 0}
  .hero{padding-top:120px;min-height:0;background:linear-gradient(0deg,#0a0708 2%,rgba(10,7,8,.75) 45%,rgba(10,7,8,.35) 100%),url(img/hero.jpg) 62% 30%/cover no-repeat,#1a0f0a}
- .grid3,.grid4,.vacs,.over,.loon,.fg,.pad,.start{grid-template-columns:minmax(0,1fr)}
+ .grid3,.grid4,.vacs,.over,.loon,.fg,.pad,.start,.verhaal,.afspraak{grid-template-columns:minmax(0,1fr)}
  .start{padding:26px}
  .cijfers{grid-template-columns:repeat(2,minmax(0,1fr))}.over figure{aspect-ratio:4/3}
  .ervaring{flex-direction:column;align-items:flex-start}}
@@ -247,7 +255,8 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
       <h2>Eén tribe, ontstaan op de vloer</h2>
       <p class="lead">TribeCrew is een nieuwe crew voor festivals, evenementen en horeca uit Oss. Opgericht door Bradley Shoolbred, die zelf al sinds 2019 op de vloer staat.</p>
       <p>Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.</p>
-      <p>Met TribeCrew bouwt hij aan een vaste crew. Mensen die elkaar kennen, weten wat er van ze verwacht wordt en samen een goede dienst draaien. Je bent geen nummer, je hoort erbij. Daar staat "Eén tribe" voor.</p>
+      <p>Na al die jaren op de vloer weet hij wat een dienst goed maakt. Dat zijn niet de meeste handjes, maar de juiste mensen die op elkaar kunnen rekenen. Een ploeg die elkaar kent, elkaar helpt als het druk wordt en samen zorgt dat de gast een topavond heeft.</p>
+      <p>Met TribeCrew bouwt hij precies zo'n ploeg. Je bent geen nummer op een lijst, je hoort erbij. Daar staat "Eén tribe" voor.</p>
     </div>
     <figure><img src="img/bradley.jpg" alt="Bradley Shoolbred, oprichter van TribeCrew, aan het werk op een festival" loading="lazy"><figcaption><img src="img/logo.svg" alt=""><span>Altijd gastvrij,<br>altijd paraat</span></figcaption></figure>
   </div>
@@ -265,10 +274,31 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
       <li><span><b>Wie nu instapt, groeit mee.</b> Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.</span></li>
     </ul>
   </div>
+  <div class="verhaal">
+    <div>
+      <span class="eb y">Ons verhaal</span>
+      <h3>Geen los horecateam, maar een crew die voor elkaar gaat</h3>
+    </div>
+    <div>
+      <p class="lead">Mensen leveren is niet zo moeilijk. Een team neerzetten dat echt klopt, dat is het vak. Daar gaan we voor.</p>
+      <p>Je kent het misschien: je komt op een klus, je kent niemand, niemand weet wat jij kunt en iedereen doet maar wat. Dan wordt het een lange avond. Voor jou, voor je collega's en ook voor de gast.</p>
+      <p>Bij TribeCrew willen we dat anders doen. We werken met een vaste groep mensen die we zelf kennen. Voor elke dienst weet je met wie je staat, wat er van je verwacht wordt en bij wie je terechtkunt. Staat de bar vol, dan springt er iemand bij. Gaat er iets mis, dan lossen we het samen op. Zonder gezeur, zonder wijzen.</p>
+      <p>En we willen kwaliteit leveren. Een koud biertje dat goed getapt is, een gast die zich welkom voelt, een bar die er na sluiting netjes bij staat. Dat lukt alleen als je trots bent op wat je doet en als je weet dat je team achter je staat. Dat is de crew die we bouwen.</p>
+    </div>
+  </div>
   <div class="grid3 waarden">
-    <div class="kaart"><h3>Zelf op de vloer</h3><p>We weten hoe een drukke dienst voelt, want we staan er zelf ook. Je werkt met mensen die het vak kennen.</p></div>
-    <div class="kaart"><h3>Vaste gezichten</h3><p>We bouwen een vaste groep. Zo werk je vaker met dezelfde collega's en weet je wat je aan elkaar hebt.</p></div>
-    <div class="kaart"><h3>Eén aanspreekpunt</h3><p>Vragen over je rooster, je dienst of je loon? Je appt gewoon met ons.</p></div>
+    <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
+    <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij mag ons daar ook op aanspreken.</p></div>
+    <div class="kaart"><h3>Vaste gezichten</h3><p>We bouwen een vaste groep. Zo werk je vaker met dezelfde collega's, ken je de plekken en weet je wat je aan elkaar hebt.</p></div>
+    <div class="kaart"><h3>Je leert het vak</h3><p>Geen ervaring? Dan leer je het van mensen die het zelf elke week doen. Tappen, bedienen, overzicht houden: je groeit stap voor stap.</p></div>
+    <div class="kaart"><h3>Zelf op de vloer</h3><p>We weten hoe een drukke dienst voelt, want we staan er zelf ook. Je baas staat niet achter een bureau, maar naast je achter de bar.</p></div>
+    <div class="kaart"><h3>Eerlijk en duidelijk</h3><p>Loon volgens de Horeca-cao, elke week uitbetaald, en één aanspreekpunt via WhatsApp. Geen kleine lettertjes, gewoon afspraken die kloppen.</p></div>
+  </div>
+  <div class="afspraak">
+    <div class="kaart"><span class="eb y">Wat jij van ons mag verwachten</span>
+      <ul><li>Een rooster dat past bij jouw school, studie of planning</li><li>Je loon elke week op je rekening, volgens de cao</li><li>Een vast team en vaste gezichten op de vloer</li><li>Uitleg en begeleiding, ook als je nog niks weet</li><li>Iemand die je appt en die gewoon terugappt</li></ul></div>
+    <div class="kaart"><span class="eb y">Wat wij van jou vragen</span>
+      <ul><li>Je komt je afspraken na en bent op tijd</li><li>Je hebt zin in de dienst en bent vriendelijk tegen gasten</li><li>Je helpt je collega's als het druk wordt</li><li>Je durft te vragen als je iets niet weet</li><li>Je laat je plek netjes achter</li></ul></div>
   </div>
 </div></section>
 
