@@ -380,9 +380,15 @@ def main():
             except urllib.error.HTTPError as ex:
                 r.regel("X", f"{ex.code} {u}")
             except Exception as ex:  # noqa: BLE001
-                r.regel("X", f"niet bereikbaar: {u} ({ex})")
+                # HTTPS nog niet klaar (certificaat)? Dan via http proberen
+                try:
+                    h = u.replace("https://", "http://", 1)
+                    with urllib.request.urlopen(urllib.request.Request(h, headers={"User-Agent": "tribecrew-seo-check"}), timeout=20) as resp:
+                        r.regel("!" if resp.status == 200 else "X", f"{resp.status} {h} (https werkt nog niet: {type(ex).__name__})")
+                except Exception as ex2:  # noqa: BLE001
+                    r.regel("X", f"niet bereikbaar: {u} ({ex2})")
         try:
-            urllib.request.urlopen(urllib.request.Request(SITE + "/bestaat-niet/", headers={"User-Agent": "tribecrew-seo-check"}), timeout=20)
+            urllib.request.urlopen(urllib.request.Request("http://tribecrew.nl/bestaat-niet/", headers={"User-Agent": "tribecrew-seo-check"}), timeout=20)
             r.regel("X", "een niet-bestaande pagina geeft geen 404")
         except urllib.error.HTTPError as ex:
             r.regel("✓" if ex.code == 404 else "X", f"niet-bestaande pagina geeft {ex.code}")

@@ -223,7 +223,7 @@ def css_versie():
     h = hashlib.sha1()
     for f in ("css/basis.css", "css/pagina.css", "js/site.js"):
         if (ROOT / f).exists():
-            h.update((ROOT / f).read_bytes())
+            h.update((ROOT / f).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:8]
 
 
