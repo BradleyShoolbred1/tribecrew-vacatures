@@ -126,7 +126,7 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .velden label{display:grid;gap:8px;font-weight:700;color:var(--ink);font-size:16px}
 .velden input{width:100%;min-height:50px;box-sizing:border-box;padding:10px 16px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;background:#000000;color:#efede9;font:500 16px "Bricolage Grotesque",sans-serif}
 .velden input:focus{outline:3px solid #fbd313;outline-offset:1px;border-color:transparent}
-.meldform .wabtn{background:linear-gradient(105deg,#fcc500,#f27d08 58%,#e5300c);color:#141012;justify-content:center;justify-self:start;box-shadow:0 10px 30px -8px rgba(255,190,40,.5)}
+.meldform .wabtn{background:linear-gradient(105deg,#fcc500,#f27d08 58%,#e5300c);color:#141012;justify-content:center;justify-self:start;box-shadow:0 10px 30px -12px rgba(242,125,8,.45)}
 .meldform .wabtn small{color:#3b2a10}
 .meldform .meldnoot,.waband .meldform .meldnoot{margin:0;max-width:none;font-size:14.5px;line-height:1.55;color:#b4a8a4}
 .meldform p.meldnoot a.meldmail,html .meldform p.meldnoot a:not(.btn){color:#fbd313}
