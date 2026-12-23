@@ -103,6 +103,8 @@ html[data-thema=licht]{
 
   /* footer */
   & footer{background:var(--bg2);border-top:1px solid var(--line)}
+  & footer .w ul li a:not(:hover){color:var(--ink)}
+  & footer .w ul li a.alle{color:#141012}
   & footer img[src$="logo.svg"]{content:url(/img/logo-donker.svg)}
 }
 /* huisstijl: op een lichte achtergrond is het zonnesymbool zwart */
