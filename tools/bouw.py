@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inhoud import (DOELGROEPEN, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN,  # noqa: E402
+from inhoud import (APPPAGINA, DOELGROEPEN, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN,  # noqa: E402
                     OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -113,7 +113,7 @@ def footer():
   <div class="fg">
     <div><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="117" style="display:block;margin-bottom:16px" loading="lazy"><p style="max-width:24em">Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p></div>
     <div><h4>Vacatures</h4><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li></ul></div>
-    <div><h4>Meer weten</h4><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
+    <div><h4>Meer weten</h4><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/app-en-payroll/">Planning en payroll</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="{e(wa())}" target="_blank" rel="noopener">WhatsApp {GEG["whatsapp"]}</a></li><li><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></li><li class="plaatsen">{plaatsen}</li><li><a href="/werkgebied/">Werken in heel Brabant</a></li><li><a href="/privacy/">Privacy voor sollicitanten</a></li></ul></div>
   </div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</span></div>
@@ -331,6 +331,28 @@ def loonblok():
       <div class="kaart klik"><span class="ic">3</span><div><h3><a href="/loon/">Alles over je loon</a></h3><p>Hoe all-in werkt en wat er gebeurt als de nieuwe cao komt.</p></div></div></div></div>'''
 
 
+def app_blok():
+    """Telefoon met een eigen voorbeeldscherm (geen echte schermafdruk van Fleks) en uitleg eromheen."""
+    dagen = "".join(f'<i{" class=\"aan\"" if n == 16 else ""}>{d}<b>{n}</b></i>' for d, n in
+                    (("do", 14), ("vr", 15), ("za", 16), ("zo", 17), ("ma", 18)))
+    diensten = "".join(f'<div class="dienst">{img(f, "", extra="")}<em class="{k}">{s}</em><strong>{t}</strong><span>{w}</span></div>' for f, s, k, t, w in (
+        ("bar.webp", "Ingepland", "ja", "Festival, bar", "za 16 jan · 16:00 - 23:30"),
+        ("bediening.webp", "Nog 3 plekken", "", "Diner, bediening", "zo 17 jan · 17:00 - 22:00")))
+    punten = "".join(f'<div class="punt p{i}"><h3>{t}</h3><p>{x}</p></div>' for i, (t, x) in enumerate((
+        ("Geef door wanneer je kunt", "Tentamens, vakantie of juist een vrij weekend? Zet het in de app, dan plannen we eromheen."),
+        ("Kies je diensten", "Je ziet welke diensten er zijn: waar, hoe laat en wat je gaat doen. Past het? Dan meld je je aan."),
+        ("Altijd op de hoogte", "Je krijgt een melding bij een nieuwe dienst of als er iets verandert. De info voor je dienst staat erbij."),
+        ("Je uren kloppen", "Je checkt in en uit met je telefoon. Zo zie je zelf wat je gewerkt hebt.")), 1))
+    return f'''<div class="appblok">{punten}
+    <div class="tel" role="img" aria-label="Voorbeeld van de planningsapp: een week met een ingeplande bardienst en een open dienst in de bediening"><div class="scherm">
+      <div class="top"><small>januari 2027</small><strong>Jouw diensten</strong></div>
+      <div class="dagen">{dagen}</div>{diensten}
+      <div class="tabs"><i class="aan">Diensten</i><i>Agenda</i><i>Uren</i></div>
+    </div></div>
+  </div>
+  <p class="klein appnoot">Voorbeeld ter illustratie. In de Fleks-app ziet het er iets anders uit.</p>'''
+
+
 # ------------------------------------------------------------------ alle pagina's
 def paginas():
     P = []
@@ -385,6 +407,27 @@ def paginas():
         P.append(landing(f'{d["slug"]}/', "Voor wie", d, cr, d["eb"], onder=cijfers(STD_CIJFERS),
                          extra=sectie("Wat je verdient", loonblok(), eb="Loon"),
                          na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")))
+
+    # planningsapp en payroll
+    cr = [H, ("Planning en payroll", "/app-en-payroll/")]
+    p = APPPAGINA
+    P.append(dict(pad="app-en-payroll/", nav="", title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}',
+                  ld=[kruimel_ld(cr), faq_ld(p["faq"])],
+                  body=phero(cr, "Zo regelen we het", e(p["h1"]), e(p["lead"]), knoppen(tweede=("#payroll", "Hoe zit het met je loon?")), (p["img"], p["alt"]))
+                  + sectie("Alles in één app", app_blok(), eb="De app", na=False, id_="app",
+                           kop_p="We plannen met Fleks. Geen lijstjes in een groepsapp, maar één plek waar je alles terugvindt.")
+                  + sectie("Wie doet wat?", '''<div class="grid2">
+    <div class="kaart"><h3>TribeCrew: je werk</h3><ul class="zonlijst"><li>Kennismaken en je eerste dienst</li><li>Je planning in de Fleks-app</li><li>Uitleg en begeleiding op de vloer</li><li>Je groei van Crew tot Chief</li><li>Je vaste aanspreekpunt voor al je vragen</li></ul></div>
+    <div class="kaart"><h3>Staffable: je contract en loon</h3><ul class="zonlijst"><li>Je arbeidscontract</li><li>Je loon op je rekening</li><li>Je loonstrook en jaaropgave in hun app</li><li>Loonbelasting, premies en pensioen</li><li>De regels en begeleiding als je ziek bent</li></ul></div>
+  </div>''', eb="Payroll", id_="payroll", kop_p="Staffable is onze payroller: een bedrijf dat contracten en lonen regelt, met veel ervaring in de horeca.")
+                  + sectie("Van dienst tot loon", '''<div class="grid4">
+    <div class="kaart stap"><b>01</b><h3>Jij kiest</h3><p>Je geeft door wanneer je kunt en meldt je aan voor een dienst in Fleks.</p></div>
+    <div class="kaart stap"><b>02</b><h3>Jij werkt</h3><p>Je checkt in, draait je dienst met de crew en checkt weer uit.</p></div>
+    <div class="kaart stap"><b>03</b><h3>Wij controleren</h3><p>We kijken je uren na en geven ze door aan Staffable.</p></div>
+    <div class="kaart stap"><b>04</b><h3>Je krijgt je loon</h3><p>Staffable maakt je loon over, elke week. Je loonstrook vind je in hun app.</p></div>
+  </div>''', eb="Stap voor stap", kop_p='Wat je per uur verdient, lees je bij <a href="/loon/">loon</a>.')
+                  + blok("Kort antwoord", e(p["vraag"][0]), [e(x) for x in p["vraag"][1]], "", id_="antwoord")
+                  + faq(p["faq"])))
 
     # loon
     cr = [H, ("Loon", "/loon/")]
@@ -477,7 +520,7 @@ def paginas():
   <h2>Wie zijn wij</h2>
   <p>{e(GEG["handelsnaam"])}<br>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}<br>KvK-nummer: {GEG["kvk"]}<br>Vragen over je gegevens: {pc}</p>
   <h2>Welke gegevens</h2>
-  <p>Alleen wat we nodig hebben om te kijken of je bij ons past: je naam, telefoonnummer en e-mailadres, je woonplaats, je leeftijd, wanneer je kunt werken, je ervaring, je cv als je die meestuurt, en wat je ons zelf vertelt in berichten of in het gesprek. Om een kopie van je ID of je BSN vragen we pas als je echt bij ons in dienst komt, niet tijdens het solliciteren.</p>
+  <p>Alleen wat we nodig hebben om te kijken of je bij ons past: je naam, telefoonnummer en e-mailadres, je woonplaats, je leeftijd, wanneer je kunt werken, je ervaring, je cv als je die meestuurt, en wat je ons zelf vertelt in berichten of in het gesprek. Om een kopie van je ID of je BSN vragen we pas als je echt aan de slag gaat, niet tijdens het solliciteren.</p>
   <h2>Waarvoor</h2>
   <p>We gebruiken je gegevens om je sollicitatie te behandelen: contact met je houden, een gesprek plannen en beslissen of we je een plek kunnen bieden. Niet voor reclame, en we verkopen ze aan niemand. Je leeftijd vragen we omdat er voor jongeren onder de 18 regels gelden over werktijden en soort werk, en omdat je loon van je leeftijd afhangt.</p>
   <h2>Hoe lang we ze bewaren</h2>
@@ -488,6 +531,7 @@ def paginas():
   <p>Talentpool betekent dat we je benaderen als er later wel een plek is. Dat doen we alleen als jij daar zelf toestemming voor geeft, en die kun je altijd weer intrekken. Dan halen we je eruit. Kom je bij ons werken, dan bewaren we je gegevens zolang dat voor je werk en de wet nodig is.</p>
   <h2>Wie kan erbij</h2>
   <p>Alleen de mensen van TribeCrew die met werving bezig zijn. We gebruiken WhatsApp, e-mail en een eigen systeem om sollicitaties bij te houden. De bedrijven achter die diensten slaan je gegevens voor ons op, maar gebruiken ze niet voor zichzelf. Aan een opdrachtgever geven we je gegevens pas door als je daar zelf mee akkoord bent.</p>
+  <p>Ga je bij ons aan de slag, dan werken we met twee bedrijven. <strong>Fleks</strong> is onze planningsapp: daarin staan je naam, contactgegevens, beschikbaarheid, diensten en uren. <strong>Staffable</strong> is onze payroller en op papier je werkgever: zij krijgen de gegevens die nodig zijn voor je contract en je loon. Hoe Staffable met je gegevens omgaat, staat in <a href="https://www.staffable.eu/privacyvoorwaarden/" target="_blank" rel="noopener">hun privacyvoorwaarden</a>.</p>
   <h2>Jouw rechten</h2>
   <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten aanpassen of ze laten verwijderen. Ook kun je je toestemming voor de talentpool intrekken. Stuur een berichtje naar {pc}. Je krijgt binnen een maand antwoord, en meestal veel sneller.</p>
   <p>Ben je het niet eens met hoe we met je gegevens omgaan? Laat het ons eerst weten, dan lossen we het samen op. Lukt dat niet, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens: <a href="https://www.autoriteitpersoonsgegevens.nl">autoriteitpersoonsgegevens.nl</a>.</p>
@@ -539,6 +583,7 @@ def bouw_home():
     doc = vervang(doc, "kop", home_kop())
     doc = vervang(doc, "band", band_html())
     doc = vervang(doc, "vacatures", f'<div class="vacs" id="lijst">{"".join(vac_kaart(v) for v in VAC)}</div>')
+    doc = vervang(doc, "app", app_blok())
     doc = vervang(doc, "wa", waband(bouw=True))
     doc = vervang(doc, "voet", footer())
     v = css_versie()
