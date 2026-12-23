@@ -175,7 +175,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 /* footer */
 footer{background:#000;border-top:1px solid var(--line);padding:60px 0 96px;color:var(--mut);font-size:15.5px}
 .fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
-footer h4{color:var(--ink);margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+footer h3{font-family:inherit;line-height:1.4;color:var(--ink);margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 footer ul{list-style:none;margin:0;padding:0}footer li{margin:5px 0}
 footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
 .onder{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:14px}

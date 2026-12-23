@@ -165,11 +165,14 @@ def check_job(r, j, url):
     org = j.get("hiringOrganization") or {}
     if not org.get("name"):
         r.regel("X", "JobPosting: hiringOrganization.name ontbreekt")
-    adr = ((j.get("jobLocation") or {}).get("address") or {})
     # plaats is niet verplicht: we werven in heel Noord-Brabant, dus regio + land
-    for k in ("addressRegion", "addressCountry"):
-        if not adr.get(k):
-            r.regel("X", f"JobPosting: jobLocation.address.{k} ontbreekt")
+    plekken = j.get("jobLocation") or {}
+    for plek in plekken if isinstance(plekken, list) else [plekken]:
+        for k in ("addressRegion", "addressCountry"):
+            if not (plek.get("address") or {}).get(k):
+                r.regel("X", f"JobPosting: jobLocation.address.{k} ontbreekt")
+    if "applicantLocationRequirements" in j and j.get("jobLocationType") != "TELECOMMUTE":
+        r.regel("X", "JobPosting: applicantLocationRequirements mag alleen bij thuiswerk")
     sal = j.get("baseSalary") or {}
     val = sal.get("value") or {}
     if sal and (sal.get("currency") != "EUR" or val.get("unitText") != "HOUR" or not (val.get("value") or val.get("minValue"))):

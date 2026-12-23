@@ -2,7 +2,7 @@
 <svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 123.87 138">
   <defs>
     <style>
-      .cls-1,
+      .cls-1 { fill: #efede9; }
     </style>
   <linearGradient id="zon" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="175" y2="100"><stop offset="0" stop-color="#fbd313"/><stop offset="1" stop-color="#e5300c"/></linearGradient></defs>
   <g id="Camada_1-2" data-name="Camada 1">

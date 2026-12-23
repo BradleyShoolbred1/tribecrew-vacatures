@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inhoud import (DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
+from inhoud import (ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, TEAM, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,15 +111,22 @@ def header(aan):
 </nav></header>'''
 
 
+def handig(behalve=None):
+    """Kaarten naar de pagina's met veelgezochte vragen."""
+    return sectie("Handig om te weten", rel([("Uitleg", z["kaarttitel"], e(z["kaarttekst"]), f'/{z["slug"]}/', "Lees meer")
+                                              for z in ZOEKPAGINAS if z["slug"] != behalve], vier=behalve is None), eb="Goed voorbereid")
+
+
 def footer():
     vac = "".join(f'<li><a href="/vacatures/{v["slug"]}/">{e(v["f"])}</a></li>' for v in VAC)
+    zoek = "".join(f'<li><a href="/{z["slug"]}/">{e(z["kaarttitel"])}</a></li>' for z in ZOEKPAGINAS)
     plaatsen = " · ".join(f'<a href="/werkgebied/{r["slug"]}/">{e(r["naam"])}</a>' for r in REGIOS)
     return f'''<footer id="contact"><div class="w">
   <div class="fg">
     <div><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" style="display:block;margin-bottom:16px" loading="lazy"><p style="max-width:24em"><b style="color:var(--ink)">Het team achter de energie.</b><br>Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p></div>
-    <div><h4>Vacatures</h4><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li></ul></div>
-    <div><h4>Meer weten</h4><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="{e(wa())}" target="_blank" rel="noopener">WhatsApp {GEG["whatsapp"]}</a></li><li><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></li><li class="plaatsen">{plaatsen}</li><li><a href="/werkgebied/">Werken in heel Brabant</a></li><li><a href="/privacy/">Privacy voor sollicitanten</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
+    <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
+    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="{e(wa())}" target="_blank" rel="noopener">WhatsApp {GEG["whatsapp"]}</a></li><li><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></li><li class="plaatsen">{plaatsen}</li><li><a href="/werkgebied/">Werken in heel Brabant</a></li><li><a href="/privacy/">Privacy voor sollicitanten</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
   </div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</span></div>
 </div></footer>'''
@@ -423,7 +430,7 @@ def paginas():
     P.append(landing("vacatures/", "Vacatures", VACATURES, cr, "Vacatures", knop=knoppen(), onder=cijfers(STD_CIJFERS),
                      extra=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>', eb="Vacatures",
                                   kop_p="Tik op de knop bij de functie die je leuk lijkt. Je bericht staat dan al klaar in WhatsApp, je zet er alleen nog je naam onder."),
-                     na_vraag=sectie("Welke past bij jou?", rel([(d["nr"], d["kaarttitel"], e(d["kaarttekst"]), f'/{d["slug"]}/', "Lees meer") for d in DOELGROEPEN]), eb="Voor wie")))
+                     na_vraag=sectie("Welke past bij jou?", rel([(d["nr"], d["kaarttitel"], e(d["kaarttekst"]), f'/{d["slug"]}/', "Lees meer") for d in DOELGROEPEN]), eb="Voor wie") + handig()))
 
     # per vacature
     for v in VAC:
@@ -436,18 +443,23 @@ def paginas():
         beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + v["vraag"][1])
                         + f"<p><strong>Wat ga je doen</strong></p><ul>{taken}</ul><p><strong>Wie ben jij</strong></p><ul>{jij}</ul>"
                         + "<p>Loon volgens de KHN Horeca-cao, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
-                          "We zoeken mensen uit heel Brabant. TribeCrew start in januari 2027.</p>")
+                          "Met 17 jaar is dat €9,89 per uur, vanaf 21 jaar €17,98.</p>"
+                          "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft. Ervaring en diploma's zijn niet nodig.</p>"
+                          f"<p>We zoeken mensen uit heel Brabant. TribeCrew start in januari 2027. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
         job = {
             "@context": "https://schema.org", "@type": "JobPosting",
             "title": v["functie"], "description": beschrijving,
             "identifier": {"@type": "PropertyValue", "name": "TribeCrew", "value": v["slug"]},
             "datePosted": GEPLAATST, "employmentType": "PART_TIME",
             "hiringOrganization": {"@type": "Organization", "@id": ORG_ID, "name": "TribeCrew", "sameAs": SITE + "/", "logo": SITE + "/img/logo-512.png"},
-            "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressRegion": GEG["provincie"], "addressCountry": "NL"}},
-            "applicantLocationRequirements": {"@type": "State", "name": GEG["provincie"]},
+            # thuisbasis plus de hele provincie; applicantLocationRequirements is alleen voor thuiswerk
+            "jobLocation": [
+                {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": GEG["plaats"], "postalCode": GEG["postcode"],
+                                               "addressRegion": GEG["provincie"], "addressCountry": "NL"}},
+                {"@type": "Place", "address": {"@type": "PostalAddress", "addressRegion": GEG["provincie"], "addressCountry": "NL"}}],
             "baseSalary": {"@type": "MonetaryAmount", "currency": "EUR",
                            "value": {"@type": "QuantitativeValue", "minValue": LOON_MIN, "maxValue": LOON_MAX, "unitText": "HOUR"}},
-            "directApply": False,
+            "directApply": True,
             "experienceRequirements": "no requirements", "educationRequirements": "no requirements",
             "industry": "Horeca en evenementen", "workHours": "Avonden en weekenden, in overleg",
             "url": f'{SITE}/vacatures/{v["slug"]}/',
@@ -466,7 +478,14 @@ def paginas():
         cr = [H, (d["h1"], f'/{d["slug"]}/')]
         P.append(landing(f'{d["slug"]}/', "Voor wie", d, cr, d["eb"], onder=cijfers(STD_CIJFERS),
                          extra=sectie("Wat je verdient", loonblok(), eb="Loon"),
-                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")))
+                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures") + handig()))
+
+    # veelgezochte vragen
+    for z in ZOEKPAGINAS:
+        cr = [H, (z["kaarttitel"], f'/{z["slug"]}/')]
+        P.append(landing(f'{z["slug"]}/', "Voor wie", z, cr, z["eb"], onder=cijfers(STD_CIJFERS),
+                         extra=sectie("Wat je verdient", loonblok(), eb="Loon"),
+                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures") + handig(z["slug"])))
 
     # Fleks (planning) en Staffable (payroll): twee aparte pagina's
     def stapkaarten(items, soort):

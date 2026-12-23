@@ -179,3 +179,6 @@ html .cookies p a:not(.btn){color:#fbd313}
 /* gele linkjes op de zwarte blokken, ook in de lichte weergave */
 html body .cookies p a[href],html body .meldform .meldnoot a[href]{color:#fbd313!important}
 html body .kruimel li a[href]{color:#ddd4d1!important}
+/* zoekwoorden als klein regeltje binnen de grote kop */
+.hero h1 .eb{display:flex;margin:0 0 14px;font:600 13.5px/1.4 "Bricolage Grotesque",sans-serif;letter-spacing:.12em}
+@media(max-width:560px){.hero h1 .eb{font-size:12px;letter-spacing:.06em}}
