@@ -294,7 +294,7 @@ STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("To
 # ------------------------------------------------------------------ pagina
 def css_versie():
     h = hashlib.sha1()
-    for f in ("css/basis.css", "css/pagina.css", "js/site.js"):
+    for f in ("css/basis.css", "css/pagina.css", "js/site.js", "anim.css", "anim.js", "licht.css", "thema.js"):
         if (ROOT / f).exists():
             h.update((ROOT / f).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:8]
@@ -345,9 +345,9 @@ def pagina(p, v):
 {FONTS}
 <link rel="stylesheet" href="/css/basis.css?v={v}">
 <link rel="stylesheet" href="/css/pagina.css?v={v}">
-<link rel="stylesheet" href="/anim.css">
-<link rel="stylesheet" href="/licht.css">
-<script src="/thema.js"></script>
+<link rel="stylesheet" href="/anim.css?v={v}">
+<link rel="stylesheet" href="/licht.css?v={v}">
+<script src="/thema.js?v={v}"></script>
 </head>
 <body data-p="{p.get("key", "sub")}">
 {header(p.get("nav", ""))}
@@ -362,7 +362,7 @@ def pagina(p, v):
 {footer()}
 <script src="/js/site.js?v={v}" defer></script>
 <script src="/js/cookies.js" defer></script>
-<script src="/anim.js" defer></script>
+<script src="/anim.js?v={v}" defer></script>
 </body>
 </html>
 '''
@@ -774,7 +774,7 @@ def bouw_home():
     doc = vervang(doc, "pad", groeipad("/groeien/"))
     doc = vervang(doc, "voet", footer())
     v = css_versie()
-    doc = re.sub(r'(/css/pagina\.css|/js/site\.js)\?v=\w+', lambda m: f"{m.group(1)}?v={v}", doc)
+    doc = re.sub(r'(?<=")(/css/pagina\.css|/js/site\.js|/anim\.css|/anim\.js|/licht\.css|/thema\.js)(?:\?v=\w+)?(?=\")', lambda m: f"{m.group(1)}?v={v}", doc)
     schrijf(f, doc)
     # basis.css = de stijl van de homepage, met paden vanaf de root
     stijl = re.search(r"<style>\n?(.*?)</style>", doc, re.S).group(1)

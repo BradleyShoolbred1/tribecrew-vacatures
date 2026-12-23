@@ -25,18 +25,16 @@
     k.addEventListener('pointerleave',()=>{k.classList.remove('hov');k.style.transform='';});
   });
 
-  /* groeipad: lijn vult zich tijdens scrollen, levels lichten op */
+  /* groeipad: komt het in beeld, dan loopt de lijn in één keer helemaal door */
   const pad=document.querySelector('.pad'),lvls=pad?$$('.lvl',pad):[];
   const rij=document.querySelector('.rij');
   let loop=null,laatst=scrollY,snel=0,bezig=false;
 
   const tik=()=>{
     bezig=false;
-    if(pad){const r=pad.getBoundingClientRect(),vh=innerHeight;
-      const p=Math.min(1,Math.max(0,(vh*.8-r.top)/(vh*.45)));
-      pad.style.setProperty('--vul',p.toFixed(3));
-      const smal=innerWidth<=1080;
-      lvls.forEach((l,i)=>{const aan=smal?l.getBoundingClientRect().top<vh*.8:p>=i/(lvls.length-1)*.98;l.classList.toggle('aan',aan);});}
+    if(pad){const vh=innerHeight,smal=innerWidth<=1080,start=smal||pad.getBoundingClientRect().top<vh*.8;
+      if(start)pad.classList.add('loopt');
+      lvls.forEach(l=>{if(smal?l.getBoundingClientRect().top<vh*.8:start)l.classList.add('aan');});}
     /* band: sneller (of achteruit) met scrollen */
     const d=scrollY-laatst;laatst=scrollY;
     snel=snel*.85+d*.15;
