@@ -477,7 +477,7 @@ def paginas():
   <h2>Wie zijn wij</h2>
   <p>{e(GEG["handelsnaam"])}<br>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}<br>KvK-nummer: {GEG["kvk"]}<br>Vragen over je gegevens: {pc}</p>
   <h2>Welke gegevens</h2>
-  <p>Alleen wat we nodig hebben om te kijken of je bij ons past: je naam, telefoonnummer en e-mailadres, je woonplaats, je leeftijd, wanneer je kunt werken, je ervaring, en wat je ons zelf vertelt in berichten of in het gesprek. Om een kopie van je ID of je BSN vragen we pas als je echt bij ons in dienst komt, niet tijdens het solliciteren.</p>
+  <p>Alleen wat we nodig hebben om te kijken of je bij ons past: je naam, telefoonnummer en e-mailadres, je woonplaats, je leeftijd, wanneer je kunt werken, je ervaring, je cv als je die meestuurt, en wat je ons zelf vertelt in berichten of in het gesprek. Om een kopie van je ID of je BSN vragen we pas als je echt bij ons in dienst komt, niet tijdens het solliciteren.</p>
   <h2>Waarvoor</h2>
   <p>We gebruiken je gegevens om je sollicitatie te behandelen: contact met je houden, een gesprek plannen en beslissen of we je een plek kunnen bieden. Niet voor reclame, en we verkopen ze aan niemand. Je leeftijd vragen we omdat er voor jongeren onder de 18 regels gelden over werktijden en soort werk, en omdat je loon van je leeftijd afhangt.</p>
   <h2>Hoe lang we ze bewaren</h2>
