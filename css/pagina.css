@@ -216,3 +216,9 @@ html body .kruimel li a[href]{color:#ddd4d1!important}
 html.anim .lvl:nth-child(2).aan .dot{background:#f59a08}html.anim .lvl:nth-child(3).aan .dot{background:#f2543d}html.anim .lvl:nth-child(4).aan .dot{background:#fe2e7c;color:#141012}
 @media(prefers-reduced-motion:no-preference){.lvl figure img{transition:transform .5s}.lvl:hover figure img{transform:scale(1.04)}}
 @media(max-width:760px){.lvl figure{aspect-ratio:4/3}}
+/* laptop en computer: de site staat daar op 84%, kleine letters blijven leesbaar */
+@media(min-width:1081px){
+.links a,.links .sub a{font-size:14.3px}.brand small{font-size:14.3px}
+.eb,html .hero h1 .eb,.lvl small,.in h4,html table th,footer h3,.stapkaart small{font-size:14.6px}
+.klein,.meldnoot,.tags a,html .phero ol li,html .phero ol a,html .team small,.nieuw,.nieuw b,.in .t,.onder span,.hero small{font-size:15.2px}
+}

@@ -38,6 +38,9 @@
 :root{color-scheme:dark;--bg:#000000;--bg2:#131012;--line:rgba(255,255,255,.09);--ink:#efede9;--txt:#ddd4d1;--mut:#a99d99;--y:#fbd313;--y2:#f59a08;--o:#e5300c;--p:#fe2e7c;--p2:#d8336f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
+/* laptop en computer: alles iets kleiner, zodat er meer lucht omheen zit */
+@media(min-width:1081px){html{zoom:.9}}
+@media(min-width:1260px){html{zoom:.84}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--txt);font:17.5px/1.7 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;text-transform:uppercase;color:var(--ink);letter-spacing:.005em}
@@ -242,7 +245,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
  .cijfers{grid-template-columns:repeat(2,minmax(0,1fr))}.over figure{aspect-ratio:4/3}
  .ervaring{flex-direction:column;align-items:flex-start}}
 </style>
-<link rel="stylesheet" href="/css/pagina.css?v=7320500c">
+<link rel="stylesheet" href="/css/pagina.css?v=68f6cee2">
 <link rel="stylesheet" href="/anim.css">
 <link rel="stylesheet" href="/licht.css">
 <script src="/thema.js"></script>
@@ -444,7 +447,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
 </div></footer>
 <!--/bouw:voet-->
 
-<script src="/js/site.js?v=7320500c" defer></script>
+<script src="/js/site.js?v=68f6cee2" defer></script>
 <script src="/js/cookies.js" defer></script>
 <script src="/anim.js" defer></script>
 </body>
