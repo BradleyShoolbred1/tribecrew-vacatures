@@ -121,7 +121,7 @@ VAC = [
     },
     {
         "slug": "bar", "wa_h2": "Zin om achter de bar te staan?", "f": "Bar", "functie": "Barmedewerker",
-        "img": "bar.webp", "alt": "Twee barmedewerkers achter de bar", "tag": "Festivals en horeca",
+        "img": "bar.webp", "alt": "Lachende barmedewerker geeft een biertje aan op een festival, met twee collega's achter de bar", "tag": "Festivals en horeca",
         "kort": "Tappen, drankjes maken en snel afrekenen.",
         "title": "Vacature barmedewerker in Brabant | TribeCrew",
         "desc": "Achter de bar op festivals, feesten en in de horeca in heel Brabant. Vanaf 17 jaar, ervaring niet nodig. Loon volgens de Horeca-cao, elke week betaald.",
@@ -283,7 +283,7 @@ DOELGROEPEN = [
     {
         "slug": "horecaliefhebbers", "nr": "Je bent gek op horeca", "kaarttitel": "Doorgroeien in het vak",
         "kaarttekst": "Hou je van de sfeer, de drukte en het team? Dan kun je bij ons doorgroeien van Crew naar Captain of zelfs Chief.",
-        "img": "bar.webp", "alt": "Twee barmedewerkers achter de bar",
+        "img": "bar.webp", "alt": "Lachende barmedewerker geeft een biertje aan op een festival, met twee collega's achter de bar",
         "title": "Werken in de horeca in Brabant en doorgroeien | TribeCrew",
         "desc": "Gek op horeca? Bij TribeCrew werk je in een vaste crew op festivals, evenementen en in de horeca in Brabant en groei je door van Crew tot Chief.",
         "eb": "Voor horecaliefhebbers", "h1": "Horeca is je ding",
@@ -554,7 +554,7 @@ REGIOS = [
         ] + q("loon", "erv", "start"),
     },
     {
-        "slug": "eindhoven", "naam": "Eindhoven", "img": "bar.webp", "alt": "Twee barmedewerkers achter de bar",
+        "slug": "eindhoven", "naam": "Eindhoven", "img": "bar.webp", "alt": "Lachende barmedewerker geeft een biertje aan op een festival, met twee collega's achter de bar",
         "title": "Bijbaan in de horeca en op evenementen in Eindhoven | TribeCrew",
         "desc": "Woon of studeer je in Eindhoven? TribeCrew zoekt mensen uit heel Brabant voor bediening, bar, runner en keuken. Geen ervaring nodig, wekelijks betaald.",
         "h1": "Horecabijbaan regio Eindhoven", "kort": "De grootste stad van Brabant, vol studenten.",
@@ -682,7 +682,7 @@ ZOEKPAGINAS = [
     },
     {
         "slug": "bijbaan-17-jaar", "kaarttitel": "Bijbaan met 17 jaar", "kaarttekst": "Wat je mag doen, hoe laat je mag werken en wat je verdient.",
-        "img": "bar.webp", "alt": "Twee barmedewerkers achter de bar",
+        "img": "bar.webp", "alt": "Lachende barmedewerker geeft een biertje aan op een festival, met twee collega's achter de bar",
         "title": "Bijbaan 17 jaar in de horeca: regels en loon 2027 | TribeCrew",
         "desc": "Ben je 17 en zoek je een bijbaan in de horeca in Brabant? Lees wat je mag doen, tot hoe laat je mag werken en wat je verdient. Ook achter de bar.",
         "eb": "Vanaf 17 jaar", "h1": "Bijbaan in de horeca als je 17 bent",

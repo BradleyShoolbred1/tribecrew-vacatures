@@ -89,6 +89,7 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .dienst{position:relative;margin:0 11px 12px;background:#fff;border-radius:7px;overflow:hidden;padding-bottom:12px;box-shadow:0 1px 5px rgba(40,35,64,.28)}
 .dienst img{display:block;width:100%;height:86px;object-fit:cover}
 .dienst img[src*="bediening"]{object-position:50% 24%}
+.dienst img[src*="bar."]{object-position:50% 32%}
 .dienst strong{display:block;padding:11px 14px 6px;font-weight:600;font-size:14.5px}.dienst span{display:flex;align-items:center;gap:7px;padding:3px 14px;font-size:11px;color:#4d475c}.dienst span svg{width:12px;height:12px}
 .dienst em{position:absolute;left:6px;top:6px;font-style:normal;font-size:11.5px;background:#4a35b4;color:#fff;border-radius:4px;padding:2px 7px}
 .tabs{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 5px 25px;background:#fcfaff;color:#8d8798;font-size:9px}.tabs i{display:grid;justify-items:center;gap:3px}.tabs svg{width:22px;height:22px;stroke-width:1.7}.tabs .aan{color:#bc2f64}
