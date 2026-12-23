@@ -297,13 +297,13 @@ DOELGROEPEN = [
         ],
         "vraag": ("Kun je bij TribeCrew doorgroeien in de horeca?", [
             "Ja. Je begint als Crew. Daarna word je Core Crew: een vaste kracht die nieuwe mensen op weg helpt. Als Captain stuur je een klein team aan op de vloer, en als Chief ben je regiomanager en verantwoordelijk voor een hele regio. Ook dan sta je nog elke week zelf op de vloer.",
-            "Bij TribeCrew staat de baas zelf ook op de vloer. Bradley werkt sinds 2019 in de horeca en op evenementen, achter de bar, in de bediening en als supervisor. Je werkt dus met mensen die weten hoe een drukke dienst voelt.",
+            "Bij TribeCrew staat de baas zelf ook op de vloer. Oprichter Bradley doet dit werk al sinds 2019 en draait nog steeds mee. Je werkt dus met mensen die weten hoe een drukke dienst voelt.",
         ]),
         "faq": [
             ("Begin ik met ervaring ook als Crew?", "Ja, iedereen begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Met ervaring zetten we je graag in op de plek waar je die hebt."),
             ("Hoe ziet het groeipad eruit?", "Crew, Core Crew, Captain en Chief. Op de pagina <a href=\"/groeien/\">groeien</a> lees je wat elk level inhoudt."),
             ("Werk ik met vaste collega's?", "Dat is wel de bedoeling. We bouwen een vaste groep, zodat je vaker met dezelfde collega's werkt, de plekken kent en weet wat je aan elkaar hebt."),
-            ("Wie zit er achter TribeCrew?", "Bradley Shoolbred. Hij werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor."),
+            ("Wie zit er achter TribeCrew?", "Bradley Shoolbred. Zelf ook een horecaliefhebber, die nog altijd meedraait op de vloer. Op <a href=\"/over-tribecrew/\">over ons</a> lees je zijn verhaal."),
         ] + q("cao", "loon", "week", "nieuw"),
     },
 ]
@@ -472,7 +472,7 @@ SOLPAGINA = {
 # Iemand toevoegen: foto in img/ zetten, tools/afbeeldingen.py draaien en hier een regel erbij.
 TEAM = [
     {"naam": "Bradley Shoolbred", "rol": "Oprichter", "img": "bradley.webp",
-     "tekst": "Staat sinds 2019 zelf op de vloer: achter de bar, in de bediening en als supervisor."},
+     "tekst": "Een goed team en een volle tent, daar doe ik het voor. Je komt me gewoon tegen op de vloer."},
     # nog geen foto of zin: dan verschijnt de eerste letter groot op een zwart vlak
     {"naam": "Kevin Kruchten", "rol": "Chief"},
     {"naam": "Gideon", "rol": "Core Crew"},
@@ -484,20 +484,20 @@ OVERPAGINA = {
     "title": "Over TribeCrew en oprichter Bradley Shoolbred | TribeCrew",
     "desc": "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca in Brabant, opgericht door Bradley Shoolbred. Hij staat zelf sinds 2019 op de vloer.",
     "h1": "Eén tribe, ontstaan op de vloer",
-    "lead": "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca in Brabant. Opgericht door Bradley Shoolbred, die zelf al sinds 2019 op de vloer staat.",
+    "lead": "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca in Brabant. Opgericht door Bradley Shoolbred, die zelf ook gewoon meewerkt.",
     "info_h2": "Wie we zijn",
     "info": [
         ("Wat is het?", "Een nieuwe crew voor festivals, evenementen en horeca. We starten in januari 2027, hebben onze thuisbasis in Oss en zoeken mensen uit heel Brabant."),
-        ("Wie zit erachter?", "Bradley Shoolbred. Hij werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor, op festivals en feesten in Brabant."),
+        ("Wie zit erachter?", "Bradley Shoolbred uit Oss, samen met een klein team dat nu groeit. Hij kent de horeca van binnenuit en staat zelf ook op de vloer."),
         ("Waar staan we voor?", "Er voor elkaar staan, kwaliteit leveren en vaste gezichten. Je bent geen nummer op een lijst, je hoort erbij. Daar staat \"Eén tribe\" voor."),
         ("Hoe werken we?", "Met een vaste groep mensen die we zelf kennen. Voor elke dienst weet je met wie je staat, wat er van je verwacht wordt en bij wie je terechtkunt."),
     ],
     "vraag": ("Wat voor bedrijf is TribeCrew?", [
-        "TribeCrew is een crew voor festivals, evenementen en horeca. Na al die jaren op de vloer weet Bradley wat een dienst goed maakt: de juiste mensen die op elkaar kunnen rekenen. Een ploeg die elkaar kent, elkaar helpt als het druk wordt en samen zorgt dat de gast een topavond heeft.",
-        "Met TribeCrew bouwt hij precies zo'n ploeg. We beginnen in januari 2027, en wie nu instapt, is er vanaf het begin bij.",
+        "TribeCrew is een crew voor festivals, evenementen en horeca. We zorgen voor mensen achter de bar, in de bediening, in de keuken en als runner. We doen dat met een vaste ploeg die elkaar kent en op elkaar kan rekenen.",
+        "We beginnen in januari 2027, en wie nu instapt, is er vanaf het begin bij.",
     ]),
     "faq": [
-        ("Wie heeft TribeCrew opgericht?", "Bradley Shoolbred. Hij staat sinds 2019 zelf op de vloer, achter de bar, in de bediening en als supervisor."),
+        ("Wie heeft TribeCrew opgericht?", "Bradley Shoolbred. Hij werkt al sinds 2019 in de horeca en op evenementen in Brabant."),
         ("Waar zit TribeCrew?", "Onze thuisbasis is Oss. Van daaruit zoeken we mensen uit heel Brabant."),
         ("Sinds wanneer bestaat TribeCrew?", "We starten in januari 2027 en bouwen nu onze eerste crew op."),
         ("Wat betekent \"Eén tribe\"?", "Dat je geen nummer bent, maar erbij hoort. We werken met een vaste groep mensen die elkaar kennen en voor elkaar gaan."),

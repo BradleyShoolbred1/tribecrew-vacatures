@@ -619,10 +619,10 @@ def paginas():
 </div></section>'''
     over_extra = (sectie("Het team", team_blok(), eb="Wie je tegenkomt", id_="team",
                          kop_p="We beginnen net en bouwen nu onze eerste crew op. Er is dus nog plek voor jou.")
-        + blok("Bradley", "Wie er achter zit", [
-        "Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
-        "Na al die jaren op de vloer weet hij wat een dienst goed maakt: de juiste mensen die op elkaar kunnen rekenen. Een ploeg die elkaar kent, elkaar helpt als het druk wordt en samen zorgt dat de gast een topavond heeft.",
-        "Met TribeCrew bouwt hij precies zo'n ploeg. Je bent geen nummer op een lijst, je hoort erbij. Daar staat \"Eén tribe\" voor."], "")
+        + blok("Hoi, ik ben Bradley", "Wie er achter zit", [
+        "In 2019 begon ik voor mezelf in de horeca en op evenementen. Ik stond achter de bar, liep in de bediening en stuurde teams aan als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
+        "Wat ik daar heb geleerd? Met de juiste mensen naast je is de drukste avond ook de leukste. Je hebt aan een half woord genoeg, je springt voor elkaar in en je gaat met een goed gevoel naar huis.",
+        "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "")
         + f'<section class="na"><div class="w">{merkbeeld()}</div></section>'
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
