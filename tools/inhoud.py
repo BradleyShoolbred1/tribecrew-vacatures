@@ -476,6 +476,7 @@ TEAM = [
     # nog geen foto of zin: dan verschijnt de eerste letter groot op een zwart vlak
     {"naam": "Gideon", "rol": "Crew"},
     {"naam": "Robert", "rol": "Crew"},
+    {"naam": "Kevin Kruchten", "rol": "Crew"},
 ]
 
 OVERPAGINA = {
