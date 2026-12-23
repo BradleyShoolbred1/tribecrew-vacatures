@@ -480,7 +480,7 @@ TEAM = [
 ]
 
 OVERPAGINA = {
-    "img": "bradley.webp", "alt": "Bradley Shoolbred, oprichter van TribeCrew, aan het werk op een festival",
+    "img": "bradley.webp", "alt": "Bradley Shoolbred, oprichter van TribeCrew, in een zwart TribeCrew-shirt",
     "title": "Over TribeCrew en oprichter Bradley Shoolbred | TribeCrew",
     "desc": "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca in Brabant, opgericht door Bradley Shoolbred. Hij staat zelf sinds 2019 op de vloer.",
     "h1": "Eén tribe, ontstaan op de vloer",
