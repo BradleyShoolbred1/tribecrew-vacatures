@@ -93,7 +93,7 @@ STAPPEN = [
 VAC = [
     {
         "slug": "bediening", "wa_h2": "Zin in de bediening?", "f": "Bediening", "functie": "Medewerker bediening",
-        "img": "bediening.webp", "alt": "Medewerker bediening met een dienblad", "tag": "Horeca en evenementen",
+        "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras", "tag": "Horeca en evenementen",
         "kort": "Gasten ontvangen, serveren en de zaal op orde houden.",
         "title": "Vacature bediening in Brabant | TribeCrew",
         "desc": "Bijbaan in de bediening op evenementen en in de horeca in heel Brabant. Ervaring niet nodig, loon volgens de Horeca-cao en elke week uitbetaald.",
@@ -150,7 +150,7 @@ VAC = [
     },
     {
         "slug": "allround-runner", "wa_h2": "Zin om mee te draaien?", "f": "Allround / runner", "functie": "Allround medewerker / runner",
-        "img": "runner.webp", "alt": "Crew bereidt glaswerk voor op een evenement", "tag": "Festivals en evenementen",
+        "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken", "tag": "Festivals en evenementen",
         "kort": "Opbouwen, runnen en bijspringen waar het druk is.",
         "title": "Vacature allround / runner op evenementen in Brabant | TribeCrew",
         "desc": "Opbouwen, runnen en bijspringen waar het druk is, op festivals en evenementen in heel Brabant. Ervaring niet nodig, loon elke week uitbetaald.",
@@ -178,7 +178,7 @@ VAC = [
     },
     {
         "slug": "keukenhulp", "wa_h2": "Zin om in de keuken te helpen?", "f": "Keukenhulp", "functie": "Keukenhulp",
-        "img": "keuken.webp", "alt": "Borden worden uitgeserveerd bij een diner", "tag": "Catering en evenementen",
+        "img": "keuken.webp", "alt": "Twee keukenhulpen beleggen broodjes in een cateringkeuken", "tag": "Catering en evenementen",
         "kort": "Voorbereiden, afwas en helpen bij de uitgifte.",
         "title": "Vacature keukenhulp in Brabant: catering en events | TribeCrew",
         "desc": "Keukenhulp bij catering en evenementen in Brabant: voorbereiden, afwas en uitgifte. Geen ervaring nodig, loon volgens de Horeca-cao, wekelijks betaald.",
@@ -233,7 +233,7 @@ DOELGROEPEN = [
     {
         "slug": "bijbaan", "nr": "Je zit op school", "kaarttitel": "Een bijbaan die past",
         "kaarttekst": "Werk op avonden en in het weekend, naast je studie of school. Jij geeft door wanneer je kunt, wij plannen daaromheen.",
-        "img": "bediening.webp", "alt": "Medewerker bediening met een dienblad",
+        "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
         "title": "Bijbaan in de horeca voor scholieren in Brabant | TribeCrew",
         "desc": "Bijbaan naast school of studie? Werk op avonden en in het weekend bij TribeCrew, in heel Brabant. Geen ervaring nodig, elke week je loon.",
         "eb": "Voor scholieren en studenten", "h1": "Horecabijbaan naast school",
@@ -258,7 +258,7 @@ DOELGROEPEN = [
     {
         "slug": "tussenjaar", "nr": "Je hebt een tussenjaar", "kaarttitel": "Veel draaien, goed verdienen",
         "kaarttekst": "Pak zoveel diensten als je wilt, spaar voor je reis of je studie en doe ondertussen ervaring op waar je later nog wat aan hebt.",
-        "img": "runner.webp", "alt": "Crew bereidt glaswerk voor op een evenement",
+        "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
         "title": "Werken in je tussenjaar: horeca en festivals | TribeCrew",
         "desc": "Tussenjaar en zin om veel te werken? Bij TribeCrew pak je zoveel diensten als je wilt, in heel Brabant, tot €17,98 all-in per uur, elke week uitbetaald.",
         "eb": "Voor je tussenjaar", "h1": "Werken in je tussenjaar",
@@ -336,7 +336,7 @@ LOONPAGINA = {
 }
 
 FLEKSPAGINA = {
-    "img": "runner.webp", "alt": "Crew bereidt glaswerk voor op een evenement",
+    "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
     "title": "Fleks: de planningsapp van TribeCrew | Zo werkt het",
     "desc": "Bij TribeCrew regel je je diensten in de Fleks-app: beschikbaarheid doorgeven, diensten kiezen, inchecken en je uren bijhouden. Zo werkt het.",
     "h1": "Je planning op zak",
@@ -444,7 +444,7 @@ GROEIPAGINA = {
 }
 
 SOLPAGINA = {
-    "img": "runner.webp", "alt": "Crew bereidt glaswerk voor op een evenement",
+    "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
     "title": "Solliciteren bij TribeCrew: van appje tot eerste dienst",
     "desc": "Solliciteren bij TribeCrew gaat via WhatsApp. Stuur je naam en de functie die je leuk vindt, wij bellen terug. Een cv hoeft niet, maar geeft je wel meer kans.",
     "h1": "Van appje tot eerste dienst",
@@ -532,7 +532,7 @@ WERKGEBIED = {
 
 REGIOS = [
     {
-        "slug": "den-bosch", "naam": "Den Bosch", "img": "bediening.webp", "alt": "Medewerker bediening met een dienblad",
+        "slug": "den-bosch", "naam": "Den Bosch", "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
         "title": "Bijbaan in de horeca en op evenementen in Den Bosch | TribeCrew",
         "desc": "Woon of studeer je in Den Bosch of Rosmalen? TribeCrew zoekt crew voor bediening, bar, runner en keuken. Ervaring niet nodig, elke week je loon.",
         "h1": "Horecabijbaan in Den Bosch", "kort": "De hoofdstad van Brabant, vlak bij onze thuisbasis.",
@@ -576,7 +576,7 @@ REGIOS = [
         ] + q("loon", "week", "erv"),
     },
     {
-        "slug": "tilburg", "naam": "Tilburg", "img": "keuken.webp", "alt": "Borden worden uitgeserveerd bij een diner",
+        "slug": "tilburg", "naam": "Tilburg", "img": "keuken.webp", "alt": "Twee keukenhulpen beleggen broodjes in een cateringkeuken",
         "title": "Bijbaan in de horeca en op evenementen in Tilburg | TribeCrew",
         "desc": "Woon of studeer je in Tilburg? TribeCrew zoekt crew voor bediening, bar, runner en keuken in heel Brabant. Geen ervaring nodig, elke week je loon.",
         "h1": "Horecabijbaan regio Tilburg", "kort": "Studentenstad in Midden-Brabant.",
@@ -620,7 +620,7 @@ REGIOS = [
         ] + q("loon", "week", "tijd"),
     },
     {
-        "slug": "oss-uden-veghel", "naam": "Oss, Uden en Veghel", "img": "runner.webp", "alt": "Crew bereidt glaswerk voor op een evenement",
+        "slug": "oss-uden-veghel", "naam": "Oss, Uden en Veghel", "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
         "title": "Bijbaan in de horeca in Oss, Uden en Veghel | TribeCrew",
         "desc": "Woon je in Oss, Uden of Veghel? Daar zit onze thuisbasis. TribeCrew zoekt crew voor bediening, bar, runner en keuken. Geen ervaring nodig.",
         "h1": "Horecabijbaan in Oss, Uden en Veghel", "kort": "Onze thuisbasis in Noordoost-Brabant.",
@@ -707,7 +707,7 @@ ZOEKPAGINAS = [
     },
     {
         "slug": "vakantiewerk", "kaarttitel": "Vakantiewerk", "kaarttekst": "Werken in de zomer, met kerst of rond carnaval, en daarna doorgaan als je wilt.",
-        "img": "runner.webp", "alt": "Crew bereidt glaswerk voor op een evenement",
+        "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
         "title": "Vakantiewerk in de horeca en op evenementen Brabant | TribeCrew",
         "desc": "Vakantiewerk in Brabant? Werk in je vakantie op evenementen, feesten en in de horeca. Vanaf 17 jaar, zonder ervaring en elke week je loon.",
         "eb": "In je vakantie", "h1": "Vakantiewerk in Brabant",
@@ -731,7 +731,7 @@ ZOEKPAGINAS = [
     },
     {
         "slug": "horeca-zonder-ervaring", "kaarttitel": "Horeca zonder ervaring", "kaarttekst": "Nog nooit in de horeca gewerkt? Zo begin je en dit leer je als eerste.",
-        "img": "bediening.webp", "alt": "Medewerker bediening met een dienblad",
+        "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
         "title": "Werken in de horeca zonder ervaring in Brabant | TribeCrew",
         "desc": "Horecawerk zonder ervaring in Brabant? Bij TribeCrew leer je het op de vloer, samen met mensen die het vak kennen. Lees hoe je eerste diensten gaan.",
         "eb": "Eerste keer horeca", "h1": "Horecawerk zonder ervaring",

@@ -192,7 +192,7 @@ def phero(crumbs, eb, h1, lead, knoppen="", foto=None, onder="", eby=False):
   {kruimel(crumbs)}
   <div class="grid{"" if foto else " solo"}"><div>
     <span class="eb{" y" if eby else ""}">{e(eb)}</span>
-    <h1>{h1}</h1>
+    <h1{' class="lang"' if fig and max(map(len, re.sub("<[^>]+>", " ", h1).split())) > 12 else ""}>{h1}</h1>
     <p class="lead">{lead}</p>
     {f'<div class="knoppen">{knoppen}</div>' if knoppen else ""}
   </div>{fig}</div>{onder}
