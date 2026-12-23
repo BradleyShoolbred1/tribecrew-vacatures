@@ -474,9 +474,9 @@ TEAM = [
     {"naam": "Bradley Shoolbred", "rol": "Oprichter", "img": "bradley.webp",
      "tekst": "Staat sinds 2019 zelf op de vloer: achter de bar, in de bediening en als supervisor."},
     # nog geen foto of zin: dan verschijnt de eerste letter groot op een zwart vlak
-    {"naam": "Gideon", "rol": "Crew"},
-    {"naam": "Robert", "rol": "Crew"},
-    {"naam": "Kevin Kruchten", "rol": "Crew"},
+    {"naam": "Kevin Kruchten", "rol": "Chief"},
+    {"naam": "Gideon", "rol": "Core Crew"},
+    {"naam": "Robert", "rol": "Core Crew"},
 ]
 
 OVERPAGINA = {
