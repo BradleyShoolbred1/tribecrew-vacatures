@@ -5,7 +5,7 @@ img{height:auto}
 .klik{position:relative}
 .klik h3 a{color:inherit;text-decoration:none}
 .klik h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
-.klik h3 a:focus-visible{outline:0}.klik:focus-within{outline:3px solid var(--y);outline-offset:3px}
+.klik h3 a:focus-visible{outline:0}.klik:not(.lvl):has(h3 a:focus-visible),.lvl:has(h3 a:focus-visible) .kaart{outline:3px solid var(--y);outline-offset:3px}
 .klik .btn,.klik .wa{position:relative;z-index:2}
 .meer{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;color:var(--amb,var(--y));text-decoration:none}
 .meer::after{content:"→";transition:transform .2s}
