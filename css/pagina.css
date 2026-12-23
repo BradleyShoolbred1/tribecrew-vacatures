@@ -98,3 +98,13 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .appnoot{text-align:center;margin-top:28px}
 @media(max-width:980px){.appblok{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.tel{grid-area:1/1/2/3;justify-self:center}.punt{grid-column:auto;grid-row:auto;text-align:left;border-top:3px solid var(--amb,var(--y));padding-top:14px}.punt::after{display:none}}
 @media(max-width:560px){.appblok{grid-template-columns:minmax(0,1fr)}.tel{grid-area:auto;order:-1;max-width:100%}}
+/* uitleg over Fleks en Staffable */
+.uitleg{margin:0;display:grid;border-top:1px solid var(--line)}
+.uitleg>div{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.uitleg dt{font-weight:700;font-size:19px;color:var(--ink)}.uitleg dd{margin:0}
+.driehoek{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:center}
+.driehoek .kaart{height:100%}.driehoek small{display:block;margin-bottom:8px;font:900 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--amb,var(--y))}.driehoek p{margin:0}
+.pijl::before{content:"\2194";display:block;text-align:center;font-size:26px;line-height:1;color:var(--p)}
+@media(max-width:860px){.driehoek{grid-template-columns:minmax(0,1fr)}.pijl{padding:8px 0}.pijl::before{content:"\2195"}}
+@media(max-width:1080px) and (min-width:761px){.stappen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.uitleg>div{grid-template-columns:minmax(0,1fr)}}

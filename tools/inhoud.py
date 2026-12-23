@@ -39,17 +39,17 @@ LOON_MIN, LOON_MAX = 9.89, 17.98  # all-in, voor JobPosting
 # ---------------------------------------------------------------- vaste antwoorden (feiten van de site)
 Q = {
     "loon": ("Wat verdien ik?", "Dat hangt van je leeftijd af. Met 21 jaar of ouder krijg je €17,98 per uur all-in, met 20 jaar €15,73, met 19 jaar €13,49, met 18 jaar €11,69 en met 17 jaar €9,89. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
-    "week": ("Wanneer krijg ik mijn loon?", "Elke week. De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten. <a href=\"/app-en-payroll/#payroll\">Staffable</a>, onze payroller, maakt het over."),
+    "week": ("Wanneer krijg ik mijn loon?", "Elke week. De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten. <a href=\"/staffable/\">Staffable</a>, onze payroller, maakt het over."),
     "allin": ("Wat betekent all-in?", "Je uurloon plus 8% vakantiegeld plus 9,61% voor je vakantie-uren. Dat sparen we niet voor je op, het komt elke week meteen mee met je loon."),
     "erv": ("Heb ik ervaring nodig?", "Nee. We leren het je op de vloer, samen met mensen die het vak kennen. Heb je al ervaring, dan is dat mooi meegenomen."),
-    "tijd": ("Wanneer werk ik?", "Vooral op avonden en in het weekend. Jij geeft in onze <a href=\"/app-en-payroll/\">planningsapp</a> door wanneer je kunt, wij plannen daaromheen."),
+    "tijd": ("Wanneer werk ik?", "Vooral op avonden en in het weekend. Jij geeft in onze <a href=\"/fleks/\">planningsapp</a> door wanneer je kunt, wij plannen daaromheen."),
     "start": ("Wanneer kan ik beginnen?", "TribeCrew start in januari 2027. Je kunt nu al een appje sturen, dan maken we alvast kennis."),
     "sol": ("Hoe meld ik me aan?", "Stuur een appje met je naam en de functie die je leuk lijkt. We bellen of appen je terug voor een kort gesprek. Een cv hoeft niet, maar stuur je er een mee, dan maak je meer kans. Hoe het verder gaat, lees je op <a href=\"/solliciteren/\">solliciteren</a>."),
     "groei": ("Kan ik doorgroeien?", "Ja. Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Lees meer bij <a href=\"/groeien/\">groeien</a>."),
     "waar": ("Waar werk ik?", "Op festivals, feesten, evenementen en in de horeca in Brabant. Waar precies, hangt af van het werk. We zoeken mensen uit heel Brabant."),
     "leeftijd": ("Vanaf welke leeftijd kan ik bij jullie werken?", "Onze loontabel begint bij 17 jaar. Ben je jonger en wil je toch iets bij ons doen? App ons even, dan kijken we wat kan."),
     "cao": ("Volgt mijn loon de cao?", "Ja. Je loon, toeslagen en afspraken volgen de KHN Horeca-cao, net als in de rest van de horeca."),
-    "id": ("Wanneer vragen jullie om mijn ID of BSN?", "Pas als je echt aan de slag gaat, niet tijdens het solliciteren. Je gegevens zijn dan nodig voor je contract bij <a href=\"/app-en-payroll/#payroll\">Staffable</a>, onze payroller."),
+    "id": ("Wanneer vragen jullie om mijn ID of BSN?", "Pas als je echt aan de slag gaat, niet tijdens het solliciteren. Je gegevens zijn dan nodig voor je contract bij <a href=\"/staffable/\">Staffable</a>, onze payroller."),
     "cv": ("Heb ik een cv nodig?", "Het hoeft niet. Je kunt reageren met alleen een appje. Stuur je wel een cv mee, dan maak je meer kans. We gaan voor kwaliteit, en met een cv zien we sneller wat je al gedaan hebt en waar je goed past. Heb je nog niet gewerkt? Zet er dan je opleiding op en wat je naast school doet, zoals sport of vrijwilligerswerk."),
     "jong": ("Ik ben jonger dan 18. Waar moet ik op letten?", "Voor jongeren onder de 18 gelden wettelijke regels over hoe laat en hoe lang je mag werken en wat voor werk je mag doen. Daar houden we rekening mee als we je inplannen. Ben je 17? Dan kun je ook gewoon achter de bar."),
     "nieuw": ("Jullie zijn nieuw. Wat betekent dat voor mij?", "Dat je er vanaf het begin bij bent. Je denkt mee over hoe we het doen en kent iedereen die er na jou bij komt. Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien."),
@@ -74,8 +74,8 @@ LEVELS = [
      "Je hoeft niet meer te vragen wat er moet gebeuren, je ziet het. Nieuwe mensen kijken naar jou en jij laat ze zien hoe we het doen."),
     ("captain", "Captain", "Je stuurt een klein team aan op de vloer. Jij verdeelt de taken, houdt het overzicht en zorgt dat je team lekker draait.",
      "Je staat nog steeds zelf mee te werken, maar je kijkt verder dan je eigen plek. Waar loopt het vast, wie heeft hulp nodig, wie kan even pauze nemen."),
-    ("chief", "Chief", "Je leidt de hele crew op een evenement. Je bent het aanspreekpunt op locatie en zorgt dat de dienst van begin tot eind goed loopt.",
-     "Van de briefing aan het begin tot de laatste check bij het afsluiten: jij houdt het geheel in de gaten en bent het eerste aanspreekpunt voor de crew en de mensen op locatie."),
+    ("chief", "Chief", "Je bent een soort regiomanager: je neemt de verantwoordelijkheid voor een heel gebied. En je staat nog elke week zelf op de vloer.",
+     "Jij zorgt dat het in jouw gebied goed loopt, en de crew en de Captains daar kunnen bij jou terecht. Je blijft wel met je voeten op de vloer: minimaal één à twee keer per week draai je zelf mee, en bij grote evenementen ben je er zeker bij."),
 ]
 
 STAPPEN = [
@@ -83,8 +83,8 @@ STAPPEN = [
      "Tik op een van de WhatsApp-knoppen op de site. Je bericht staat dan al klaar, je zet er alleen nog je naam onder. Heb je een cv? Stuur die meteen mee, dan maak je meer kans. Weet je nog niet welke functie? Zeg dat gewoon, dan kijken we samen."),
     ("Even bellen", "We bellen of appen je terug voor een kort gesprek. Gewoon kennismaken, geen examen.",
      "We willen vooral weten wie je bent en wat je zoekt. Heb je een cv meegestuurd, dan nemen we die erbij. Ervaring is mooi meegenomen, maar geen voorwaarde."),
-    ("Kennismaken", "We bespreken wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan regelen we de rest.",
-     "Je hoort wat je per uur verdient (dat volgt de Horeca-cao en hangt van je leeftijd af) en we spreken af wanneer je beschikbaar bent. Om een kopie van je ID of je BSN vragen we pas als je echt bij ons in dienst komt."),
+    ("Kennismaken", "We bespreken wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan krijg je een uitnodiging voor Fleks en Staffable.",
+     "Je hoort wat je per uur verdient (dat volgt de Horeca-cao en hangt van je leeftijd af) en we spreken af wanneer je beschikbaar bent. Ben je aangenomen, dan maak je een account in <a href=\"/fleks/\">Fleks</a> om op diensten te reageren en geef je je gegevens door aan <a href=\"/staffable/\">Staffable</a> voor je contract en loon. Pas dan hebben we je ID en BSN nodig. Is alles binnen, dan kun je aan het werk."),
     ("Aan de slag", "Je krijgt uitleg voor je eerste dienst en een vast aanspreekpunt. Je uren krijg je elke week uitbetaald.",
      "Voor je eerste dienst weet je waar je moet zijn, hoe laat en wat je gaat doen. Heb je vragen, dan app je met ons. De uren die je werkt, staan elke week op je rekening."),
 ]
@@ -296,7 +296,7 @@ DOELGROEPEN = [
             ("Hoe gaat het?", "Iedereen begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo."),
         ],
         "vraag": ("Kun je bij TribeCrew doorgroeien in de horeca?", [
-            "Ja. Je begint als Crew. Daarna word je Core Crew: een vaste kracht die nieuwe mensen op weg helpt. Als Captain stuur je een klein team aan op de vloer, en als Chief leid je de hele crew op een evenement.",
+            "Ja. Je begint als Crew. Daarna word je Core Crew: een vaste kracht die nieuwe mensen op weg helpt. Als Captain stuur je een klein team aan op de vloer, en als Chief ben je verantwoordelijk voor een heel gebied. Ook dan sta je nog elke week zelf op de vloer.",
             "Bij TribeCrew staat de baas zelf ook op de vloer. Bradley werkt sinds 2019 in de horeca en op evenementen, achter de bar, in de bediening en als supervisor. Je werkt dus met mensen die weten hoe een drukke dienst voelt.",
         ]),
         "faq": [
@@ -335,27 +335,84 @@ LOONPAGINA = {
     ] + q("allin", "week", "leeftijd"),
 }
 
-APPPAGINA = {
-    "img": "bediening.webp", "alt": "Medewerker in de bediening aan het werk",
-    "title": "Je planning in de app en je loon via Staffable | TribeCrew",
-    "desc": "Bij TribeCrew regel je je diensten in de planningsapp van Fleks. Je contract en je loon lopen via Staffable, onze payroller. Zo werkt het.",
+FLEKSPAGINA = {
+    "img": "runner.webp", "alt": "Crew bereidt glaswerk voor op een evenement",
+    "title": "Fleks: de planningsapp van TribeCrew | Zo werkt het",
+    "desc": "Bij TribeCrew regel je je diensten in de Fleks-app: beschikbaarheid doorgeven, diensten kiezen, inchecken en je uren bijhouden. Zo werkt het.",
     "h1": "Je planning op zak",
-    "lead": "Je beschikbaarheid, je diensten en je uren staan in één app: Fleks. Je contract en je loon regelt Staffable, onze payroller. Zo weet je altijd waar je aan toe bent.",
-    "vraag": ("Wat is een payroller en wat merk je daarvan?", [
-        "Een payroller regelt het papierwerk rond je baan. Bij ons is dat Staffable. Je tekent je contract bij Staffable en krijgt van hen je loon en je loonstrook. Op papier is Staffable dus je werkgever.",
-        "Voor je werk heb je gewoon met TribeCrew te maken. Wij doen de kennismaking, plannen je in en staan met je op de vloer. Heb je een vraag, dan app je ons.",
-        "Waarom we dat zo doen? Contracten en lonen moeten kloppen, en dat is het vak van Staffable. Dan kunnen wij ons richten op de crew en op goed werk.",
+    "lead": "Bij TribeCrew plannen we met Fleks. In die app geef je door wanneer je kunt, kies je je diensten en houd je je uren bij. Hier lees je stap voor stap hoe dat gaat.",
+    "stappen": [
+        ("Geef door wanneer je kunt", "Je zet in de app op welke dagen je kunt werken. Heb je tentamens of ga je op vakantie? Dan geef je dat ook door, en plannen we je niet in."),
+        ("Kies een dienst", "Bij Open jobs staan de diensten die nog open zijn. Je ziet de plek, de datum, de tijd en wat je gaat doen. Lijkt het je wat? Dan meld je je aan. Je kunt er een opmerking bij zetten."),
+        ("Je wordt ingepland", "Wij kijken wie er het beste past en plannen je in. Je krijgt daar een melding van. Pas als je bent ingepland, is de dienst van jou."),
+        ("Bereid je voor", "Bij je dienst staat wat je moet weten: het adres, hoe laat je er moet zijn, wat je aandoet en bij wie je je meldt."),
+        ("Check in en uit", "Ben je er? Dan check je in met je telefoon. Aan het eind check je weer uit. Zo staan je tijden meteen goed."),
+        ("Je uren worden nagekeken", "We kijken je uren na en geven ze door aan <a href=\"/staffable/\">Staffable</a>, dat je loon betaalt. Klopt er iets niet? Laat het weten, dan passen we het aan."),
+    ],
+    "knoppen": [
+        ("Open jobs", "Alle diensten waar nog plek is. Hier meld je je aan."),
+        ("Mijn jobs", "De diensten waar jij voor bent ingepland of je voor hebt aangemeld."),
+        ("Agenda", "Je dagen op een rij, zodat je ziet wanneer je werkt."),
+        ("Notificaties", "Je meldingen, bijvoorbeeld over een nieuwe dienst of een andere tijd."),
+        ("Meer", "Al het andere, zoals je eigen gegevens."),
+    ],
+    "vraag": ("Moet je zelf je diensten kiezen of word je ingepland?", [
+        "Allebei een beetje. Jij geeft door wanneer je kunt en meldt je aan voor diensten die je leuk vindt. Wij maken daar een planning van en zorgen dat er een goed team staat.",
+        "Je hoeft dus niet elke week op dezelfde dagen te werken. Heb je een drukke maand op school, dan geef je minder dagen door. Heb je juist veel tijd, dan kun je je voor meer diensten aanmelden.",
+        "Sta je eenmaal ingepland, dan rekenen we op je. Je collega's doen dat ook.",
     ]),
     "faq": [
-        ("Wat is Fleks?", "Fleks is het planningssysteem waar we mee werken. In de app zie je welke diensten er zijn, geef je door wanneer je kunt en houd je je uren bij."),
         ("Kost de app geld?", "Nee, de Fleks-app is gratis. Hij werkt op iPhone en Android."),
-        ("Wanneer krijg ik toegang tot de app?", "Als je bij ons aan de slag gaat. Je krijgt dan een uitnodiging en we helpen je op weg. Om te solliciteren heb je de app niet nodig, een appje is genoeg."),
-        ("Moet ik elke dienst aannemen?", "Je geeft zelf door wanneer je kunt en daar plannen we omheen. Sta je eenmaal ingepland, dan rekenen we op je."),
-        ("Wat als ik een dienst toch niet kan werken?", "Laat het ons zo snel mogelijk weten. Hoe eerder we het horen, hoe makkelijker we het oplossen."),
-        ("Wie is mijn werkgever, TribeCrew of Staffable?", "Op papier is dat Staffable: daar teken je je contract en daar komt je loon vandaan. In de praktijk werk je bij TribeCrew. Wij plannen je in en begeleiden je op de vloer."),
-        ("Waar vind ik mijn loonstrook en jaaropgave?", "In de app van Staffable. Dat is een andere app dan Fleks: Fleks is voor je planning, Staffable voor je loon."),
+        ("Wanneer krijg ik toegang?", "Zodra je bent aangenomen. Je krijgt dan een uitnodiging, maakt je account aan en kunt daarna op diensten reageren. Om te <a href=\"/solliciteren/\">solliciteren</a> heb je de app niet nodig, een appje is genoeg."),
+        ("Kan ik meteen werken als mijn Fleks-account klaar is?", "Nog niet helemaal. Je gegevens moeten ook bij <a href=\"/staffable/\">Staffable</a> binnen zijn, want zij maken je contract. Regel je het allebei meteen, dan kun je het snelst beginnen."),
+        ("Moet ik elke dienst aannemen?", "Je geeft zelf door wanneer je kunt en daar plannen we omheen. Je meldt je aan voor de diensten die bij je passen."),
+        ("Ik ben ingepland, maar ik kan toch niet. Wat nu?", "App of bel ons zo snel mogelijk. Hoe eerder we het weten, hoe makkelijker we iemand anders vinden."),
+        ("Ik ben vergeten in of uit te checken. Is dat erg?", "Nee, maar laat het wel even weten. Dan zetten we je tijden goed voordat je uren worden doorgegeven."),
+        ("Hoe zit het met mijn pauze?", "Je pauze is standaard onbetaald en gaat van je uren af. Is het op een dienst anders gelopen, dan kun je in de app een aanpassing aanvragen."),
+        ("Kan ik onkosten doorgeven?", "Ja. Heb je kosten gemaakt die we van tevoren hebben afgesproken, zoals een OV-reis, dan dien je die in de app in met een foto van je bonnetje."),
+        ("Ik ben niet zo handig met apps. Lukt het dan wel?", "Ja. We lopen het samen met je door, en daarna is het vooral een kwestie van een paar keer doen. Kom je er niet uit, dan app je ons."),
+        ("Staat mijn loon ook in Fleks?", "Fleks is voor je planning en je uren. Voor je contract, je loon en je loonstrook moet je bij <a href=\"/staffable/\">Staffable</a> zijn."),
+    ],
+}
+
+STAFFABLEPAGINA = {
+    "img": "crew.webp", "alt": "Medewerker met een dienblad vol glazen",
+    "title": "Staffable: onze payroller voor contract en loon | TribeCrew",
+    "desc": "Werk je bij TribeCrew, dan regelt Staffable je contract, je loon en je loonstrook. Lees wat een payroller doet en wat jij daarvan merkt.",
+    "h1": "Je contract en loon goed geregeld",
+    "lead": "Je werkt bij TribeCrew, maar je contract en je loon lopen via Staffable. Dat is onze payroller. Hier lees je wat dat betekent, wat je van ze krijgt en bij wie je moet zijn met een vraag.",
+    "stappen": [
+        ("We maken kennis", "Je solliciteert gewoon bij TribeCrew. Klikt het, dan bespreken we wat je gaat doen, wanneer je kunt en wat je verdient."),
+        ("Je geeft je gegevens door", "Ben je aangenomen, dan krijg je een uitnodiging om je gegevens door te geven, zoals je ID en je bankrekening. Zonder die gegevens kun je nog niet werken."),
+        ("Je tekent je contract", "Je krijgt je contract van Staffable. Lees het rustig door. Snap je iets niet, vraag het dan voordat je tekent."),
+        ("Je gaat aan de slag", "Vanaf dan plannen wij je in via <a href=\"/fleks/\">Fleks</a>. Staffable zorgt dat je loon op je rekening komt."),
+    ],
+    "loonstrook": [
+        ("Je uren", "Hoeveel uur je hebt gewerkt en wat je per uur verdient."),
+        ("Bruto", "Je loon voordat de belasting eraf gaat. De bedragen in onze <a href=\"/loon/\">loontabel</a> zijn ook bruto."),
+        ("Loonheffing", "De belasting over je loon. Die rekent Staffable voor je uit en betaalt ze aan de Belastingdienst."),
+        ("Pensioen en premies", "Wat er voor je pensioen en verzekeringen wordt ingehouden, als dat voor jou geldt."),
+        ("Vakantiegeld en vakantie-uren", "Wat je daarvoor hebt gekregen of opgebouwd."),
+        ("Netto", "Wat je echt op je rekening krijgt."),
+    ],
+    "vraag": ("Wie is je baas: TribeCrew of Staffable?", [
+        "Op papier is Staffable je werkgever. Daar teken je je contract en daar komt je loon vandaan. Dat heet payroll.",
+        "In de praktijk werk je bij TribeCrew. Wij hebben je aangenomen, plannen je in en staan met je op de vloer. Gaat er iets niet goed of wil je doorgroeien, dan praat je met ons.",
+        "Waarom we het zo doen? Contracten, belasting en ziekmeldingen moeten kloppen. Staffable doet dat al meer dan twintig jaar voor horecabedrijven. Zo houden wij tijd over voor de crew.",
+    ]),
+    "faq": [
+        ("Wat is een payroller?", "Een bedrijf dat op papier de werkgever is en alles rond je contract en loon regelt. Het werk zelf doe je bij het bedrijf dat je heeft aangenomen, in dit geval TribeCrew."),
+        ("Heb ik minder rechten als ik via een payroller werk?", "Nee. Je hebt een gewone arbeidsovereenkomst, met dezelfde wettelijke bescherming als wanneer je direct bij een werkgever in dienst bent. Je loon volgt de KHN Horeca-cao."),
+        ("Kost het mij geld dat Staffable ertussen zit?", "Nee. De kosten voor Staffable betaalt TribeCrew. Die gaan niet van je loon af."),
+        ("Wanneer moet ik mijn gegevens doorgeven?", "Zodra je bent aangenomen. Je krijgt dan een uitnodiging, net als voor <a href=\"/fleks/\">Fleks</a>. Doe het liefst meteen, want pas als alles binnen is kun je je eerste dienst draaien."),
+        ("Wat voor contract krijg ik?", "Dat hangt af van hoeveel je wilt werken. Bij losse diensten hoort meestal een oproepcontract: dan heb je geen vast aantal uren per week. Je hoort wat voor jou geldt voordat je tekent."),
+        q("week")[0],
+        ("Waar vind ik mijn loonstrook en jaaropgave?", "In de app waar Staffable mee werkt. Die heet Tigris. Onderin tik je op Loonstrook. Je krijgt van Staffable te horen hoe je inlogt."),
+        ("Wat is loonheffingskorting?", "Korting op de belasting over je loon. Je houdt er netto meer aan over. Je mag de korting maar bij één werkgever tegelijk gebruiken. Heb je twee banen, kies dan meestal de baan waar je het meest verdient."),
         ("Wat doe ik als ik ziek ben?", "Laat het eerst ons weten, dan regelen we je dienst. Bel daarna voor 10.00 uur met Staffable op 043 205 10 01. Zij regelen de ziekmelding verder met je."),
-    ] + q("cao"),
+        ("Bij wie moet ik zijn met een vraag?", "Gaat het over je werk of je planning, dan app je ons. Gaat het over je contract of loonstrook, dan kun je Staffable mailen via support@staffable.com. Weet je het niet? Vraag het ons, dan zoeken we het samen uit."),
+        ("Is Staffable hetzelfde als Fleks?", "Nee. <a href=\"/fleks/\">Fleks</a> is de app waarin je je diensten kiest en je uren bijhoudt. Staffable regelt je contract en je loon."),
+    ],
 }
 
 GROEIPAGINA = {
@@ -367,12 +424,12 @@ GROEIPAGINA = {
     "info_h2": "Zo werkt het groeipad",
     "info": [
         ("Wat is het?", "Een groeipad met vier levels: Crew, Core Crew, Captain en Chief. Iedereen begint als Crew, met of zonder ervaring."),
-        ("Wat doe je?", "Hoe hoger je komt, hoe meer overzicht je houdt. Van je eigen plek, naar nieuwe mensen op weg helpen, naar een team aansturen, tot de hele crew op een evenement."),
-        ("Wat krijg je?", "Meer verantwoordelijkheid en meer overzicht. Je leert het vak van alle kanten kennen, van de vloer tot de leiding over een dienst."),
+        ("Wat doe je?", "Hoe hoger je komt, hoe meer overzicht je houdt. Van je eigen plek, naar nieuwe mensen op weg helpen, naar een team aansturen, tot de verantwoordelijkheid voor een heel gebied."),
+        ("Wat krijg je?", "Meer verantwoordelijkheid en meer overzicht. Je leert het vak van alle kanten kennen, van de vloer tot de leiding over een gebied."),
         ("Hoe gaat het?", "In je eigen tempo. Laat je zien dat je het kunt en wilt, dan groei je bij ons door."),
     ],
     "vraag": ("Hoe groei je door van Crew naar Chief?", [
-        "Door te laten zien dat je het kunt en wilt. Als Crew leer je hoe een bar, een zaal of een festivalterrein draait. Als Core Crew pak je zelf dingen op en help je nieuwe mensen op weg. Als Captain stuur je een klein team aan, en als Chief leid je de hele crew op een evenement.",
+        "Door te laten zien dat je het kunt en wilt. Als Crew leer je hoe een bar, een zaal of een festivalterrein draait. Als Core Crew pak je zelf dingen op en help je nieuwe mensen op weg. Als Captain stuur je een klein team aan, en als Chief ben je verantwoordelijk voor een heel gebied.",
         "TribeCrew start in januari 2027 en we bouwen nu onze eerste crew op. Wie nu instapt, groeit mee: met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.",
     ]),
     "faq": [
@@ -380,7 +437,8 @@ GROEIPAGINA = {
         ("Hoe snel kan ik doorgroeien?", "In je eigen tempo. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap."),
         ("Wat is Core Crew?", "Een vaste kracht. Je kent de plekken en de collega's, je pakt zelf dingen op en helpt nieuwe mensen op weg."),
         ("Wat doet een Captain?", "Een Captain stuurt een klein team aan op de vloer: taken verdelen, overzicht houden en zorgen dat het team lekker draait."),
-        ("Wat doet een Chief?", "Een Chief leidt de hele crew op een evenement, is het aanspreekpunt op locatie en zorgt dat de dienst van begin tot eind goed loopt."),
+        ("Wat doet een Chief?", "Een Chief is een soort regiomanager. Je neemt de verantwoordelijkheid voor een gebied en bent daar het aanspreekpunt voor de crew en de Captains."),
+        ("Staat een Chief zelf nog op de vloer?", "Ja, dat vinden we belangrijk. Een Chief draait minimaal één à twee keer per week zelf mee en is er zeker bij als er een groot evenement is. Zo blijf je weten hoe het werk echt gaat."),
         ("Heb ik ervaring nodig om door te groeien?", "Nee. Iedereen begint als Crew en leert het vak op de vloer, van mensen die het zelf elke week doen."),
     ] + q("nieuw"),
 }
@@ -400,11 +458,11 @@ SOLPAGINA = {
     ],
     "vraag": ("Hoe solliciteer je bij TribeCrew?", [
         "Stuur een appje naar 06 11 16 81 59 met je naam en de functie die je leuk vindt. We bellen of appen je terug voor een kort gesprek. Gewoon kennismaken, geen examen.",
-        "In dat gesprek bespreken we wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan regelen we de rest en krijg je uitleg voor je eerste dienst.",
+        "In dat gesprek bespreken we wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan maak je een account in Fleks, geef je je gegevens door aan Staffable en krijg je uitleg voor je eerste dienst.",
     ]),
     "faq": [
         ("Is het gesprek een sollicitatiegesprek?", "Het is gewoon kennismaken, geen examen. We willen vooral weten wie je bent en wat je zoekt."),
-        ("Wat bespreken we bij het kennismaken?", "Wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan regelen we de rest."),
+        ("Wat bespreken we bij het kennismaken?", "Wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan krijg je een uitnodiging voor Fleks en Staffable."),
         ("Moet ik al weten welke functie ik wil?", "Nee. Zeg in je appje gewoon wat je leuk lijkt of dat je het nog niet weet. Dan kijken we samen."),
         ("Wat gebeurt er met mijn gegevens?", "We gebruiken ze alleen voor je sollicitatie. Hoe lang we ze bewaren en wat je rechten zijn, lees je in onze <a href=\"/privacy/\">privacyverklaring</a>."),
     ] + q("cv", "id", "start", "contact"),
@@ -546,7 +604,7 @@ REGIOS = [
         "faq": [
             ("Zoeken jullie mensen in Breda?", "Ja. We zoeken mensen uit heel Brabant, ook uit Breda en de rest van West-Brabant."),
             ("Werk ik dan in Breda?", "Dat hangt af van waar het werk is. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
-            ("Kan ik doorgroeien naar een leidinggevende rol?", "Ja. Als Captain stuur je een klein team aan op de vloer, als Chief leid je de hele crew op een evenement. Zie <a href=\"/groeien/\">groeien</a>."),
+            ("Kan ik doorgroeien naar een leidinggevende rol?", "Ja. Als Captain stuur je een klein team aan op de vloer, als Chief ben je verantwoordelijk voor een heel gebied. Zie <a href=\"/groeien/\">groeien</a>."),
         ] + q("loon", "week", "tijd"),
     },
     {
@@ -575,6 +633,7 @@ REGIOS = [
 
 # Oude adressen die nu doorsturen
 OMLEIDINGEN = {
+    "app-en-payroll/": "/fleks/",
     "werkgebied/oss/": "/werkgebied/oss-uden-veghel/",
     "werkgebied/uden/": "/werkgebied/oss-uden-veghel/",
     "werkgebied/veghel/": "/werkgebied/oss-uden-veghel/",

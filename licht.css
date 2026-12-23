@@ -33,7 +33,7 @@ html[data-thema=licht]{
   --schaduw:0 1px 2px rgba(20,16,18,.05),0 12px 32px rgba(20,16,18,.07);
 
   & body{background:var(--bg)}
-  & p a:not(.btn),& li a:not(.btn){color:var(--p2)}
+  & p a:not(.btn),& li a:not(.btn),& dd a{color:var(--p2)}
   & .tags a{color:var(--ink)}
 
   /* donkere blokken houden hun lichte tekst en felle kleuren */

@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inhoud import (APPPAGINA, DOELGROEPEN, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN,  # noqa: E402
+from inhoud import (DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -113,7 +113,7 @@ def footer():
   <div class="fg">
     <div><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="117" style="display:block;margin-bottom:16px" loading="lazy"><p style="max-width:24em">Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p></div>
     <div><h4>Vacatures</h4><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li></ul></div>
-    <div><h4>Meer weten</h4><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/app-en-payroll/">Planning en payroll</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
+    <div><h4>Meer weten</h4><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="{e(wa())}" target="_blank" rel="noopener">WhatsApp {GEG["whatsapp"]}</a></li><li><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></li><li class="plaatsen">{plaatsen}</li><li><a href="/werkgebied/">Werken in heel Brabant</a></li><li><a href="/privacy/">Privacy voor sollicitanten</a></li></ul></div>
   </div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</span></div>
@@ -420,26 +420,69 @@ def paginas():
                          extra=sectie("Wat je verdient", loonblok(), eb="Loon"),
                          na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")))
 
-    # planningsapp en payroll
-    cr = [H, ("Planning en payroll", "/app-en-payroll/")]
-    p = APPPAGINA
-    P.append(dict(pad="app-en-payroll/", nav="", title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}',
-                  ld=[kruimel_ld(cr), faq_ld(p["faq"])],
-                  body=phero(cr, "Zo regelen we het", e(p["h1"]), e(p["lead"]), knoppen(tweede=("#payroll", "Hoe zit het met je loon?")), (p["img"], p["alt"]))
-                  + sectie("Alles in één app", app_blok(), eb="De app", na=False, id_="app",
-                           kop_p="We plannen met Fleks. Geen lijstjes in een groepsapp, maar één plek waar je alles terugvindt.")
-                  + sectie("Wie doet wat?", '''<div class="grid2">
-    <div class="kaart"><h3>TribeCrew: je werk</h3><ul class="zonlijst"><li>Kennismaken en je eerste dienst</li><li>Je planning in de Fleks-app</li><li>Uitleg en begeleiding op de vloer</li><li>Je groei van Crew tot Chief</li><li>Je vaste aanspreekpunt voor al je vragen</li></ul></div>
-    <div class="kaart"><h3>Staffable: je contract en loon</h3><ul class="zonlijst"><li>Je arbeidscontract</li><li>Je loon op je rekening</li><li>Je loonstrook en jaaropgave in hun app</li><li>Loonbelasting, premies en pensioen</li><li>De regels en begeleiding als je ziek bent</li></ul></div>
-  </div>''', eb="Payroll", id_="payroll", kop_p="Staffable is onze payroller: een bedrijf dat contracten en lonen regelt, met veel ervaring in de horeca.")
-                  + sectie("Van dienst tot loon", '''<div class="grid4">
-    <div class="kaart stap"><b>01</b><h3>Jij kiest</h3><p>Je geeft door wanneer je kunt en meldt je aan voor een dienst in Fleks.</p></div>
-    <div class="kaart stap"><b>02</b><h3>Jij werkt</h3><p>Je checkt in, draait je dienst met de crew en checkt weer uit.</p></div>
-    <div class="kaart stap"><b>03</b><h3>Wij controleren</h3><p>We kijken je uren na en geven ze door aan Staffable.</p></div>
-    <div class="kaart stap"><b>04</b><h3>Je krijgt je loon</h3><p>Staffable maakt je loon over, elke week. Je loonstrook vind je in hun app.</p></div>
-  </div>''', eb="Stap voor stap", kop_p='Wat je per uur verdient, lees je bij <a href="/loon/">loon</a>.')
-                  + blok("Kort antwoord", e(p["vraag"][0]), [e(x) for x in p["vraag"][1]], "", id_="antwoord")
-                  + faq(p["faq"])))
+    # Fleks (planning) en Staffable (payroll): twee aparte pagina's
+    def stapkaarten(items, soort):
+        return f'<div class="{soort}">' + "".join(f'<div class="kaart stap"><b>{n:02d}</b><h3>{e(t)}</h3><p>{x}</p></div>' for n, (t, x) in enumerate(items, 1)) + "</div>"
+
+    def uitleglijst(items):
+        return '<dl class="uitleg">' + "".join(f"<div><dt>{e(t)}</dt><dd>{x}</dd></div>" for t, x in items) + "</dl>"
+
+    def zoinfo(pad, naam, eb, p, tweede, body):
+        cr = [H, (naam, f"/{pad}")]
+        P.append(dict(pad=pad, nav="", title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}',
+                      ld=[kruimel_ld(cr), faq_ld(p["faq"])],
+                      body=phero(cr, eb, e(p["h1"]), e(p["lead"]), knoppen(tweede=tweede), (p["img"], p["alt"])) + body
+                      + blok("Kort antwoord", e(p["vraag"][0]), [e(x) for x in p["vraag"][1]], "", id_="antwoord")
+                      + faq(p["faq"])))
+
+    p = FLEKSPAGINA
+    zoinfo("fleks/", "Fleks", "Onze planningsapp", p, ("#stappen", "Zo werkt het"),
+           sectie("Alles in één app", app_blok(), eb="De app", na=False, id_="app",
+                  kop_p="Geen lijstjes in een groepsapp, maar één plek waar je je diensten en uren terugvindt.")
+           + sectie("Aangenomen? Dit regel je eerst", '''<div class="grid3">
+    <div class="kaart stap"><b>01</b><h3>Je account in Fleks</h3><p>Je krijgt een uitnodiging en maakt je account aan. Daarmee kun je op diensten reageren.</p></div>
+    <div class="kaart stap klik"><b>02</b><h3><a href="/staffable/">Je gegevens bij Staffable</a></h3><p>Je krijgt een uitnodiging om je gegevens door te geven. Die zijn nodig voor je contract en je loon.</p></div>
+    <div class="kaart stap"><b>03</b><h3>Klaar voor je eerste dienst</h3><p>Is alles rond, dan kun je aan het werk. Mis je een van de twee, dan kan dat nog niet.</p></div>
+  </div>''', eb="Voor je begint", id_="aangenomen", kop_p="Zodra je bent aangenomen, krijg je twee uitnodigingen. Je hebt ze allebei nodig om te kunnen werken.")
+           + sectie("Van vrije dag tot gewerkte dienst", stapkaarten(p["stappen"], "grid3 stappen"), eb="Stap voor stap", id_="stappen",
+                    kop_p="Zo gaat het elke keer, of je nu één dienst in de maand doet of elk weekend werkt.")
+           + sectie("De knoppen onderin", uitleglijst(p["knoppen"]), eb="Wat zit waar", id_="knoppen",
+                    kop_p="Deze vijf knoppen zie je onderin de app. Meer hoef je eigenlijk niet te kennen.")
+           + sectie("Zo begin je", '''<div class="grid2">
+    <div class="kaart"><h3>De app installeren</h3><ul class="zonlijst"><li>Ben je aangenomen, dan krijg je een uitnodiging voor Fleks.</li><li>Zoek op Fleks in de <a href="https://apps.apple.com/nl/app/fleks/id1390468228" target="_blank" rel="noopener">App Store</a> of in Google Play en download de app.</li><li>Maak je account aan en controleer je gegevens.</li><li>Geef door wanneer je kunt werken.</li></ul></div>
+    <div class="kaart"><h3>Handig om te doen</h3><ul class="zonlijst"><li>Zet meldingen aan, dan mis je geen nieuwe diensten.</li><li>Houd bij wanneer je kunt. Dan vragen we je niet voor dagen dat je les hebt.</li><li>Kijk de dag ervoor nog even naar de tijd en het adres.</li><li>Kun je toch niet? Laat het meteen weten.</li></ul></div>
+  </div>''', eb="Aan de slag", id_="beginnen")
+           + sectie("En je loon?", '''<div class="grid2">
+    <div class="kaart klik"><h3><a href="/staffable/">Staffable regelt je contract en loon</a></h3><p>Fleks is voor je planning. Je contract, je loon en je loonstrook lopen via Staffable, onze payroller.</p><span class="meer">Lees meer over Staffable</span></div>
+    <div class="kaart klik"><h3><a href="/loon/">Wat je per uur verdient</a></h3><p>Je loon hangt af van je leeftijd en volgt de KHN Horeca-cao. Alle bedragen staan in de tabel.</p><span class="meer">Bekijk de loontabel</span></div>
+  </div>''', eb="Ook goed om te weten"))
+
+    p = STAFFABLEPAGINA
+    zoinfo("staffable/", "Staffable", "Onze payroller", p, ("#wie-doet-wat", "Wie doet wat?"),
+           sectie("Jij, TribeCrew en Staffable", '''<div class="driehoek">
+    <div class="kaart"><small>Jij</small><h3>Je doet het werk</h3><p>Je kiest je diensten, staat op de vloer en leert het vak.</p></div>
+    <span class="pijl" aria-hidden="true"></span>
+    <div class="kaart"><small>TribeCrew</small><h3>Wij begeleiden je</h3><p>We nemen je aan, plannen je in en geven je uren door.</p></div>
+    <span class="pijl" aria-hidden="true"></span>
+    <div class="kaart"><small>Staffable</small><h3>Zij betalen je</h3><p>Ze regelen je contract, je loon en alles wat daarbij hoort.</p></div>
+  </div>''', eb="Hoe het zit", na=False, kop_p="Je hebt met twee bedrijven te maken. Wij zijn er voor je werk, Staffable voor de papieren en het geld.")
+           + sectie("Wie doet wat?", '''<div class="grid2">
+    <div class="kaart"><h3>Hiervoor ben je bij TribeCrew</h3><ul class="zonlijst"><li>Solliciteren en kennismaken</li><li>Je planning en je diensten in <a href="/fleks/">Fleks</a></li><li>Uitleg en begeleiding op de vloer</li><li>Een vraag over je uren</li><li><a href="/groeien/">Doorgroeien</a> van Crew tot Chief</li></ul></div>
+    <div class="kaart"><h3>Hiervoor zorgt Staffable</h3><ul class="zonlijst"><li>Je arbeidscontract</li><li>Je loon op je rekening</li><li>Je loonstrook en je jaaropgave</li><li>Loonheffing, premies en pensioen</li><li>Begeleiding als je langer ziek bent</li></ul></div>
+  </div>''', eb="Taken", id_="wie-doet-wat")
+           + sectie("Aangenomen? Dit regel je eerst", '''<div class="grid3">
+    <div class="kaart stap klik"><b>01</b><h3><a href="/fleks/">Je account in Fleks</a></h3><p>Je krijgt een uitnodiging en maakt je account aan. Daarmee kun je op diensten reageren.</p></div>
+    <div class="kaart stap"><b>02</b><h3>Je gegevens bij Staffable</h3><p>Je krijgt een uitnodiging om je gegevens door te geven. Die zijn nodig voor je contract en je loon.</p></div>
+    <div class="kaart stap"><b>03</b><h3>Klaar voor je eerste dienst</h3><p>Is alles rond, dan kun je aan het werk. Mis je een van de twee, dan kan dat nog niet.</p></div>
+  </div>''', eb="Voor je begint", id_="aangenomen", kop_p="Zodra je bent aangenomen, krijg je twee uitnodigingen. Je hebt ze allebei nodig om te kunnen werken.")
+           + sectie("Van kennismaking tot contract", stapkaarten(p["stappen"], "grid4"), eb="Stap voor stap", id_="stappen",
+                    kop_p="Dit regel je één keer, voordat je begint.")
+           + sectie("Dit heb je nodig", '''<div class="grid2">
+    <div class="kaart"><h3>Leg dit klaar</h3><ul class="zonlijst"><li>Een geldig paspoort of een geldige ID-kaart</li><li>Je burgerservicenummer (BSN)</li><li>Je bankpas, voor je rekeningnummer</li><li>Je keuze voor de loonheffingskorting</li></ul></div>
+    <div class="kaart"><h3>Let hierop</h3><ul class="zonlijst"><li>Stuur je ID of BSN nooit mee als je solliciteert. We vragen er pas om als je bent aangenomen.</li><li>Lees je contract voordat je tekent.</li><li>Kom je van buiten de EU? Dan is er ook een bewijs nodig dat je in Nederland mag werken.</li><li>Wat er met je gegevens gebeurt, lees je in onze <a href="/privacy/">privacyverklaring</a>.</li></ul></div>
+  </div>''', eb="Papieren", id_="nodig")
+           + sectie("Zo lees je je loonstrook", uitleglijst(p["loonstrook"]), eb="Je loonstrook", id_="loonstrook",
+                    kop_p="Op je loonstrook zie je hoe je loon is opgebouwd. Dit kom je erop tegen."))
 
     # loon
     cr = [H, ("Loon", "/loon/")]
