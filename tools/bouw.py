@@ -93,14 +93,19 @@ def faq_ld(items):
 
 # ------------------------------------------------------------------ bouwstenen
 NAV = [("Home", "/", "#top"), ("Vacatures", "/vacatures/", "#vacatures"), ("Loon", "/loon/", "#loon"),
-       ("Voor wie", "/#voor-wie", "#voor-wie"), ("Groeien", "/groeien/", "#groeien"), ("Wie zijn wij", "/over-tribecrew/", "#over"),
+       ("Voor wie", "/#voor-wie", "#voor-wie"), ("Over ons", "", ""),
        ("Contact", "#contact", "#contact")]
 
 
+# uitklapmenu; op de homepage staat dezelfde regel in index.html
+SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/over-tribecrew/#team">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
+
+
 def header(aan):
-    links = "".join(f'<a href="{p}"{" class=\"on\"" if n == aan else ""}>{n}</a>' for n, p, _ in NAV)
+    links = "".join(SUBMENU.replace("{aan}", ' class="on"' if aan == n else "") if n == "Over ons"
+                    else f'<a href="{p}"{" class=\"on\"" if n == aan else ""}>{n}</a>' for n, p, _ in NAV)
     return f'''<header><nav class="nav" aria-label="Hoofdmenu">
-  <a class="brand" href="/" aria-label="TribeCrew, naar de homepage"><img src="/img/logo-donker.svg" alt="TribeCrew" width="42" height="52"><small>event and hospitality crew</small></a>
+  <a class="brand" href="/" aria-label="TribeCrew, naar de homepage"><img src="/img/logo-donker.svg" alt="TribeCrew" width="46" height="51"><small>event and hospitality crew</small></a>
   <div class="links" id="menu">{links}</div>
   <div class="rechts"><a class="btn y cta" href="#aanmelden">Meld je aan</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
 </nav></header>'''
@@ -111,10 +116,10 @@ def footer():
     plaatsen = " · ".join(f'<a href="/werkgebied/{r["slug"]}/">{e(r["naam"])}</a>' for r in REGIOS)
     return f'''<footer id="contact"><div class="w">
   <div class="fg">
-    <div><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="117" style="display:block;margin-bottom:16px" loading="lazy"><p style="max-width:24em">Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p></div>
+    <div><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" style="display:block;margin-bottom:16px" loading="lazy"><p style="max-width:24em"><b style="color:var(--ink)">Het team achter de energie.</b><br>Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p></div>
     <div><h4>Vacatures</h4><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li></ul></div>
     <div><h4>Meer weten</h4><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="{e(wa())}" target="_blank" rel="noopener">WhatsApp {GEG["whatsapp"]}</a></li><li><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></li><li class="plaatsen">{plaatsen}</li><li><a href="/werkgebied/">Werken in heel Brabant</a></li><li><a href="/privacy/">Privacy voor sollicitanten</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="{e(wa())}" target="_blank" rel="noopener">WhatsApp {GEG["whatsapp"]}</a></li><li><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></li><li class="plaatsen">{plaatsen}</li><li><a href="/werkgebied/">Werken in heel Brabant</a></li><li><a href="/privacy/">Privacy voor sollicitanten</a></li><li><a href="/cookies/">Cookies</a></li></ul></div>
   </div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</span></div>
 </div></footer>'''
@@ -139,6 +144,11 @@ def meldform(f=""):
 def team_blok():
     mensen = "".join(f'<div class="kaart"><figure>{img(t["img"], t["naam"])}</figure><div class="in"><small>{e(t["rol"])}</small><h3>{e(t["naam"])}</h3><p>{e(t["tekst"])}</p></div></div>' for t in TEAM)
     return f'''<div class="team">{mensen}<div class="kaart klik"><figure><b aria-hidden="true">Jij?</b></figure><div class="in"><small>Crew</small><h3><a href="#aanmelden">Hier kom jij te staan</a></h3><p>Word een van onze eerste crewleden en bouw vanaf het begin mee.</p><span class="meer">Meld je aan</span></div></div></div>'''
+
+
+def merkbeeld(knop=True):
+    k = '<a class="btn p" href="#aanmelden">Meld je aan</a>' if knop else ""
+    return f'''<div class="merk">{img("team.webp", "Vijf lachende crewleden in zwarte TribeCrew-shirts bij een festivalpodium")}<div><div><h2>Eén tribe</h2><p>Het team achter de energie.</p></div>{k}</div></div>'''
 
 
 def meldblok():
@@ -273,10 +283,10 @@ def kop(p):
     return f'''<title>{e(p["title"])}</title>
 <meta name="description" content="{e(p["desc"])}">
 {can}<meta name="robots" content="{robots}">
-<meta name="theme-color" content="#0a0708">
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=3">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="TribeCrew">
@@ -294,9 +304,9 @@ def kop(p):
 {pre}{lds}'''
 
 
-FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">'''
+FONTS = '''<link rel="preload" href="/css/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/css/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/css/fonts.css" rel="stylesheet">'''
 
 
 def pagina(p, v):
@@ -325,6 +335,7 @@ def pagina(p, v):
 
 {footer()}
 <script src="/js/site.js?v={v}" defer></script>
+<script src="/js/cookies.js" defer></script>
 <script src="/anim.js" defer></script>
 </body>
 </html>
@@ -337,12 +348,12 @@ def info_grid(items):
     return f'<div class="grid2 info">{k}</div>'
 
 
-def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), wa_=None, onder="", eby=False):
+def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), wa_=None, onder="", eby=False, voor=""):
     """Kop (foto, h1, lead) -> info -> de vraag -> extra secties -> veelgestelde vragen -> WhatsApp."""
     vraag, paras = p["vraag"]
     body = (phero(cr, eb, e(p["h1"]), e(p["lead"]), knop if knop is not None else knoppen(tweede=("/vacatures/", "Bekijk de vacatures")),
                   (p["img"], p["alt"]), onder, eby=eby)
-            + sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"]), eb="Zo zit het", na=False)
+            + voor + sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"]), eb="Zo zit het", na=False)
             + extra
             + blok("Kort antwoord", e(vraag), [e(x) for x in paras], "", id_="antwoord")
             + na_vraag
@@ -542,7 +553,7 @@ def paginas():
     cr = [H, ("Groeien", "/groeien/")]
     pad = "".join(f'<div class="lvl klik"><span class="dot">{i + 1}</span><div class="kaart"><small>Level {i + 1}</small><h3><a href="#{s}">{n}</a></h3><p>{k}</p></div></div>' for i, (s, n, k, _) in enumerate(LEVELS))
     lv = "".join(f'''<div class="kaart" id="{s}"><span class="eb{" y" if i % 2 == 0 else ""}">Level {i + 1}</span><h3 style="font:900 40px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:10px 0 12px">{n}</h3><p>{k}</p><p>{l}</p></div>''' for i, (s, n, k, l) in enumerate(LEVELS))
-    P.append(landing("groeien/", "Groeien", GROEIPAGINA, cr, "Groeien", knop=knoppen(tweede=("/horecaliefhebbers/", "Horeca is je ding?")),
+    P.append(landing("groeien/", "Over ons", GROEIPAGINA, cr, "Groeien", knop=knoppen(tweede=("/horecaliefhebbers/", "Horeca is je ding?")),
                      extra=f'<section class="na"><div class="w"><div class="pad">{pad}</div></div></section>'
                      + sectie("Wat elk level inhoudt", f'<div class="grid2">{lv}</div>', eb="De levels")))
 
@@ -555,12 +566,41 @@ def paginas():
 
     # over
     cr = [H, ("Over TribeCrew", "/over-tribecrew/")]
-    over_extra = (blok("Bradley", "Wie er achter zit", [
+    verhaal = '''<section id="verhaal"><div class="w">
+  <div class="verhaal">
+    <div>
+      <span class="eb y">Ons verhaal</span>
+      <h3>Geen los horecateam, maar een crew die voor elkaar gaat</h3>
+    </div>
+    <div>
+      <p class="lead">Mensen leveren is niet zo moeilijk. Een team neerzetten dat echt klopt, dat is het vak. Daar gaan we voor.</p>
+      <p>Je kent het misschien: je komt op een klus, je kent niemand, niemand weet wat jij kunt en iedereen doet maar wat. Dan wordt het een lange avond. Voor jou, voor je collega's en ook voor de gast.</p>
+      <p>Bij TribeCrew willen we dat anders doen. We werken met een vaste groep mensen die we zelf kennen. Voor elke dienst weet je met wie je staat, wat er van je verwacht wordt en bij wie je terechtkunt. Staat de bar vol, dan springt er iemand bij. Gaat er iets mis, dan lossen we het samen op. Zonder gezeur, zonder wijzen.</p>
+      <p>En we willen kwaliteit leveren. Een koud biertje dat goed getapt is, een gast die zich welkom voelt, een bar die er na sluiting netjes bij staat. Dat lukt alleen als je trots bent op wat je doet en als je weet dat je team achter je staat. Dat is de crew die we bouwen.</p>
+    </div>
+  </div>
+</div></section>'''
+    over_extra = (sectie("Het team", team_blok(), eb="Wie je tegenkomt", id_="team",
+                         kop_p="We beginnen net en bouwen nu onze eerste crew op. Er is dus nog plek naast Bradley.")
+        + blok("Bradley", "Wie er achter zit", [
         "Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
         "Na al die jaren op de vloer weet hij wat een dienst goed maakt: de juiste mensen die op elkaar kunnen rekenen. Een ploeg die elkaar kent, elkaar helpt als het druk wordt en samen zorgt dat de gast een topavond heeft.",
         "Met TribeCrew bouwt hij precies zo'n ploeg. Je bent geen nummer op een lijst, je hoort erbij. Daar staat \"Eén tribe\" voor."], "")
-        + sectie("Het team", team_blok(), eb="Wie je tegenkomt", id_="team",
-                 kop_p="We beginnen net en bouwen nu onze eerste crew op. Er is dus nog plek naast Bradley.")
+        + f'<section class="na"><div class="w">{merkbeeld()}</div></section>'
+        + sectie("Waar we voor staan", '''<div class="grid3 waarden">
+    <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
+    <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij mag ons daar ook op aanspreken.</p></div>
+    <div class="kaart"><h3>Vaste gezichten</h3><p>We bouwen een vaste groep. Zo werk je vaker met dezelfde collega's, ken je de plekken en weet je wat je aan elkaar hebt.</p></div>
+    <div class="kaart"><h3>Je leert het vak</h3><p>Geen ervaring? Dan leer je het van mensen die het zelf elke week doen. Tappen, bedienen, overzicht houden: je groeit stap voor stap.</p></div>
+    <div class="kaart"><h3>Zelf op de vloer</h3><p>We weten hoe een drukke dienst voelt, want we staan er zelf ook. Je baas staat niet achter een bureau, maar naast je achter de bar.</p></div>
+    <div class="kaart"><h3>Eerlijk en duidelijk</h3><p>Loon volgens de Horeca-cao, elke week uitbetaald, en één aanspreekpunt via WhatsApp. Geen kleine lettertjes, gewoon afspraken die kloppen.</p></div>
+  </div>
+  <div class="afspraak">
+    <div class="kaart"><span class="eb y">Wat jij van ons mag verwachten</span>
+      <ul><li>Een rooster dat past bij jouw school, studie of planning</li><li>Je loon elke week op je rekening, volgens de cao</li><li>Een vast team en vaste gezichten op de vloer</li><li>Uitleg en begeleiding, ook als je nog niks weet</li><li>Iemand die je appt en die gewoon terugappt</li></ul></div>
+    <div class="kaart"><span class="eb y">Wat wij van jou vragen</span>
+      <ul><li>Je komt je afspraken na en bent op tijd</li><li>Je hebt zin in de dienst en bent vriendelijk tegen gasten</li><li>Je helpt je collega's als het druk wordt</li><li>Je durft te vragen als je iets niet weet</li><li>Je laat je plek netjes achter</li></ul></div>
+  </div>''', eb="Waarden")
         + '''<section class="na" id="we-beginnen-net"><div class="w"><div class="start">
     <div><span class="eb y">Eerlijk is eerlijk</span><h3>We beginnen net</h3></div>
     <ul>
@@ -569,20 +609,14 @@ def paginas():
       <li><span><b>Wie nu instapt, groeit mee.</b> Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.</span></li>
     </ul>
   </div></div></section>'''
-        + sectie("Waar we voor staan", '''<div class="grid3 waarden">
-    <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
-    <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp.</p></div>
-    <div class="kaart"><h3>Vaste gezichten</h3><p>We bouwen een vaste groep. Zo werk je vaker met dezelfde collega's, ken je de plekken en weet je wat je aan elkaar hebt.</p></div>
-    <div class="kaart"><h3>Je leert het vak</h3><p>Geen ervaring? Dan leer je het van mensen die het zelf elke week doen.</p></div>
-    <div class="kaart"><h3>Zelf op de vloer</h3><p>We weten hoe een drukke dienst voelt, want we staan er zelf ook.</p></div>
-    <div class="kaart klik"><h3><a href="/loon/">Eerlijk en duidelijk</a></h3><p>Loon volgens de Horeca-cao, elke week uitbetaald, en één aanspreekpunt via WhatsApp.</p><span class="meer">Over je loon</span></div>
-  </div>''', eb="Waarden"))
+        + sectie("Vacatures bij TribeCrew", vac_rel(), eb="Kom erbij", kop_p="We zoeken mensen uit heel Brabant, met of zonder ervaring."))
     gegevens = sectie("Bedrijfsgegevens", f'''<div class="kaart" style="max-width:720px"><dl class="gegevens">
     <dt>Naam</dt><dd>{e(GEG["handelsnaam"])}</dd><dt>KvK-nummer</dt><dd>{GEG["kvk"]}</dd>
     <dt>Adres</dt><dd>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</dd>
     <dt>WhatsApp</dt><dd><a href="{e(wa())}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></dd><dt>E-mail</dt><dd><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></dd>
   </dl></div>''', eb="Contact")
-    P.append(landing("over-tribecrew/", "Wie zijn wij", OVERPAGINA, cr, "Wie zijn wij", eby=True, ld_extra=[dict(ORG)],
+    P.append(landing("over-tribecrew/", "Over ons", OVERPAGINA, cr, "Over ons", eby=True, voor=verhaal,
+                     knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="#team">Ontmoet het team</a></div>', ld_extra=[dict(ORG)],
                      onder=cijfers([("2019", "Sinds dan staat Bradley op de vloer", ""), ("Brabant", "Daar zoeken we mensen", ""),
                                     ("Jan 2027", "Start van TribeCrew", ""), ("Elke week", "Je loon op je rekening", "")]),
                      extra=over_extra, na_vraag=gegevens))
@@ -599,6 +633,27 @@ def paginas():
         P.append(landing(f'werkgebied/{r["slug"]}/', "", r, cr, f'Werkgebied · {r["naam"]}', onder=cijfers(STD_CIJFERS),
                          na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures")
                          + sectie("Andere regio's in Brabant", regio_rel(r["slug"]), eb="Werkgebied")))
+
+    # cookies
+    cr = [H, ("Cookies", "/cookies/")]
+    P.append(dict(pad="cookies/", nav="", title="Cookies en je keuze aanpassen | TribeCrew",
+                  desc="Welke gegevens de website van TribeCrew op je telefoon of computer bewaart, waarvoor dat is en hoe je je cookiekeuze op elk moment aanpast.",
+                  ld=[kruimel_ld(cr)],
+                  body=phero(cr, "Cookies", "Cookies en jouw keuze", "We houden het simpel: we volgen je niet en verkopen niks. Hier lees je wat de site bewaart en pas je je keuze aan.", eby=True)
+                  + '''<section><div class="w cookiepagina">
+  <div class="kaart cookiestand"><h2>Jouw keuze</h2><p data-cookiestand>Je hebt nog geen keuze gemaakt.</p><button class="btn p" type="button" data-cookies>Keuze aanpassen</button></div>
+  <h2>Wat de site bewaart</h2>
+  <dl class="uitleg">
+    <div><dt>Licht of donker</dt><dd>Als je de weergave verandert, onthoudt je browser dat (<code>tc-thema</code>). Dit is nodig om de site te laten werken zoals jij wilt. Het blijft op je eigen toestel, tot je het wist.</dd></div>
+    <div><dt>Je cookiekeuze</dt><dd>We onthouden wat je hebt gekozen (<code>tc-cookies</code>), zodat we het niet steeds opnieuw vragen. Na zes maanden vragen we het nog een keer. Ook dit blijft op je eigen toestel.</dd></div>
+    <div><dt>Statistieken</dt><dd>Die staan nu uit: we meten op dit moment niks. Gaan we dat later doen, dan alleen bij mensen die ja hebben gezegd. We zetten dan hier welk programma we gebruiken en vragen je keuze opnieuw.</dd></div>
+    <div><dt>Reclame</dt><dd>We gebruiken geen reclamecookies en geen volgknoppen van sociale media.</dd></div>
+  </dl>
+  <h2>Links naar andere sites</h2>
+  <p>Tik je op een WhatsApp-knop, dan ga je naar WhatsApp. Daar gelden hun eigen regels. Pas als je daar op versturen drukt, krijgen wij je bericht.</p>
+  <h2>Zelf wissen</h2>
+  <p>In de instellingen van je browser kun je alles wissen wat een site heeft bewaard. De site werkt daarna gewoon. Wat we met je gegevens doen als je solliciteert, lees je bij <a href="/privacy/">privacy</a>.</p>
+</div></section>'''))
 
     # privacy
     cr = [H, ("Privacy", "/privacy/")]
@@ -675,6 +730,7 @@ def bouw_home():
     doc = vervang(doc, "kop", home_kop())
     doc = vervang(doc, "band", band_html())
     doc = vervang(doc, "meld", meldblok())
+    doc = vervang(doc, "merk", f'<section class="na"><div class="w">{merkbeeld()}</div></section>')
     doc = vervang(doc, "vacatures", f'<div class="vacs" id="lijst">{"".join(vac_kaart(v) for v in VAC)}</div>')
     doc = vervang(doc, "app", app_blok())
     doc = vervang(doc, "wa", waband(bouw=True))

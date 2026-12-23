@@ -416,7 +416,7 @@ STAFFABLEPAGINA = {
 }
 
 GROEIPAGINA = {
-    "img": "hero.webp", "alt": "Barmedewerker maakt een drankje achter de bar",
+    "img": "team.webp", "alt": "Crewleden in TribeCrew-shirts bij een festivalpodium",
     "title": "Doorgroeien van Crew tot Chief | TribeCrew",
     "desc": "Bij TribeCrew begin je als Crew en groei je door naar Core Crew, Captain en Chief. Zo werkt het groeipad, stap voor stap en in je eigen tempo.",
     "h1": "Van Crew tot Chief",
@@ -503,7 +503,7 @@ OVERPAGINA = {
 
 # ---------------------------------------------------------------- werkgebied (Brabant)
 WERKGEBIED = {
-    "img": "hero.webp", "alt": "Barmedewerker maakt een drankje achter de bar",
+    "img": "team.webp", "alt": "Crewleden in TribeCrew-shirts bij een festivalpodium",
     "title": "Werken in de horeca en op evenementen in heel Brabant | TribeCrew",
     "desc": "TribeCrew zoekt mensen uit heel Brabant: Den Bosch, Eindhoven, Tilburg, Breda en Oss, Uden en Veghel. Ervaring niet nodig, elke week uitbetaald.",
     "h1": "Werken in heel Brabant",

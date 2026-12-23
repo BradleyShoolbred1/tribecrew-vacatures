@@ -16,6 +16,18 @@ if(document.body.dataset.p==='home'){
   addEventListener('hashchange',zet);zet();
 }
 
+/* Binnenkomen op een kopje van een andere pagina (bijv. /over-tribecrew/#team): zeker weten dat we daar ook uitkomen */
+addEventListener('load',()=>{const h=location.hash.slice(1),d=h&&document.getElementById(h);
+  if(d&&scrollY<10)d.scrollIntoView({behavior:'instant'})});
+
+/* Uitklapmenu Over ons */
+const sub=document.querySelector('.sub'),sk=sub.querySelector('.subknop');
+const klap=o=>{sub.classList.toggle('open',o);sk.setAttribute('aria-expanded',String(o))};
+sk.addEventListener('click',()=>klap(!sub.classList.contains('open')));
+addEventListener('click',e=>{if(!e.target.closest('.sub'))klap(false)});
+sub.addEventListener('keydown',e=>{if(e.key==='Escape'){klap(false);sk.focus()}});
+sub.querySelectorAll('.submenu a').forEach(a=>a.addEventListener('click',()=>klap(false)));
+
 const nb=document.querySelector('.naarboven');
 const kijk=()=>nb.classList.toggle('zie',scrollY>500);
 addEventListener('scroll',kijk,{passive:true});kijk();

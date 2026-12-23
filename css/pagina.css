@@ -12,7 +12,7 @@ img{height:auto}
 a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4px}
 .klik:hover .meer::after,a.meer:hover::after{transform:translateX(3px)}
 .klik.kaart,.lvl.klik .kaart{transition:border-color .2s,transform .2s}
-.klik.kaart:hover,.lvl.klik:hover .kaart{border-color:rgba(255,197,46,.4)}
+.klik.kaart:hover,.lvl.klik:hover .kaart{border-color:rgba(251,211,19,.4)}
 @media(prefers-reduced-motion:no-preference){.wie.klik:hover,.rel .klik:hover{transform:translateY(-4px)}}
 .wie .meer{margin-top:6px}
 .vac .meer{margin-bottom:14px}
@@ -20,7 +20,7 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .kop .meer{margin-top:12px}
 /* subpagina's */
 .na{padding-top:0}
-.phero{position:relative;padding:150px 0 clamp(56px,9vh,88px);background:radial-gradient(55% 90% at 8% 100%,rgba(255,112,48,.22),transparent 70%),radial-gradient(45% 80% at 100% 0%,rgba(255,197,46,.12),transparent 70%),#0d090b}
+.phero{position:relative;padding:150px 0 clamp(56px,9vh,88px);background:radial-gradient(55% 90% at 8% 100%,rgba(254,46,124,.22),transparent 70%),radial-gradient(45% 80% at 100% 0%,rgba(251,211,19,.12),transparent 70%),#0d090b}
 .phero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 .phero .grid.solo{grid-template-columns:minmax(0,1fr)}
 .phero h1{font-size:clamp(50px,min(7vw,11vh),100px);margin:14px 0 18px;max-width:9em}
@@ -44,7 +44,7 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .kaart h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
 .faq{display:grid;gap:12px;max-width:52em}
 .faq details{background:var(--wit,linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)));box-shadow:var(--schaduw,none);border:1px solid var(--line);border-radius:20px;padding:0 24px}
-.faq details[open]{border-color:rgba(255,197,46,.35)}
+.faq details[open]{border-color:rgba(251,211,19,.35)}
 .faq summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font:700 19px/1.35 "Bricolage Grotesque",sans-serif;color:var(--ink);position:relative}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:900 30px/1 "Barlow Condensed",sans-serif;color:var(--p)}
@@ -68,7 +68,7 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 @media(max-width:760px){.fg,.grid2,.rel,.rel.vier{grid-template-columns:minmax(0,1fr)}.phero{padding-top:120px}.gegevens{grid-template-columns:minmax(0,1fr);gap:0}.gegevens dd{margin-bottom:10px}}
 @media(min-width:1260px){.phero{max-width:1228px;margin:0 auto;border-radius:0 0 32px 32px;overflow:hidden}}
 /* donkere kop van subpagina's, net als de hero op de homepage (ook in de lichte stijl) */
-.phero{--ink:#f7f2ef;--txt:#ddd4d1;--mut:#b4a8a4;--line:rgba(255,255,255,.12);--amb:var(--y);color:var(--txt)}
+.phero{--ink:#efede9;--txt:#ddd4d1;--mut:#b4a8a4;--line:rgba(255,255,255,.12);--amb:var(--y);color:var(--txt)}
 @media(max-width:1259px){.phero{border-radius:0 0 28px 28px}}
 /* planningsapp: telefoon met uitleg eromheen */
 .appblok{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:24px 84px;align-items:center}
@@ -111,33 +111,70 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 /* aanmelden */
 .meld .w,.metform .w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px 56px;align-items:center}
 .meldtekst .zonlijst{margin-top:22px}.meldtekst h2{font-size:clamp(42px,min(5.6vw,9vh),76px);margin:14px 0 18px}
-.meldform{--ink:#f7f2ef;--txt:#ddd4d1;--line:rgba(255,255,255,.16);background:#141012;color:var(--txt);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:22px;box-shadow:0 24px 60px -24px rgba(20,16,18,.6)}
-.meld .meldform{border-color:rgba(255,197,46,.4)}
+.meldform{--ink:#efede9;--txt:#ddd4d1;--line:rgba(255,255,255,.16);background:#141012;color:var(--txt);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:22px;box-shadow:0 24px 60px -24px rgba(20,16,18,.6)}
+.meld .meldform{border-color:rgba(251,211,19,.4)}
 .meldform fieldset{border:0;margin:0;padding:0;min-width:0}
 .meldform legend{padding:0;margin-bottom:12px;font-weight:700;font-size:18px;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .chips span{display:block;padding:11px 18px;border:1.5px solid rgba(255,255,255,.28);border-radius:999px;color:var(--ink);font-weight:600;font-size:16px;line-height:1.25;transition:background .2s,color .2s,border-color .2s}
-.chips label:hover span{border-color:#ffc52e}
-.chips input:checked+span{background:#ffc52e;border-color:#ffc52e;color:#141012}
-.chips input:focus-visible+span{outline:3px solid #ffc52e;outline-offset:3px}
+.chips label:hover span{border-color:#fbd313}
+.chips input:checked+span{background:#fbd313;border-color:#fbd313;color:#141012}
+.chips input:focus-visible+span{outline:3px solid #fbd313;outline-offset:3px}
 .velden{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .velden label{display:grid;gap:8px;font-weight:700;color:var(--ink);font-size:16px}
-.velden input{width:100%;min-height:50px;box-sizing:border-box;padding:10px 16px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;background:#0a0708;color:#f7f2ef;font:500 16px "Bricolage Grotesque",sans-serif}
-.velden input:focus{outline:3px solid #ffc52e;outline-offset:1px;border-color:transparent}
-.meldform .wabtn{background:linear-gradient(105deg,#ffc52e,#ff9130 55%,#f4502a);color:#141012;justify-content:center;justify-self:start;box-shadow:0 10px 30px -8px rgba(255,190,40,.5)}
+.velden input{width:100%;min-height:50px;box-sizing:border-box;padding:10px 16px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;background:#000000;color:#efede9;font:500 16px "Bricolage Grotesque",sans-serif}
+.velden input:focus{outline:3px solid #fbd313;outline-offset:1px;border-color:transparent}
+.meldform .wabtn{background:linear-gradient(105deg,#fcc500,#f27d08 58%,#e5300c);color:#141012;justify-content:center;justify-self:start;box-shadow:0 10px 30px -8px rgba(255,190,40,.5)}
 .meldform .wabtn small{color:#3b2a10}
 .meldform .meldnoot,.waband .meldform .meldnoot{margin:0;max-width:none;font-size:14.5px;line-height:1.55;color:#b4a8a4}
-.meldform .meldnoot a.meldmail,.meldform .meldnoot a{color:#ffc52e}
+.meldform p.meldnoot a.meldmail,html .meldform p.meldnoot a:not(.btn){color:#fbd313}
 @media(max-width:980px){.meld .w,.metform .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.velden{grid-template-columns:minmax(0,1fr)}.meldform .wabtn{justify-self:stretch}.meldform{gap:20px;padding:22px 18px}.chips{gap:8px}.chips span{padding:10px 15px;font-size:15.5px}}
 /* team */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .team .kaart{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.team figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#ffc52e,#ff9130 50%,#f4502a);display:grid;place-items:center}
+.team figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#fcc500,#f27d08 55%,#e5300c);display:grid;place-items:center}
 .team figure img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
 .team figure b{font:900 clamp(72px,9vw,120px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#141012}
 .team .in{padding:22px 24px 26px}.team small{display:block;margin-bottom:6px;font-weight:700;font-size:14px;color:var(--amb,var(--y))}.team p{margin:0}
 @media(max-width:480px){.nav .cta{padding:8px 18px;font-size:16px}.nav .cta::after{display:none}}
 @media(max-width:560px){.meld .w{padding-top:44px;gap:24px}.meldtekst .zonlijst{display:none}.meldtekst .lead{margin-bottom:0}}
+/* merkbeeld: teamfoto met het patroon uit de huisstijl */
+.merk{position:relative;min-height:clamp(420px,46vw,600px);border-radius:32px;overflow:hidden;display:flex;align-items:flex-end;background:#000;color:#efede9}
+.merk>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.merk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.6) 32%,transparent 62%)}
+.merk::after{content:"";position:absolute;z-index:2;left:0;top:0;bottom:0;width:clamp(26px,4.4vw,56px);background:#000 url(/img/patroon.svg) 50% 0/78% auto repeat-y}
+.merk>div{position:relative;z-index:3;width:100%;box-sizing:border-box;padding:clamp(24px,3.6vw,48px);padding-left:calc(clamp(26px,4.4vw,56px) + clamp(20px,3vw,44px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 32px}
+.merk h2{font-size:clamp(40px,min(5.6vw,9vh),76px);color:#efede9;margin:0}
+.merk p{margin:8px 0 0;color:#fbd313;font-weight:600;font-size:clamp(17px,1.6vw,21px)}
+.merk+.team{margin-top:18px}
+@media(max-width:560px){.merk{min-height:470px;border-radius:26px}.merk>img{object-position:40% 0;height:78%}.merk::before{background:linear-gradient(0deg,#000 24%,rgba(0,0,0,.5) 48%,transparent 66%)}}
+/* uitklapmenu Over ons */
+.sub{position:relative;display:flex;align-items:stretch}
+.sub>a{padding-right:4px}
+.subknop{width:30px;border:0;background:none;color:#141012;cursor:pointer;padding:0;display:grid;place-items:center}
+.subknop::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.subknop:focus-visible{outline:3px solid var(--p);outline-offset:-3px;border-radius:10px}
+.submenu{display:none;flex-direction:column;position:absolute;top:100%;left:-10px;min-width:250px;padding:8px;background:#141012;border-radius:0 0 20px 20px;box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.sub .submenu a{padding:14px 18px;border-radius:12px;color:#efede9;font-size:16px;letter-spacing:0;text-transform:none}
+.sub .submenu a:hover,.sub .submenu a:focus-visible{background:rgba(255,255,255,.12);color:#fbd313}
+@media(min-width:1081px){.sub.open .submenu{display:flex}.sub.open .subknop::before{transform:translateY(2px) rotate(225deg)}
+@media(hover:hover){.sub:hover .submenu{display:flex}.sub:hover .subknop::before{transform:translateY(2px) rotate(225deg)}}}
+@media(max-width:1080px){.sub{flex-wrap:wrap}.sub>a{flex:1}.subknop{width:54px}.submenu{position:static;width:100%;box-shadow:none;border-radius:14px;margin:4px 0 6px}.sub.open .submenu{display:flex}.sub.open .subknop::before{transform:translateY(2px) rotate(225deg)}}
+#verhaal .verhaal{margin-top:0}
+/* cookies */
+.cookies{position:fixed;z-index:60;left:20px;bottom:20px;width:min(430px,calc(100vw - 40px));box-sizing:border-box;padding:20px 22px;border-radius:22px;background:#141012;color:#ddd4d1;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:15px;line-height:1.5}
+.cookies p{margin:0 0 14px}.cookies b{display:block;margin-bottom:4px;font-size:17px;color:#efede9}
+html .cookies p a:not(.btn){color:#fbd313}
+.cookies div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cookies button{min-height:46px;padding:8px 12px;border:1.5px solid #efede9;border-radius:99px;background:#efede9;color:#141012;font:600 15px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.cookies button:hover{background:#fbd313;border-color:#fbd313}
+.cookies button:focus-visible{outline:3px solid #fe2e7c;outline-offset:3px}
+@media(max-width:560px){.cookies{left:10px;right:10px;bottom:10px;width:auto;padding:14px 16px;font-size:14px;border-radius:20px}.cookies b{display:none}.cookies p{margin-bottom:10px}.cookies button{min-height:44px;font-size:14px}}
+.cookiepagina h2{margin:44px 0 14px;font-size:clamp(32px,4vw,46px)}.cookiepagina .cookiestand{max-width:640px}.cookiestand h2{margin-top:0}.cookiepagina code{font-size:.9em}
+.phero figure img[src*="bradley"]{object-position:50% 12%}
+/* gele linkjes op de zwarte blokken, ook in de lichte weergave */
+html body .cookies p a[href],html body .meldform .meldnoot a[href]{color:#fbd313!important}
+html body .kruimel li a[href]{color:#ddd4d1!important}
