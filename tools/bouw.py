@@ -581,10 +581,14 @@ def paginas():
     # groeien
     cr = [H, ("Groeien", "/groeien/")]
     pad = "".join(f'<div class="lvl klik"><span class="dot">{i + 1}</span><div class="kaart"><small>Level {i + 1}</small><h3><a href="#{s}">{n}</a></h3><p>{k}</p></div></div>' for i, (s, n, k, _) in enumerate(LEVELS))
-    lv = "".join(f'''<div class="kaart" id="{s}"><span class="eb{" y" if i % 2 == 0 else ""}">Level {i + 1}</span><h3 style="font:900 40px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:10px 0 12px">{n}</h3><p>{k}</p><p>{l}</p></div>''' for i, (s, n, k, l) in enumerate(LEVELS))
+    lvfoto = {"crew": ("runner.webp", "Twee crewleden aan het werk op een festival"),
+              "core-crew": ("core-crew.webp", "Vaste kracht achter de bar op een festival"),
+              "captain": ("captain.webp", "Captain legt een collega uit wat er moet gebeuren"),
+              "chief": ("regiomanager.webp", "Regiomanager met een oortje en een klembord op een festivalterrein")}
+    lv = "".join(f'''<div class="kaart{" topper" if s == "chief" else ""}" id="{s}"><figure>{img(*lvfoto[s])}</figure><div><span class="eb{" y" if i % 2 == 0 else ""}">Level {i + 1}</span><h3 style="font:900 40px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:10px 0 12px">{n}</h3><p>{k}</p><p>{l}</p></div></div>''' for i, (s, n, k, l) in enumerate(LEVELS))
     P.append(landing("groeien/", "Over ons", GROEIPAGINA, cr, "Groeien", knop=knoppen(tweede=("/horecaliefhebbers/", "Horeca is je ding?")),
                      extra=f'<section class="na"><div class="w"><div class="pad">{pad}</div></div></section>'
-                     + sectie("Wat elk level inhoudt", f'<div class="grid2">{lv}</div>', eb="De levels")))
+                     + sectie("Wat elk level inhoudt", f'<div class="levels">{lv}</div>', eb="De levels")))
 
     # solliciteren
     cr = [H, ("Solliciteren", "/solliciteren/")]

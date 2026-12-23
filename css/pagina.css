@@ -205,3 +205,14 @@ html body .kruimel li a[href]{color:#ddd4d1!important}
 .stapkaart .wabtn{display:flex}
 .waband .stapkaart .klein{margin-top:16px;text-align:center;font-size:14.5px;color:#6b615e}
 @media(max-width:980px){.waband.kies .w{grid-template-columns:minmax(0,1fr);padding-top:60px;padding-bottom:60px}}
+/* groeien: drie levels naast elkaar, Chief groot eronder */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.levels .kaart{padding:0;overflow:hidden}
+.levels figure{margin:0;aspect-ratio:4/3;position:relative}
+.levels img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.levels .kaart>div{padding:26px 28px 28px}
+.levels .topper{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.levels .topper figure{height:100%;aspect-ratio:auto;min-height:380px}
+.levels .topper img{object-position:45% 20%}
+.levels .topper>div{padding:clamp(26px,3.6vw,48px)}
+@media(max-width:900px){.levels,.levels .topper{grid-template-columns:minmax(0,1fr)}.levels .topper figure{min-height:0;aspect-ratio:4/3}.levels .topper>div{padding:26px 28px 28px}}
