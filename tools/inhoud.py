@@ -258,7 +258,7 @@ DOELGROEPEN = [
     {
         "slug": "tussenjaar", "nr": "Je hebt een tussenjaar", "kaarttitel": "Veel draaien, goed verdienen",
         "kaarttekst": "Pak zoveel diensten als je wilt, spaar voor je reis of je studie en doe ondertussen ervaring op waar je later nog wat aan hebt.",
-        "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
+        "img": "tussenjaar.webp", "alt": "Lachende medewerker zet een drankje neer bij gasten op een zonnig terras",
         "title": "Werken in je tussenjaar: horeca en festivals | TribeCrew",
         "desc": "Tussenjaar en zin om veel te werken? Bij TribeCrew pak je zoveel diensten als je wilt, in heel Brabant, tot €17,98 all-in per uur, elke week uitbetaald.",
         "eb": "Voor je tussenjaar", "h1": "Werken in je tussenjaar",
