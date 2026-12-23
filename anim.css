@@ -41,8 +41,6 @@ html.anim .lvl:hover small{color:var(--y)}
 .wie img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .wie.hov img{transform:scale(1.06)}
 
-/* ---------- band: zonnetjes draaien mee met scrollen ---------- */
-.rij li::after{transform:rotate(var(--rot,0deg))}
 
 
 /* ---------- inzoomen naar een landingspagina (één geheel) ----------

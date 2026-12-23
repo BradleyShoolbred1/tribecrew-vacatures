@@ -27,8 +27,8 @@
 
   /* groeipad: lijn vult zich tijdens scrollen, levels lichten op */
   const pad=document.querySelector('.pad'),lvls=pad?$$('.lvl',pad):[];
-  const band=document.querySelector('.band'),rij=document.querySelector('.rij');
-  let loop=null,laatst=scrollY,snel=0,rot=0,bezig=false;
+  const rij=document.querySelector('.rij');
+  let loop=null,laatst=scrollY,snel=0,bezig=false;
 
   const tik=()=>{
     bezig=false;
@@ -37,10 +37,9 @@
       pad.style.setProperty('--vul',p.toFixed(3));
       const smal=innerWidth<=1080;
       lvls.forEach((l,i)=>{const aan=smal?l.getBoundingClientRect().top<vh*.8:p>=i/(lvls.length-1)*.98;l.classList.toggle('aan',aan);});}
-    /* band: sneller (of achteruit) met scrollen, zonnetjes draaien mee */
+    /* band: sneller (of achteruit) met scrollen */
     const d=scrollY-laatst;laatst=scrollY;
-    snel=snel*.85+d*.15;rot+=d*.4;
-    if(band)band.style.setProperty('--rot',rot.toFixed(1)+'deg');
+    snel=snel*.85+d*.15;
     if(!loop&&rij)loop=rij.getAnimations()[0]||null;
     if(loop){const v=1+Math.min(Math.abs(snel)*.12,5);loop.playbackRate=snel<-1?-v:v;}
     if(Math.abs(snel)>.05){vraag();}
