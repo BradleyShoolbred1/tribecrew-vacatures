@@ -46,7 +46,7 @@ Q = {
     "start": ("Wanneer kan ik beginnen?", "TribeCrew start in januari 2027. Je kunt nu al een appje sturen, dan maken we alvast kennis."),
     "sol": ("Hoe meld ik me aan?", "Stuur een appje met je naam en de functie die je leuk lijkt. We bellen of appen je terug voor een kort gesprek. Een cv hoeft niet, maar stuur je er een mee, dan maak je meer kans. Hoe het verder gaat, lees je op <a href=\"/solliciteren/\">solliciteren</a>."),
     "groei": ("Kan ik doorgroeien?", "Ja. Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Lees meer bij <a href=\"/groeien/\">groeien</a>."),
-    "waar": ("Waar werk ik?", "Op festivals, feesten, evenementen en in de horeca in Brabant. Waar precies, hangt af van het werk. We zoeken mensen uit heel Brabant."),
+    "waar": ("Waar werk ik?", "Op festivals, feesten, evenementen en in de horeca in Brabant. Waar precies, hangt af van het werk. We zoeken mensen uit heel Brabant, van Bergen op Zoom tot Helmond en van Den Bosch tot Eindhoven."),
     "leeftijd": ("Vanaf welke leeftijd kan ik bij jullie werken?", "Onze loontabel begint bij 17 jaar. Ben je jonger en wil je toch iets bij ons doen? App ons even, dan kijken we wat kan."),
     "cao": ("Volgt mijn loon de cao?", "Ja. Je loon, toeslagen en afspraken volgen de KHN Horeca-cao, net als in de rest van de horeca."),
     "id": ("Wanneer vragen jullie om mijn ID of BSN?", "Pas als je echt aan de slag gaat, niet tijdens het solliciteren. Je gegevens zijn dan nodig voor je contract bij <a href=\"/staffable/\">Staffable</a>, onze payroller."),
@@ -116,7 +116,7 @@ VAC = [
             ("Wat doe je precies in de bediening?", "Gasten ontvangen en een plek geven, drankjes en gerechten serveren, tafels afruimen, de zaal netjes houden en afrekenen met pin of kassa."),
             ("Werk ik ook op evenementen?", "Ja. Bediening is er in de horeca en op evenementen. Op een evenement kan het zijn dat je rondgaat met een dienblad vol drankjes of hapjes."),
             ("Moet ik kunnen afrekenen?", "Afrekenen met pin of kassa hoort erbij. Hoe dat werkt, leggen we je uit."),
-        ] + q("erv", "loon", "week", "tijd", "cv", "start", "groei"),
+        ] + q("erv", "loon", "waar", "week", "tijd", "cv", "start", "groei"),
         "extra": None,
     },
     {
@@ -145,7 +145,7 @@ VAC = [
             ("Moet ik cocktails kunnen maken?", "Nee. Je tapt bier, schenkt fris en wijn en maakt drankjes. Wat je moet kunnen, leren we je."),
             ("Wat is NIX18?", "Geen 18, geen alcohol. Twijfel je over iemands leeftijd, dan vraag je om een ID. Dat leggen we je uit voordat je begint."),
             ("Wat als het heel druk wordt?", "Dan hou je het hoofd koel en help je elkaar. Staat de bar vol, dan springt er iemand bij. Niemand staat er alleen voor."),
-        ] + q("loon", "week", "tijd", "cv", "start"),
+        ] + q("loon", "waar", "week", "tijd", "cv", "start"),
         "extra": ("Vanaf 17", "Ben je 17? Dan kun je ook gewoon achter de bar"),
     },
     {
@@ -173,7 +173,7 @@ VAC = [
             ("Is het zwaar werk?", "Er wordt flink gelopen, getild en gesjouwd. Fijn als je daar zin in hebt en de handen uit de mouwen steekt."),
             ("Help ik ook bij opbouw en afbouw?", "Ja. Je helpt bij de opbouw voordat de gasten er zijn en na afloop bij afbouwen en opruimen."),
             ("Wat is het verschil tussen allround en runner?", "Een runner zorgt vooral dat glazen, voorraad en materiaal op de juiste plek komen. Als allrounder spring je daarnaast bij waar het druk is. In de praktijk loopt het vaak in elkaar over."),
-        ] + q("erv", "loon", "week", "tijd", "cv", "groei"),
+        ] + q("erv", "loon", "waar", "week", "tijd", "cv", "groei"),
         "extra": None,
     },
     {
@@ -201,7 +201,7 @@ VAC = [
             ("Wat doe je in de spoelkeuken?", "Je houdt de afwas bij, zodat er altijd schone borden, glazen en pannen klaarstaan."),
             ("Waar let je op met hygiëne?", "Netjes en schoon werken, ook als het druk is. Wat er precies belangrijk is, leggen we je uit voordat je begint."),
             ("Help ik ook bij de uitgifte?", "Ja. Bij de uitgifte help je om de borden op tijd de zaal in te krijgen."),
-        ] + q("erv", "loon", "week", "tijd", "cv", "start"),
+        ] + q("erv", "loon", "waar", "week", "tijd", "cv", "start"),
         "extra": None,
     },
 ]
@@ -225,7 +225,7 @@ VACATURES = {
     ]),
     "faq": [
         ("Kan ik meer dan één functie doen?", "Zeg in je appje gewoon wat je allemaal leuk lijkt. Bij het kennismaken bespreken we wat je wilt doen."),
-    ] + q("erv", "loon", "week", "tijd", "leeftijd", "start", "sol"),
+    ] + q("erv", "loon", "waar", "week", "tijd", "leeftijd", "start", "sol"),
 }
 
 # ---------------------------------------------------------------- doelgroepen
@@ -520,11 +520,12 @@ WERKGEBIED = {
         ("Hoe gaat het?", "Waar je precies werkt, hangt af van het werk. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
     ],
     "vraag": ("Kun je bij TribeCrew werken als je niet in Oss woont?", [
-        "Ja. Oss is onze thuisbasis en ons adres, maar we zoeken mensen uit heel Brabant. Of je nu in Den Bosch, Eindhoven, Tilburg, Breda of een dorp daartussen woont: je bent welkom.",
+        "Ja. Oss is onze thuisbasis en ons adres, maar we zoeken mensen uit heel Brabant. Of je nu in Den Bosch ('s-Hertogenbosch), Eindhoven, Tilburg, Breda, Helmond of een dorp daartussen woont: je bent welkom.",
         "We werken op festivals, feesten, evenementen en in de horeca. Waar precies, hangt af van het werk. TribeCrew start in januari 2027 en we bouwen het werk samen met de crew op.",
     ]),
     "faq": [
         ("Waarom staat jullie adres in Oss?", "Oss is onze thuisbasis. Daar zit het bedrijf. Van daaruit zoeken we mensen uit heel Brabant."),
+        ("Ik woon in Helmond, Waalwijk, Boxtel, Roosendaal of Bergen op Zoom. Kan dat ook?", "Ja. We zoeken mensen uit heel Brabant, dus ook daar. App ons waar je woont en wanneer je kunt, dan kijken we samen wat past."),
         ("Werk ik altijd bij mij in de buurt?", "Dat hangt af van waar het werk is. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
     ] + q("brabant", "waar", "erv", "loon", "start"),
 }
