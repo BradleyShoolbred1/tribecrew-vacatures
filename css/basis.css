@@ -1,5 +1,5 @@
 /* Gemaakt door tools/bouw.py uit de <style> van index.html. Niet met de hand aanpassen. */
-:root{color-scheme:dark;--bg:#0a0708;--bg2:#131012;--line:rgba(255,255,255,.09);--ink:#f7f2ef;--txt:#ddd4d1;--mut:#a99d99;--y:#ffd101;--y2:#f5a524;--o:#f07a1a;--p:#fe2e7c;--p2:#d8336f}
+:root{color-scheme:dark;--bg:#0a0708;--bg2:#131012;--line:rgba(255,255,255,.09);--ink:#f7f2ef;--txt:#ddd4d1;--mut:#a99d99;--y:#ffc52e;--y2:#ff9130;--o:#ff7030;--p:#f4502a;--p2:#e2431c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -17,7 +17,7 @@ a{color:var(--y)}
 header{position:absolute;top:14px;left:0;right:0;z-index:20;padding:0 clamp(12px,3vw,40px)}
 main[data-view=privacy]{padding-top:110px}
 .naarboven{position:fixed;right:clamp(14px,2.5vw,32px);bottom:clamp(14px,2.5vw,32px);z-index:25;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
- background:linear-gradient(180deg,#ffd84a,var(--y2));color:#141012;text-decoration:none;font:900 26px/1 "Barlow Condensed",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5);
+ background:linear-gradient(180deg,#ffc52e,var(--y2));color:#141012;text-decoration:none;font:900 26px/1 "Barlow Condensed",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5);
  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
 .naarboven.zie{opacity:1;transform:none;pointer-events:auto}
 .nav{max-width:1148px;margin:0 auto;display:flex;align-items:stretch;justify-content:space-between;gap:12px;background:rgba(244,240,242,.94);backdrop-filter:blur(10px);color:#141012;border-radius:22px;border-bottom:2px solid var(--p);box-shadow:0 10px 40px rgba(0,0,0,.45);min-height:72px;position:relative}
@@ -38,17 +38,17 @@ main[data-view=privacy]{padding-top:110px}
 /* knoppen */
 .btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:8px 8px 8px 24px;border-radius:999px;text-decoration:none;border:0;font:600 17px "Bricolage Grotesque",sans-serif;cursor:pointer;white-space:nowrap}
 .btn::after{flex:none;content:"→";display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:15px}
-.btn.y{background:linear-gradient(180deg,#ffd84a,var(--y2));color:#141012;box-shadow:0 6px 24px rgba(255,190,40,.3)}
+.btn.y{background:linear-gradient(180deg,#ffc52e,var(--y2));color:#141012;box-shadow:0 6px 24px rgba(255,190,40,.3)}
 .btn.y::after{background:#5a3a12;color:var(--y)}
-.btn.p{background:linear-gradient(180deg,#ff5a95,var(--p2));color:#fff;box-shadow:0 6px 24px rgba(254,46,124,.3)}
-.btn.p::after{background:#7a1a40;color:#fff}
+.btn.p{background:linear-gradient(105deg,#ffc52e,#ff9130 55%,#f4502a);color:#141012;box-shadow:0 6px 24px rgba(255,120,45,.35)}
+.btn.p::after{background:#141012;color:var(--y)}
 .btn.ol{background:transparent;color:var(--ink);border:1.5px solid rgba(255,255,255,.2);padding-right:24px}.btn.ol::after{display:none}
 .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.btn,.wabtn,.vac{transition:transform .2s}.btn:hover{transform:translateY(-2px)}}
 /* hero */
 .hero{position:relative;padding:150px 0 clamp(56px,9vh,90px);min-height:min(90vh,820px);display:flex;flex-direction:column;justify-content:flex-end;
- background:radial-gradient(45% 60% at 12% 85%,rgba(254,46,124,.22),transparent 70%),linear-gradient(0deg,#0a0708 0%,transparent 30%),linear-gradient(180deg,#0a0708 62px,transparent 120px),linear-gradient(90deg,#0a0708 min(27vw,330px),rgba(10,7,8,.72) 44%,rgba(10,7,8,.08) 66%,rgba(10,7,8,.15) 100%),url(/img/home.webp) left min(27vw,330px) top 62px/auto calc(100% - 62px) no-repeat,#0a0708}
+ background:radial-gradient(45% 60% at 12% 85%,rgba(255,112,48,.22),transparent 70%),linear-gradient(0deg,#0a0708 0%,transparent 30%),linear-gradient(180deg,#0a0708 62px,transparent 120px),linear-gradient(90deg,#0a0708 min(27vw,330px),rgba(10,7,8,.72) 44%,rgba(10,7,8,.08) 66%,rgba(10,7,8,.15) 100%),url(/img/home.webp) left min(27vw,330px) top 62px/auto calc(100% - 62px) no-repeat,#0a0708}
 .hero .w{width:100%}
 .nieuw{display:inline-flex;align-items:center;gap:10px;background:var(--y);color:#141012;border-radius:999px;padding:6px 16px 6px 8px;font-weight:700;font-size:14.5px;margin-bottom:18px}
 .nieuw b{background:#141012;color:var(--y);border-radius:999px;padding:2px 10px;font:900 14px/1.4 "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase}
@@ -82,7 +82,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 .wie div{padding:24px 26px 28px}
 .wie .nr{font:900 15px "Barlow Condensed";letter-spacing:.12em;color:var(--y);text-transform:uppercase}
 .wie h3{font-size:24px;margin-top:6px}
-.ervaring{margin-top:22px;display:flex;gap:18px;align-items:center;border-radius:24px;padding:22px 28px;background:linear-gradient(90deg,rgba(254,46,124,.16),rgba(245,165,36,.1));border:1px solid rgba(254,46,124,.3)}
+.ervaring{margin-top:22px;display:flex;gap:18px;align-items:center;border-radius:24px;padding:22px 28px;background:linear-gradient(90deg,rgba(255,112,48,.16),rgba(255,145,48,.1));border:1px solid rgba(255,112,48,.3)}
 .ervaring b{flex:none;font:900 28px/1 "Barlow Condensed";text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .ervaring p{margin:0}
 /* over */
@@ -99,7 +99,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 .cijfers b{display:block;font:900 clamp(32px,min(3.8vw,6vh),50px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
 .cijfers span{color:var(--mut);font-size:15.5px}
 .start{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px 40px;align-items:center;border-radius:28px;padding:36px;
- background:radial-gradient(70% 140% at 0% 0%,rgba(255,209,1,.25),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,209,1,.35)}
+ background:radial-gradient(70% 140% at 0% 0%,rgba(255,197,46,.25),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,197,46,.35)}
 .start h3{font:900 clamp(36px,min(4vw,7vh),52px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0 0}
 .start ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .start li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
@@ -132,7 +132,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 @media(prefers-reduced-motion:no-preference){.vac:hover{transform:translateY(-4px)}}
 /* loon */
 .loon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
-.loon .groot{background:radial-gradient(90% 120% at 100% 0%,rgba(255,209,1,.22),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-color:rgba(255,209,1,.35);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.loon .groot{background:radial-gradient(90% 120% at 100% 0%,rgba(255,197,46,.22),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-color:rgba(255,197,46,.35);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .bedrag{font:900 clamp(60px,min(7vw,12vh),96px)/.9 "Barlow Condensed",Impact,sans-serif;color:var(--y)}
 .bedrag small{display:block;font:600 16px "Bricolage Grotesque";color:var(--txt);margin-top:10px}
 .tabel{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -144,7 +144,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 .tabel tr.top td.inc{font-size:38px}
 .lijst{display:grid;gap:12px}
 .lijst .kaart{padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
-.lijst .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(254,46,124,.15);color:var(--p);font:900 20px "Barlow Condensed"}
+.lijst .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,112,48,.15);color:var(--p);font:900 20px "Barlow Condensed"}
 .lijst h3{margin-bottom:2px;font-size:19px}
 .lijst p{margin:0;font-size:16px}
 .klein{font-size:14px;color:var(--mut);margin-top:14px}
@@ -195,7 +195,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
 @media(min-width:1001px) and (max-height:820px){.hero{padding-top:130px}}
 @media(max-width:1080px){.menuknop{display:block}
  .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:#f4f0f2;isolation:isolate;border-radius:20px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
- .links.open{display:flex}.links a{padding:15px 18px;border-radius:12px;font-size:14px}.links a.on{background:linear-gradient(180deg,#ffd84a,var(--y2))}.vacs,.grid4,.pad{grid-template-columns:repeat(2,minmax(0,1fr))}.pad::before{display:none}}
+ .links.open{display:flex}.links a{padding:15px 18px;border-radius:12px;font-size:14px}.links a.on{background:linear-gradient(180deg,#ffc52e,var(--y2))}.vacs,.grid4,.pad{grid-template-columns:repeat(2,minmax(0,1fr))}.pad::before{display:none}}
 @media(max-width:760px){
  body{font-size:17px}
  .w{padding:0 22px}header{padding:0 12px}.brand small{display:none}.nav{min-height:64px}

@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from inhoud import (DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
-                    OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, VAC, VACATURES, WERKGEBIED)
+                    OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, TEAM, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tribecrew.nl"
@@ -92,8 +92,8 @@ def faq_ld(items):
 
 
 # ------------------------------------------------------------------ bouwstenen
-NAV = [("Home", "/", "#top"), ("Voor wie", "/#voor-wie", "#voor-wie"), ("Wie zijn wij", "/over-tribecrew/", "#over"),
-       ("Vacatures", "/vacatures/", "#vacatures"), ("Loon", "/loon/", "#loon"), ("Groeien", "/groeien/", "#groeien"),
+NAV = [("Home", "/", "#top"), ("Vacatures", "/vacatures/", "#vacatures"), ("Loon", "/loon/", "#loon"),
+       ("Voor wie", "/#voor-wie", "#voor-wie"), ("Groeien", "/groeien/", "#groeien"), ("Wie zijn wij", "/over-tribecrew/", "#over"),
        ("Contact", "#contact", "#contact")]
 
 
@@ -102,7 +102,7 @@ def header(aan):
     return f'''<header><nav class="nav" aria-label="Hoofdmenu">
   <a class="brand" href="/" aria-label="TribeCrew, naar de homepage"><img src="/img/logo-donker.svg" alt="TribeCrew" width="42" height="52"><small>event and hospitality crew</small></a>
   <div class="links" id="menu">{links}</div>
-  <div class="rechts"><a class="btn y cta wa" href="{e(wa())}" target="_blank" rel="noopener">App ons</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
+  <div class="rechts"><a class="btn y cta" href="#aanmelden">Meld je aan</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
 </nav></header>'''
 
 
@@ -120,11 +120,46 @@ def footer():
 </div></footer>'''
 
 
-def waband(f="", h2="Zin om erbij te komen?", p="Stuur ons een appje met je naam en wat je leuk lijkt. Dan nemen we contact met je op.", bouw=False):
-    noot = '\n  <p class="bouw">Onze nieuwe website is nog in de maak. Tot die tijd vind je hier alles en kun je ons direct bereiken.</p>' if bouw else ""
-    return f'''<div class="waband" id="aanmelden"><div class="w">
+def meldform(f=""):
+    """Aanmelden: de keuzes komen in het WhatsApp-bericht (js/site.js). De site zelf bewaart niks.
+    Zonder javascript werkt de knop ook, dan met het standaardbericht."""
+    functies = [v["f"] for v in VAC] + ["Weet ik nog niet"]
+    f1 = "".join(f'<label><input type="checkbox" name="functie" value="{e(x)}"{" checked" if x == f else ""}><span>{e(x)}</span></label>' for x in functies)
+    f2 = "".join(f'<label><input type="radio" name="zoek" value="{e(w)}"><span>{e(t)}</span></label>' for t, w in (
+        ("Bijbaan naast school", "een bijbaan naast school"), ("Werk in mijn tussenjaar", "werk in mijn tussenjaar"), ("Werk in de horeca", "werk in de horeca")))
+    return f'''<form class="meldform" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" autocomplete="on">
+    <fieldset><legend>Wat lijkt je leuk?</legend><div class="chips">{f1}</div></fieldset>
+    <fieldset><legend>Wat zoek je?</legend><div class="chips">{f2}</div></fieldset>
+    <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
+    <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Meld je aan</span><small>Via WhatsApp</small></a>
+    <p class="meldnoot">Je bericht staat klaar in WhatsApp, je hoeft het alleen nog te versturen. Liever mailen? <a class="meldmail" href="mailto:{GEG["email"]}?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
+  </form>'''
+
+
+def team_blok():
+    mensen = "".join(f'<div class="kaart"><figure>{img(t["img"], t["naam"])}</figure><div class="in"><small>{e(t["rol"])}</small><h3>{e(t["naam"])}</h3><p>{e(t["tekst"])}</p></div></div>' for t in TEAM)
+    return f'''<div class="team">{mensen}<div class="kaart klik"><figure><b aria-hidden="true">Jij?</b></figure><div class="in"><small>Crew</small><h3><a href="#aanmelden">Hier kom jij te staan</a></h3><p>Word een van onze eerste crewleden en bouw vanaf het begin mee.</p><span class="meer">Meld je aan</span></div></div></div>'''
+
+
+def meldblok():
+    return f'''<section id="aanmelden" class="meld"><div class="w">
+  <div class="meldtekst"><span class="eb y">Aanmelden</span><h2>Meld je aan in één minuut</h2>
+    <p class="lead">Tik aan wat je leuk vindt en stuur je appje. Dan nemen we contact met je op.</p>
+    <ul class="zonlijst"><li>Ervaring is niet nodig</li><li>Je kunt beginnen vanaf 17 jaar</li><li>Een cv hoeft niet, maar geeft je wel meer kans</li><li>Je loon elke week op je rekening</li></ul></div>
+  {meldform()}
+</div></section>'''
+
+
+def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en stuur je appje. Dan nemen we contact met je op.", bouw=False):
+    if bouw:  # onderaan de homepage: het formulier staat daar al bovenaan
+        return f'''<div class="waband"><div class="w">
+  <div><h2>{h2}</h2><p>Stuur ons een appje met je naam en wat je leuk lijkt. Dan nemen we contact met je op.</p></div>
+  <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>WhatsApp ons</span><small>{GEG["whatsapp"]}</small></a>
+  <p class="bouw">Onze nieuwe website is nog in de maak. Tot die tijd vind je hier alles en kun je ons direct bereiken.</p>
+</div></div>'''
+    return f'''<div class="waband metform" id="aanmelden"><div class="w">
   <div><h2>{h2}</h2><p>{p}</p></div>
-  <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>WhatsApp ons</span><small>{GEG["whatsapp"]}</small></a>{noot}
+  {meldform(f)}
 </div></div>'''
 
 
@@ -524,6 +559,8 @@ def paginas():
         "Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
         "Na al die jaren op de vloer weet hij wat een dienst goed maakt: de juiste mensen die op elkaar kunnen rekenen. Een ploeg die elkaar kent, elkaar helpt als het druk wordt en samen zorgt dat de gast een topavond heeft.",
         "Met TribeCrew bouwt hij precies zo'n ploeg. Je bent geen nummer op een lijst, je hoort erbij. Daar staat \"Eén tribe\" voor."], "")
+        + sectie("Het team", team_blok(), eb="Wie je tegenkomt", id_="team",
+                 kop_p="We beginnen net en bouwen nu onze eerste crew op. Er is dus nog plek naast Bradley.")
         + '''<section class="na" id="we-beginnen-net"><div class="w"><div class="start">
     <div><span class="eb y">Eerlijk is eerlijk</span><h3>We beginnen net</h3></div>
     <ul>
@@ -637,6 +674,7 @@ def bouw_home():
     doc = f.read_text(encoding="utf-8")
     doc = vervang(doc, "kop", home_kop())
     doc = vervang(doc, "band", band_html())
+    doc = vervang(doc, "meld", meldblok())
     doc = vervang(doc, "vacatures", f'<div class="vacs" id="lijst">{"".join(vac_kaart(v) for v in VAC)}</div>')
     doc = vervang(doc, "app", app_blok())
     doc = vervang(doc, "wa", waband(bouw=True))

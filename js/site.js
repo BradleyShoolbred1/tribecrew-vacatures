@@ -24,4 +24,25 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
   scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   if(document.body.dataset.p==='home')navs.forEach(n=>n.classList.toggle('on',n.getAttribute('href')==='#top'));
 }));
+
+/* Aanmelden: keuzes en naam in het WhatsApp-bericht zetten. Er gaat niks naar deze site. */
+document.querySelectorAll('.meldform').forEach(f=>{
+  const knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail');
+  const zet=()=>{
+    const d=new FormData(f),fu=d.getAll('functie'),echt=fu.filter(x=>x!=='Weet ik nog niet');
+    const naam=(d.get('naam')||'').trim(),plaats=(d.get('plaats')||'').trim(),zoek=d.get('zoek');
+    const t=['Hoi TribeCrew! Ik wil me graag aanmelden.'];
+    if(echt.length)t.push('Dit lijkt me leuk: '+echt.join(', ')+'.');
+    else if(fu.length)t.push('Ik weet nog niet welke functie bij me past.');
+    if(zoek)t.push('Ik zoek '+zoek+'.');
+    if(plaats)t.push('Ik woon in '+plaats+'.');
+    t.push(naam?'Mijn naam is '+naam+'.':'Mijn naam is ');
+    const b=encodeURIComponent(t.join('\n'));
+    knop.href='https://wa.me/'+f.dataset.wa+'?text='+b;
+    mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Aanmelding TribeCrew')+'&body='+b;
+  };
+  f.addEventListener('input',zet);f.addEventListener('change',zet);
+  f.addEventListener('submit',e=>{e.preventDefault();zet();knop.click()});
+  addEventListener('pageshow',zet);zet();
+});
 }

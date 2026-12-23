@@ -1,7 +1,7 @@
 /* TribeCrew thema's. Donker is standaard. Licht staat aan via html[data-thema="licht"]
    (knop in het menu, zie thema.js). Laden NA de basisstijl en NA anim.css.
-   Op licht vallen fel roze en fel geel weg, daarom gebruikt licht diepere tinten:
-   roze #d6105a / #b00c4b als tekst, geel alleen als vlak met donkere tekst,
+   Op licht vallen fel oranje en fel geel weg, daarom gebruikt licht diepere tinten:
+   roodoranje #e0481a / #b0370c als tekst, geel alleen als vlak met donkere tekst,
    en amber #f0a000 / #8a5600 voor lijnen en tekst waar anders geel staat. */
 
 /* ---------- themaknop (beide thema's) ---------- */
@@ -27,7 +27,7 @@ html[data-thema=licht]{
   color-scheme:light;
   --bg:#fbf8f5;--bg2:#f3ede7;--wit:#fff;
   --line:rgba(20,16,18,.11);--ink:#141012;--txt:#3a3236;--mut:#6f6468;
-  --p:#d6105a;--p2:#b00c4b;
+  --p:#e0481a;--p2:#b0370c;
   --y2:#f0a000;--o:#ea6a10;
   --amb:#8a5600;
   --schaduw:0 1px 2px rgba(20,16,18,.05),0 12px 32px rgba(20,16,18,.07);
@@ -37,8 +37,8 @@ html[data-thema=licht]{
   & .tags a{color:var(--ink)}
 
   /* donkere blokken houden hun lichte tekst en felle kleuren */
-  & .hero,& .band,& .over figure,& .phero{--ink:#f7f2ef;--txt:#ddd4d1;--mut:#b4a8a4;--line:rgba(255,255,255,.12);--p:#fe2e7c;--p2:#d8336f;--y2:#f5a524;--amb:var(--y)}
-  & .waband{--p2:#d8336f;--o:#f07a1a;--y2:#f5a524}
+  & .hero,& .band,& .over figure,& .phero{--ink:#f7f2ef;--txt:#ddd4d1;--mut:#b4a8a4;--line:rgba(255,255,255,.12);--p:#f4502a;--p2:#e2431c;--y2:#ff9130;--amb:var(--y)}
+  & .waband{--p2:#e2431c;--o:#ff7030;--y2:#ff9130}
 
   /* menu en knoppen */
   & .nav{background:rgba(255,255,255,.94);box-shadow:0 8px 30px rgba(20,16,18,.12)}
@@ -46,7 +46,7 @@ html[data-thema=licht]{
   & .btn.ol{color:var(--ink);border-color:rgba(20,16,18,.25)}
   & .hero .btn.ol{color:#f7f2ef;border-color:rgba(255,255,255,.25)}
   & .btn.y{box-shadow:0 6px 20px rgba(240,160,0,.35)}
-  & .btn.p{box-shadow:0 6px 20px rgba(214,16,90,.3)}
+  & .btn.p{box-shadow:0 6px 20px rgba(224,72,26,.3)}
 
   /* hero blijft een fotokaart */
   & .hero{background-color:#1a0f0a;border-radius:0 0 28px 28px}
@@ -67,12 +67,12 @@ html[data-thema=licht]{
   /* vlakken: geen flauwe waas, maar een duidelijke kleurrand */
   & .start{background:linear-gradient(180deg,#fff7d6,#fff 60%);border:1px solid rgba(240,160,0,.45);border-top:5px solid var(--y);box-shadow:var(--schaduw)}
   & .loon .groot{background:linear-gradient(180deg,#fff7d6,#fff 55%);border:1px solid rgba(240,160,0,.45);border-top:5px solid var(--y)}
-  & .ervaring{background:#fff0f5;border:1px solid rgba(214,16,90,.35);border-left:5px solid var(--p)}
+  & .ervaring{background:#fff1e6;border:1px solid rgba(224,72,26,.35);border-left:5px solid var(--p)}
   & .ervaring b{color:var(--p2)}
   & .cijfers div{border-top-color:var(--y2)}
-  & .lijst .ic{background:#ffe3ee;color:var(--p2)}
+  & .lijst .ic{background:#ffe6d1;color:var(--p2)}
 
-  /* geel als tekst wordt roze of amber */
+  /* geel als tekst wordt roodoranje of amber */
   & .bedrag,& .tabel td.inc{color:var(--p2)}
   & .termijn b,& #privacy h2,& .tekst h2.klein2{color:var(--amb)}
   & .termijn div{background:var(--wit);border:1px solid var(--line)}
@@ -96,8 +96,8 @@ html[data-thema=licht]{
   & .stap b{color:transparent;-webkit-text-stroke:0;background:linear-gradient(90deg,var(--y2),var(--p));-webkit-background-clip:text;background-clip:text;width:max-content}
 
   /* hover-effecten */
-  & .tilt.hov{box-shadow:0 26px 60px rgba(20,16,18,.16);border-color:rgba(214,16,90,.35)}
-  & .tilt::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(214,16,90,.06),transparent 45%)}
+  & .tilt.hov{box-shadow:0 26px 60px rgba(20,16,18,.16);border-color:rgba(224,72,26,.35)}
+  & .tilt::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(224,72,26,.06),transparent 45%)}
 
   /* footer */
   & footer{background:var(--bg2);border-top:1px solid var(--line)}

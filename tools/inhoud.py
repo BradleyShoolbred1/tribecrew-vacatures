@@ -468,6 +468,13 @@ SOLPAGINA = {
     ] + q("cv", "id", "start", "contact"),
 }
 
+# Het team op /over-tribecrew/. Alleen echte mensen die het goed vinden om op de site te staan.
+# Iemand toevoegen: foto in img/ zetten, tools/afbeeldingen.py draaien en hier een regel erbij.
+TEAM = [
+    {"naam": "Bradley Shoolbred", "rol": "Oprichter", "img": "bradley.webp",
+     "tekst": "Staat sinds 2019 zelf op de vloer: achter de bar, in de bediening en als supervisor."},
+]
+
 OVERPAGINA = {
     "img": "bradley.webp", "alt": "Bradley Shoolbred, oprichter van TribeCrew, aan het werk op een festival",
     "title": "Over TribeCrew en oprichter Bradley Shoolbred | TribeCrew",
