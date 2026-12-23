@@ -39,6 +39,8 @@ html[data-thema=licht]{
   /* donkere blokken houden hun lichte tekst en felle kleuren */
   & .hero,& .band,& .over figure,& .phero{--ink:#efede9;--txt:#ddd4d1;--mut:#b4a8a4;--line:rgba(255,255,255,.12);--p:#fe2e7c;--p2:#d8336f;--y2:#f59a08;--amb:var(--y)}
   & .waband{--p2:#d8336f;--o:#e5300c;--y2:#f59a08}
+  & .kies h2 em,& .lijntjes svg{color:#a84a00}
+  & .lijntjes svg{background:#fff}
 
   /* menu en knoppen */
   & .nav{background:rgba(255,255,255,.94);box-shadow:0 8px 30px rgba(20,16,18,.12)}

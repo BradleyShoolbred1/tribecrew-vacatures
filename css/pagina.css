@@ -129,12 +129,11 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .velden label{display:grid;gap:8px;font-weight:700;color:var(--ink);font-size:16px}
 .velden input{width:100%;min-height:50px;box-sizing:border-box;padding:10px 16px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;background:#000000;color:#efede9;font:500 16px "Bricolage Grotesque",sans-serif}
 .velden input:focus{outline:3px solid #fbd313;outline-offset:1px;border-color:transparent}
-.meldform .wabtn{background:linear-gradient(105deg,#fcc500,#f27d08 58%,#e5300c);color:#141012;justify-content:center;justify-self:start;box-shadow:0 10px 30px -12px rgba(242,125,8,.45)}
-.meldform .wabtn small{color:#3b2a10}
+.meldform .wabtn{width:100%}
 .meldform .meldnoot,.waband .meldform .meldnoot{margin:0;max-width:none;font-size:14.5px;line-height:1.55;color:#b4a8a4}
 .meldform p.meldnoot a.meldmail,html .meldform p.meldnoot a:not(.btn){color:#fbd313}
 @media(max-width:980px){.meld .w,.metform .w{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.velden{grid-template-columns:minmax(0,1fr)}.meldform .wabtn{justify-self:stretch}.meldform{gap:20px;padding:22px 18px}.chips{gap:8px}.chips span{padding:10px 15px;font-size:15.5px}}
+@media(max-width:560px){.velden{grid-template-columns:minmax(0,1fr)}.meldform{gap:20px;padding:22px 18px}.chips{gap:8px}.chips span{padding:10px 15px;font-size:15.5px}}
 /* team */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:18px}
 .team .kaart{padding:0;overflow:hidden;display:flex;flex-direction:column}
@@ -185,3 +184,24 @@ html body .kruimel li a[href]{color:#ddd4d1!important}
 /* zoekwoorden als klein regeltje binnen de grote kop */
 .hero h1 .eb{display:flex;margin:0 0 14px;font:600 13.5px/1.4 "Bricolage Grotesque",sans-serif;letter-spacing:.12em}
 @media(max-width:560px){.hero h1 .eb{font-size:12px;letter-spacing:.06em}}
+/* onderaan de homepage: contact links, drie stappen rechts */
+.waband.kies .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px 72px;align-items:center;padding-top:84px;padding-bottom:84px}
+.kies h2{margin:14px 0 0}.kies h2 em{display:block;font-style:normal;color:var(--y)}
+.lijntjes{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.lijntjes li{display:flex;align-items:center;gap:16px}
+.lijntjes svg{flex:none;box-sizing:border-box;width:56px;height:56px;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--y)}
+.lijntjes small{display:block;font-size:14.5px;color:var(--mut)}
+.lijntjes a,.lijntjes b{font-weight:700;font-size:18px;color:var(--ink)!important;text-decoration:none}
+.lijntjes a:hover{text-decoration:underline}
+.stapkaart{background:#fff;color:#141012;border-radius:32px;padding:clamp(26px,3.4vw,46px);box-shadow:0 24px 60px -24px rgba(0,0,0,.6)}
+.stapkaart>small{font-weight:600;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:#a84a00}
+.stapkaart ol{list-style:none;margin:22px 0 28px;padding:0}
+.stapkaart li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 18px;padding-bottom:24px}
+.stapkaart li:last-child{padding-bottom:0}
+.stapkaart li>i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#141012;color:#fff;font:900 22px/1 "Barlow Condensed",Impact,sans-serif;box-shadow:0 0 0 5px #fff,0 0 0 6px #e9e5e0}
+.stapkaart li:not(:last-child)::before{content:"";position:absolute;left:23px;top:58px;bottom:6px;border-left:2px dashed #d9d3cc}
+.stapkaart h3{margin:2px 0 4px;font:900 25px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#141012}
+.waband .stapkaart p{margin:0;max-width:none;font-size:16px;line-height:1.5;color:#574e4b}
+.stapkaart .wabtn{display:flex}
+.waband .stapkaart .klein{margin-top:16px;text-align:center;font-size:14.5px;color:#6b615e}
+@media(max-width:980px){.waband.kies .w{grid-template-columns:minmax(0,1fr);padding-top:60px;padding-bottom:60px}}

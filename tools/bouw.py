@@ -143,7 +143,7 @@ def meldform(f=""):
     <fieldset><legend>Wat lijkt je leuk?</legend><div class="chips">{f1}</div></fieldset>
     <fieldset><legend>Wat zoek je?</legend><div class="chips">{f2}</div></fieldset>
     <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
-    <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Meld je aan</span><small>Via WhatsApp</small></a>
+    <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Meld je aan via WhatsApp</span></a>
     <p class="meldnoot">Je bericht staat klaar in WhatsApp, je hoeft het alleen nog te versturen. Liever mailen? <a class="meldmail" href="mailto:{GEG["email"]}?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
   </form>'''
 
@@ -171,9 +171,18 @@ def meldblok():
 
 def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en stuur je appje. Dan nemen we contact met je op.", bouw=False):
     if bouw:  # onderaan de homepage: het formulier staat daar al bovenaan
-        return f'''<div class="waband"><div class="w">
-  <div><h2>{h2}</h2><p>Stuur ons een appje met je naam en wat je leuk lijkt. Dan nemen we contact met je op.</p></div>
-  <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>WhatsApp ons</span><small>{GEG["whatsapp"]}</small></a>
+        stappen = "".join(f'<li><i>{n}</i><div><h3>{t}</h3><p>{p}</p></div></li>' for n, (t, p) in enumerate((
+            ("Stuur een appje", "Tik op de knop, je bericht staat al klaar. Zet je naam erbij en wat je leuk lijkt."),
+            ("We bellen je", "Een kort gesprek over wat je zoekt en wanneer je kunt."),
+            ("Je gaat aan de slag", "Past het? Dan kies je de diensten die jou uitkomen.")), 1))
+        ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        return f'''<div class="waband kies"><div class="w">
+  <div><span class="eb y">Aanmelden en contact</span><h2>Zin om erbij te komen? <em>App ons gewoon</em></h2><p>Vertel wie je bent en wat je leuk lijkt. Dan nemen we contact met je op.</p>
+    <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{e(wa(f))}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
+    <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail ons</small><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></div></li>
+    <li>{ic}<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Hier werken we</small><a href="/werkgebied/">Heel Brabant</a></div></li></ul></div>
+  <div class="stapkaart"><small>In 3 stappen geregeld</small><ol>{stappen}</ol>
+    <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=24)}<span>Stuur een appje</span></a><p class="klein">Ervaring is niet nodig</p></div>
 </div></div>'''
     return f'''<div class="waband metform" id="aanmelden"><div class="w">
   <div><h2>{h2}</h2><p>{p}</p></div>

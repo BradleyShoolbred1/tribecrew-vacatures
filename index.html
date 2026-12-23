@@ -203,10 +203,10 @@ section{padding:clamp(72px,11vh,110px) 0}
 .waband .w{display:flex;justify-content:space-between;align-items:center;gap:28px 40px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px}
 .waband h2{font-size:clamp(40px,min(5vw,8vh),64px);color:var(--ink)}
 .waband p{color:var(--txt);font-size:18px;max-width:30em;margin:12px 0 0}
-.wabtn{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-decoration:none;background:linear-gradient(105deg,#fcc500,#f27d08 58%,#e5300c);color:#141012;border-radius:999px;padding:14px 34px 14px 18px;box-shadow:0 10px 30px -12px rgba(242,125,8,.45)}
-.wabtn svg{grid-row:span 2;width:50px;height:50px;padding:10px;border-radius:50%;background:#25d366;color:#fff}
-.wabtn span{font:900 34px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
-.wabtn small{color:#3b2a10;font-weight:600;font-size:14px;letter-spacing:.04em}
+.wabtn{display:inline-flex;align-items:center;gap:12px;min-height:60px;box-sizing:border-box;padding:10px 12px 10px 26px;border:1.5px solid rgba(255,226,120,.75);border-radius:999px;text-decoration:none;background:linear-gradient(100deg,#fbd313,#f9a80a 55%,#f27d08);color:#141012;font:600 19px/1.2 "Bricolage Grotesque",sans-serif;box-shadow:0 12px 30px -10px rgba(249,168,10,.5)}
+.wabtn svg{flex:none;width:24px;height:24px}
+.wabtn::after{content:"→";flex:none;margin-left:auto;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(20,16,18,.2);font-size:17px;transition:background .2s,color .2s}
+.wabtn:hover::after{background:#141012;color:#fbd313}
 @media(prefers-reduced-motion:no-preference){.wabtn:hover{transform:translateY(-3px)}}
 /* footer */
 footer{background:#000;border-top:1px solid var(--line);padding:60px 0 96px;color:var(--mut);font-size:15.5px}
@@ -242,7 +242,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
  .cijfers{grid-template-columns:repeat(2,minmax(0,1fr))}.over figure{aspect-ratio:4/3}
  .ervaring{flex-direction:column;align-items:flex-start}}
 </style>
-<link rel="stylesheet" href="/css/pagina.css?v=f23caceb">
+<link rel="stylesheet" href="/css/pagina.css?v=67785bb7">
 <link rel="stylesheet" href="/anim.css">
 <link rel="stylesheet" href="/licht.css">
 <script src="/thema.js"></script>
@@ -276,7 +276,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
     <fieldset><legend>Wat lijkt je leuk?</legend><div class="chips"><label><input type="checkbox" name="functie" value="Bediening"><span>Bediening</span></label><label><input type="checkbox" name="functie" value="Bar"><span>Bar</span></label><label><input type="checkbox" name="functie" value="Allround / runner"><span>Allround / runner</span></label><label><input type="checkbox" name="functie" value="Keukenhulp"><span>Keukenhulp</span></label><label><input type="checkbox" name="functie" value="Weet ik nog niet"><span>Weet ik nog niet</span></label></div></fieldset>
     <fieldset><legend>Wat zoek je?</legend><div class="chips"><label><input type="radio" name="zoek" value="een bijbaan naast school"><span>Bijbaan naast school</span></label><label><input type="radio" name="zoek" value="werk in mijn tussenjaar"><span>Werk in mijn tussenjaar</span></label><label><input type="radio" name="zoek" value="werk in de horeca"><span>Werk in de horeca</span></label></div></fieldset>
     <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
-    <a class="wabtn wa" href="https://wa.me/31611168159?text=Hoi%20TribeCrew%21%20Ik%20wil%20graag%20bij%20jullie%20werken.%20Mijn%20naam%20is%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Meld je aan</span><small>Via WhatsApp</small></a>
+    <a class="wabtn wa" href="https://wa.me/31611168159?text=Hoi%20TribeCrew%21%20Ik%20wil%20graag%20bij%20jullie%20werken.%20Mijn%20naam%20is%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Meld je aan via WhatsApp</span></a>
     <p class="meldnoot">Je bericht staat klaar in WhatsApp, je hoeft het alleen nog te versturen. Liever mailen? <a class="meldmail" href="mailto:info@tribecrew.nl?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
   </form>
 </div></section>
@@ -420,9 +420,13 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
 </div></section>
 
 <!--bouw:wa-->
-<div class="waband"><div class="w">
-  <div><h2>Zin om erbij te komen?</h2><p>Stuur ons een appje met je naam en wat je leuk lijkt. Dan nemen we contact met je op.</p></div>
-  <a class="wabtn wa" href="https://wa.me/31611168159?text=Hoi%20TribeCrew%21%20Ik%20wil%20graag%20bij%20jullie%20werken.%20Mijn%20naam%20is%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp ons</span><small>06 11 16 81 59</small></a>
+<div class="waband kies"><div class="w">
+  <div><span class="eb y">Aanmelden en contact</span><h2>Zin om erbij te komen? <em>App ons gewoon</em></h2><p>Vertel wie je bent en wat je leuk lijkt. Dan nemen we contact met je op.</p>
+    <ul class="lijntjes"><li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><div><small>WhatsApp</small><a href="https://wa.me/31611168159?text=Hoi%20TribeCrew%21%20Ik%20wil%20graag%20bij%20jullie%20werken.%20Mijn%20naam%20is%20" target="_blank" rel="noopener">06 11 16 81 59</a></div></li>
+    <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail ons</small><a href="mailto:info@tribecrew.nl">info@tribecrew.nl</a></div></li>
+    <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Hier werken we</small><a href="/werkgebied/">Heel Brabant</a></div></li></ul></div>
+  <div class="stapkaart"><small>In 3 stappen geregeld</small><ol><li><i>1</i><div><h3>Stuur een appje</h3><p>Tik op de knop, je bericht staat al klaar. Zet je naam erbij en wat je leuk lijkt.</p></div></li><li><i>2</i><div><h3>We bellen je</h3><p>Een kort gesprek over wat je zoekt en wanneer je kunt.</p></div></li><li><i>3</i><div><h3>Je gaat aan de slag</h3><p>Past het? Dan kies je de diensten die jou uitkomen.</p></div></li></ol>
+    <a class="wabtn wa" href="https://wa.me/31611168159?text=Hoi%20TribeCrew%21%20Ik%20wil%20graag%20bij%20jullie%20werken.%20Mijn%20naam%20is%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Stuur een appje</span></a><p class="klein">Ervaring is niet nodig</p></div>
 </div></div>
 <!--/bouw:wa-->
 </main>
@@ -441,7 +445,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--y)}
 </div></footer>
 <!--/bouw:voet-->
 
-<script src="/js/site.js?v=f23caceb" defer></script>
+<script src="/js/site.js?v=67785bb7" defer></script>
 <script src="/js/cookies.js" defer></script>
 <script src="/anim.js" defer></script>
 </body>
