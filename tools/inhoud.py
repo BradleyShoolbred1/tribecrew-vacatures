@@ -74,8 +74,8 @@ LEVELS = [
      "Je hoeft niet meer te vragen wat er moet gebeuren, je ziet het. Nieuwe mensen kijken naar jou en jij laat ze zien hoe we het doen."),
     ("captain", "Captain", "Je stuurt een klein team aan op de vloer. Jij verdeelt de taken, houdt het overzicht en zorgt dat je team lekker draait.",
      "Je staat nog steeds zelf mee te werken, maar je kijkt verder dan je eigen plek. Waar loopt het vast, wie heeft hulp nodig, wie kan even pauze nemen."),
-    ("chief", "Chief", "Je bent een soort regiomanager: je neemt de verantwoordelijkheid voor een heel gebied. En je staat nog elke week zelf op de vloer.",
-     "Jij zorgt dat het in jouw gebied goed loopt, en de crew en de Captains daar kunnen bij jou terecht. Je blijft wel met je voeten op de vloer: minimaal één à twee keer per week draai je zelf mee, en bij grote evenementen ben je er zeker bij."),
+    ("chief", "Chief", "Jij bent de regiomanager. Je bent verantwoordelijk voor de crew en de evenementen in jouw regio, en je werkt elke week zelf mee op de vloer.",
+     "Jij zorgt dat het in jouw regio goed loopt, en de crew en de Captains kunnen bij jou terecht. Je blijft wel met je voeten op de vloer: minimaal één à twee keer per week draai je zelf mee, en bij grote evenementen ben je er zeker bij."),
 ]
 
 STAPPEN = [
@@ -296,7 +296,7 @@ DOELGROEPEN = [
             ("Hoe gaat het?", "Iedereen begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo."),
         ],
         "vraag": ("Kun je bij TribeCrew doorgroeien in de horeca?", [
-            "Ja. Je begint als Crew. Daarna word je Core Crew: een vaste kracht die nieuwe mensen op weg helpt. Als Captain stuur je een klein team aan op de vloer, en als Chief ben je verantwoordelijk voor een heel gebied. Ook dan sta je nog elke week zelf op de vloer.",
+            "Ja. Je begint als Crew. Daarna word je Core Crew: een vaste kracht die nieuwe mensen op weg helpt. Als Captain stuur je een klein team aan op de vloer, en als Chief ben je regiomanager en verantwoordelijk voor een hele regio. Ook dan sta je nog elke week zelf op de vloer.",
             "Bij TribeCrew staat de baas zelf ook op de vloer. Bradley werkt sinds 2019 in de horeca en op evenementen, achter de bar, in de bediening en als supervisor. Je werkt dus met mensen die weten hoe een drukke dienst voelt.",
         ]),
         "faq": [
@@ -424,12 +424,12 @@ GROEIPAGINA = {
     "info_h2": "Zo werkt het groeipad",
     "info": [
         ("Wat is het?", "Een groeipad met vier levels: Crew, Core Crew, Captain en Chief. Iedereen begint als Crew, met of zonder ervaring."),
-        ("Wat doe je?", "Hoe hoger je komt, hoe meer overzicht je houdt. Van je eigen plek, naar nieuwe mensen op weg helpen, naar een team aansturen, tot de verantwoordelijkheid voor een heel gebied."),
-        ("Wat krijg je?", "Meer verantwoordelijkheid en meer overzicht. Je leert het vak van alle kanten kennen, van de vloer tot de leiding over een gebied."),
+        ("Wat doe je?", "Hoe hoger je komt, hoe meer overzicht je houdt. Van je eigen plek, naar nieuwe mensen op weg helpen, naar een team aansturen, tot de verantwoordelijkheid voor een hele regio."),
+        ("Wat krijg je?", "Meer verantwoordelijkheid en meer overzicht. Je leert het vak van alle kanten kennen, van de vloer tot de leiding over een regio."),
         ("Hoe gaat het?", "In je eigen tempo. Laat je zien dat je het kunt en wilt, dan groei je bij ons door."),
     ],
     "vraag": ("Hoe groei je door van Crew naar Chief?", [
-        "Door te laten zien dat je het kunt en wilt. Als Crew leer je hoe een bar, een zaal of een festivalterrein draait. Als Core Crew pak je zelf dingen op en help je nieuwe mensen op weg. Als Captain stuur je een klein team aan, en als Chief ben je verantwoordelijk voor een heel gebied.",
+        "Door te laten zien dat je het kunt en wilt. Als Crew leer je hoe een bar, een zaal of een festivalterrein draait. Als Core Crew pak je zelf dingen op en help je nieuwe mensen op weg. Als Captain stuur je een klein team aan, en als Chief ben je regiomanager en verantwoordelijk voor een hele regio.",
         "TribeCrew start in januari 2027 en we bouwen nu onze eerste crew op. Wie nu instapt, groeit mee: met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.",
     ]),
     "faq": [
@@ -437,7 +437,7 @@ GROEIPAGINA = {
         ("Hoe snel kan ik doorgroeien?", "In je eigen tempo. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap."),
         ("Wat is Core Crew?", "Een vaste kracht. Je kent de plekken en de collega's, je pakt zelf dingen op en helpt nieuwe mensen op weg."),
         ("Wat doet een Captain?", "Een Captain stuurt een klein team aan op de vloer: taken verdelen, overzicht houden en zorgen dat het team lekker draait."),
-        ("Wat doet een Chief?", "Een Chief is een soort regiomanager. Je neemt de verantwoordelijkheid voor een gebied en bent daar het aanspreekpunt voor de crew en de Captains."),
+        ("Wat doet een Chief?", "Een Chief is regiomanager. Je bent verantwoordelijk voor alles wat er in jouw regio gebeurt en het aanspreekpunt voor de crew en de Captains daar."),
         ("Staat een Chief zelf nog op de vloer?", "Ja, dat vinden we belangrijk. Een Chief draait minimaal één à twee keer per week zelf mee en is er zeker bij als er een groot evenement is. Zo blijf je weten hoe het werk echt gaat."),
         ("Heb ik ervaring nodig om door te groeien?", "Nee. Iedereen begint als Crew en leert het vak op de vloer, van mensen die het zelf elke week doen."),
     ] + q("nieuw"),
@@ -604,7 +604,7 @@ REGIOS = [
         "faq": [
             ("Zoeken jullie mensen in Breda?", "Ja. We zoeken mensen uit heel Brabant, ook uit Breda en de rest van West-Brabant."),
             ("Werk ik dan in Breda?", "Dat hangt af van waar het werk is. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
-            ("Kan ik doorgroeien naar een leidinggevende rol?", "Ja. Als Captain stuur je een klein team aan op de vloer, als Chief ben je verantwoordelijk voor een heel gebied. Zie <a href=\"/groeien/\">groeien</a>."),
+            ("Kan ik doorgroeien naar een leidinggevende rol?", "Ja. Als Captain stuur je een klein team aan op de vloer, als Chief ben je regiomanager en verantwoordelijk voor een hele regio. Zie <a href=\"/groeien/\">groeien</a>."),
         ] + q("loon", "week", "tijd"),
     },
     {
