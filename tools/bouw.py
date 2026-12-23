@@ -142,7 +142,9 @@ def meldform(f=""):
 
 
 def team_blok():
-    mensen = "".join(f'<div class="kaart"><figure>{img(t["img"], t["naam"])}</figure><div class="in"><small>{e(t["rol"])}</small><h3>{e(t["naam"])}</h3><p>{e(t["tekst"])}</p></div></div>' for t in TEAM)
+    foto = lambda t: f'<figure>{img(t["img"], t["naam"])}</figure>' if t.get("img") else f'<figure class="letter"><b aria-hidden="true">{e(t["naam"][0])}</b></figure>'
+    tekst = lambda t: f'<p>{e(t["tekst"])}</p>' if t.get("tekst") else ""
+    mensen = "".join(f'<div class="kaart">{foto(t)}<div class="in"><small>{e(t["rol"])}</small><h3>{e(t["naam"])}</h3>{tekst(t)}</div></div>' for t in TEAM)
     return f'''<div class="team">{mensen}<div class="kaart klik"><figure><b aria-hidden="true">Jij?</b></figure><div class="in"><small>Crew</small><h3><a href="#aanmelden">Hier kom jij te staan</a></h3><p>Word een van onze eerste crewleden en bouw vanaf het begin mee.</p><span class="meer">Meld je aan</span></div></div></div>'''
 
 
@@ -581,7 +583,7 @@ def paginas():
   </div>
 </div></section>'''
     over_extra = (sectie("Het team", team_blok(), eb="Wie je tegenkomt", id_="team",
-                         kop_p="We beginnen net en bouwen nu onze eerste crew op. Er is dus nog plek naast Bradley.")
+                         kop_p="We beginnen net en bouwen nu onze eerste crew op. Er is dus nog plek voor jou.")
         + blok("Bradley", "Wie er achter zit", [
         "Bradley werkt sinds 2019 als zelfstandige in de horeca en op evenementen: achter de bar, in de bediening en als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
         "Na al die jaren op de vloer weet hij wat een dienst goed maakt: de juiste mensen die op elkaar kunnen rekenen. Een ploeg die elkaar kent, elkaar helpt als het druk wordt en samen zorgt dat de gast een topavond heeft.",
