@@ -261,7 +261,7 @@ def kop(p):
 
 FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">'''
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">'''
 
 
 def pagina(p, v):
@@ -332,25 +332,37 @@ def loonblok():
 
 
 def app_blok():
-    """Telefoon met een eigen voorbeeldscherm (geen echte schermafdruk van Fleks) en uitleg eromheen."""
+    """Telefoon met een eigen voorbeeldscherm dat de Fleks-app volgt (nagebouwd, geen schermafdruk; voorbeelddiensten) en uitleg eromheen."""
+    ico = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
+    pin = ico('<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z" fill="currentColor" stroke="none"/>'.replace("500", "5"))
+    kal = ico('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 2.5V6M16 2.5V6"/>')
     dagen = "".join(f'<i{" class=\"aan\"" if n == 16 else ""}>{d}<b>{n}</b></i>' for d, n in
-                    (("do", 14), ("vr", 15), ("za", 16), ("zo", 17), ("ma", 18)))
-    diensten = "".join(f'<div class="dienst">{img(f, "", extra="")}<em class="{k}">{s}</em><strong>{t}</strong><span>{w}</span></div>' for f, s, k, t, w in (
-        ("bar.webp", "Ingepland", "ja", "Festival, bar", "za 16 jan · 16:00 - 23:30"),
-        ("bediening.webp", "Nog 3 plekken", "", "Diner, bediening", "zo 17 jan · 17:00 - 22:00")))
+                    (("za", 16), ("zo", 17), ("ma", 18), ("di", 19), ("wo", 20), ("do", 21), ("vr", 22)))
+    diensten = "".join(f'<div class="dienst">{img(f, "")}<em>{s}</em><strong>{t}</strong><span>{pin}{w}</span><span>{kal}{d}</span></div>' for f, s, t, w, d in (
+        ("bar.webp", "1 Diensten", "Festival - Bar", "Eindhoven, festivalterrein", "Diensten vanaf 16-01 tot 16-01"),
+        ("bediening.webp", "2 Diensten", "Diner - Bediening", "Den Bosch, centrum", "Diensten vanaf 16-01 tot 17-01")))
+    tabs = "".join(f'<i{" class=\"aan\"" if n == 0 else ""}>{ico(d)}{t}</i>' for n, (t, d) in enumerate((
+        ("Open jobs", '<path d="M3 11 12 3l9 8M5 9.500V21h14V9.500M9.500 21v-6.500h5V21"/>'.replace("500", "5")),
+        ("Mijn jobs", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M9 7v13M15 7v13"/>'),
+        ("Agenda", '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 2.5V6M16 2.5V6"/>'),
+        ("Notificaties", '<path d="M6 17V10.500a6 6 0 0 1 12 0V17l2 1.500H4L6 17ZM10 21h4"/>'.replace("500", "5")),
+        ("Meer", '<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>'))))
+    status = '<div class="status"><b>09:59</b><u></u><span>' + ico('<path d="M2.500 9.500a14 14 0 0 1 19 0M6 13.500a9 9 0 0 1 12 0M9.500 17a4 4 0 0 1 5 0"/>'.replace("500", "5")) + '<b>90</b></span></div>'
+    filt = ico('<path d="M3 6h18M3 12h18M3 18h18"/><g fill="currentColor" stroke="none"><circle cx="15" cy="6" r="2.800"/><circle cx="9" cy="12" r="2.800"/><circle cx="14" cy="18" r="2.800"/></g>'.replace("800", "8"))
     punten = "".join(f'<div class="punt p{i}"><h3>{t}</h3><p>{x}</p></div>' for i, (t, x) in enumerate((
         ("Geef door wanneer je kunt", "Tentamens, vakantie of juist een vrij weekend? Zet het in de app, dan plannen we eromheen."),
-        ("Kies je diensten", "Je ziet welke diensten er zijn: waar, hoe laat en wat je gaat doen. Past het? Dan meld je je aan."),
+        ("Kies je diensten", "Bij Open jobs zie je welke diensten er zijn: waar, hoe laat en wat je gaat doen. Past het? Dan meld je je aan."),
         ("Altijd op de hoogte", "Je krijgt een melding bij een nieuwe dienst of als er iets verandert. De info voor je dienst staat erbij."),
         ("Je uren kloppen", "Je checkt in en uit met je telefoon. Zo zie je zelf wat je gewerkt hebt.")), 1))
     return f'''<div class="appblok">{punten}
-    <div class="tel" role="img" aria-label="Voorbeeld van de planningsapp: een week met een ingeplande bardienst en een open dienst in de bediening"><div class="scherm">
-      <div class="top"><small>januari 2027</small><strong>Jouw diensten</strong></div>
-      <div class="dagen">{dagen}</div>{diensten}
-      <div class="tabs"><i class="aan">Diensten</i><i>Agenda</i><i>Uren</i></div>
+    <div class="tel" role="img" aria-label="Voorbeeld van de Fleks-app: het scherm Open jobs met de dagen van de week en twee diensten, met onderin de knoppen Open jobs, Mijn jobs, Agenda, Notificaties en Meer"><div class="scherm">
+      <div class="top">{status}<strong>Open jobs{filt}</strong></div>
+      <div class="maand">januari 2027</div>
+      <div class="dagen">{dagen}</div><div class="ververst">Laatst ververst: 14-01-2027 09:14</div>{diensten}
+      <div class="tabs">{tabs}</div>
     </div></div>
   </div>
-  <p class="klein appnoot">Voorbeeld ter illustratie. In de Fleks-app ziet het er iets anders uit.</p>'''
+  <p class="klein appnoot">Zo herken je de Fleks-app. De diensten op dit scherm zijn voorbeelden.</p>'''
 
 
 # ------------------------------------------------------------------ alle pagina's
