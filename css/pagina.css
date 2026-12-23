@@ -211,7 +211,7 @@ html body .kruimel li a[href]{color:#ddd4d1!important}
 .lvl .kaart{padding:0;overflow:hidden}
 .lvl figure{margin:0;aspect-ratio:8/9;position:relative;overflow:hidden}
 .lvl figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-.lvl .f-crew img{object-position:98% 50%}.lvl .f-core-crew img{object-position:53% 50%}.lvl .f-captain img{object-position:39% 50%}.lvl .f-chief img{object-position:40% 50%}
+.lvl .f-crew img{object-position:45% 50%}.lvl .f-core-crew img{object-position:53% 50%}.lvl .f-captain img{object-position:39% 50%}.lvl .f-chief img{object-position:40% 50%}
 .lvl .kaart>div{padding:22px 24px 26px}.lvl .kaart p{margin-bottom:0}
 html.anim .lvl:nth-child(2).aan .dot{background:#f59a08}html.anim .lvl:nth-child(3).aan .dot{background:#f2543d}html.anim .lvl:nth-child(4).aan .dot{background:#fe2e7c;color:#141012}
 @media(prefers-reduced-motion:no-preference){.lvl figure img{transition:transform .5s}.lvl:hover figure img{transform:scale(1.04)}}

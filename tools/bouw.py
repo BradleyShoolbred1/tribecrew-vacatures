@@ -171,7 +171,7 @@ def meldblok():
 
 def groeipad(naar=""):
     """Vier levels met foto, op de homepage (naar="/groeien/") en op de groeipagina."""
-    foto = {"crew": ("runner.webp", "Crewleden met bekers en een krat drinken op een festival"),
+    foto = {"crew": ("level-crew.webp", "Lachend crewlid achter de bar op een festival"),
             "core-crew": ("core-crew.webp", "Vaste kracht achter de bar op een festival"),
             "captain": ("captain.webp", "Captain legt een collega uit wat er moet gebeuren"),
             "chief": ("regiomanager.webp", "Regiomanager met een oortje en een klembord op een festivalterrein")}
