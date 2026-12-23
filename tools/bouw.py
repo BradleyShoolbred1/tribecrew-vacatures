@@ -618,7 +618,7 @@ def home_kop():
     p = dict(pad="", title="TribeCrew: bijbaan in de horeca en op festivals in Brabant",
              og_title="Kom bij de crew | TribeCrew in Brabant",
              desc="Kom bij de crew van TribeCrew in heel Brabant. Werk in de bediening, achter de bar, als runner of in de keuken. Ervaring niet nodig, elke week uitbetaald.",
-             preload="/img/hero.webp",
+             preload="/img/home.webp",
              ld=[{"@context": "https://schema.org", "@graph": [
                  {k: v for k, v in ORG.items() if k != "@context"},
                  {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "TribeCrew", "inLanguage": "nl-NL", "publisher": {"@id": ORG_ID}}]}])
