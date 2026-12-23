@@ -93,7 +93,7 @@ STAPPEN = [
 VAC = [
     {
         "slug": "bediening", "wa_h2": "Zin in de bediening?", "f": "Bediening", "functie": "Medewerker bediening",
-        "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras", "tag": "Horeca en evenementen",
+        "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad wijn bij een diner", "tag": "Horeca en evenementen",
         "kort": "Gasten ontvangen, serveren en de zaal op orde houden.",
         "title": "Vacature bediening in Brabant | TribeCrew",
         "desc": "Bijbaan in de bediening op evenementen en in de horeca in heel Brabant. Ervaring niet nodig, loon volgens de Horeca-cao en elke week uitbetaald.",
@@ -233,7 +233,7 @@ DOELGROEPEN = [
     {
         "slug": "bijbaan", "nr": "Je zit op school", "kaarttitel": "Een bijbaan die past",
         "kaarttekst": "Werk op avonden en in het weekend, naast je studie of school. Jij geeft door wanneer je kunt, wij plannen daaromheen.",
-        "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
+        "img": "terras.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
         "title": "Bijbaan in de horeca voor scholieren in Brabant | TribeCrew",
         "desc": "Bijbaan naast school of studie? Werk op avonden en in het weekend bij TribeCrew, in heel Brabant. Geen ervaring nodig, elke week je loon.",
         "eb": "Voor scholieren en studenten", "h1": "Horecabijbaan naast school",
@@ -532,7 +532,7 @@ WERKGEBIED = {
 
 REGIOS = [
     {
-        "slug": "den-bosch", "naam": "Den Bosch", "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
+        "slug": "den-bosch", "naam": "Den Bosch", "img": "terras.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
         "title": "Bijbaan in de horeca en op evenementen in Den Bosch | TribeCrew",
         "desc": "Woon of studeer je in Den Bosch of Rosmalen? TribeCrew zoekt crew voor bediening, bar, runner en keuken. Ervaring niet nodig, elke week je loon.",
         "h1": "Horecabijbaan in Den Bosch", "kort": "De hoofdstad van Brabant, vlak bij onze thuisbasis.",
@@ -731,7 +731,7 @@ ZOEKPAGINAS = [
     },
     {
         "slug": "horeca-zonder-ervaring", "kaarttitel": "Horeca zonder ervaring", "kaarttekst": "Nog nooit in de horeca gewerkt? Zo begin je en dit leer je als eerste.",
-        "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
+        "img": "terras.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
         "title": "Werken in de horeca zonder ervaring in Brabant | TribeCrew",
         "desc": "Horecawerk zonder ervaring in Brabant? Bij TribeCrew leer je het op de vloer, samen met mensen die het vak kennen. Lees hoe je eerste diensten gaan.",
         "eb": "Eerste keer horeca", "h1": "Horecawerk zonder ervaring",
