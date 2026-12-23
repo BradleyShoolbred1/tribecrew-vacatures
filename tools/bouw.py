@@ -174,7 +174,6 @@ def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en st
         return f'''<div class="waband"><div class="w">
   <div><h2>{h2}</h2><p>Stuur ons een appje met je naam en wat je leuk lijkt. Dan nemen we contact met je op.</p></div>
   <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>WhatsApp ons</span><small>{GEG["whatsapp"]}</small></a>
-  <p class="bouw">Onze nieuwe website is nog in de maak. Tot die tijd vind je hier alles en kun je ons direct bereiken.</p>
 </div></div>'''
     return f'''<div class="waband metform" id="aanmelden"><div class="w">
   <div><h2>{h2}</h2><p>{p}</p></div>
