@@ -74,7 +74,7 @@ ORG = {
     "address": {"@type": "PostalAddress", "streetAddress": GEG["straat"], "postalCode": GEG["postcode"],
                 "addressLocality": GEG["plaats"], "addressRegion": GEG["provincie"], "addressCountry": "NL"},
     "areaServed": {"@type": "State", "name": GEG["provincie"]},
-    "founder": {"@type": "Person", "name": GEG["oprichter"]},
+    "founder": {"@type": "Person", "name": GEG["oprichter"]}, "sameAs": ["https://www.linkedin.com/company/tribecrewhq/", "https://www.tiktok.com/@tribecrewhq", "https://www.facebook.com/tribecrewhq"],
     "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": GEG["kvk"]},
     "contactPoint": {"@type": "ContactPoint", "contactType": "recruitment", "telephone": GEG["tel"],
                      "email": GEG["email"], "availableLanguage": "nl"},
@@ -117,7 +117,16 @@ def handig(behalve=None):
                                               for z in ZOEKPAGINAS if z["slug"] != behalve], vier=behalve is None), eb="Goed voorbereid")
 
 
+# eigen pagina's van TribeCrew; staan onderin de site en in de gegevens voor Google (sameAs)
+SOCIALS = [
+    ("LinkedIn", "https://www.linkedin.com/company/tribecrewhq/", '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.55h.06c.53-1 1.83-1.95 3.76-1.95 4 0 4.75 2.55 4.75 5.9V21h-4v-5.1c0-1.23-.03-2.8-1.75-2.8-1.76 0-2.02 1.33-2.02 2.7V21h-4V9.75h-.6Z"/>'),
+    ("TikTok", "https://www.tiktok.com/@tribecrewhq", '<path d="M16.6 2h-3.5v13.4a2.7 2.7 0 1 1-2.7-2.7c.27 0 .54.04.8.12V9.25a6.3 6.3 0 1 0 5.4 6.2V8.7a8 8 0 0 0 4.4 1.35V6.55a4.5 4.5 0 0 1-4.4-4.55Z"/>'),
+    ("Facebook", "https://www.facebook.com/tribecrewhq", '<path d="M13.6 22v-8.2h2.8l.5-3.4h-3.3V8.2c0-1 .45-1.9 1.9-1.9H17V3.4S15.7 3.2 14.4 3.2c-2.7 0-4.4 1.65-4.4 4.6v2.6H7v3.4h3V22h3.6Z"/>'),
+]
+
+
 def footer():
+    soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener" aria-label="TribeCrew op {n}"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">{d}</svg></a></li>' for n, u, d in SOCIALS)
     vac = "".join(f'<li><a href="/vacatures/{v["slug"]}/">{e(v["f"])}</a></li>' for v in VAC)
     zoek = "".join(f'<li><a href="/{z["slug"]}/">{e(z["kaarttitel"])}</a></li>' for z in ZOEKPAGINAS)
     ic = lambda d: f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
@@ -126,7 +135,7 @@ def footer():
     plaatsen = "".join(f'<li><a href="/werkgebied/{r["slug"]}/">{pin}{e(r["naam"])}</a></li>' for r in REGIOS)
     return f'''<footer id="contact"><div class="w">
   <div class="fg">
-    <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p></div>
+    <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
     <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="WhatsApp {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
