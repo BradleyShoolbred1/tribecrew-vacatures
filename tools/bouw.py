@@ -74,7 +74,7 @@ ORG = {
     "address": {"@type": "PostalAddress", "streetAddress": GEG["straat"], "postalCode": GEG["postcode"],
                 "addressLocality": GEG["plaats"], "addressRegion": GEG["provincie"], "addressCountry": "NL"},
     "areaServed": {"@type": "State", "name": GEG["provincie"]},
-    "founder": {"@type": "Person", "name": GEG["oprichter"]}, "sameAs": ["https://www.linkedin.com/company/tribecrewhq/", "https://www.tiktok.com/@tribecrewhq", "https://www.facebook.com/tribecrewhq"],
+    "founder": {"@type": "Person", "name": GEG["oprichter"]}, "sameAs": ["https://www.instagram.com/tribecrewhq/", "https://www.linkedin.com/company/tribecrewhq/", "https://www.tiktok.com/@tribecrewhq", "https://www.facebook.com/tribecrewhq"],
     "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": GEG["kvk"]},
     "contactPoint": {"@type": "ContactPoint", "contactType": "recruitment", "telephone": GEG["tel"],
                      "email": GEG["email"], "availableLanguage": "nl"},
@@ -119,6 +119,7 @@ def handig(behalve=None):
 
 # eigen pagina's van TribeCrew; staan onderin de site en in de gegevens voor Google (sameAs)
 SOCIALS = [
+    ("Instagram", "https://www.instagram.com/tribecrewhq/", '<path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>'),
     ("LinkedIn", "https://www.linkedin.com/company/tribecrewhq/", '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.55h.06c.53-1 1.83-1.95 3.76-1.95 4 0 4.75 2.55 4.75 5.9V21h-4v-5.1c0-1.23-.03-2.8-1.75-2.8-1.76 0-2.02 1.33-2.02 2.7V21h-4V9.75h-.6Z"/>'),
     ("TikTok", "https://www.tiktok.com/@tribecrewhq", '<path d="M16.6 2h-3.5v13.4a2.7 2.7 0 1 1-2.7-2.7c.27 0 .54.04.8.12V9.25a6.3 6.3 0 1 0 5.4 6.2V8.7a8 8 0 0 0 4.4 1.35V6.55a4.5 4.5 0 0 1-4.4-4.55Z"/>'),
     ("Facebook", "https://www.facebook.com/tribecrewhq", '<path d="M13.6 22v-8.2h2.8l.5-3.4h-3.3V8.2c0-1 .45-1.9 1.9-1.9H17V3.4S15.7 3.2 14.4 3.2c-2.7 0-4.4 1.65-4.4 4.6v2.6H7v3.4h3V22h3.6Z"/>'),
