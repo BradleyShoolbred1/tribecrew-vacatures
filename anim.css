@@ -58,6 +58,3 @@ html.anim .lvl:hover small{color:var(--y)}
 @keyframes zoomin{from{opacity:0;transform:scale(.96)}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
-/* klikbare tags en items */
-.tags a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15.5px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(251,211,19,.55);text-decoration-thickness:1.5px;text-underline-offset:6px;transition:color .25s,text-decoration-color .25s}
-.tags a:hover{color:#fbd313;text-decoration-color:#fbd313}

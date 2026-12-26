@@ -34,7 +34,6 @@ html[data-thema=licht]{
 
   & body{background:var(--bg)}
   & p a:not(.btn),& li a:not(.btn),& dd a{color:var(--p2)}
-  & .tags a{color:var(--ink)}
 
   /* donkere blokken houden hun lichte tekst en felle kleuren */
   & .hero,& .band,& .over figure,& .phero{--ink:#efede9;--txt:#ddd4d1;--mut:#b4a8a4;--line:rgba(255,255,255,.12);--p:#fe2e7c;--p2:#d8336f;--y2:#f59a08;--amb:var(--y)}

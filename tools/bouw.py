@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from inhoud import (Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
-                    OVERPAGINA, PLEK, PLEKKEN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
+                    OVERPAGINA, GESPREK, LIGGING, PLEK, PLEKKEN, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tribecrew.nl"
@@ -168,6 +168,7 @@ def footer():
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
+  <svg class="grootmerk" viewBox="0 0 1000 214" aria-hidden="true"><text y="208" textLength="1000" lengthAdjust="spacingAndGlyphs">TRIBE <tspan>CREW</tspan></text></svg>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy voor sollicitanten</a> · <a href="/cookies/">Cookies</a></span></div>
   <p class="sfeer">De foto's van Bradley en het team zijn van onszelf. De rest is sfeerbeeld.</p>
 </div></footer>'''
@@ -431,6 +432,39 @@ def info_grid(items, naam=""):
     return f'<div class="metfoto">{tegel(naam)}{g}</div>' if naam else g
 
 
+def kaart_plekken():
+    """Kaart met de plekken waar we werken, op de juiste plaats ten opzichte van elkaar, met stippellijnen vanuit Oss."""
+    xy = lambda n: (round((LIGGING[n][1] - 5.091) * 0.62 * 1080 + 70), round((51.91 - LIGGING[n][0]) * 1080 + 50))
+    ox, oy = xy("Oss")
+    lijnen = punten = ""
+    for n, kant in ((n, v[2]) for n, v in LIGGING.items()):
+        x, y = xy(n)
+        thuis = n == "Oss"
+        if not thuis:
+            mx, my = (ox + x) / 2 + (y - oy) * 0.16, (oy + y) / 2 - (x - ox) * 0.16
+            lijnen += f'<path d="M{ox} {oy}Q{mx:.0f} {my:.0f} {x} {y}"/>'
+        tx, ty, anker = {"r": (x + 24, y + 9, "start"), "l": (x - 24, y + 9, "end"), "o": (x, y + 44, "middle")}[kant]
+        if thuis:
+            ty = y - 10
+        punten += (f'<g{" class=\"thuis\"" if thuis else ""}><circle cx="{x}" cy="{y}" r="{15 if thuis else 11}"/><text x="{tx}" y="{ty}" text-anchor="{anker}">{n}{' <tspan class="bij">thuisbasis</tspan>' if thuis else ""}</text></g>')
+    return f'''<div class="kaart plekkaart">
+    <div><h3>Vanuit Oss naar je dienst</h3><p>Oss is onze thuisbasis, maar je diensten zijn op de vier plekken eromheen.</p><p>Je hoeft niet op alle plekken te werken. Kijk vooral of je er kunt komen en 's avonds laat ook weer thuis kunt komen. Je krijgt €0,23 per kilometer.</p></div>
+    <svg viewBox="0 0 590 480" role="img" aria-label="Kaart met Oss als thuisbasis en stippellijnen naar {PLEK}"><g class="lijnen">{lijnen}</g>{punten}</svg>
+  </div>'''
+
+
+def tijdlijn():
+    """Bradleys weg naar TribeCrew: vier kaartjes langs een stippellijn."""
+    li = "".join(f'<li><b>{e(w)}</b><div><h3>{e(k)}</h3><p>{e(x)}</p></div></li>' for w, k, x in TIJDLIJN)
+    return f'<div class="tijdlijn"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 26C150 26 230 26 270 48S390 74 440 52 520 26 590 26 730 28 780 50 900 74 990 40"/></svg><ol>{li}</ol></div>'
+
+
+def gesprek():
+    """Telefoon met een verzonnen voorbeeldgesprek."""
+    r = "".join(f'<p class="tijd">{e(x)}</p>' if wie == "tijd" else f'<p class="{"ik" if wie else "wij"}"><span class="sr">{"Sam" if wie else "TribeCrew"}: </span>{e(x)}</p>' for wie, x in GESPREK)
+    return f'''<figure class="chat"><div class="tel"><div class="scherm"><div class="chatkop"><img src="/img/zon.svg" alt="" width="34" height="18" loading="lazy"><b>TribeCrew</b></div>{r}</div></div><figcaption class="klein">Dit gesprek is een voorbeeld.</figcaption></figure>'''
+
+
 def afspraken(na=True):
     k = "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in AFSPRAKEN)
     return sectie("Goed om te weten", f'<div class="grid3 afspraken">{k}</div>', id_="afspraken", na=na)
@@ -633,7 +667,7 @@ def paginas():
     cr = [H, ("Solliciteren", "/solliciteren/")]
     st = "".join(f'<div class="kaart stap" id="stap-{i + 1}"><b>0{i + 1}</b><h3>{n}</h3><p>{k}</p><p style="margin-top:12px;color:var(--mut)">{l}</p></div>' for i, (n, k, l) in enumerate(STAPPEN))
     P.append(landing("solliciteren/", "", SOLPAGINA, cr, "Zo werkt het", eby=True,
-                     voor=sectie("In vier stappen", f'<div class="grid2 stappen2">{st}</div>', na=False)))
+                     voor=sectie("In vier stappen", f'<div class="solrij"><div class="stappen1">{st}</div>{gesprek()}</div>', na=False)))
 
     # over
     cr = [H, ("Over TribeCrew", "/over-tribecrew/")]
@@ -652,9 +686,10 @@ def paginas():
   </div>
 </div></section>'''
     over_extra = (blok("Hoi, ik ben Bradley", "Wie er achter zit", [
-        "In 2019 begon ik voor mezelf in de horeca en op evenementen. Ik stond achter de bar, liep in de bediening en stuurde teams aan als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
+        "Ik werk sinds 2019 in de horeca en op evenementen. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
         "Wat ik daar heb geleerd? Met de juiste mensen naast je is de drukste avond ook de leukste. Je hebt aan een half woord genoeg, je springt voor elkaar in en je gaat met een goed gevoel naar huis.",
         "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "")
+        + f'<section class="na"><div class="w"><div class="kop"><div><span class="eb y">Mijn weg naar TribeCrew</span><h2>Begonnen op de vloer</h2></div></div>{tijdlijn()}</div></section>'
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
     <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij ook.</p></div>
@@ -695,7 +730,8 @@ def paginas():
 
     # waar we werken
     cr = [H, ("Waar we werken", "/werkgebied/")]
-    P.append(landing("werkgebied/", "", WERKGEBIED, cr, "Waar we werken", eby=True))
+    P.append(landing("werkgebied/", "", {**WERKGEBIED, "info": None}, cr, "Waar we werken", eby=True,
+                     voor=sectie(e(WERKGEBIED["info_h2"]), kaart_plekken() + '<div class="grid4 plekgrid">' + "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in WERKGEBIED["info"]) + "</div>", na=False)))
 
     # cookies
     cr = [H, ("Cookies", "/cookies/")]

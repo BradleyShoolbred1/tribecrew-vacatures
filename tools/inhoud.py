@@ -33,6 +33,8 @@ GEG = {
 # Waar nu werk is: staat in de kop, de lopende band, het blok onderaan, de footer en de gegevens voor Google
 PLEKKEN = [("Veghel", "Noord-Brabant"), ("Gemert", "Noord-Brabant"), ("Tilburg", "Noord-Brabant"), ("Zoelen", "Gelderland")]
 PLEK = "Veghel, Gemert, Tilburg en Zoelen"
+# Ligging voor de kaart op /werkgebied/ (breedte, lengte, naam rechts, links of onder de stip). Oss is het beginpunt.
+LIGGING = {"Oss": (51.765, 5.518, "r"), "Veghel": (51.617, 5.548, "l"), "Gemert": (51.556, 5.690, "r"), "Tilburg": (51.560, 5.091, "o"), "Zoelen": (51.910, 5.410, "l")}
 
 # Leeftijd, uurloon, all-in (bruto per uur vanaf 1 januari 2027, zonder vakdiploma)
 LOON = [
@@ -458,6 +460,25 @@ OVERPAGINA = {
     ] + q("nieuw", "contact"),
 }
 
+# Tijdlijn van Bradley op Over ons
+TIJDLIJN = [
+    ("2019", "Eerste diensten", "Voor mezelf begonnen. Achter de bar en in de bediening."),
+    ("Bar", "De bar draaiend houden", "Mensen uitleggen wat er moet gebeuren en zorgen dat het blijft lopen als het vol staat."),
+    ("Vloer", "Supervisor", "Verantwoordelijk voor het team op de vloer en het aanspreekpunt voor de organisatie van het evenement."),
+    ("Nu", "TribeCrew", "Mijn eigen crew, met mensen die ik zelf ken."),
+]
+
+# Voorbeeldgesprek bij Solliciteren (verzonnen, staat er ook bij). True = de sollicitant
+GESPREK = [
+    (True, "Hoi TribeCrew! Ik wil me graag aanmelden. Achter de bar lijkt me leuk. Ik ben 18 en woon in Uden. Groetjes, Sam"),
+    (False, "Hoi Sam, leuk dat je appt! Kunnen we morgen even bellen?"),
+    (True, "Ja, na 16.00 uur kan ik. Mag een vriend van mij zich ook aanmelden?"),
+    (False, "Tuurlijk! Laat hem ons ook een appje sturen."),
+    ("tijd", "Na het kennismaken"),
+    (False, "Leuk dat je erbij komt! Je krijgt een uitnodiging voor Fleks en Staffable. Daarna kun je je aanmelden voor je eerste dienst. Je krijgt een buddy mee."),
+    (True, "Top, ik ga meteen kijken!"),
+]
+
 # ---------------------------------------------------------------- waar we werken
 # Eén pagina, alleen plaatsen waar nu diensten zijn. Losse stadspagina's zijn weg: daar is nog geen vast werk.
 WERKGEBIED = {
@@ -468,12 +489,10 @@ WERKGEBIED = {
     "lead": "In Veghel, Gemert, Tilburg en Zoelen. We zijn net begonnen, dus je ziet hier alleen de plekken waar nu echt werk is.",
     "info_h2": "Waar het werk is",
     "info": [
-        ("Veghel", "Hier werken we nu het vaakst, op evenementen en in de horeca."),
-        ("Gemert", "Hier werken we op feesten en evenementen."),
-        ("Tilburg", "Hier werken we bij catering en in de horeca."),
-        ("Zoelen", "In Gelderland, vlak bij Tiel. Ook hier werken we op feesten en evenementen."),
-        ("Oss", "Onze thuisbasis. Hier zit TribeCrew. Je diensten zijn op de plekken hierboven."),
-        ("Wat past bij jou", "Je hoeft niet op alle plekken te werken. Kijk vooral of je er kunt komen en 's avonds laat ook weer thuis kunt komen. Je krijgt €0,23 per kilometer."),
+        ("Veghel", "Hier staan we nu het vaakst, op evenementen en in de horeca."),
+        ("Gemert", "Feesten en evenementen."),
+        ("Tilburg", "Catering en horeca."),
+        ("Zoelen", "Feesten en evenementen. Het ligt in Gelderland, vlak bij Tiel."),
     ],
     "vraag": ("Hebben jullie ook diensten in Eindhoven, Den Bosch of Breda?", [
         "Nee, daar hebben we nu geen vaste diensten. Er kan een keer een losse klus zijn, maar daar kun je niet op rekenen. Komt er een plek bij waar we vaker werken, dan zetten we die op deze pagina.",

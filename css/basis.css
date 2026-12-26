@@ -58,8 +58,6 @@ main[data-view=privacy]{padding-top:110px}
 .hero h1{font-size:clamp(56px,min(8.5vw,13vh),116px);margin:14px 0 18px;max-width:7em}
 .hero .lead{max-width:31em;margin-bottom:30px}
 .knoppen{display:flex;flex-wrap:wrap;gap:14px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.tags span{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--ink)}
 /* band */
 .band{position:relative;background:#000;border-block:1px solid var(--line);padding:24px 0}
 .band .clip{max-width:1228px;margin:0 auto;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
