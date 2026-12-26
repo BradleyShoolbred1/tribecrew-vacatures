@@ -32,32 +32,38 @@ GEG = {
 # Leeftijd, uurloon, all-in (bruto per uur vanaf 1 januari 2027, zonder vakdiploma)
 LOON = [
     ("21 jaar en ouder", "15,29", "17,98"),
-    ("20 jaar", "13,38", "15,73"),
+    ("20 jaar", "13,38", "15,74"),
     ("19 jaar", "11,47", "13,49"),
-    ("18 jaar", "9,94", "11,69"),
-    ("17 jaar", "8,41", "9,89"),
+    ("18 jaar", "9,56", "11,24"),
+    ("17 jaar", "7,65", "9,00"),
 ]
-LOON_MIN, LOON_MAX = 9.89, 17.98  # all-in, voor JobPosting
+LOON_MIN, LOON_MAX = 9.00, 17.98  # all-in, voor JobPosting
 
 # ---------------------------------------------------------------- vaste antwoorden (feiten van de site)
 Q = {
-    "loon": ("Wat verdien ik?", "Dat hangt van je leeftijd af. Met 21 jaar of ouder krijg je €17,98 per uur all-in, met 20 jaar €15,73, met 19 jaar €13,49, met 18 jaar €11,69 en met 17 jaar €9,89. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
+    "loon": ("Wat verdien ik?", "Dat hangt van je leeftijd af. Met 21 jaar of ouder krijg je €17,98 per uur all-in, met 20 jaar €15,74, met 19 jaar €13,49, met 18 jaar €11,24 en met 17 jaar €9,00. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
     "week": ("Wanneer krijg ik mijn loon?", "Elke week. De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten. <a href=\"/staffable/\">Staffable</a>, onze payroller, maakt het over."),
     "allin": ("Wat betekent all-in?", "Je uurloon plus 8% vakantiegeld plus 9,61% voor je vakantie-uren. Dat sparen we niet voor je op, het komt elke week meteen mee met je loon."),
     "erv": ("Heb ik ervaring nodig?", "Nee. We leren het je op de vloer, samen met mensen die het vak kennen. Heb je al ervaring, dan is dat mooi meegenomen."),
     "tijd": ("Wanneer werk ik?", "Vooral op avonden en in het weekend. Jij geeft in onze <a href=\"/fleks/\">planningsapp</a> door wanneer je kunt, wij plannen daaromheen."),
     "start": ("Wanneer kan ik beginnen?", "TribeCrew start in januari 2027. Je kunt nu al een appje sturen, dan maken we alvast kennis."),
-    "sol": ("Hoe meld ik me aan?", "Stuur een appje met je naam en de functie die je leuk lijkt. We bellen of appen je terug voor een kort gesprek. Een cv hoeft niet, maar stuur je er een mee, dan maak je meer kans. Hoe het verder gaat, lees je op <a href=\"/solliciteren/\">solliciteren</a>."),
+    "sol": ("Hoe meld ik me aan?", "Stuur een appje met je naam en de functie die je leuk lijkt. Binnen 2 werkdagen bellen of appen we je voor een kort gesprek. Een cv hoeft niet, maar stuur je er een mee, dan maak je meer kans. Hoe het verder gaat, lees je op <a href=\"/solliciteren/\">solliciteren</a>."),
     "groei": ("Kan ik doorgroeien?", "Ja. Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Lees meer bij <a href=\"/groeien/\">groeien</a>."),
     "waar": ("Waar werk ik?", "Op festivals, feesten, evenementen en in de horeca in Brabant. Waar precies, hangt af van het werk. We zoeken mensen uit heel Brabant, van Bergen op Zoom tot Helmond en van Den Bosch tot Eindhoven."),
     "leeftijd": ("Vanaf welke leeftijd kan ik bij jullie werken?", "Onze loontabel begint bij 17 jaar. Ben je jonger en wil je toch iets bij ons doen? App ons even, dan kijken we wat kan."),
-    "cao": ("Volgt mijn loon de cao?", "Er is voor 2027 nog geen nieuwe Horeca-cao. Tot die tijd gebruiken we de loontabel op onze site. Die ligt per leeftijd op of boven het wettelijk minimumloon. Gaan de bedragen door een nieuwe cao omhoog, dan krijg jij dat ook."),
+    "cao": ("Volgt mijn loon de cao?", "Voor 2027 is er nog geen nieuwe Horeca-cao. Tot die er is, verdien je het wettelijk minimumloon dat bij je leeftijd hoort. Komt er een nieuwe cao, dan passen we het loon aan waar dat moet."),
     "id": ("Wanneer vragen jullie om mijn ID of BSN?", "Pas als je echt aan de slag gaat, niet tijdens het solliciteren. Je gegevens zijn dan nodig voor je contract bij <a href=\"/staffable/\">Staffable</a>, onze payroller."),
     "cv": ("Heb ik een cv nodig?", "Het hoeft niet. Je kunt reageren met alleen een appje. Stuur je wel een cv mee, dan maak je meer kans. We gaan voor kwaliteit, en met een cv zien we sneller wat je al gedaan hebt en waar je goed past. Heb je nog niet gewerkt? Zet er dan je opleiding op en wat je naast school doet, zoals sport of vrijwilligerswerk."),
     "jong": ("Ik ben jonger dan 18. Waar moet ik op letten?", "Voor jongeren onder de 18 gelden wettelijke regels over hoe laat en hoe lang je mag werken en wat voor werk je mag doen. Daar houden we rekening mee als we je inplannen. Ben je 17? Dan kun je ook gewoon achter de bar."),
     "nieuw": ("Jullie zijn nieuw. Wat betekent dat voor mij?", "Dat je er vanaf het begin bij bent. Je denkt mee over hoe we het doen en kent iedereen die er na jou bij komt. Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien."),
     "contact": ("Hoe bereik ik jullie?", "Via WhatsApp op 06 11 16 81 59 of per mail op info@tribecrew.nl. Je appt met iemand die gewoon terugappt."),
     "uitleg": ("Krijg ik uitleg voordat ik begin?", "Ja. Voor je eerste dienst weet je waar je moet zijn, hoe laat en wat je gaat doen, en je hebt een vast aanspreekpunt. Op de vloer werk je met mensen die het vak kennen."),
+    "reactie": ("Hoe snel krijg ik antwoord?", "Binnen 2 werkdagen. We bellen of appen je voor een kort gesprek."),
+    "reis": ("Krijg ik reiskosten?", "Ja, €0,23 per kilometer."),
+    "kleding": ("Wat trek ik aan?", "Een zwarte broek en een zwart T-shirt. Zo kom je naar elke dienst."),
+    "min": ("Hoeveel moet ik werken?", "Minimaal één dag per week. Welke dag dat is, hangt af van wanneer jij kunt. Je geeft het door in de app, wij plannen daaromheen."),
+    "afmeld": ("Kan ik me afmelden voor een dienst?", "Ja, tot 48 uur voordat je dienst begint. Ben je ziek, dan laat je het ons meteen weten, ook als dat later is."),
+    "buddy": ("Krijg ik hulp bij mijn eerste dienst?", "Heb je nog weinig ervaring, dan krijg je bij je eerste dienst een buddy. Die laat je zien hoe het werkt en beantwoordt je vragen. Heb je al ervaring, dan kijken we samen wat je nodig hebt."),
     "brabant": ("Moet ik in een bepaalde plaats wonen?", "Nee. We zoeken mensen uit heel Brabant. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
 }
 
@@ -67,7 +73,16 @@ def q(*keys):
 
 
 KRIJG = "Een vast uurloon per leeftijd, tot €17,98 per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren. Elke week op je rekening. Daarbij uitleg voor je eerste dienst, een vast aanspreekpunt en vaste collega's."
-HOE = "Je appt ons, we bellen of appen terug en maken kennis. Daarna plannen we je in op momenten dat jij kunt, meestal op avonden en in het weekend. Je begint als Crew en leert het vak op de vloer."
+HOE = "Je appt ons, we bellen of appen binnen 2 werkdagen terug en maken kennis. Daarna plannen we je in op momenten dat jij kunt, meestal op avonden en in het weekend. Je begint als Crew en leert het vak op de vloer."
+
+AFSPRAKEN = [
+    ("Antwoord binnen 2 werkdagen", "Stuur je een appje, dan bellen of appen we je binnen 2 werkdagen."),
+    ("Minimaal 1 dag per week", "Jij geeft door wanneer je kunt, wij plannen daaromheen."),
+    ("€0,23 per kilometer", "Dat krijg je aan reiskosten."),
+    ("Zwarte broek, zwart T-shirt", "Zo kom je naar elke dienst."),
+    ("Een buddy om te beginnen", "Heb je nog weinig ervaring, dan loopt er bij je eerste dienst iemand met je mee."),
+    ("Afmelden tot 48 uur vooraf", "Ben je ziek, dan laat je het ons meteen weten."),
+]
 
 # ---------------------------------------------------------------- groeipad en stappen
 LEVELS = [
@@ -84,7 +99,7 @@ LEVELS = [
 STAPPEN = [
     ("App ons", "Stuur een berichtje met je naam en de functie die je leuk vindt.",
      "Tik op Meld je aan en vul het formulier in. Je bericht staat dan klaar in WhatsApp, je hoeft het alleen nog te versturen. Heb je een cv? Stuur die meteen mee, dan maak je meer kans. Weet je nog niet welke functie? Zeg dat gewoon, dan kijken we samen."),
-    ("Even bellen", "We bellen of appen je terug voor een kort gesprek. Gewoon kennismaken, geen examen.",
+    ("Even bellen", "Binnen 2 werkdagen bellen of appen we je voor een kort gesprek. Gewoon kennismaken, geen examen.",
      "We willen vooral weten wie je bent en wat je zoekt. Heb je een cv meegestuurd, dan nemen we die erbij. Ervaring is mooi meegenomen, maar geen voorwaarde."),
     ("Kennismaken", "We bespreken wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan krijg je een uitnodiging voor Fleks en Staffable.",
      "Je hoort wat je per uur verdient (dat hangt van je leeftijd af) en we spreken af wanneer je beschikbaar bent. Ben je aangenomen, dan maak je een account in <a href=\"/fleks/\">Fleks</a> om op diensten te reageren en geef je je gegevens door aan <a href=\"/staffable/\">Staffable</a> voor je contract en loon. Pas dan hebben we je ID en BSN nodig. Is alles binnen, dan kun je aan het werk."),
@@ -232,7 +247,7 @@ VACATURES = {
         ("Ik zoek werk als runner, barmedewerker of afwasser. Waar moet ik zijn?", "Runner valt bij ons onder <a href=\"/vacatures/partycatering/\">partycatering</a>, barmedewerker is <a href=\"/vacatures/bar/\">barkeeper</a> en de afwas hoort bij <a href=\"/vacatures/keukenhulp/\">keukenhulp</a>. We gebruiken de officiële functienamen uit de horeca, dan weet je precies waar je op solliciteert."),
         ("Kan ik allround medewerker worden?", "Als allround medewerker help je ook collega's op weg, dus daar begin je niet mee. Je start in een van de vier functies en van daaruit kun je <a href=\"/groeien/\">doorgroeien</a>."),
         ("Kan ik meer dan één functie doen?", "Zeg in je appje gewoon wat je allemaal leuk lijkt. Bij het kennismaken bespreken we wat je wilt doen."),
-    ] + q("erv", "loon", "waar", "week", "tijd", "leeftijd", "start", "sol"),
+    ] + q("erv", "loon", "reis", "min", "waar", "week", "tijd", "leeftijd", "start", "sol"),
 }
 
 # ---------------------------------------------------------------- doelgroepen
@@ -249,7 +264,7 @@ DOELGROEPEN = [
         "info": [
             ("Wat is het?", "Een bijbaan in de horeca en op evenementen, naast school of je studie. Op festivals, feesten, evenementen en in de horeca in Brabant."),
             ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, partycatering of keukenhulp. Ben je 17? Dan kun je ook gewoon achter de bar."),
-            ("Wat krijg je?", "Een uurloon dat van je leeftijd afhangt: €9,89 per uur all-in met 17 jaar, €11,69 met 18 en €13,49 met 19. Elke week op je rekening."),
+            ("Wat krijg je?", "Een uurloon dat van je leeftijd afhangt: €9,00 per uur all-in met 17 jaar, €11,24 met 18 en €13,49 met 19. Elke week op je rekening."),
             ("Hoe gaat het?", "Jij geeft door wanneer je kunt, wij plannen daaromheen. Heb je een toetsweek of een drukke periode op school? Dan geef je dat gewoon door."),
         ],
         "vraag": ("Kun je als scholier zonder ervaring een bijbaan in de horeca krijgen?", [
@@ -257,10 +272,10 @@ DOELGROEPEN = [
             "Ben je jonger dan 18? Dan gelden er wettelijke regels over hoe laat en hoe lang je mag werken en wat voor werk je mag doen. Daar houden we rekening mee als we je inplannen.",
         ]),
         "faq": [
-            ("Wat verdien ik als scholier?", "Dat hangt van je leeftijd af. Met 17 jaar krijg je €9,89 per uur all-in, met 18 jaar €11,69 en met 19 jaar €13,49. All-in betekent inclusief vakantiegeld en vakantie-uren. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
-            ("Hoeveel moet ik werken?", "Jij geeft door wanneer je kunt, wij plannen daaromheen. Zo past het naast school of je studie."),
+            ("Wat verdien ik als scholier?", "Dat hangt van je leeftijd af. Met 17 jaar krijg je €9,00 per uur all-in, met 18 jaar €11,24 en met 19 jaar €13,49. All-in betekent inclusief vakantiegeld en vakantie-uren. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
+            ("Hoeveel moet ik werken?", "Minimaal één dag per week. Jij geeft door wanneer je kunt, wij plannen daaromheen. Zo past het naast school of je studie."),
             ("Kan ik in een toetsweek minder werken?", "Ja. Geef het op tijd door, dan houden we daar rekening mee in de planning."),
-        ] + q("erv", "week", "jong", "leeftijd", "cv", "sol"),
+        ] + q("erv", "week", "reis", "jong", "leeftijd", "cv", "sol"),
     },
     {
         "slug": "tussenjaar", "nr": "Je hebt een tussenjaar", "kaarttitel": "Veel draaien, goed verdienen",
@@ -324,22 +339,22 @@ LOONPAGINA = {
     "lead": "Geen verrassingen: je ziet hier per leeftijd wat je per uur krijgt. Vakantiegeld en vakantie-uren krijg je meteen mee, en je krijgt alles elke week uitbetaald.",
     "info_h2": "Zo zit je loon in elkaar",
     "info": [
-        ("Wat is het?", "Een vast bedrag per uur dat van je leeftijd afhangt. We betalen per leeftijd minstens het wettelijk minimumloon. Ben je 17 of 18, dan krijg je bij ons meer dan dat."),
+        ("Wat is het?", "Een vast bedrag per uur dat van je leeftijd afhangt. Je verdient het wettelijk minimumloon dat bij je leeftijd hoort."),
         ("Wat krijg je?", "Een uurloon plus 8% vakantiegeld plus 9,61% voor je vakantie-uren. Samen is dat het all-in bedrag in de tabel."),
         ("Wanneer krijg je het?", "Elke week. De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten."),
-        ("Hoe gaat het verder?", "Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er en gaan de bedragen omhoog, dan krijg jij dat ook."),
+        ("Hoe gaat het verder?", "Stijgt het minimumloon, dan stijgt jouw loon mee. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet."),
     ],
     "vraag": ("Hoeveel verdien je per uur bij TribeCrew?", [
         "Met 21 jaar of ouder verdien je €15,29 per uur. Daar komt 8% vakantiegeld bij en 9,61% voor je vakantie-uren. Samen is dat €17,98 per uur all-in.",
-        "Ben je jonger, dan hangt het af van je leeftijd: €15,73 met 20 jaar, €13,49 met 19, €11,69 met 18 en €9,89 met 17, steeds all-in. Bij de meeste werkgevers spaar je vakantiegeld op en krijg je het één keer per jaar. Bij ons zit het gewoon elke week in je loon.",
+        "Ben je jonger, dan hangt het af van je leeftijd: €15,74 met 20 jaar, €13,49 met 19, €11,24 met 18 en €9,00 met 17, steeds all-in. Bij de meeste werkgevers spaar je vakantiegeld op en krijg je het één keer per jaar. Bij ons zit het gewoon elke week in je loon.",
     ]),
     "faq": [
         ("Krijg ik vakantiegeld in mei?", "Nee, je krijgt het elke week meteen mee. Daarom staat in de tabel het all-in bedrag."),
         ("Zijn dit bruto bedragen?", "Ja. Het zijn bruto bedragen per uur, vanaf 1 januari 2027, voor werk zonder vakdiploma."),
-        ("Waarom hangt mijn loon van mijn leeftijd af?", "Zo werkt het wettelijk minimumloon in Nederland: tot je 21e loopt het per jaar op. Ben je 17 of 18, dan krijg je bij ons meer dan het wettelijk minimum."),
-        ("Volgt mijn loon de Horeca-cao?", "Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er en gaan de bedragen omhoog, dan krijg jij dat ook."),
+        ("Waarom hangt mijn loon van mijn leeftijd af?", "Zo werkt het wettelijk minimumloon in Nederland: tot je 21e loopt het per jaar op."),
+        ("Volgt mijn loon de Horeca-cao?", "Stijgt het minimumloon, dan stijgt jouw loon mee. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet."),
         ("Krijg ik toeslagen?", "Welke afspraken voor jou gelden, bespreken we bij het kennismaken. Ze staan ook in je contract, dus je weet het voordat je begint."),
-    ] + q("allin", "week", "leeftijd"),
+    ] + q("allin", "week", "reis", "leeftijd"),
 }
 
 FLEKSPAGINA = {
@@ -372,7 +387,7 @@ FLEKSPAGINA = {
         ("Kost de app geld?", "Nee, de Fleks-app is gratis. Hij werkt op iPhone en Android."),
         ("Wanneer krijg ik toegang?", "Zodra je bent aangenomen. Je krijgt dan een uitnodiging, maakt je account aan en kunt daarna op diensten reageren. Om te <a href=\"/solliciteren/\">solliciteren</a> heb je de app niet nodig, een appje is genoeg."),
         ("Kan ik meteen werken als mijn Fleks-account klaar is?", "Nog niet helemaal. Je gegevens moeten ook bij <a href=\"/staffable/\">Staffable</a> binnen zijn, want zij maken je contract. Regel je het allebei meteen, dan kun je het snelst beginnen."),
-        ("Moet ik elke dienst aannemen?", "Je geeft zelf door wanneer je kunt en daar plannen we omheen. Je meldt je aan voor de diensten die bij je passen."),
+        ("Moet ik elke dienst aannemen?", "Nee, maar we rekenen erop dat je minimaal één dag per week werkt. Je geeft zelf door wanneer je kunt en je meldt je aan voor de diensten die bij je passen."),
         ("Ik ben ingepland, maar ik kan toch niet. Wat nu?", "App of bel ons zo snel mogelijk. Hoe eerder we het weten, hoe makkelijker we iemand anders vinden."),
         ("Ik ben vergeten in of uit te checken. Is dat erg?", "Nee, maar laat het wel even weten. Dan zetten we je tijden goed voordat je uren worden doorgegeven."),
         ("Hoe zit het met mijn pauze?", "Je pauze is standaard onbetaald en gaat van je uren af. Is het op een dienst anders gelopen, dan kun je in de app een aanpassing aanvragen."),
@@ -461,7 +476,7 @@ SOLPAGINA = {
         ("Hoe gaat het?", "Appje, even bellen, kennismaken en aan de slag. Hieronder staan de vier stappen."),
     ],
     "vraag": ("Hoe solliciteer je bij TribeCrew?", [
-        "Stuur een appje naar 06 11 16 81 59 met je naam en de functie die je leuk vindt. We bellen of appen je terug voor een kort gesprek. Gewoon kennismaken, geen examen.",
+        "Stuur een appje naar 06 11 16 81 59 met je naam en de functie die je leuk vindt. Binnen 2 werkdagen bellen of appen we je voor een kort gesprek. Gewoon kennismaken, geen examen.",
         "In dat gesprek bespreken we wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan maak je een account in Fleks, geef je je gegevens door aan Staffable en krijg je uitleg voor je eerste dienst.",
     ]),
     "faq": [
@@ -469,7 +484,7 @@ SOLPAGINA = {
         ("Wat bespreken we bij het kennismaken?", "Wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan krijg je een uitnodiging voor Fleks en Staffable."),
         ("Moet ik al weten welke functie ik wil?", "Nee. Zeg in je appje gewoon wat je leuk lijkt of dat je het nog niet weet. Dan kijken we samen."),
         ("Wat gebeurt er met mijn gegevens?", "We gebruiken ze alleen voor je sollicitatie. Hoe lang we ze bewaren en wat je rechten zijn, lees je in onze <a href=\"/privacy/\">privacyverklaring</a>."),
-    ] + q("cv", "id", "start", "contact"),
+    ] + q("reactie", "min", "reis", "kleding", "buddy", "afmeld", "cv", "id", "start", "contact"),
 }
 
 # Het team op /over-tribecrew/. Alleen echte mensen die het goed vinden om op de site te staan.
@@ -671,7 +686,7 @@ ZOEKPAGINAS = [
         "info": [
             ("Wat kun je doen?", "Achter de bar tappen en afrekenen, in de partycatering zorgen dat alles aangevuld blijft (op festivals heet dat vaak runner), in de bediening of in de keuken helpen. Je kiest wat je leuk lijkt."),
             ("Hoe loopt een dienst?", "Je weet vooraf waar je moet zijn, hoe laat en bij wie je je meldt. Je krijgt uitleg, je werkt met je crew de drukte door en je ruimt samen op."),
-            ("Wat krijg je?", "Een uurloon per leeftijd: van €9,89 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
+            ("Wat krijg je?", "Een uurloon per leeftijd: van €9,00 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
             ("Wanneer melden?", "Nu al. De meeste festivals zijn van het voorjaar tot het einde van de zomer. Wie eerder begint, heeft dan al diensten gedraaid en kent de crew."),
         ],
         "vraag": ("Hoe kom je aan werk op een festival in Brabant?", [
@@ -697,7 +712,7 @@ ZOEKPAGINAS = [
             ("Wat mag je doen?", "Bijna al het werk in de horeca. Achter de bar alcohol schenken mag ook, want daarvoor moet je minstens 16 zijn. Zelf drinken mag niet onder de 18. Gevaarlijk werk mag je niet doen."),
             ("Tot hoe laat?", "Je mag niet werken tussen 23.00 en 6.00 uur en je hebt minstens 12 uur rust per dag. Jouw dienst stopt dus op tijd, ook als het feest doorgaat."),
             ("Hoeveel uur?", "Maximaal 9 uur per dag en 45 uur per week, en over vier weken gemiddeld niet meer dan 40 uur per week. School gaat altijd voor."),
-            ("Wat verdien je?", "Met 17 jaar €8,41 per uur. Met 8% vakantiegeld en je vakantie-uren erbij is dat €9,89 all-in, elke week uitbetaald. Word je 18, dan gaat dat naar €11,69."),
+            ("Wat verdien je?", "Met 17 jaar €7,65 per uur. Met 8% vakantiegeld en je vakantie-uren erbij is dat €9,00 all-in, elke week uitbetaald. Word je 18, dan gaat dat naar €11,24."),
         ],
         "vraag": ("Mag je met 17 jaar achter de bar werken?", [
             "Ja. Vanaf 16 jaar mag je in de horeca alcohol schenken. Bij TribeCrew kun je vanaf 17 jaar achter de bar staan. Je werkt samen met mensen die ervaring hebben en je krijgt eerst uitleg.",
@@ -706,7 +721,7 @@ ZOEKPAGINAS = [
         "faq": [
             ("Mag ik met 17 jaar op een festival werken?", "Ja, zolang je dienst voor 23.00 uur stopt. Daar plannen we op. Lees ook hoe <a href=\"/werken-op-festivals/\">werken op festivals</a> eruitziet."),
             ("Ik ben 16. Kan ik ook komen werken?", "Onze loontabel begint bij 17 jaar. App ons gerust, dan kijken we wat er kan of houden we contact tot je 17 bent."),
-            ("Kan ik werken in een toetsweek?", "Dat bepaal je zelf. Je geeft door wanneer je kunt, wij plannen daaromheen."),
+            ("Kan ik werken in een toetsweek?", "Dat bepaal je zelf. Geef je toetsweek op tijd door, dan houden we er rekening mee."),
             ("Waar staan deze regels?", "Op <a href=\"https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-arbeid-door-jongeren/\" rel=\"noopener\">Ondernemersplein van de overheid</a>. Verandert er iets, dan houden we ons aan de nieuwe regels."),
         ] + q("erv", "week", "cv", "sol"),
     },
@@ -721,7 +736,7 @@ ZOEKPAGINAS = [
         "info": [
             ("Wanneer?", "In de zomer, met kerst, rond carnaval of in een andere vakantie. Ga je zelf nog weg? Geef die weken door, dan plannen we je dan niet in."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. In een vakantie draai je vaker achter elkaar, dus je leert het werk snel."),
-            ("Wat verdien je?", "Een uurloon per leeftijd: €9,89 per uur all-in met 17 jaar, €11,69 met 18, €13,49 met 19, €15,73 met 20 en €17,98 vanaf 21."),
+            ("Wat verdien je?", "Een uurloon per leeftijd: €9,00 per uur all-in met 17 jaar, €11,24 met 18, €13,49 met 19, €15,74 met 20 en €17,98 vanaf 21."),
             ("En daarna?", "Bevalt het, dan blijf je gewoon in de crew. Je draait dan mee op avonden en in het weekend, naast school of je studie."),
         ],
         "vraag": ("Wanneer moet je je aanmelden voor vakantiewerk?", [
@@ -746,7 +761,7 @@ ZOEKPAGINAS = [
             ("Wat moet je kunnen?", "Op tijd komen, vriendelijk zijn en aanpakken. De rest leer je op de vloer, van mensen die het vak kennen."),
             ("Wat leer je eerst?", "Hoe je een dienblad draagt, een biertje tapt, een tafel afruimt en gasten groet. Kleine dingen, die je na een paar diensten vanzelf doet."),
             ("Wie helpt je?", "Je hebt een vast aanspreekpunt en je werkt samen met de crew. Weet je iets niet, dan vraag je het. Dat is heel normaal."),
-            ("Wat verdien je?", "Hetzelfde als ieder ander van jouw leeftijd zonder vakdiploma: €9,89 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
+            ("Wat verdien je?", "Hetzelfde als ieder ander van jouw leeftijd zonder vakdiploma: €9,00 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
         ],
         "vraag": ("Welke horecafunctie is het makkelijkst om mee te beginnen?", [
             "Partycatering en keukenhulp zijn fijn om mee te starten. Bij partycatering breng, haal en vul je aan, en zie je meteen hoe een bar of zaal werkt. In de keuken help je met voorbereiden, uitgifte en de afwas.",
@@ -757,6 +772,6 @@ ZOEKPAGINAS = [
             ("Wat zet ik in mijn cv als ik nog niet gewerkt heb?", "Je opleiding en wat je naast school doet, zoals een sport, vrijwilligerswerk of helpen bij een vereniging. Daar zien we ook aan of je kunt samenwerken."),
             ("Heb ik een diploma nodig?", "Nee, je hebt geen horecadiploma nodig om bij ons te beginnen."),
             ("Kan ik daarna meer gaan doen?", "Ja. Wie het kan en wil, groeit door van Crew naar Core Crew, Captain en Chief. Lees meer over <a href=\"/groeien/\">doorgroeien</a>."),
-        ] + q("uitleg", "leeftijd", "week", "sol"),
+        ] + q("buddy", "uitleg", "leeftijd", "week", "sol"),
     },
 ]

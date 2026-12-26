@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inhoud import (POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
+from inhoud import (AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, TEAM, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -223,7 +223,7 @@ def merkbeeld(knop=True):
 def meldblok():
     return f'''<section id="aanmelden" class="meld"><div class="w">
   <div class="meldtekst"><span class="eb y">Aanmelden</span><h2>Meld je aan in één minuut</h2>
-    <p class="lead">Tik aan wat je leuk vindt en stuur je appje. Dan nemen we contact met je op.</p>
+    <p class="lead">Tik aan wat je leuk vindt en stuur je appje. Binnen 2 werkdagen hoor je van ons.</p>
     <ul class="zonlijst"><li>Ervaring is niet nodig</li><li>Je kunt beginnen vanaf 17 jaar</li><li>Een cv hoeft niet, maar geeft je wel meer kans</li><li>Je loon elke week op je rekening</li></ul></div>
   {meldform()}
 </div></section>'''
@@ -240,15 +240,15 @@ def groeipad(naar=""):
     return "".join(f'<div class="lvl klik"><span class="dot">{i + 1}</span><div class="kaart"><figure class="f-{s}">{img(*foto[s])}</figure><div><small>Level {i + 1}</small><h3><a href="{naar}#{s}">{n}</a></h3><p>{k}</p></div></div></div>' for i, (s, n, k, _) in enumerate(LEVELS))
 
 
-def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en stuur je appje. Dan nemen we contact met je op.", bouw=False):
+def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en stuur je appje. Binnen 2 werkdagen hoor je van ons.", bouw=False):
     if bouw:  # onderaan de homepage: het formulier staat daar al bovenaan
         stappen = "".join(f'<li><i>{n}</i><div><h3>{t}</h3><p>{p}</p></div></li>' for n, (t, p) in enumerate((
             ("Vul het formulier in", "Tik aan wat je leuk lijkt. Je appje staat daarna klaar, je hoeft het alleen nog te versturen."),
-            ("We bellen je", "Een kort gesprek over wat je zoekt en wanneer je kunt."),
+            ("We bellen je", "Binnen 2 werkdagen, voor een kort gesprek over wat je zoekt en wanneer je kunt."),
             ("Je gaat aan de slag", "Past het? Dan kies je de diensten die jou uitkomen.")), 1))
         ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
         return f'''<div class="waband kies"><div class="w">
-  <div><span class="eb y">Aanmelden en contact</span><h2>Zin om erbij te komen? <em>App Bradley gewoon</em></h2><p>Vertel wie je bent en wat je leuk lijkt. Dan nemen we contact met je op.</p>
+  <div><span class="eb y">Aanmelden en contact</span><h2>Zin om erbij te komen? <em>App Bradley gewoon</em></h2><p>Vertel wie je bent en wat je leuk lijkt. Binnen 2 werkdagen hoor je van ons.</p>
     <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{e(wa(f))}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail ons</small><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></div></li>
     <li>{ic}<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Hier werken we</small><a href="/werkgebied/">Heel Brabant</a></div></li></ul></div>
@@ -435,6 +435,11 @@ def info_grid(items, naam=""):
     return f'<div class="metfoto">{tegel(naam)}{g}</div>' if naam else g
 
 
+def afspraken(na=True):
+    k = "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in AFSPRAKEN)
+    return sectie("Goed om te weten", f'<div class="grid3 afspraken">{k}</div>', id_="afspraken", na=na)
+
+
 def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), wa_=None, onder="", eby=False, voor=""):
     """Kop (foto, h1, lead) -> info -> de vraag -> extra secties -> veelgestelde vragen -> WhatsApp."""
     vraag, paras = p["vraag"]
@@ -460,7 +465,7 @@ def loonblok():
     return f'''<div class="loon"><div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
       <p style="margin:0">All-in betekent: je uurloon plus 8% vakantiegeld plus je vakantie-uren. Dat komt elke week gewoon mee met je loon.</p></div>
       <div class="lijst"><div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald.</p></div></div>
-      <div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Minstens het minimumloon</h3><p>Ben je 17 of 18, dan krijg je bij ons meer dan het wettelijk minimum.</p></div></div>
+      <div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Het wettelijk minimumloon</h3><p>Je loon hoort bij je leeftijd. Stijgt het minimumloon, dan stijgt jouw loon mee.</p></div></div>
       <div class="kaart klik"><span class="ic" aria-hidden="true"></span><div><h3><a href="/loon/">Alles over je loon</a></h3><p>Hoe all-in werkt en wat er gebeurt als de nieuwe cao komt.</p></div></div></div></div>'''
 
 
@@ -521,8 +526,8 @@ def paginas():
         beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + v["vraag"][1])
                         + f"<p><strong>Wat ga je doen</strong></p><ul>{taken}</ul><p><strong>Wie ben jij</strong></p><ul>{jij}</ul>"
                         + "<p>Loon per leeftijd, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
-                          "Met 17 jaar is dat €9,89 per uur, vanaf 21 jaar €17,98.</p>"
-                          "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft. Ervaring en diploma's zijn niet nodig.</p>"
+                          "Met 17 jaar is dat €9,00 per uur, vanaf 21 jaar €17,98.</p>"
+                          "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft, minimaal één dag per week. Ervaring en diploma's zijn niet nodig. Je krijgt €0,23 per kilometer reiskosten.</p>"
                           f"<p>We zoeken mensen uit heel Brabant. TribeCrew start in januari 2027. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
         job = {
             "@context": "https://schema.org", "@type": "JobPosting",
@@ -545,7 +550,7 @@ def paginas():
         lijsten = sectie("Wat je doet en wie je bent", f'''<div class="grid2">
     <div class="kaart"><h3>Wat ga je doen</h3><ul class="zonlijst">{taken}</ul></div>
     <div class="kaart"><h3>Wie ben jij</h3><ul class="zonlijst">{jij}</ul></div>
-  </div>''', eb="Het werk")
+  </div>''', eb="Het werk") + afspraken()
         P.append(landing(f'vacatures/{v["slug"]}/', "Vacatures", v, cr, f'Vacature · {v["tag"]}', knop=knoppen(v["f"]), onder=cijfers(cf),
                          extra=lijsten, ld_extra=[job],
                          na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), vlak=True),
@@ -596,7 +601,7 @@ def paginas():
            + sectie("Zo begin je", '''<div class="grid2 metteg">
     ''' + tegel("tussenjaar") + '''
     <div class="kaart"><h3>De app installeren</h3><ul class="zonlijst"><li>Ben je aangenomen, dan krijg je een uitnodiging voor Fleks.</li><li>Zoek op Fleks in de <a href="https://apps.apple.com/nl/app/fleks/id1390468228" target="_blank" rel="noopener">App Store</a> of in Google Play en download de app.</li><li>Maak je account aan en controleer je gegevens.</li><li>Geef door wanneer je kunt werken.</li></ul></div>
-    <div class="kaart"><h3>Handig om te doen</h3><ul class="zonlijst"><li>Zet meldingen aan, dan mis je geen nieuwe diensten.</li><li>Houd bij wanneer je kunt. Dan vragen we je niet voor dagen dat je les hebt.</li><li>Kijk de dag ervoor nog even naar de tijd en het adres.</li><li>Kun je toch niet? Laat het meteen weten.</li></ul></div>
+    <div class="kaart"><h3>Handig om te doen</h3><ul class="zonlijst"><li>Zet meldingen aan, dan mis je geen nieuwe diensten.</li><li>Houd bij wanneer je kunt. Dan vragen we je niet voor dagen dat je les hebt.</li><li>Kijk de dag ervoor nog even naar de tijd en het adres.</li><li>Kun je toch niet? Meld je af, uiterlijk 48 uur voor je dienst.</li></ul></div>
   </div>''', eb="Aan de slag", id_="beginnen", vlak=True)
            + sectie("En je loon?", '''<div class="grid2">
     <div class="kaart klik"><h3><a href="/staffable/">Staffable regelt je contract en loon</a></h3><p>Fleks is voor je planning. Je contract, je loon en je loonstrook lopen via Staffable, onze payroller.</p><span class="meer">Lees meer over Staffable</span></div>
@@ -641,11 +646,11 @@ def paginas():
       <p style="margin:0">Ben je 17? Dan kun je ook gewoon achter de bar.</p></div>
     <div class="lijst">
       <div class="kaart" id="elke-week"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten.</p></div></div>
-      <div class="kaart" id="cao"><span class="ic" aria-hidden="true"></span><div><h3>Minstens het minimumloon</h3><p>Ben je 17 of 18, dan krijg je bij ons meer dan het wettelijk minimum.</p></div></div>
+      <div class="kaart" id="cao"><span class="ic" aria-hidden="true"></span><div><h3>Het wettelijk minimumloon</h3><p>Je loon hoort bij je leeftijd. Stijgt het minimumloon, dan stijgt jouw loon mee.</p></div></div>
       <div class="kaart" id="all-in"><span class="ic" aria-hidden="true"></span><div><h3>Vakantiegeld en vakantie-uren erbij</h3><p>Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom staat in de tabel het all-in bedrag.</p></div></div>
     </div>
   </div>
-  <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren. We betalen per leeftijd minstens het wettelijk minimumloon. Ben je 17 of 18, dan krijg je bij ons meer dan dat. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er en gaan de bedragen omhoog, dan krijg jij dat ook.</p>
+  <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren. Je verdient het wettelijk minimumloon dat bij je leeftijd hoort. Stijgt het minimumloon, dan stijgt jouw loon mee. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet.</p>
 </div></section>'''
     P.append(landing("loon/", "Loon", LOONPAGINA, cr, "Loon", eby=True, extra=loontab,
                      na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
