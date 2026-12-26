@@ -51,7 +51,7 @@ Q = {
     "groei": ("Kan ik doorgroeien?", "Ja. Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Lees meer bij <a href=\"/groeien/\">groeien</a>."),
     "waar": ("Waar werk ik?", "Op festivals, feesten, evenementen en in de horeca in Brabant. Waar precies, hangt af van het werk. We zoeken mensen uit heel Brabant, van Bergen op Zoom tot Helmond en van Den Bosch tot Eindhoven."),
     "leeftijd": ("Vanaf welke leeftijd kan ik bij jullie werken?", "Onze loontabel begint bij 17 jaar. Ben je jonger en wil je toch iets bij ons doen? App ons even, dan kijken we wat kan."),
-    "cao": ("Volgt mijn loon de cao?", "Ja. Je loon, toeslagen en afspraken volgen de KHN Horeca-cao, net als in de rest van de horeca."),
+    "cao": ("Volgt mijn loon de cao?", "Er is voor 2027 nog geen nieuwe Horeca-cao. Tot die tijd gebruiken we de loontabel op onze site. Die ligt per leeftijd op of boven het wettelijk minimumloon. Gaan de bedragen door een nieuwe cao omhoog, dan krijg jij dat ook."),
     "id": ("Wanneer vragen jullie om mijn ID of BSN?", "Pas als je echt aan de slag gaat, niet tijdens het solliciteren. Je gegevens zijn dan nodig voor je contract bij <a href=\"/staffable/\">Staffable</a>, onze payroller."),
     "cv": ("Heb ik een cv nodig?", "Het hoeft niet. Je kunt reageren met alleen een appje. Stuur je wel een cv mee, dan maak je meer kans. We gaan voor kwaliteit, en met een cv zien we sneller wat je al gedaan hebt en waar je goed past. Heb je nog niet gewerkt? Zet er dan je opleiding op en wat je naast school doet, zoals sport of vrijwilligerswerk."),
     "jong": ("Ik ben jonger dan 18. Waar moet ik op letten?", "Voor jongeren onder de 18 gelden wettelijke regels over hoe laat en hoe lang je mag werken en wat voor werk je mag doen. Daar houden we rekening mee als we je inplannen. Ben je 17? Dan kun je ook gewoon achter de bar."),
@@ -66,7 +66,7 @@ def q(*keys):
     return [Q[k] for k in keys]
 
 
-KRIJG = "Loon volgens de KHN Horeca-cao, tot €17,98 per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren. Elke week op je rekening. Daarbij uitleg voor je eerste dienst, een vast aanspreekpunt en vaste collega's."
+KRIJG = "Een vast uurloon per leeftijd, tot €17,98 per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren. Elke week op je rekening. Daarbij uitleg voor je eerste dienst, een vast aanspreekpunt en vaste collega's."
 HOE = "Je appt ons, we bellen of appen terug en maken kennis. Daarna plannen we je in op momenten dat jij kunt, meestal op avonden en in het weekend. Je begint als Crew en leert het vak op de vloer."
 
 # ---------------------------------------------------------------- groeipad en stappen
@@ -87,7 +87,7 @@ STAPPEN = [
     ("Even bellen", "We bellen of appen je terug voor een kort gesprek. Gewoon kennismaken, geen examen.",
      "We willen vooral weten wie je bent en wat je zoekt. Heb je een cv meegestuurd, dan nemen we die erbij. Ervaring is mooi meegenomen, maar geen voorwaarde."),
     ("Kennismaken", "We bespreken wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan krijg je een uitnodiging voor Fleks en Staffable.",
-     "Je hoort wat je per uur verdient (dat volgt de Horeca-cao en hangt van je leeftijd af) en we spreken af wanneer je beschikbaar bent. Ben je aangenomen, dan maak je een account in <a href=\"/fleks/\">Fleks</a> om op diensten te reageren en geef je je gegevens door aan <a href=\"/staffable/\">Staffable</a> voor je contract en loon. Pas dan hebben we je ID en BSN nodig. Is alles binnen, dan kun je aan het werk."),
+     "Je hoort wat je per uur verdient (dat hangt van je leeftijd af) en we spreken af wanneer je beschikbaar bent. Ben je aangenomen, dan maak je een account in <a href=\"/fleks/\">Fleks</a> om op diensten te reageren en geef je je gegevens door aan <a href=\"/staffable/\">Staffable</a> voor je contract en loon. Pas dan hebben we je ID en BSN nodig. Is alles binnen, dan kun je aan het werk."),
     ("Aan de slag", "Je krijgt uitleg voor je eerste dienst en een vast aanspreekpunt. Je uren krijg je elke week uitbetaald.",
      "Voor je eerste dienst weet je waar je moet zijn, hoe laat en wat je gaat doen. Heb je vragen, dan app je met ons. De uren die je werkt, staan elke week op je rekening."),
 ]
@@ -99,7 +99,7 @@ VAC = [
         "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad wijn bij een diner", "tag": "Horeca en evenementen",
         "kort": "Gasten ontvangen, serveren en de zaal op orde houden.",
         "title": "Vacature medewerker bediening in Brabant | TribeCrew",
-        "desc": "Bijbaan in de bediening op evenementen en in de horeca in heel Brabant. Ervaring niet nodig, loon volgens de Horeca-cao en elke week uitbetaald.",
+        "desc": "Bijbaan in de bediening op evenementen en in de horeca in heel Brabant. Ervaring niet nodig, tot €17,98 per uur all-in en elke week uitbetaald.",
         "h1": "Medewerker bediening",
         "lead": "Je ontvangt gasten, brengt drankjes en eten rond en houdt de zaal op orde. Op een feest, bij een diner of gewoon in een drukke zaak.",
         "info_h2": "Alles over de bediening",
@@ -127,7 +127,7 @@ VAC = [
         "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar", "tag": "Festivals en horeca",
         "kort": "Tappen, drankjes maken en snel afrekenen.",
         "title": "Vacature barkeeper in Brabant: horeca en festivals | TribeCrew",
-        "desc": "Achter de bar op festivals, feesten en in de horeca in heel Brabant. Vanaf 17 jaar, ervaring niet nodig. Loon volgens de Horeca-cao, elke week betaald.",
+        "desc": "Achter de bar op festivals, feesten en in de horeca in heel Brabant. Vanaf 17 jaar, ervaring niet nodig. Tot €17,98 per uur all-in, elke week betaald.",
         "h1": "Barkeeper",
         "lead": "Tappen, drankjes maken en afrekenen, zo snel en vriendelijk dat de rij blijft doorlopen. Op festivals, feesten en in de horeca.",
         "info_h2": "Alles over werken achter de bar",
@@ -145,7 +145,7 @@ VAC = [
         ]),
         "faq": [
             ("Vanaf welke leeftijd mag ik achter de bar?", "Vanaf 17 jaar. Voordat je begint, leggen we je uit waar je op moet letten, zoals NIX18."),
-            ("Is een barkeeper hetzelfde als een barmedewerker?", "Ja. In de cao heet het barkeeper, in de praktijk zegt bijna iedereen barmedewerker. Het werk is hetzelfde."),
+            ("Is een barkeeper hetzelfde als een barmedewerker?", "Ja. De officiële naam is barkeeper, in de praktijk zegt bijna iedereen barmedewerker. Het werk is hetzelfde."),
             ("Moet ik cocktails kunnen maken?", "Nee. Je tapt bier, schenkt fris en wijn en maakt drankjes. Wat je moet kunnen, leren we je."),
             ("Wat is NIX18?", "Geen 18, geen alcohol. Twijfel je over iemands leeftijd, dan vraag je om een ID. Dat leggen we je uit voordat je begint."),
             ("Wat als het heel druk wordt?", "Dan hou je het hoofd koel en help je elkaar. Staat de bar vol, dan springt er iemand bij. Niemand staat er alleen voor."),
@@ -174,7 +174,7 @@ VAC = [
             "Er wordt flink gelopen, getild en gesjouwd, dus fijn als je daar zin in hebt. Ervaring heb je niet nodig. Na een paar diensten weet je precies waar alles ligt.",
         ]),
         "faq": [
-            ("Is dit hetzelfde als runner?", "Ja, op festivals heet dit werk vaak runner. Je loopt met glazen, drank en eten tussen de opslag, de keuken en de bar. In de cao heet de functie medewerker partycatering."),
+            ("Is dit hetzelfde als runner?", "Ja, op festivals heet dit werk vaak runner. Je loopt met glazen, drank en eten tussen de opslag, de keuken en de bar. De officiële naam is medewerker partycatering."),
             ("Wat is het verschil met de bediening?", "In de bediening ben je vooral bij de gasten: bestellingen opnemen, serveren en afrekenen. In de partycatering zorg je dat alles klaarstaat en aangevuld blijft."),
             ("Is het zwaar werk?", "Er wordt flink gelopen, getild en gesjouwd. Fijn als je daar zin in hebt en de handen uit de mouwen steekt."),
             ("Help ik ook bij opbouw en afbouw?", "Ja. Je helpt bij de opbouw voordat de gasten er zijn en na afloop bij afbouwen en opruimen."),
@@ -186,7 +186,7 @@ VAC = [
         "img": "keuken.webp", "alt": "Twee keukenhulpen beleggen broodjes in een cateringkeuken", "tag": "Catering en evenementen",
         "kort": "Voorbereiden, afwas en helpen bij de uitgifte.",
         "title": "Vacature keukenhulp in Brabant: catering en events | TribeCrew",
-        "desc": "Keukenhulp bij catering en evenementen in Brabant: voorbereiden, afwas en uitgifte. Geen ervaring nodig, loon volgens de Horeca-cao, wekelijks betaald.",
+        "desc": "Keukenhulp bij catering en evenementen in Brabant: voorbereiden, afwas en uitgifte. Geen ervaring nodig, tot €17,98 per uur all-in, wekelijks betaald.",
         "h1": "Keukenhulp",
         "lead": "Achter de schermen zorg jij dat de keuken blijft draaien. Je helpt met voorbereiden, houdt de afwas bij en helpt bij de uitgifte.",
         "info_h2": "Alles over werken als keukenhulp",
@@ -216,7 +216,7 @@ VACATURES = {
     "title": "Vacatures horeca en evenementen in Brabant | TribeCrew",
     "desc": "Vier vacatures in heel Brabant: medewerker bediening, barkeeper, medewerker partycatering en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
     "h1": "Horecavacatures in Brabant",
-    "lead": "Medewerker bediening, barkeeper, medewerker partycatering of keukenhulp. Je hebt geen ervaring nodig, je loon volgt de Horeca-cao en je krijgt het elke week uitbetaald.",
+    "lead": "Medewerker bediening, barkeeper, medewerker partycatering of keukenhulp. Je hebt geen ervaring nodig, je ziet vooraf wat je verdient en je krijgt het elke week uitbetaald.",
     "info_h2": "Werken bij TribeCrew",
     "info": [
         ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. We starten in januari 2027 en zoeken mensen uit heel Brabant voor vier functies."),
@@ -229,7 +229,7 @@ VACATURES = {
         "Weet je het nog niet? Zeg dat gewoon in je appje. Bij het kennismaken bespreken we wat je wilt doen en kijken we samen.",
     ]),
     "faq": [
-        ("Ik zoek werk als runner, barmedewerker of afwasser. Waar moet ik zijn?", "Runner valt bij ons onder <a href=\"/vacatures/partycatering/\">partycatering</a>, barmedewerker is <a href=\"/vacatures/bar/\">barkeeper</a> en de afwas hoort bij <a href=\"/vacatures/keukenhulp/\">keukenhulp</a>. We gebruiken de functienamen uit de Horeca-cao, dan weet je precies waar je op solliciteert."),
+        ("Ik zoek werk als runner, barmedewerker of afwasser. Waar moet ik zijn?", "Runner valt bij ons onder <a href=\"/vacatures/partycatering/\">partycatering</a>, barmedewerker is <a href=\"/vacatures/bar/\">barkeeper</a> en de afwas hoort bij <a href=\"/vacatures/keukenhulp/\">keukenhulp</a>. We gebruiken de officiële functienamen uit de horeca, dan weet je precies waar je op solliciteert."),
         ("Kan ik allround medewerker worden?", "Als allround medewerker help je ook collega's op weg, dus daar begin je niet mee. Je start in een van de vier functies en van daaruit kun je <a href=\"/groeien/\">doorgroeien</a>."),
         ("Kan ik meer dan één functie doen?", "Zeg in je appje gewoon wat je allemaal leuk lijkt. Bij het kennismaken bespreken we wat je wilt doen."),
     ] + q("erv", "loon", "waar", "week", "tijd", "leeftijd", "start", "sol"),
@@ -249,7 +249,7 @@ DOELGROEPEN = [
         "info": [
             ("Wat is het?", "Een bijbaan in de horeca en op evenementen, naast school of je studie. Op festivals, feesten, evenementen en in de horeca in Brabant."),
             ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, partycatering of keukenhulp. Ben je 17? Dan kun je ook gewoon achter de bar."),
-            ("Wat krijg je?", "Loon volgens de Horeca-cao, afhankelijk van je leeftijd: €9,89 per uur all-in met 17 jaar, €11,69 met 18 en €13,49 met 19. Elke week op je rekening."),
+            ("Wat krijg je?", "Een uurloon dat van je leeftijd afhangt: €9,89 per uur all-in met 17 jaar, €11,69 met 18 en €13,49 met 19. Elke week op je rekening."),
             ("Hoe gaat het?", "Jij geeft door wanneer je kunt, wij plannen daaromheen. Heb je een toetsweek of een drukke periode op school? Dan geef je dat gewoon door."),
         ],
         "vraag": ("Kun je als scholier zonder ervaring een bijbaan in de horeca krijgen?", [
@@ -299,7 +299,7 @@ DOELGROEPEN = [
         "info": [
             ("Wat is het?", "Een crew van mensen die van horeca houden en elkaar kennen. Op festivals, feesten, evenementen en in de horeca in Brabant."),
             ("Wat doe je?", "Heb je al eens achter de bar gestaan of in de bediening gewerkt? Dan zetten we je daar ook graag op in. En je helpt nieuwe mensen op weg."),
-            ("Wat krijg je?", "Loon volgens de KHN Horeca-cao, elke week uitbetaald, een vaste groep collega's en een groeipad van Crew naar Core Crew, Captain en Chief."),
+            ("Wat krijg je?", "Je loon elke week uitbetaald, een vaste groep collega's en een groeipad van Crew naar Core Crew, Captain en Chief."),
             ("Hoe gaat het?", "Iedereen begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo."),
         ],
         "vraag": ("Kun je bij TribeCrew doorgroeien in de horeca?", [
@@ -319,15 +319,15 @@ DOELGROEPEN = [
 LOONPAGINA = {
     "img": "crew.webp", "alt": "Medewerker met een dienblad vol glazen",
     "title": "Horeca loon 2027 per leeftijd: wat verdien je? | TribeCrew",
-    "desc": "Wat verdien je bij TribeCrew? Uurloon per leeftijd volgens de KHN Horeca-cao, tot €17,98 all-in per uur en elke week uitbetaald.",
+    "desc": "Wat verdien je bij TribeCrew? Bekijk het uurloon per leeftijd, tot €17,98 all-in per uur en elke week uitbetaald.",
     "h1": "Wat verdien je in de horeca?",
-    "lead": "Geen verrassingen: je loon volgt de KHN Horeca-cao, net als in de rest van de horeca. Vakantiegeld en vakantie-uren krijg je meteen mee, en je krijgt alles elke week uitbetaald.",
+    "lead": "Geen verrassingen: je ziet hier per leeftijd wat je per uur krijgt. Vakantiegeld en vakantie-uren krijg je meteen mee, en je krijgt alles elke week uitbetaald.",
     "info_h2": "Zo zit je loon in elkaar",
     "info": [
-        ("Wat is het?", "Je loon volgt de KHN Horeca-cao. We betalen per leeftijd het hoogste van het wettelijk minimumloon en het jeugdloon uit de cao."),
+        ("Wat is het?", "Een vast bedrag per uur dat van je leeftijd afhangt. We betalen per leeftijd minstens het wettelijk minimumloon. Ben je 17 of 18, dan krijg je bij ons meer dan dat."),
         ("Wat krijg je?", "Een uurloon plus 8% vakantiegeld plus 9,61% voor je vakantie-uren. Samen is dat het all-in bedrag in de tabel."),
         ("Wanneer krijg je het?", "Elke week. De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten."),
-        ("Hoe gaat het verder?", "De nieuwe cao voor 2027 is nog niet bekend. Gaan de bedragen daardoor omhoog, dan krijg jij dat ook."),
+        ("Hoe gaat het verder?", "Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er en gaan de bedragen omhoog, dan krijg jij dat ook."),
     ],
     "vraag": ("Hoeveel verdien je per uur bij TribeCrew?", [
         "Met 21 jaar of ouder verdien je €15,29 per uur. Daar komt 8% vakantiegeld bij en 9,61% voor je vakantie-uren. Samen is dat €17,98 per uur all-in.",
@@ -336,9 +336,9 @@ LOONPAGINA = {
     "faq": [
         ("Krijg ik vakantiegeld in mei?", "Nee, je krijgt het elke week meteen mee. Daarom staat in de tabel het all-in bedrag."),
         ("Zijn dit bruto bedragen?", "Ja. Het zijn bruto bedragen per uur, vanaf 1 januari 2027, voor werk zonder vakdiploma."),
-        ("Waarom hangt mijn loon van mijn leeftijd af?", "Zo werkt het in de Horeca-cao en bij het wettelijk minimumloon. We betalen per leeftijd het hoogste van die twee."),
-        ("Wat als de nieuwe cao komt?", "De nieuwe cao voor 2027 is nog niet bekend. Gaan de bedragen daardoor omhoog, dan krijg jij dat ook."),
-        ("Krijg ik toeslagen?", "Je loon, toeslagen en afspraken volgen de KHN Horeca-cao."),
+        ("Waarom hangt mijn loon van mijn leeftijd af?", "Zo werkt het wettelijk minimumloon in Nederland: tot je 21e loopt het per jaar op. Ben je 17 of 18, dan krijg je bij ons meer dan het wettelijk minimum."),
+        ("Volgt mijn loon de Horeca-cao?", "Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er en gaan de bedragen omhoog, dan krijg jij dat ook."),
+        ("Krijg ik toeslagen?", "Welke afspraken voor jou gelden, bespreken we bij het kennismaken. Ze staan ook in je contract, dus je weet het voordat je begint."),
     ] + q("allin", "week", "leeftijd"),
 }
 
@@ -409,7 +409,7 @@ STAFFABLEPAGINA = {
     ]),
     "faq": [
         ("Wat is een payroller?", "Een bedrijf dat op papier de werkgever is en alles rond je contract en loon regelt. Het werk zelf doe je bij het bedrijf dat je heeft aangenomen, in dit geval TribeCrew."),
-        ("Heb ik minder rechten als ik via een payroller werk?", "Nee. Je hebt een gewone arbeidsovereenkomst, met dezelfde wettelijke bescherming als wanneer je direct bij een werkgever in dienst bent. Je loon volgt de KHN Horeca-cao."),
+        ("Heb ik minder rechten als ik via een payroller werk?", "Nee. Je hebt een gewone arbeidsovereenkomst, met dezelfde wettelijke bescherming als wanneer je direct bij een werkgever in dienst bent. Welk uurloon je krijgt, staat op de pagina <a href=\"/loon/\">loon</a>."),
         ("Kost het mij geld dat Staffable ertussen zit?", "Nee. De kosten voor Staffable betaalt TribeCrew. Die gaan niet van je loon af."),
         ("Wanneer moet ik mijn gegevens doorgeven?", "Zodra je bent aangenomen. Je krijgt dan een uitnodiging, net als voor <a href=\"/fleks/\">Fleks</a>. Doe het liefst meteen, want pas als alles binnen is, kun je je eerste dienst draaien."),
         ("Wat voor contract krijg ik?", "Dat hangt af van hoeveel je wilt werken. Bij losse diensten hoort meestal een oproepcontract: dan heb je geen vast aantal uren per week. Je hoort wat voor jou geldt voordat je tekent."),
@@ -544,7 +544,7 @@ REGIOS = [
         "info": [
             ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. We zoeken mensen uit heel Brabant, en Den Bosch ligt bij ons om de hoek."),
             ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, partycatering of keukenhulp. Je werkt vooral op avonden en in het weekend."),
-            ("Wat krijg je?", "Loon volgens de KHN Horeca-cao, elke week uitbetaald, inclusief vakantiegeld en vakantie-uren. Met 21 jaar of ouder is dat €17,98 per uur all-in."),
+            ("Wat krijg je?", "Je loon elke week uitbetaald, inclusief vakantiegeld en vakantie-uren. Met 21 jaar of ouder is dat €17,98 per uur all-in."),
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Studeer je? Dan geef je door wanneer je kunt en plannen wij om je rooster heen."),
         ],
         "vraag": ("Kun je naast je studie in Den Bosch bij TribeCrew werken?", [
@@ -566,7 +566,7 @@ REGIOS = [
         "info": [
             ("Wat is het?", "Werk in de horeca en op evenementen, bij een nieuwe crew die in januari 2027 begint. Onze thuisbasis is Oss, maar we zoeken crew in heel Brabant."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je kiest zelf wat je leuk lijkt en leert het op de vloer."),
-            ("Wat krijg je?", "Je loon volgt de Horeca-cao en staat elke week op je rekening. Vakantiegeld en vakantie-uren zitten er meteen bij."),
+            ("Wat krijg je?", "Je loon hangt van je leeftijd af en staat elke week op je rekening. Vakantiegeld en vakantie-uren zitten er meteen bij."),
             ("Hoe gaat het?", "Een appje is genoeg. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
         ],
         "vraag": ("Kun je vanuit Eindhoven bij TribeCrew werken?", [
@@ -588,12 +588,12 @@ REGIOS = [
         "info": [
             ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, feesten, evenementen en horeca, met de thuisbasis in Oss. We zoeken mensen uit heel Brabant."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Ervaring is niet nodig, we leren het je op de vloer."),
-            ("Wat krijg je?", "Een vaste crew met vaste gezichten, uitleg voor je eerste dienst en je loon elke week op je rekening, volgens de Horeca-cao."),
+            ("Wat krijg je?", "Een vaste crew met vaste gezichten, uitleg voor je eerste dienst en je loon elke week op je rekening."),
             ("Hoe gaat het?", "Stuur een appje met je naam en wat je leuk lijkt. Een cv erbij hoeft niet, maar geeft je wel meer kans. Daarna volgt een kort gesprek om kennis te maken."),
         ],
         "vraag": ("Kun je als student in Tilburg een bijbaan bij TribeCrew krijgen?", [
             "Ja. Studeer je aan Tilburg University, Fontys of ergens anders in de stad, dan kun je bij ons werken op momenten dat het jou uitkomt. Jij geeft door wanneer je kunt, wij plannen daaromheen.",
-            "Je verdient volgens de KHN Horeca-cao en krijgt elke week betaald. Waar je precies werkt, hangt af van het werk; dat bespreken we bij het kennismaken.",
+            "Wat je verdient hangt van je leeftijd af, en je krijgt elke week betaald. Waar je precies werkt, hangt af van het werk; dat bespreken we bij het kennismaken.",
         ]),
         "faq": [
             ("Zoeken jullie mensen in Tilburg?", "Ja. We zoeken mensen uit heel Brabant, ook uit Tilburg en omgeving."),
@@ -610,7 +610,7 @@ REGIOS = [
         "info": [
             ("Wat is het?", "Werken op festivals, feesten, evenementen en in de horeca, bij een nieuwe crew die in januari 2027 van start gaat."),
             ("Wat doe je?", "Je kiest je plek: bediening, bar, partycatering of keukenhulp. Met ervaring zetten we je graag in waar je die hebt."),
-            ("Wat krijg je?", "Ervaring op de vloer, een groeipad van Crew tot Chief en je loon volgens de Horeca-cao, elke week uitbetaald."),
+            ("Wat krijg je?", "Ervaring op de vloer, een groeipad van Crew tot Chief en je loon elke week uitbetaald."),
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Jij geeft door wanneer je kunt, wij plannen daaromheen."),
         ],
         "vraag": ("Is werken bij TribeCrew handig als je in Breda hospitality of events studeert?", [
@@ -658,7 +658,7 @@ OMLEIDINGEN = {
 
 
 # ---------------------------------------------------------------- pagina's voor veelgezochte vragen
-# Alleen feiten van de site zelf; de regels voor jongeren komen van ondernemersplein.overheid.nl en de KHN Horeca-cao (dec 2026).
+# Alleen feiten van de site zelf; de regels voor jongeren komen van ondernemersplein.overheid.nl (dec 2026).
 ZOEKPAGINAS = [
     {
         "slug": "werken-op-festivals", "kaarttitel": "Werken op festivals", "kaarttekst": "Welk werk er is, hoe een dienst loopt en wanneer je je het beste kunt melden.",
@@ -671,7 +671,7 @@ ZOEKPAGINAS = [
         "info": [
             ("Wat kun je doen?", "Achter de bar tappen en afrekenen, in de partycatering zorgen dat alles aangevuld blijft (op festivals heet dat vaak runner), in de bediening of in de keuken helpen. Je kiest wat je leuk lijkt."),
             ("Hoe loopt een dienst?", "Je weet vooraf waar je moet zijn, hoe laat en bij wie je je meldt. Je krijgt uitleg, je werkt met je crew de drukte door en je ruimt samen op."),
-            ("Wat krijg je?", "Loon volgens de KHN Horeca-cao: van €9,89 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
+            ("Wat krijg je?", "Een uurloon per leeftijd: van €9,89 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
             ("Wanneer melden?", "Nu al. De meeste festivals zijn van het voorjaar tot het einde van de zomer. Wie eerder begint, heeft dan al diensten gedraaid en kent de crew."),
         ],
         "vraag": ("Hoe kom je aan werk op een festival in Brabant?", [
@@ -707,7 +707,7 @@ ZOEKPAGINAS = [
             ("Mag ik met 17 jaar op een festival werken?", "Ja, zolang je dienst voor 23.00 uur stopt. Daar plannen we op. Lees ook hoe <a href=\"/werken-op-festivals/\">werken op festivals</a> eruitziet."),
             ("Ik ben 16. Kan ik ook komen werken?", "Onze loontabel begint bij 17 jaar. App ons gerust, dan kijken we wat er kan of houden we contact tot je 17 bent."),
             ("Kan ik werken in een toetsweek?", "Dat bepaal je zelf. Je geeft door wanneer je kunt, wij plannen daaromheen."),
-            ("Waar staan deze regels?", "Op <a href=\"https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-arbeid-door-jongeren/\" rel=\"noopener\">Ondernemersplein van de overheid</a> en in de KHN Horeca-cao. Verandert er iets, dan houden we ons aan de nieuwe regels."),
+            ("Waar staan deze regels?", "Op <a href=\"https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-arbeid-door-jongeren/\" rel=\"noopener\">Ondernemersplein van de overheid</a>. Verandert er iets, dan houden we ons aan de nieuwe regels."),
         ] + q("erv", "week", "cv", "sol"),
     },
     {
@@ -721,7 +721,7 @@ ZOEKPAGINAS = [
         "info": [
             ("Wanneer?", "In de zomer, met kerst, rond carnaval of in een andere vakantie. Ga je zelf nog weg? Geef die weken door, dan plannen we je dan niet in."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. In een vakantie draai je vaker achter elkaar, dus je leert het werk snel."),
-            ("Wat verdien je?", "Loon volgens de KHN Horeca-cao: €9,89 per uur all-in met 17 jaar, €11,69 met 18, €13,49 met 19, €15,73 met 20 en €17,98 vanaf 21."),
+            ("Wat verdien je?", "Een uurloon per leeftijd: €9,89 per uur all-in met 17 jaar, €11,69 met 18, €13,49 met 19, €15,73 met 20 en €17,98 vanaf 21."),
             ("En daarna?", "Bevalt het, dan blijf je gewoon in de crew. Je draait dan mee op avonden en in het weekend, naast school of je studie."),
         ],
         "vraag": ("Wanneer moet je je aanmelden voor vakantiewerk?", [

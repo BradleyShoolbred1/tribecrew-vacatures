@@ -460,7 +460,7 @@ def loonblok():
     return f'''<div class="loon"><div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
       <p style="margin:0">All-in betekent: je uurloon plus 8% vakantiegeld plus je vakantie-uren. Dat komt elke week gewoon mee met je loon.</p></div>
       <div class="lijst"><div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald.</p></div></div>
-      <div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca.</p></div></div>
+      <div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Minstens het minimumloon</h3><p>Ben je 17 of 18, dan krijg je bij ons meer dan het wettelijk minimum.</p></div></div>
       <div class="kaart klik"><span class="ic" aria-hidden="true"></span><div><h3><a href="/loon/">Alles over je loon</a></h3><p>Hoe all-in werkt en wat er gebeurt als de nieuwe cao komt.</p></div></div></div></div>'''
 
 
@@ -520,7 +520,7 @@ def paginas():
         jij = "".join(f"<li>{e(t)}</li>" for t in v["jij"])
         beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + v["vraag"][1])
                         + f"<p><strong>Wat ga je doen</strong></p><ul>{taken}</ul><p><strong>Wie ben jij</strong></p><ul>{jij}</ul>"
-                        + "<p>Loon volgens de KHN Horeca-cao, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
+                        + "<p>Loon per leeftijd, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
                           "Met 17 jaar is dat €9,89 per uur, vanaf 21 jaar €17,98.</p>"
                           "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft. Ervaring en diploma's zijn niet nodig.</p>"
                           f"<p>We zoeken mensen uit heel Brabant. TribeCrew start in januari 2027. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
@@ -600,7 +600,7 @@ def paginas():
   </div>''', eb="Aan de slag", id_="beginnen", vlak=True)
            + sectie("En je loon?", '''<div class="grid2">
     <div class="kaart klik"><h3><a href="/staffable/">Staffable regelt je contract en loon</a></h3><p>Fleks is voor je planning. Je contract, je loon en je loonstrook lopen via Staffable, onze payroller.</p><span class="meer">Lees meer over Staffable</span></div>
-    <div class="kaart klik"><h3><a href="/loon/">Wat je per uur verdient</a></h3><p>Je loon hangt af van je leeftijd en volgt de KHN Horeca-cao. Alle bedragen staan in de tabel.</p><span class="meer">Bekijk de loontabel</span></div>
+    <div class="kaart klik"><h3><a href="/loon/">Wat je per uur verdient</a></h3><p>Je loon hangt af van je leeftijd. Alle bedragen staan in de tabel.</p><span class="meer">Bekijk de loontabel</span></div>
   </div>''', eb="Ook goed om te weten"))
 
     p = STAFFABLEPAGINA
@@ -641,11 +641,11 @@ def paginas():
       <p style="margin:0">Ben je 17? Dan kun je ook gewoon achter de bar.</p></div>
     <div class="lijst">
       <div class="kaart" id="elke-week"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten.</p></div></div>
-      <div class="kaart" id="cao"><span class="ic" aria-hidden="true"></span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca. Zo weet je dat het klopt.</p></div></div>
+      <div class="kaart" id="cao"><span class="ic" aria-hidden="true"></span><div><h3>Minstens het minimumloon</h3><p>Ben je 17 of 18, dan krijg je bij ons meer dan het wettelijk minimum.</p></div></div>
       <div class="kaart" id="all-in"><span class="ic" aria-hidden="true"></span><div><h3>Vakantiegeld en vakantie-uren erbij</h3><p>Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom staat in de tabel het all-in bedrag.</p></div></div>
     </div>
   </div>
-  <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren volgens de Horeca-cao. We betalen per leeftijd het hoogste van het wettelijk minimumloon en het jeugdloon uit de Horeca-cao. De nieuwe cao voor 2027 is nog niet bekend; gaan de bedragen daardoor omhoog, dan krijg jij dat ook.</p>
+  <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren. We betalen per leeftijd minstens het wettelijk minimumloon. Ben je 17 of 18, dan krijg je bij ons meer dan dat. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er en gaan de bedragen omhoog, dan krijg jij dat ook.</p>
 </div></section>'''
     P.append(landing("loon/", "Loon", LOONPAGINA, cr, "Loon", eby=True, extra=loontab,
                      na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
@@ -689,11 +689,11 @@ def paginas():
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
     <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij ook.</p></div>
-    <div class="kaart"><h3>Eerlijk en duidelijk</h3><p>Loon volgens de Horeca-cao, elke week uitbetaald, en één aanspreekpunt via WhatsApp. Geen kleine lettertjes, gewoon afspraken die kloppen.</p></div>
+    <div class="kaart"><h3>Eerlijk en duidelijk</h3><p>Een vast uurloon per leeftijd, elke week uitbetaald, en één aanspreekpunt via WhatsApp. Geen kleine lettertjes, gewoon afspraken die kloppen.</p></div>
   </div>
   <div class="afspraak">
     <div class="kaart"><span class="eb y">Wat jij van ons mag verwachten</span>
-      <ul><li>Een rooster dat past bij jouw school, studie of planning</li><li>Je loon elke week op je rekening, volgens de cao</li><li>Een vast team en vaste gezichten op de vloer</li><li>Uitleg en begeleiding, ook als je nog niks weet</li><li>Iemand die je appt en die gewoon terugappt</li></ul></div>
+      <ul><li>Een rooster dat past bij jouw school, studie of planning</li><li>Je loon elke week op je rekening</li><li>Een vast team en vaste gezichten op de vloer</li><li>Uitleg en begeleiding, ook als je nog niks weet</li><li>Iemand die je appt en die gewoon terugappt</li></ul></div>
     <div class="kaart"><span class="eb y">Wat wij van jou vragen</span>
       <ul><li>Je komt je afspraken na en bent op tijd</li><li>Je hebt zin in de dienst en bent vriendelijk tegen gasten</li><li>Je helpt je collega's als het druk wordt</li><li>Je durft te vragen als je iets niet weet</li><li>Je laat je plek netjes achter</li></ul></div>
   </div>''', eb="Waarden")
