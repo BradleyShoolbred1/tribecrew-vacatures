@@ -395,3 +395,6 @@ html[data-thema=licht] .lvl .kaart small{color:#6b5f5c}
 /* stappen op solliciteren: twee brede kaarten in plaats van vier smalle kolommen */
 .stappen2 .stap{padding:28px}
 .samen{margin-top:-6px}
+/* langste functienaam (Partycatering) past ook in vier kolommen */
+@media(min-width:761px){.vacs .vac h3{font-size:32px}}
+@media(min-width:761px) and (max-width:1080px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}

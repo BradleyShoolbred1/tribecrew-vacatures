@@ -56,7 +56,7 @@ def img(naam, alt, lazy=True, extra=""):
 
 # foto's voor kaarten en naast tekst (kleinere versie: naam-m.webp)
 FOTO_ALT = {
-    "bar": "Barmedewerker geeft lachend een biertje aan op een festival", "bediening": "Medewerker bediening met een dienblad wijn",
+    "bar": "Barkeeper geeft lachend een biertje aan op een festival", "bediening": "Medewerker bediening met een dienblad wijn",
     "captain": "Crewlid met portofoon legt iets uit aan een collega", "core-crew": "Lachend crewlid achter de bar op een festival",
     "crew": "Medewerker met een dienblad vol glazen", "home": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
     "keuken": "Twee keukenhulpen beleggen broodjes", "level-crew": "Jong crewlid achter de tap op een festival",
@@ -65,7 +65,7 @@ FOTO_ALT = {
     "tussenjaar": "Medewerker zet een drankje neer bij gasten op een terras",
 }
 KAARTFOTO = {
-    "/vacatures/bediening/": "bediening", "/vacatures/bar/": "bar", "/vacatures/allround-runner/": "runner", "/vacatures/keukenhulp/": "keuken",
+    "/vacatures/bediening/": "bediening", "/vacatures/bar/": "bar", "/vacatures/partycatering/": "runner", "/vacatures/keukenhulp/": "keuken",
     "/bijbaan/": "terras", "/tussenjaar/": "tussenjaar", "/horecaliefhebbers/": "regiomanager",
     "/werken-op-festivals/": "team", "/bijbaan-17-jaar/": "level-crew", "/vakantiewerk/": "home", "/horeca-zonder-ervaring/": "core-crew",
     "/werkgebied/den-bosch/": "terras", "/werkgebied/eindhoven/": "team", "/werkgebied/tilburg/": "tussenjaar", "/werkgebied/breda/": "crew",
@@ -73,7 +73,7 @@ KAARTFOTO = {
 }
 # grote foto naast "Zo zit het"; steeds een andere dan bovenaan en in de kaarten eronder
 INFOFOTO = {
-    "vacatures/": "captain", "vacatures/bediening/": "terras", "vacatures/bar/": "level-crew", "vacatures/allround-runner/": "core-crew",
+    "vacatures/": "captain", "vacatures/bediening/": "terras", "vacatures/bar/": "level-crew", "vacatures/partycatering/": "core-crew",
     "vacatures/keukenhulp/": "core-crew", "bijbaan/": "captain", "tussenjaar/": "terras", "horecaliefhebbers/": "captain",
     "werken-op-festivals/": "captain", "bijbaan-17-jaar/": "terras", "vakantiewerk/": "tussenjaar", "horeca-zonder-ervaring/": "captain",
     "loon/": "terras", "groeien/": "tussenjaar", "solliciteren/": "core-crew", "over-tribecrew/": "level-crew", "werkgebied/": "captain",
@@ -790,9 +790,9 @@ def paginas():
 
 # ------------------------------------------------------------------ homepage (alleen gemarkeerde stukken)
 def band_html():
-    items = [("Barmedewerkers gezocht", "", "/vacatures/bar/"), ("Vanaf 17 jaar", "g", "/loon/"),
+    items = [("Barkeepers gezocht", "", "/vacatures/bar/"), ("Vanaf 17 jaar", "g", "/loon/"),
              ("Bediening gezocht", "", "/vacatures/bediening/"), ("Start januari 2027", "p", "/over-tribecrew/#we-beginnen-net"),
-             ("Allrounders gezocht", "", "/vacatures/allround-runner/"), ("Heel Brabant", "g", "/werkgebied/"),
+             ("Partycatering gezocht", "", "/vacatures/partycatering/"), ("Heel Brabant", "g", "/werkgebied/"),
              ("Keukenhulp gezocht", "", "/vacatures/keukenhulp/"), ("Geen ervaring? Kom toch", "p", "/bijbaan/")]
 
     def ul(verborgen):
@@ -804,7 +804,7 @@ def band_html():
 def home_kop():
     p = dict(pad="", title="TribeCrew: bijbaan in de horeca en op festivals in Brabant",
              og_title="Kom bij de crew | TribeCrew in Brabant",
-             desc="Kom bij de crew van TribeCrew in heel Brabant. Werk in de bediening, achter de bar, als runner of in de keuken. Ervaring niet nodig, elke week uitbetaald.",
+             desc="Kom bij de crew van TribeCrew in heel Brabant. Werk in de bediening, achter de bar, bij de catering of in de keuken. Ervaring niet nodig, elke week uitbetaald.",
              preload="/img/home.webp",
              ld=[{"@context": "https://schema.org", "@graph": [
                  {k: v for k, v in ORG.items() if k != "@context"},

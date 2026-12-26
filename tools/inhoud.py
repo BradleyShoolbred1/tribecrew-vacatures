@@ -98,9 +98,9 @@ VAC = [
         "slug": "bediening", "wa_h2": "Zin in de bediening?", "f": "Bediening", "functie": "Medewerker bediening",
         "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad wijn bij een diner", "tag": "Horeca en evenementen",
         "kort": "Gasten ontvangen, serveren en de zaal op orde houden.",
-        "title": "Vacature bediening in Brabant | TribeCrew",
+        "title": "Vacature medewerker bediening in Brabant | TribeCrew",
         "desc": "Bijbaan in de bediening op evenementen en in de horeca in heel Brabant. Ervaring niet nodig, loon volgens de Horeca-cao en elke week uitbetaald.",
-        "h1": "Werken in de bediening",
+        "h1": "Medewerker bediening",
         "lead": "Je ontvangt gasten, brengt drankjes en eten rond en houdt de zaal op orde. Op een feest, bij een diner of gewoon in een drukke zaak.",
         "info_h2": "Alles over de bediening",
         "info": [
@@ -123,12 +123,12 @@ VAC = [
         "extra": None,
     },
     {
-        "slug": "bar", "wa_h2": "Zin om achter de bar te staan?", "f": "Bar", "functie": "Barmedewerker",
-        "img": "bar.webp", "alt": "Lachende barmedewerker geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar", "tag": "Festivals en horeca",
+        "slug": "bar", "wa_h2": "Zin om achter de bar te staan?", "f": "Barkeeper", "functie": "Barkeeper",
+        "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar", "tag": "Festivals en horeca",
         "kort": "Tappen, drankjes maken en snel afrekenen.",
-        "title": "Vacature barmedewerker in Brabant | TribeCrew",
+        "title": "Vacature barkeeper in Brabant: horeca en festivals | TribeCrew",
         "desc": "Achter de bar op festivals, feesten en in de horeca in heel Brabant. Vanaf 17 jaar, ervaring niet nodig. Loon volgens de Horeca-cao, elke week betaald.",
-        "h1": "Werken achter de bar",
+        "h1": "Barkeeper",
         "lead": "Tappen, drankjes maken en afrekenen, zo snel en vriendelijk dat de rij blijft doorlopen. Op festivals, feesten en in de horeca.",
         "info_h2": "Alles over werken achter de bar",
         "info": [
@@ -145,6 +145,7 @@ VAC = [
         ]),
         "faq": [
             ("Vanaf welke leeftijd mag ik achter de bar?", "Vanaf 17 jaar. Voordat je begint, leggen we je uit waar je op moet letten, zoals NIX18."),
+            ("Is een barkeeper hetzelfde als een barmedewerker?", "Ja. In de cao heet het barkeeper, in de praktijk zegt bijna iedereen barmedewerker. Het werk is hetzelfde."),
             ("Moet ik cocktails kunnen maken?", "Nee. Je tapt bier, schenkt fris en wijn en maakt drankjes. Wat je moet kunnen, leren we je."),
             ("Wat is NIX18?", "Geen 18, geen alcohol. Twijfel je over iemands leeftijd, dan vraag je om een ID. Dat leggen we je uit voordat je begint."),
             ("Wat als het heel druk wordt?", "Dan hou je het hoofd koel en help je elkaar. Staat de bar vol, dan springt er iemand bij. Niemand staat er alleen voor."),
@@ -152,30 +153,31 @@ VAC = [
         "extra": ("Vanaf 17", "Ben je 17? Dan kun je ook gewoon achter de bar"),
     },
     {
-        "slug": "allround-runner", "wa_h2": "Zin om mee te draaien?", "f": "Allround / runner", "functie": "Allround medewerker / runner",
-        "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken", "tag": "Festivals en evenementen",
-        "kort": "Opbouwen, runnen en bijspringen waar het druk is.",
-        "title": "Vacature allround / runner op evenementen in Brabant | TribeCrew",
-        "desc": "Opbouwen, runnen en bijspringen waar het druk is, op festivals en evenementen in heel Brabant. Ervaring niet nodig, loon elke week uitbetaald.",
-        "h1": "Allround medewerker en runner",
-        "lead": "Jij zorgt dat alles op de goede plek ligt. Glazen, voorraad, materiaal: raakt er ergens iets op, dan ben jij er al.",
-        "info_h2": "Alles over allround en runner",
+        "slug": "partycatering", "wa_h2": "Zin in partycatering?", "f": "Partycatering", "functie": "Medewerker partycatering",
+        "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken", "tag": "Feesten en festivals",
+        "kort": "Opbouwen, aanvullen en zorgen dat alles klaarstaat.",
+        "title": "Vacature medewerker partycatering in Brabant | TribeCrew",
+        "desc": "Opbouwen, aanvullen en afruimen op feesten, festivals en evenementen in heel Brabant. Ervaring niet nodig, loon elke week uitbetaald.",
+        "h1": "Medewerker partycatering",
+        "lead": "Jij zet het feest klaar en houdt het draaiend. Je bouwt mee op, vult de bar en de buffetten aan en ruimt na afloop weer af.",
+        "info_h2": "Alles over partycatering",
         "info": [
-            ("Wat is het?", "Als allrounder of runner ben je overal. Jij zorgt dat glazen, voorraad en materiaal op de goede plek liggen, zodat de bar, de keuken en de bediening gewoon door kunnen."),
-            ("Wat doe je?", "Je helpt bij de opbouw voordat de gasten er zijn, loopt tijdens het evenement met glazen en voorraad tussen bar, keuken en opslag en springt bij waar het druk is. Na afloop help je mee met afbouwen en opruimen."),
+            ("Wat is het?", "Partycatering is eten en drinken verzorgen op feesten, festivals en evenementen. Jij zorgt dat glazen, voorraad en materiaal op de goede plek staan, zodat de bar, de keuken en de bediening door kunnen."),
+            ("Wat doe je?", "Voor de gasten er zijn, laad je spullen uit, zet je tafels neer en richt je de bar in. Tijdens het feest breng je drankjes, eten en schone glazen waar ze nodig zijn. Na afloop help je met afruimen en afbouwen."),
             ("Wat krijg je?", KRIJG),
             ("Hoe gaat het?", HOE + " Je hoeft niks te kunnen behalve aanpakken."),
         ],
-        "taken": ["Helpen bij opbouw en afbouw", "Runnen: glazen, voorraad en materiaal op de juiste plek", "Bijspringen waar het druk is", "Opruimen en schoonhouden"],
+        "taken": ["Helpen bij opbouw en afbouw", "Tafels dekken en de bar inrichten", "Glazen, drank en eten aanvullen", "Afruimen en schoonhouden"],
         "jij": ["Je steekt de handen uit de mouwen, ook bij tillen en sjouwen", "Je ziet zelf wat er moet gebeuren"],
-        "vraag": ("Wat doet een runner op een evenement?", [
-            "Een runner houdt het evenement draaiende. Raken de glazen op bij de bar, moet er voorraad uit de opslag of staat er ergens materiaal in de weg? Dan ben jij er al. Je loopt de hele dienst heen en weer en ziet zelf wat er moet gebeuren.",
+        "vraag": ("Wat doet een medewerker partycatering?", [
+            "Je bent er van de opbouw tot het opruimen. Raken de glazen op bij de bar, moet er voorraad uit de opslag of is het buffet bijna leeg? Dan ben jij er al. Op festivals noemen ze dat vaak een runner.",
             "Er wordt flink gelopen, getild en gesjouwd, dus fijn als je daar zin in hebt. Ervaring heb je niet nodig. Na een paar diensten weet je precies waar alles ligt.",
         ]),
         "faq": [
+            ("Is dit hetzelfde als runner?", "Ja, op festivals heet dit werk vaak runner. Je loopt met glazen, drank en eten tussen de opslag, de keuken en de bar. In de cao heet de functie medewerker partycatering."),
+            ("Wat is het verschil met de bediening?", "In de bediening ben je vooral bij de gasten: bestellingen opnemen, serveren en afrekenen. In de partycatering zorg je dat alles klaarstaat en aangevuld blijft."),
             ("Is het zwaar werk?", "Er wordt flink gelopen, getild en gesjouwd. Fijn als je daar zin in hebt en de handen uit de mouwen steekt."),
             ("Help ik ook bij opbouw en afbouw?", "Ja. Je helpt bij de opbouw voordat de gasten er zijn en na afloop bij afbouwen en opruimen."),
-            ("Wat is het verschil tussen allround en runner?", "Een runner zorgt vooral dat glazen, voorraad en materiaal op de juiste plek komen. Als allrounder spring je daarnaast bij waar het druk is. In de praktijk loopt het vaak in elkaar over."),
         ] + q("erv", "loon", "waar", "week", "tijd", "cv", "groei"),
         "extra": None,
     },
@@ -185,7 +187,7 @@ VAC = [
         "kort": "Voorbereiden, afwas en helpen bij de uitgifte.",
         "title": "Vacature keukenhulp in Brabant: catering en events | TribeCrew",
         "desc": "Keukenhulp bij catering en evenementen in Brabant: voorbereiden, afwas en uitgifte. Geen ervaring nodig, loon volgens de Horeca-cao, wekelijks betaald.",
-        "h1": "Werken als keukenhulp",
+        "h1": "Keukenhulp",
         "lead": "Achter de schermen zorg jij dat de keuken blijft draaien. Je helpt met voorbereiden, houdt de afwas bij en helpt bij de uitgifte.",
         "info_h2": "Alles over werken als keukenhulp",
         "info": [
@@ -212,21 +214,23 @@ VAC = [
 VACATURES = {
     "img": "crew.webp", "alt": "Medewerker met een dienblad vol glazen",
     "title": "Vacatures horeca en evenementen in Brabant | TribeCrew",
-    "desc": "Vier vacatures bij TribeCrew in heel Brabant: bediening, bar, allround/runner en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
+    "desc": "Vier vacatures in heel Brabant: medewerker bediening, barkeeper, medewerker partycatering en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
     "h1": "Horecavacatures in Brabant",
-    "lead": "Bediening, bar, allround en runner of keukenhulp. Je hebt geen ervaring nodig, je loon volgt de Horeca-cao en je krijgt het elke week uitbetaald.",
+    "lead": "Medewerker bediening, barkeeper, medewerker partycatering of keukenhulp. Je hebt geen ervaring nodig, je loon volgt de Horeca-cao en je krijgt het elke week uitbetaald.",
     "info_h2": "Werken bij TribeCrew",
     "info": [
         ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. We starten in januari 2027 en zoeken mensen uit heel Brabant voor vier functies."),
-        ("Wat doe je?", "Dat hangt af van je plek: gasten bedienen, achter de bar staan, runnen en bijspringen, of helpen in de keuken. Je werkt vooral op avonden en in het weekend."),
+        ("Wat doe je?", "Dat hangt af van je plek: gasten bedienen, achter de bar staan, een feest opbouwen en aanvullen, of helpen in de keuken. Je werkt vooral op avonden en in het weekend."),
         ("Wat krijg je?", KRIJG),
         ("Hoe gaat het?", "Tik op Meld je aan en vul in wat je leuk lijkt. Je bericht staat dan klaar in WhatsApp, je hoeft het alleen nog te versturen. Daarna bellen we je voor een kort gesprek."),
     ],
     "vraag": ("Welke vacature past bij jou?", [
-        "Hou je van contact met gasten, dan past de bediening. Hou je van tempo en staat de rij je niet in de weg, kies dan de bar. Ben je graag bezig en steek je de handen uit de mouwen, dan is allround of runner iets voor jou. Liever achter de schermen? Dan is keukenhulp je plek.",
+        "Hou je van contact met gasten, dan past de bediening. Hou je van tempo en staat de rij je niet in de weg, kies dan de bar. Ben je graag bezig en steek je de handen uit de mouwen, dan is partycatering iets voor jou. Liever achter de schermen? Dan is keukenhulp je plek.",
         "Weet je het nog niet? Zeg dat gewoon in je appje. Bij het kennismaken bespreken we wat je wilt doen en kijken we samen.",
     ]),
     "faq": [
+        ("Ik zoek werk als runner, barmedewerker of afwasser. Waar moet ik zijn?", "Runner valt bij ons onder <a href=\"/vacatures/partycatering/\">partycatering</a>, barmedewerker is <a href=\"/vacatures/bar/\">barkeeper</a> en de afwas hoort bij <a href=\"/vacatures/keukenhulp/\">keukenhulp</a>. We gebruiken de functienamen uit de Horeca-cao, dan weet je precies waar je op solliciteert."),
+        ("Kan ik allround medewerker worden?", "Als allround medewerker help je ook collega's op weg, dus daar begin je niet mee. Je start in een van de vier functies en van daaruit kun je <a href=\"/groeien/\">doorgroeien</a>."),
         ("Kan ik meer dan één functie doen?", "Zeg in je appje gewoon wat je allemaal leuk lijkt. Bij het kennismaken bespreken we wat je wilt doen."),
     ] + q("erv", "loon", "waar", "week", "tijd", "leeftijd", "start", "sol"),
 }
@@ -244,7 +248,7 @@ DOELGROEPEN = [
         "info_h2": "Een bijbaan bij TribeCrew",
         "info": [
             ("Wat is het?", "Een bijbaan in de horeca en op evenementen, naast school of je studie. Op festivals, feesten, evenementen en in de horeca in Brabant."),
-            ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, allround en runner of keukenhulp. Ben je 17? Dan kun je ook gewoon achter de bar."),
+            ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, partycatering of keukenhulp. Ben je 17? Dan kun je ook gewoon achter de bar."),
             ("Wat krijg je?", "Loon volgens de Horeca-cao, afhankelijk van je leeftijd: €9,89 per uur all-in met 17 jaar, €11,69 met 18 en €13,49 met 19. Elke week op je rekening."),
             ("Hoe gaat het?", "Jij geeft door wanneer je kunt, wij plannen daaromheen. Heb je een toetsweek of een drukke periode op school? Dan geef je dat gewoon door."),
         ],
@@ -269,7 +273,7 @@ DOELGROEPEN = [
         "info_h2": "Je tussenjaar bij TribeCrew",
         "info": [
             ("Wat is het?", "Een jaar werken op festivals, feesten, evenementen en in de horeca, met een vaste crew. Je pakt zoveel diensten als je wilt."),
-            ("Wat doe je?", "Bediening, bar, allround en runner of keukenhulp. Je kiest wat je leuk vindt en je leert het vak op de vloer."),
+            ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je kiest wat je leuk vindt en je leert het vak op de vloer."),
             ("Wat krijg je?", "Met 21 jaar of ouder €17,98 per uur all-in. Je vakantiegeld en vakantie-uren krijg je elke week meteen mee, dus je ziet precies wat je hebt verdiend."),
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Je geeft door wanneer je kunt, wij plannen daaromheen."),
         ],
@@ -286,7 +290,7 @@ DOELGROEPEN = [
     {
         "slug": "horecaliefhebbers", "nr": "Je bent gek op horeca", "kaarttitel": "Doorgroeien in het vak",
         "kaarttekst": "Hou je van de sfeer, de drukte en het team? Dan kun je bij ons doorgroeien van Crew naar Captain of zelfs Chief.",
-        "img": "bar.webp", "alt": "Lachende barmedewerker geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar",
+        "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar",
         "title": "Werken in de horeca in Brabant en doorgroeien | TribeCrew",
         "desc": "Gek op horeca? Bij TribeCrew werk je in een vaste crew op festivals, evenementen en in de horeca in Brabant en groei je door van Crew tot Chief.",
         "eb": "Voor horecaliefhebbers", "h1": "Horeca is je ding",
@@ -493,7 +497,7 @@ OVERPAGINA = {
         ("Hoe werken we?", "Met een vaste groep mensen die we zelf kennen. Voor elke dienst weet je met wie je staat, wat er van je verwacht wordt en bij wie je terechtkunt."),
     ],
     "vraag": ("Wat voor bedrijf is TribeCrew?", [
-        "TribeCrew is een crew voor festivals, evenementen en horeca. We zorgen voor mensen achter de bar, in de bediening, in de keuken en als runner. We doen dat met een vaste ploeg die elkaar kent en op elkaar kan rekenen.",
+        "TribeCrew is een crew voor festivals, evenementen en horeca. We zorgen voor mensen achter de bar, in de bediening, in de keuken en bij de catering. We doen dat met een vaste ploeg die elkaar kent en op elkaar kan rekenen.",
         "We beginnen in januari 2027, en wie nu instapt, is er vanaf het begin bij.",
     ]),
     "faq": [
@@ -515,7 +519,7 @@ WERKGEBIED = {
     "info_h2": "Ons werkgebied",
     "info": [
         ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, feesten, evenementen en horeca in Brabant. We starten in januari 2027."),
-        ("Wat doe je?", "Bediening, bar, allround en runner of keukenhulp. Je werkt vooral op avonden en in het weekend."),
+        ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je werkt vooral op avonden en in het weekend."),
         ("Wat krijg je?", KRIJG),
         ("Hoe gaat het?", "Waar je precies werkt, hangt af van het werk. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
     ],
@@ -534,12 +538,12 @@ REGIOS = [
     {
         "slug": "den-bosch", "naam": "Den Bosch", "img": "terras.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
         "title": "Bijbaan in de horeca en op evenementen in Den Bosch | TribeCrew",
-        "desc": "Woon of studeer je in Den Bosch of Rosmalen? TribeCrew zoekt crew voor bediening, bar, runner en keuken. Ervaring niet nodig, elke week je loon.",
+        "desc": "Woon of studeer je in Den Bosch of Rosmalen? TribeCrew zoekt crew voor bediening, bar, catering en keuken. Ervaring niet nodig, elke week je loon.",
         "h1": "Horecabijbaan in Den Bosch", "kort": "De hoofdstad van Brabant, vlak bij onze thuisbasis.",
         "lead": "Den Bosch is de hoofdstad van Brabant en ligt vlak bij Oss, waar TribeCrew vandaan komt. Woon of studeer je in Den Bosch of Rosmalen? Dan ben je welkom in de crew.",
         "info": [
             ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. We zoeken mensen uit heel Brabant, en Den Bosch ligt bij ons om de hoek."),
-            ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, allround en runner of keukenhulp. Je werkt vooral op avonden en in het weekend."),
+            ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, partycatering of keukenhulp. Je werkt vooral op avonden en in het weekend."),
             ("Wat krijg je?", "Loon volgens de KHN Horeca-cao, elke week uitbetaald, inclusief vakantiegeld en vakantie-uren. Met 21 jaar of ouder is dat €17,98 per uur all-in."),
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Studeer je? Dan geef je door wanneer je kunt en plannen wij om je rooster heen."),
         ],
@@ -554,14 +558,14 @@ REGIOS = [
         ] + q("loon", "erv", "start"),
     },
     {
-        "slug": "eindhoven", "naam": "Eindhoven", "img": "bar.webp", "alt": "Lachende barmedewerker geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar",
+        "slug": "eindhoven", "naam": "Eindhoven", "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar",
         "title": "Bijbaan in de horeca en op evenementen in Eindhoven | TribeCrew",
-        "desc": "Woon of studeer je in Eindhoven? TribeCrew zoekt mensen uit heel Brabant voor bediening, bar, runner en keuken. Geen ervaring nodig, wekelijks betaald.",
+        "desc": "Woon of studeer je in Eindhoven? TribeCrew zoekt mensen uit heel Brabant voor bediening, bar, catering en keuken. Geen ervaring nodig, wekelijks betaald.",
         "h1": "Horecabijbaan regio Eindhoven", "kort": "De grootste stad van Brabant, vol studenten.",
         "lead": "Eindhoven is de grootste stad van Brabant. Woon of studeer je in Eindhoven of in de regio eromheen? We zoeken mensen uit heel Brabant, dus ook uit Eindhoven.",
         "info": [
             ("Wat is het?", "Werk in de horeca en op evenementen, bij een nieuwe crew die in januari 2027 begint. Onze thuisbasis is Oss, maar we zoeken crew in heel Brabant."),
-            ("Wat doe je?", "Bediening, bar, allround en runner of keukenhulp. Je kiest zelf wat je leuk lijkt en leert het op de vloer."),
+            ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je kiest zelf wat je leuk lijkt en leert het op de vloer."),
             ("Wat krijg je?", "Je loon volgt de Horeca-cao en staat elke week op je rekening. Vakantiegeld en vakantie-uren zitten er meteen bij."),
             ("Hoe gaat het?", "Een appje is genoeg. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
         ],
@@ -578,12 +582,12 @@ REGIOS = [
     {
         "slug": "tilburg", "naam": "Tilburg", "img": "keuken.webp", "alt": "Twee keukenhulpen beleggen broodjes in een cateringkeuken",
         "title": "Bijbaan in de horeca en op evenementen in Tilburg | TribeCrew",
-        "desc": "Woon of studeer je in Tilburg? TribeCrew zoekt crew voor bediening, bar, runner en keuken in heel Brabant. Geen ervaring nodig, elke week je loon.",
+        "desc": "Woon of studeer je in Tilburg? TribeCrew zoekt crew voor bediening, bar, catering en keuken in heel Brabant. Geen ervaring nodig, elke week je loon.",
         "h1": "Horecabijbaan regio Tilburg", "kort": "Studentenstad in Midden-Brabant.",
         "lead": "Tilburg is een echte studentenstad, en studenten zoeken werk dat om hun rooster heen past. Woon of studeer je in Tilburg of eromheen? Dan zoeken we jou ook.",
         "info": [
             ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, feesten, evenementen en horeca, met de thuisbasis in Oss. We zoeken mensen uit heel Brabant."),
-            ("Wat doe je?", "Bediening, bar, allround en runner of keukenhulp. Ervaring is niet nodig, we leren het je op de vloer."),
+            ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Ervaring is niet nodig, we leren het je op de vloer."),
             ("Wat krijg je?", "Een vaste crew met vaste gezichten, uitleg voor je eerste dienst en je loon elke week op je rekening, volgens de Horeca-cao."),
             ("Hoe gaat het?", "Stuur een appje met je naam en wat je leuk lijkt. Een cv erbij hoeft niet, maar geeft je wel meer kans. Daarna volgt een kort gesprek om kennis te maken."),
         ],
@@ -600,12 +604,12 @@ REGIOS = [
     {
         "slug": "breda", "naam": "Breda", "img": "crew.webp", "alt": "Medewerker met een dienblad vol glazen",
         "title": "Bijbaan in de horeca en op evenementen in Breda | TribeCrew",
-        "desc": "Woon of studeer je in Breda? TribeCrew zoekt crew uit heel Brabant voor bediening, bar, runner en keuken. Ervaring niet nodig, elke week uitbetaald.",
+        "desc": "Woon of studeer je in Breda? TribeCrew zoekt crew uit heel Brabant voor bediening, bar, catering en keuken. Ervaring niet nodig, elke week uitbetaald.",
         "h1": "Horecabijbaan regio Breda", "kort": "De grootste stad van West-Brabant.",
         "lead": "Breda is de grootste stad van West-Brabant. Woon of studeer je in Breda? We zoeken mensen uit heel Brabant, dus ook uit Breda en omgeving.",
         "info": [
             ("Wat is het?", "Werken op festivals, feesten, evenementen en in de horeca, bij een nieuwe crew die in januari 2027 van start gaat."),
-            ("Wat doe je?", "Je kiest je plek: bediening, bar, allround en runner of keukenhulp. Met ervaring zetten we je graag in waar je die hebt."),
+            ("Wat doe je?", "Je kiest je plek: bediening, bar, partycatering of keukenhulp. Met ervaring zetten we je graag in waar je die hebt."),
             ("Wat krijg je?", "Ervaring op de vloer, een groeipad van Crew tot Chief en je loon volgens de Horeca-cao, elke week uitbetaald."),
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Jij geeft door wanneer je kunt, wij plannen daaromheen."),
         ],
@@ -622,12 +626,12 @@ REGIOS = [
     {
         "slug": "oss-uden-veghel", "naam": "Oss, Uden en Veghel", "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
         "title": "Bijbaan in de horeca in Oss, Uden en Veghel | TribeCrew",
-        "desc": "Woon je in Oss, Uden of Veghel? Daar zit onze thuisbasis. TribeCrew zoekt crew voor bediening, bar, runner en keuken. Geen ervaring nodig.",
+        "desc": "Woon je in Oss, Uden of Veghel? Daar zit onze thuisbasis. TribeCrew zoekt crew voor bediening, bar, catering en keuken. Geen ervaring nodig.",
         "h1": "Horecabijbaan in Oss, Uden en Veghel", "kort": "Onze thuisbasis in Noordoost-Brabant.",
         "lead": "Oss is onze thuisbasis. Hier is TribeCrew begonnen, en Uden en Veghel liggen er vlak naast. Woon je in Oss, Maashorst of Meierijstad? Dan zit je dicht bij de basis.",
         "info": [
             ("Wat is het?", "Hier is TribeCrew begonnen. Van hieruit bouwen we vanaf januari 2027 een vaste crew op, met mensen uit heel Brabant."),
-            ("Wat doe je?", "Bediening, bar, allround en runner of keukenhulp, op festivals, feesten, evenementen en in de horeca."),
+            ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp, op festivals, feesten, evenementen en in de horeca."),
             ("Wat krijg je?", KRIJG),
             ("Hoe gaat het?", "Je appt ons, we bellen of appen je terug en dan maken we kennis. Jij geeft door wanneer je kunt."),
         ],
@@ -645,6 +649,7 @@ REGIOS = [
 
 # Oude adressen die nu doorsturen
 OMLEIDINGEN = {
+    "vacatures/allround-runner/": "/vacatures/partycatering/",
     "app-en-payroll/": "/fleks/",
     "werkgebied/oss/": "/werkgebied/oss-uden-veghel/",
     "werkgebied/uden/": "/werkgebied/oss-uden-veghel/",
@@ -659,22 +664,22 @@ ZOEKPAGINAS = [
         "slug": "werken-op-festivals", "kaarttitel": "Werken op festivals", "kaarttekst": "Welk werk er is, hoe een dienst loopt en wanneer je je het beste kunt melden.",
         "img": "team.webp", "alt": "Crewleden in TribeCrew-shirts bij een festivalpodium",
         "title": "Werken op festivals in Brabant: zo kom je erbij | TribeCrew",
-        "desc": "Werken op een festival in Brabant? Bar, bediening, runner of keuken. Vanaf 17 jaar, ervaring niet nodig en elke week je loon. Lees hoe het werkt.",
+        "desc": "Werken op een festival in Brabant? Bar, bediening, catering of keuken. Vanaf 17 jaar, ervaring niet nodig en elke week je loon. Lees hoe het werkt.",
         "eb": "Festivalwerk", "h1": "Werken op festivals in Brabant",
         "lead": "Muziek, drukte en samen met je crew de avond draaien. TribeCrew bouwt nu de ploeg op voor festivals, feesten en evenementen in heel Brabant.",
         "info_h2": "Zo ziet festivalwerk eruit",
         "info": [
-            ("Wat kun je doen?", "Achter de bar tappen en afrekenen, als runner zorgen dat alles aangevuld blijft, in de bediening of in de keuken helpen. Je kiest wat je leuk lijkt."),
+            ("Wat kun je doen?", "Achter de bar tappen en afrekenen, in de partycatering zorgen dat alles aangevuld blijft (op festivals heet dat vaak runner), in de bediening of in de keuken helpen. Je kiest wat je leuk lijkt."),
             ("Hoe loopt een dienst?", "Je weet vooraf waar je moet zijn, hoe laat en bij wie je je meldt. Je krijgt uitleg, je werkt met je crew de drukte door en je ruimt samen op."),
             ("Wat krijg je?", "Loon volgens de KHN Horeca-cao: van €9,89 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
             ("Wanneer melden?", "Nu al. De meeste festivals zijn van het voorjaar tot het einde van de zomer. Wie eerder begint, heeft dan al diensten gedraaid en kent de crew."),
         ],
         "vraag": ("Hoe kom je aan werk op een festival in Brabant?", [
             "Stuur ons een appje met je naam en wat je leuk lijkt. We bellen of appen je terug, maken kennis en regelen je contract. Daarna geef je in de Fleks-app door wanneer je kunt werken en kies je je diensten.",
-            "Ervaring heb je niet nodig. Rustig starten kan ook: begin als runner of in de bediening bij een kleiner feest en pak later een drukke festivalbar mee. TribeCrew start in januari 2027, dus je bent er vanaf het begin bij.",
+            "Ervaring heb je niet nodig. Rustig starten kan ook: begin in de partycatering of in de bediening bij een kleiner feest en pak later een drukke festivalbar mee. TribeCrew start in januari 2027, dus je bent er vanaf het begin bij.",
         ]),
         "faq": [
-            ("Welke functie past bij mij op een festival?", "Hou je van tempo en contact met gasten, dan is <a href=\"/vacatures/bar/\">de bar</a> iets voor jou. Loop je liever rond en wil je van alles doen, kijk dan bij <a href=\"/vacatures/allround-runner/\">allround en runner</a>. Sta je liever achter de schermen, dan is <a href=\"/vacatures/keukenhulp/\">keukenhulp</a> een goede plek."),
+            ("Welke functie past bij mij op een festival?", "Hou je van tempo en contact met gasten, dan is <a href=\"/vacatures/bar/\">de bar</a> iets voor jou. Loop je liever rond en wil je van alles doen, kijk dan bij <a href=\"/vacatures/partycatering/\">partycatering</a>. Sta je liever achter de schermen, dan is <a href=\"/vacatures/keukenhulp/\">keukenhulp</a> een goede plek."),
             ("Wat neem je mee naar een festivaldienst?", "Dichte schoenen waar je lang op kunt staan, je ID en genoeg water. Wat je aantrekt en wat je nog meer meeneemt, hoor je voor je dienst van ons."),
             ("Kan ik samen met vrienden werken?", "Meld je allebei aan en tik in het formulier aan dat je samen komt. Als het past in de planning, kijken we of jullie samen ingedeeld kunnen worden. Beloven kunnen we dat niet."),
             ("Weten jullie al op welke festivals ik sta?", "Nog niet. We starten in januari 2027 en bouwen het werk nu op. Zodra diensten bekend zijn, zie je ze in <a href=\"/fleks/\">Fleks</a>."),
@@ -682,11 +687,11 @@ ZOEKPAGINAS = [
     },
     {
         "slug": "bijbaan-17-jaar", "kaarttitel": "Bijbaan met 17 jaar", "kaarttekst": "Wat je mag doen, hoe laat je mag werken en wat je verdient.",
-        "img": "bar.webp", "alt": "Lachende barmedewerker geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar",
+        "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar",
         "title": "Bijbaan 17 jaar in de horeca: regels en loon 2027 | TribeCrew",
         "desc": "Ben je 17 en zoek je een bijbaan in de horeca in Brabant? Lees wat je mag doen, tot hoe laat je mag werken en wat je verdient. Ook achter de bar.",
         "eb": "Vanaf 17 jaar", "h1": "Bijbaan in de horeca als je 17 bent",
-        "lead": "Met 17 mag je meer dan je denkt. Bij TribeCrew kun je in de bediening, als runner, in de keuken en ook gewoon achter de bar aan de slag.",
+        "lead": "Met 17 mag je meer dan je denkt. Bij TribeCrew kun je in de bediening, in de partycatering, in de keuken en ook gewoon achter de bar aan de slag.",
         "info_h2": "De regels op een rij",
         "info": [
             ("Wat mag je doen?", "Bijna al het werk in de horeca. Achter de bar alcohol schenken mag ook, want daarvoor moet je minstens 16 zijn. Zelf drinken mag niet onder de 18. Gevaarlijk werk mag je niet doen."),
@@ -715,7 +720,7 @@ ZOEKPAGINAS = [
         "info_h2": "Werken in je vakantie",
         "info": [
             ("Wanneer?", "In de zomer, met kerst, rond carnaval of in een andere vakantie. Ga je zelf nog weg? Geef die weken door, dan plannen we je dan niet in."),
-            ("Wat doe je?", "Bediening, bar, runner of keukenhulp. In een vakantie draai je vaker achter elkaar, dus je leert het werk snel."),
+            ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. In een vakantie draai je vaker achter elkaar, dus je leert het werk snel."),
             ("Wat verdien je?", "Loon volgens de KHN Horeca-cao: €9,89 per uur all-in met 17 jaar, €11,69 met 18, €13,49 met 19, €15,73 met 20 en €17,98 vanaf 21."),
             ("En daarna?", "Bevalt het, dan blijf je gewoon in de crew. Je draait dan mee op avonden en in het weekend, naast school of je studie."),
         ],
@@ -744,7 +749,7 @@ ZOEKPAGINAS = [
             ("Wat verdien je?", "Hetzelfde als ieder ander van jouw leeftijd zonder vakdiploma: €9,89 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
         ],
         "vraag": ("Welke horecafunctie is het makkelijkst om mee te beginnen?", [
-            "Runner en keukenhulp zijn fijn om mee te starten. Als runner breng, haal en vul je aan, en zie je meteen hoe een bar of zaal werkt. In de keuken help je met voorbereiden, uitgifte en de afwas.",
+            "Partycatering en keukenhulp zijn fijn om mee te starten. Bij partycatering breng, haal en vul je aan, en zie je meteen hoe een bar of zaal werkt. In de keuken help je met voorbereiden, uitgifte en de afwas.",
             "Wil je liever direct tussen de gasten staan, dan kan dat ook in de bediening of achter de bar. Je krijgt uitleg en begint met de simpele dingen.",
         ]),
         "faq": [
