@@ -1,122 +1,126 @@
 {
-"bar.webp": [
-900,
-675
-],
-"bediening.webp": [
-1448,
-1086
-],
-"bradley.webp": [
-1122,
-1402
-],
-"captain.webp": [
-1448,
-1086
-],
-"core-crew.webp": [
-1448,
-1086
-],
-"crew.webp": [
-1400,
-933
-],
-"hero.webp": [
-1900,
-1200
-],
-"home.webp": [
-1587,
-991
-],
-"keuken.webp": [
-1448,
-1086
-],
-"level-crew.webp": [
-1448,
-1086
-],
-"regiomanager.webp": [
-1448,
-1086
-],
-"runner.webp": [
-1586,
-992
-],
-"team.webp": [
-1900,
-1074
-],
-"terras.webp": [
-1586,
-992
-],
-"tussenjaar.webp": [
-1586,
-992
-],
-"apple-touch-icon.png": [
-180,
-180
-],
-"logo-512.png": [
-512,
-512
-],
-"bar-m.webp": [
-860,
-645
-],
-"bediening-m.webp": [
-860,
-645
-],
-"captain-m.webp": [
-860,
-645
-],
-"core-crew-m.webp": [
-860,
-645
-],
-"crew-m.webp": [
-860,
-573
-],
-"home-m.webp": [
-860,
-537
-],
-"keuken-m.webp": [
-860,
-645
-],
-"level-crew-m.webp": [
-860,
-645
-],
-"regiomanager-m.webp": [
-860,
-645
-],
-"runner-m.webp": [
-860,
-538
-],
-"team-m.webp": [
-860,
-486
-],
-"terras-m.webp": [
-860,
-538
-],
-"tussenjaar-m.webp": [
-860,
-538
-]
+ "bar.webp": [
+  900,
+  675
+ ],
+ "bediening.webp": [
+  1448,
+  1086
+ ],
+ "bradley.webp": [
+  1122,
+  1402
+ ],
+ "captain.webp": [
+  1448,
+  1086
+ ],
+ "core-crew.webp": [
+  1448,
+  1086
+ ],
+ "crew.webp": [
+  1400,
+  933
+ ],
+ "hero.webp": [
+  1900,
+  1200
+ ],
+ "home.webp": [
+  1587,
+  991
+ ],
+ "keuken.webp": [
+  1448,
+  1086
+ ],
+ "level-crew.webp": [
+  1448,
+  1086
+ ],
+ "regiomanager.webp": [
+  1448,
+  1086
+ ],
+ "runner.webp": [
+  1586,
+  992
+ ],
+ "team.webp": [
+  1900,
+  1074
+ ],
+ "terras.webp": [
+  1586,
+  992
+ ],
+ "tussenjaar.webp": [
+  1586,
+  992
+ ],
+ "apple-touch-icon.png": [
+  180,
+  180
+ ],
+ "logo-512.png": [
+  512,
+  512
+ ],
+ "bar-m.webp": [
+  860,
+  645
+ ],
+ "bediening-m.webp": [
+  860,
+  645
+ ],
+ "captain-m.webp": [
+  860,
+  645
+ ],
+ "core-crew-m.webp": [
+  860,
+  645
+ ],
+ "crew-m.webp": [
+  860,
+  573
+ ],
+ "home-m.webp": [
+  860,
+  537
+ ],
+ "keuken-m.webp": [
+  860,
+  645
+ ],
+ "level-crew-m.webp": [
+  860,
+  645
+ ],
+ "regiomanager-m.webp": [
+  860,
+  645
+ ],
+ "runner-m.webp": [
+  860,
+  538
+ ],
+ "team-m.webp": [
+  860,
+  486
+ ],
+ "terras-m.webp": [
+  860,
+  538
+ ],
+ "tussenjaar-m.webp": [
+  860,
+  538
+ ],
+ "bradley-app.webp": [
+  168,
+  168
+ ]
 }
