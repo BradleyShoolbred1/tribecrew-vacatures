@@ -248,3 +248,61 @@ footer .fplaatsen a.alle{background:linear-gradient(120deg,#fcc500,#f59a08);bord
 footer .onder{margin-top:26px;padding-top:24px}
 @media(max-width:1080px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fplaatsen{display:block}footer .fplaatsen h3{margin-bottom:16px}.fplaatsen ul{justify-content:flex-start}}
 @media(max-width:760px){footer{padding:56px 0 104px}footer::before{width:420px;right:-110px}.fg{gap:36px 24px}.fg>.fmerk,.fg>div:last-child{grid-column:1/-1}.fslogan{font-size:12.5px}}
+/* ---- leesbaarheid */
+h1,h2,h3{text-wrap:balance}p,li,dd{text-wrap:pretty}
+::selection{background:#fbd313;color:#141012}
+.tekst p,.blok p,.faq details p{max-width:66ch}
+.vac ul{margin-bottom:0}.vac .in h4+ul{margin-top:0}
+@media(min-width:1081px){body{font-size:18.6px}.vac ul,.lvl p,.stap p,.lijst p,.rel .kaart p,html .meer{font-size:17.6px}.lead{font-size:20.5px}.klein,.meldnoot,.meldform .meldnoot{font-size:16px}}
+/* loon: drie voordelen, geen volgorde, dus een vinkje en geen nummer */
+.lijst .ic::before{content:"";width:16px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+/* ---- wat klikbaar is, heeft een pijltje */
+.stap.klik::after,.lvl.klik .kaart::after{content:"→";position:absolute;right:18px;top:18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(251,211,19,.55);color:var(--amb,var(--y));font:600 16px/1 "Bricolage Grotesque",sans-serif;pointer-events:none;transition:background .2s,color .2s}
+.lvl.klik .kaart{position:relative}
+.lvl.klik .kaart::after{background:#141012;color:#fbd313;border-color:transparent}
+.stap.klik:hover::after,.lvl.klik:hover .kaart::after{background:#fbd313;color:#141012}
+.btn:active,.wabtn:active,.chips label:active span,.klik.kaart:active,.meldvast:active{transform:scale(.97)}
+/* ---- formulier: laten zien wat je koos en wat je verstuurt */
+.meldform legend small{margin-left:8px;font-weight:500;font-size:15px;color:#b4a8a4}
+.chips span{min-height:46px;box-sizing:border-box;display:flex;align-items:center}
+.chips input:checked+span::before{content:"";width:11px;height:6px;margin:-3px 9px 0 0;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.voorbeeld{border-radius:18px 18px 18px 4px;background:#24382c;color:#efede9;padding:14px 18px}
+.voorbeeld small{display:block;margin-bottom:4px;font-size:14.5px;color:#b9cdbf}
+.meldform .voorbeeld p{margin:0;max-width:none;font-size:16px;line-height:1.5;color:#efede9;white-space:pre-line;overflow-wrap:anywhere}
+.meldform .gelukt{margin:0;max-width:none;font-size:16px;color:#fbd313}.meldform .gelukt:empty{display:none}
+/* ---- telefoon: grote tikvlakken, minder scrollen, aanmeldknop altijd dichtbij */
+.meldvast{display:none}
+.kruimel a{display:inline-block;padding:12px 0;margin:-12px 0}
+@media(max-width:1080px){
+.themaknop{min-width:46px;min-height:46px}
+footer .fg li{margin:0}footer .fg ul:not(.fsoc) a{min-height:44px;display:flex;align-items:center}footer .fcontact svg{margin-top:0}
+.onder a{display:inline-block;padding:12px 0}.gegevens dd a{display:inline-block;padding:10px 0}
+}
+@media(max-width:760px){
+.meldvast{position:fixed;z-index:24;left:14px;right:82px;bottom:calc(14px + env(safe-area-inset-bottom));height:54px;display:grid;place-items:center;border-radius:999px;background:linear-gradient(105deg,#fcc500,#f27d08 70%,#ee6a0a);color:#141012;font-weight:700;font-size:17.5px;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s cubic-bezier(.2,.7,.2,1),visibility .25s}
+.meldvast.zie{opacity:1;visibility:visible;transform:none}
+body:has(.cookies:not([hidden])) .meldvast{display:none}
+.naarboven{bottom:calc(14px + env(safe-area-inset-bottom))}
+.vac img,.wie img{aspect-ratio:16/9}
+.stap{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;align-items:start}.stap b{grid-row:1/3;font-size:46px;margin:0}.stap h3{padding-right:44px}
+.pad .lvl .kaart{display:grid;grid-template-columns:116px minmax(0,1fr)}.pad .lvl figure{aspect-ratio:auto;height:100%}
+.pad .lvl .kaart>div{padding:18px 18px 20px}.pad .lvl h3{padding-right:40px;font-size:32px}
+}
+/* tekst en pijl van een link blijven bij elkaar, knop in de kaart op één regel */
+.meer{display:inline}.meer::after{content:"\00a0\00a0\2192"}
+.rel .kaart .meer{padding-top:6px}
+.vac h3{text-wrap:wrap}
+@media(min-width:1081px){.vac .btn{padding:10px 8px;gap:8px;font-size:16px;white-space:nowrap}.vac .in{padding-left:22px;padding-right:22px}}
+.vac .kort{display:none}
+@media(max-width:760px){
+section{padding:60px 0}
+/* vacatures en doelgroepen: foto links, tekst rechts */
+.vac{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0}
+.vac img{height:100%;aspect-ratio:auto;object-position:50% 40%}
+.vac .in{padding:16px 16px 18px}.vac h3{font-size:32px;margin:2px 0 6px}.vac h4,.vac ul,.vac .sp{display:none}
+.vac .kort{display:block;margin:0 0 6px;font-size:16px;line-height:1.5}
+.vac .btn{margin-top:4px;padding:8px 10px;min-height:48px;gap:8px}
+#voor-wie .wie{display:grid;grid-template-columns:118px minmax(0,1fr)}
+#voor-wie .wie img{height:100%;aspect-ratio:auto}#voor-wie .wie div{padding:16px 16px 18px}#voor-wie .wie h3{font-size:21px}#voor-wie .wie p{font-size:16px;line-height:1.55;margin-bottom:8px}
+}
+@media(max-width:760px){.wie .nr{line-height:1.25}#voor-wie .meer,.vac .meer{line-height:1.45}}

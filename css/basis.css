@@ -125,7 +125,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 .vac .in{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .vac .t{color:var(--mut);font-size:14px}
 .vac h3{font:900 38px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--y);margin:4px 0 14px}
-.vac h4{margin:12px 0 4px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+.vac h4{margin:12px 0 6px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
 .vac ul{margin:0;padding-left:18px;font-size:16px;line-height:1.6}
 .vac li{margin:2px 0}
 .vac .sp{flex:1;min-height:20px}

@@ -141,7 +141,7 @@ VAC = [
             "Wat je wel moet weten: twijfel je over iemands leeftijd, dan vraag je om een ID. Geen 18, geen alcohol (NIX18). Dat leggen we je allemaal uit voordat je begint.",
         ]),
         "faq": [
-            ("Vanaf welke leeftijd mag ik achter de bar?", "Vanaf 17 jaar. Ben je 17? Dan kun je ook gewoon achter de bar."),
+            ("Vanaf welke leeftijd mag ik achter de bar?", "Vanaf 17 jaar. Voordat je begint, leggen we je uit waar je op moet letten, zoals NIX18."),
             ("Moet ik cocktails kunnen maken?", "Nee. Je tapt bier, schenkt fris en wijn en maakt drankjes. Wat je moet kunnen, leren we je."),
             ("Wat is NIX18?", "Geen 18, geen alcohol. Twijfel je over iemands leeftijd, dan vraag je om een ID. Dat leggen we je uit voordat je begint."),
             ("Wat als het heel druk wordt?", "Dan hou je het hoofd koel en help je elkaar. Staat de bar vol, dan springt er iemand bij. Niemand staat er alleen voor."),
@@ -252,7 +252,7 @@ DOELGROEPEN = [
         "faq": [
             ("Wat verdien ik als scholier?", "Dat hangt van je leeftijd af. Met 17 jaar krijg je €9,89 per uur all-in, met 18 jaar €11,69 en met 19 jaar €13,49. All-in betekent inclusief vakantiegeld en vakantie-uren. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
             ("Hoeveel moet ik werken?", "Jij geeft door wanneer je kunt, wij plannen daaromheen. Zo past het naast school of je studie."),
-            ("Kan ik in een toetsweek minder werken?", "Geef het gewoon door. Jij geeft door wanneer je kunt, wij plannen daaromheen."),
+            ("Kan ik in een toetsweek minder werken?", "Ja. Geef het op tijd door, dan houden we daar rekening mee in de planning."),
         ] + q("erv", "week", "jong", "leeftijd", "cv", "sol"),
     },
     {

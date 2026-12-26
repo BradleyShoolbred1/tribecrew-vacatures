@@ -26,7 +26,7 @@ html.wissel::view-transition-new(root){animation:.35s ease both thema-in}
 html[data-thema=licht]{
   color-scheme:light;
   --bg:#efede9;--bg2:#e4e1db;--wit:#fff;
-  --line:rgba(20,16,18,.11);--ink:#141012;--txt:#3a3236;--mut:#6f6468;
+  --line:rgba(20,16,18,.11);--ink:#141012;--txt:#3a3236;--mut:#5f5559;
   --p:#d6105a;--p2:#b00c4b;
   --y2:#f0a000;--o:#ea6a10;
   --amb:#8a5600;
@@ -87,7 +87,7 @@ html[data-thema=licht]{
   /* groeipad */
   & .pad::before{background:linear-gradient(90deg,var(--y2),var(--o),var(--p))}
   & .lvl .dot{box-shadow:0 0 0 6px var(--bg)}
-  &.anim .lvl .dot{background:#ebe3dd;color:var(--mut)}
+  &.anim .lvl .dot{background:#ebe3dd;color:#5f5559}
   &.anim .lvl.aan .dot{background:var(--y);color:#141012}
   &.anim .lvl:nth-child(4).aan .dot{background:var(--p);color:#fff}
   &.anim .lvl:hover .kaart{background:linear-gradient(180deg,#fff7d6,#fff 70%);border-color:rgba(240,160,0,.6)}

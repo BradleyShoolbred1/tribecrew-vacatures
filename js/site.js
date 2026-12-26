@@ -39,7 +39,7 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 
 /* Aanmelden: keuzes en naam in het WhatsApp-bericht zetten. Er gaat niks naar deze site. */
 document.querySelectorAll('.meldform').forEach(f=>{
-  const knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail');
+  const knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail'),vb=f.querySelector('.voorbeeld'),ok=f.querySelector('.gelukt');
   const zet=()=>{
     const d=new FormData(f),fu=d.getAll('functie'),echt=fu.filter(x=>x!=='Weet ik nog niet');
     const naam=(d.get('naam')||'').trim(),plaats=(d.get('plaats')||'').trim(),zoek=d.get('zoek');
@@ -49,12 +49,25 @@ document.querySelectorAll('.meldform').forEach(f=>{
     if(zoek)t.push('Ik zoek '+zoek+'.');
     if(plaats)t.push('Ik woon in '+plaats+'.');
     t.push(naam?'Mijn naam is '+naam+'.':'Mijn naam is ');
+    /* Laat zien wat er verstuurd wordt, zodra er iets is ingevuld */
+    vb.hidden=!(fu.length||zoek||plaats||naam);vb.lastElementChild.textContent=t.join('\n')+(naam?'':'…');
     const b=encodeURIComponent(t.join('\n'));
     knop.href='https://wa.me/'+f.dataset.wa+'?text='+b;
     mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Aanmelding TribeCrew')+'&body='+b;
   };
   f.addEventListener('input',zet);f.addEventListener('change',zet);
   f.addEventListener('submit',e=>{e.preventDefault();zet();knop.click()});
+  knop.addEventListener('click',()=>{ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je appje.'});
   addEventListener('pageshow',zet);zet();
 });
+
+/* Telefoon: aanmeldknop onderin zodra je voorbij de kop bent, weg als het formulier in beeld is */
+const doel=document.getElementById('aanmelden');
+if(doel){
+  const m=document.createElement('a');m.className='meldvast';m.href='#aanmelden';m.textContent='Meld je aan';document.body.append(m);
+  let bij=false;const toon=()=>{const z=!bij&&scrollY>500;m.classList.toggle('zie',z);m.tabIndex=z?0:-1};
+  const vormen=[doel,document.querySelector('.waband'),document.querySelector('footer')].filter(Boolean),zicht=new Set();
+  const io=new IntersectionObserver(l=>{l.forEach(e=>e.isIntersecting?zicht.add(e.target):zicht.delete(e.target));bij=zicht.size>0;toon()});
+  vormen.forEach(v=>io.observe(v));addEventListener('scroll',toon,{passive:true});toon();
+}
 }
