@@ -2,8 +2,8 @@
 
 Spelregels: alleen feiten die echt kloppen. Geen reviews, geen namen van opdrachtgevers of locaties
 als klant of referentie, geen cijfers die niet al op de site staan, niets over Wtta-toelating of keurmerken.
-Regio: noem alleen plaatsen waar nu echt klanten en diensten zijn (dec 2026: in en rond Veghel). Oss is de thuisbasis.
-Komt er een plaats bij, zet hem dan in PLEK en WERKGEBIED. Nooit een stad noemen omdat er veel mensen op zoeken.
+Regio: noem alleen plaatsen waar nu echt klanten en diensten zijn (Bradley, 26 dec 2026: Veghel, Gemert, Tilburg, Zoelen; geen klantnamen). Oss is de thuisbasis.
+Komt er een plaats bij, zet hem dan in PLEKKEN en WERKGEBIED. Nooit een stad noemen omdat er veel mensen op zoeken.
 
 Elke landingspagina heeft dezelfde opbouw:
   kop (foto, h1, lead) -> info (4 kaarten: wat is het, wat doe je, wat krijg je, hoe gaat het)
@@ -31,8 +31,8 @@ GEG = {
 }
 
 # Waar nu werk is: staat in de kop, de lopende band, het blok onderaan, de footer en de gegevens voor Google
-PLEK = "Veghel en omgeving"
-PLEK_STAD = "Veghel"
+PLEKKEN = [("Veghel", "Noord-Brabant"), ("Gemert", "Noord-Brabant"), ("Tilburg", "Noord-Brabant"), ("Zoelen", "Gelderland")]
+PLEK = "Veghel, Gemert, Tilburg en Zoelen"
 
 # Leeftijd, uurloon, all-in (bruto per uur vanaf 1 januari 2027, zonder vakdiploma)
 LOON = [
@@ -54,7 +54,7 @@ Q = {
     "start": ("Wanneer kan ik beginnen?", "We zijn begonnen, dus je kunt nu instappen. Vanaf januari 2027 bouwen we het aantal diensten rustig op. Stuur een appje, dan kijken we samen wanneer jij kunt beginnen."),
     "sol": ("Hoe meld ik me aan?", "Stuur een appje met je naam en de functie die je leuk lijkt. Binnen 2 werkdagen bellen of appen we je voor een kort gesprek. Een cv hoeft niet, maar stuur je er een mee, dan maak je meer kans. Hoe het verder gaat, lees je op <a href=\"/solliciteren/\">solliciteren</a>."),
     "groei": ("Kan ik doorgroeien?", "Ja. Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Lees meer bij <a href=\"/groeien/\">groeien</a>."),
-    "waar": ("Waar werk ik?", "Nu vooral in en rond Veghel, op evenementen, feesten en in de horeca. Onze thuisbasis is Oss. Bij elke dienst staat vooraf waar je moet zijn. Meer lees je bij <a href=\"/werkgebied/\">waar we werken</a>."),
+    "waar": ("Waar werk ik?", "In Veghel, Gemert, Tilburg en Zoelen, op evenementen, feesten en in de horeca. Onze thuisbasis is Oss. Bij elke dienst staat vooraf waar je moet zijn. Meer lees je bij <a href=\"/werkgebied/\">waar we werken</a>."),
     "leeftijd": ("Vanaf welke leeftijd kan ik bij jullie werken?", "Onze loontabel begint bij 17 jaar. Ben je jonger en wil je toch iets bij ons doen? App ons even, dan kijken we wat kan."),
     "cao": ("Volgt mijn loon de cao?", "Voor 2027 is er nog geen nieuwe Horeca-cao. Tot die er is, verdien je het wettelijk minimumloon dat bij je leeftijd hoort. Komt er een nieuwe cao, dan passen we het loon aan waar dat moet."),
     "id": ("Wanneer vragen jullie om mijn ID of BSN?", "Pas als je echt aan de slag gaat, niet tijdens het solliciteren. Je gegevens zijn dan nodig voor je contract bij <a href=\"/staffable/\">Staffable</a>, onze payroller."),
@@ -78,7 +78,7 @@ def q(*keys):
 
 
 AFSPRAKEN = [
-    ("In en rond Veghel", "Daar is nu het meeste werk. Onze thuisbasis is Oss."),
+    ("Vier plekken", "Je werkt in Veghel, Gemert, Tilburg of Zoelen. Vooraf weet je waar."),
     ("Minimaal 1 dag per week", "Jij geeft door wanneer je kunt. Alleen vakantiewerk? Dat spreken we apart af."),
     ("€0,23 per kilometer", "Dat krijg je aan reiskosten."),
     ("Zwarte broek, zwart T-shirt", "Zo kom je naar elke dienst."),
@@ -115,8 +115,8 @@ VAC = [
         "slug": "bediening", "wa_h2": "Zin in de bediening?", "f": "Bediening", "functie": "Medewerker bediening",
         "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad wijn bij een diner", "tag": "Horeca en evenementen",
         "kort": "Gasten ontvangen, serveren en de zaal op orde houden.",
-        "title": "Vacature medewerker bediening in Veghel e.o. | TribeCrew",
-        "desc": "Bijbaan in de bediening op evenementen en in de horeca, in en rond Veghel. Ervaring niet nodig, tot €17,98 per uur all-in en elke week uitbetaald.",
+        "title": "Vacature medewerker bediening in Veghel en Tilburg | TribeCrew",
+        "desc": "Bijbaan in de bediening op evenementen en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Geen ervaring nodig, tot €17,98 per uur all-in, elke week betaald.",
         "h1": "Medewerker bediening",
         "lead": "Je ontvangt gasten, brengt drankjes en eten rond en houdt de zaal op orde. Op een feest, bij een diner of gewoon in een drukke zaak.",
         "taken": ["Gasten ontvangen en een plek geven", "Drankjes en gerechten serveren", "Tafels afruimen en de zaal netjes houden", "Afrekenen met pin of kassa"],
@@ -135,8 +135,8 @@ VAC = [
         "slug": "bar", "wa_h2": "Zin om achter de bar te staan?", "f": "Barkeeper", "functie": "Barkeeper",
         "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl drie collega's meewerken achter de bar", "tag": "Festivals en horeca",
         "kort": "Tappen, drankjes maken en snel afrekenen.",
-        "title": "Vacature barkeeper in Veghel en omgeving | TribeCrew",
-        "desc": "Achter de bar op festivals, feesten en in de horeca, nu vooral rond Veghel. Vanaf 17 jaar, ervaring niet nodig. Tot €17,98 per uur all-in, elke week betaald.",
+        "title": "Vacature barkeeper in Veghel, Gemert en Tilburg | TribeCrew",
+        "desc": "Achter de bar op feesten en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Vanaf 17 jaar, geen ervaring nodig. Tot €17,98 per uur all-in, elke week betaald.",
         "h1": "Barkeeper",
         "lead": "Tappen, drankjes maken en afrekenen, zo snel en vriendelijk dat de rij blijft doorlopen. Op festivals, feesten en in de horeca.",
         "taken": ["Bier tappen en drankjes maken", "Snel en vriendelijk afrekenen", "Bar en koeling op peil houden", "Leeftijd checken bij twijfel (NIX18)"],
@@ -157,8 +157,8 @@ VAC = [
         "slug": "partycatering", "wa_h2": "Zin in partycatering?", "f": "Partycatering", "functie": "Medewerker partycatering",
         "img": "runner.webp", "alt": "Drie crewleden aan het werk achter een drukke festivalbar", "tag": "Feesten en festivals",
         "kort": "Opbouwen, aanvullen en zorgen dat alles klaarstaat.",
-        "title": "Vacature medewerker partycatering in Veghel e.o. | TribeCrew",
-        "desc": "Opbouwen, aanvullen en afruimen op feesten, festivals en evenementen, nu vooral in en rond Veghel. Ervaring niet nodig, loon elke week uitbetaald.",
+        "title": "Vacature partycatering in Veghel, Gemert en Tilburg | TribeCrew",
+        "desc": "Opbouwen, aanvullen en afruimen op feesten en evenementen in Veghel, Gemert, Tilburg en Zoelen. Ervaring niet nodig, loon elke week uitbetaald.",
         "h1": "Medewerker partycatering",
         "lead": "Jij zet het feest klaar en houdt het draaiend. Je bouwt mee op, vult de bar en de buffetten aan en ruimt na afloop weer af.",
         "taken": ["Helpen bij opbouw en afbouw", "Tafels dekken en de bar inrichten", "Glazen, drank en eten aanvullen", "Afruimen en schoonhouden"],
@@ -178,8 +178,8 @@ VAC = [
         "slug": "keukenhulp", "wa_h2": "Zin om in de keuken te helpen?", "f": "Keukenhulp", "functie": "Keukenhulp",
         "img": "keuken.webp", "alt": "Twee keukenhulpen beleggen broodjes in een cateringkeuken", "tag": "Catering en evenementen",
         "kort": "Voorbereiden, afwas en helpen bij de uitgifte.",
-        "title": "Vacature keukenhulp in Veghel en omgeving | TribeCrew",
-        "desc": "Keukenhulp bij catering en evenementen rond Veghel: voorbereiden, afwas en uitgifte. Geen ervaring nodig, tot €17,98 per uur all-in, wekelijks betaald.",
+        "title": "Vacature keukenhulp in Veghel, Gemert en Tilburg | TribeCrew",
+        "desc": "Keukenhulp in Veghel, Gemert, Tilburg en Zoelen: voorbereiden, afwas en uitgifte. Geen ervaring nodig, tot €17,98 per uur all-in, wekelijks betaald.",
         "h1": "Keukenhulp",
         "lead": "Achter de schermen zorg jij dat de keuken blijft draaien. Je helpt met voorbereiden, houdt de afwas bij en helpt bij de uitgifte.",
         "taken": ["Helpen met eenvoudige voorbereiding", "Afwas en spoelkeuken draaiend houden", "Keuken en werkplek schoonhouden", "Helpen bij de uitgifte"],
@@ -199,9 +199,9 @@ VAC = [
 
 VACATURES = {
     "img": "crew.webp", "alt": "Medewerker met een dienblad vol glazen",
-    "title": "Vacatures horeca en evenementen in Veghel e.o. | TribeCrew",
-    "desc": "Vier vacatures in en rond Veghel: medewerker bediening, barkeeper, medewerker partycatering en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
-    "h1": "Horecavacatures in en rond Veghel",
+    "title": "Vacatures horeca en evenementen, Veghel en Tilburg | TribeCrew",
+    "desc": "Vacatures in Veghel, Gemert, Tilburg en Zoelen: bediening, bar, partycatering en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
+    "h1": "Vacatures in de horeca",
     "lead": "Medewerker bediening, barkeeper, medewerker partycatering of keukenhulp. Je hebt geen ervaring nodig, je ziet vooraf wat je verdient en je krijgt het elke week uitbetaald.",
     "vraag": ("Welke vacature past bij jou?", [
         "Hou je van contact met gasten, dan past de bediening. Hou je van tempo en staat de rij je niet in de weg, kies dan de bar. Ben je graag bezig en steek je de handen uit de mouwen, dan is partycatering iets voor jou. Liever achter de schermen? Dan is keukenhulp je plek.",
@@ -221,12 +221,12 @@ DOELGROEPEN = [
         "kaarttekst": "Werk op avonden en in het weekend, naast je studie of school. Jij geeft door wanneer je kunt, wij plannen daaromheen.",
         "img": "terras.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
         "title": "Bijbaan in de horeca voor scholieren | TribeCrew",
-        "desc": "Bijbaan naast school of studie? Werk op avonden en in het weekend bij TribeCrew, nu vooral in en rond Veghel. Geen ervaring nodig, elke week je loon.",
+        "desc": "Bijbaan naast school of studie? Werk op avonden en in het weekend in Veghel, Gemert, Tilburg of Zoelen. Geen ervaring nodig, elke week je loon.",
         "eb": "Voor scholieren en studenten", "h1": "Horecabijbaan naast school",
         "lead": "Je zit op school of je studeert en je wilt er wat bij verdienen. Bij TribeCrew werk je op avonden en in het weekend, op momenten dat het jou uitkomt.",
         "info_h2": "Een bijbaan bij TribeCrew",
         "info": [
-            ("Wat is het?", "Een bijbaan in de horeca en op evenementen, naast school of je studie. Nu vooral in en rond Veghel."),
+            ("Wat is het?", "Een bijbaan in de horeca en op evenementen, naast school of je studie. Je werkt in Veghel, Gemert, Tilburg of Zoelen."),
             ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, partycatering of keukenhulp. Ben je 17? Dan kun je ook gewoon achter de bar."),
             ("Wat krijg je?", "Een uurloon dat van je leeftijd afhangt: €9,00 per uur all-in met 17 jaar, €11,24 met 18 en €13,49 met 19. Elke week op je rekening."),
             ("Hoe gaat het?", "Jij geeft door wanneer je kunt, wij plannen daaromheen. Heb je een toetsweek of een drukke periode op school? Dan geef je dat gewoon door."),
@@ -273,7 +273,7 @@ DOELGROEPEN = [
         "lead": "Hou je van de sfeer, de drukte en het team? Dan zit je bij TribeCrew goed. We bouwen aan een vaste ploeg en je kunt doorgroeien van Crew tot Chief.",
         "info_h2": "Horeca als vak",
         "info": [
-            ("Wat is het?", "Een crew van mensen die van horeca houden en elkaar kennen. We werken op feesten, evenementen en in de horeca, nu vooral in en rond Veghel."),
+            ("Wat is het?", "Een crew van mensen die van horeca houden en elkaar kennen. We werken op feesten, evenementen en in de horeca in Veghel, Gemert, Tilburg en Zoelen."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Heb je al eens achter de bar gestaan of in de bediening gewerkt, dan zetten we je daar graag op in. En je helpt nieuwe mensen op weg."),
             ("Wat krijg je?", "Je loon elke week uitbetaald, een vaste groep collega's en een groeipad van Crew naar Core Crew, Captain en Chief."),
             ("Hoe gaat het?", "Iedereen begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo."),
@@ -452,7 +452,7 @@ OVERPAGINA = {
         "We zijn net begonnen: vanaf januari 2027 bouwen we het rustig op. Wie nu instapt, is er vanaf het begin bij.",
     ]),
     "faq": [
-        ("Waar zit TribeCrew?", "Onze thuisbasis is Oss. Het werk is nu vooral <a href=\"/werkgebied/\">in en rond Veghel</a>."),
+        ("Waar zit TribeCrew?", "Onze thuisbasis is Oss. We werken nu <a href=\"/werkgebied/\">in Veghel, Gemert, Tilburg en Zoelen</a>."),
         ("Sinds wanneer bestaat TribeCrew?", "We zijn begonnen rond de jaarwisseling van 2026 op 2027 en bouwen nu onze eerste crew op."),
         ("Wat betekent \"Eén tribe\"?", "Dat je erbij hoort. We bouwen aan een vaste groep mensen die elkaar kennen en voor elkaar gaan."),
     ] + q("nieuw", "contact"),
@@ -462,23 +462,25 @@ OVERPAGINA = {
 # Eén pagina, alleen plaatsen waar nu diensten zijn. Losse stadspagina's zijn weg: daar is nog geen vast werk.
 WERKGEBIED = {
     "img": "home.webp", "alt": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
-    "title": "Werken in de horeca in Veghel en omgeving | TribeCrew",
-    "desc": "Horecawerk in Veghel en omgeving: daar heeft TribeCrew nu het meeste werk, met Oss als thuisbasis. Lees ook wat het betekent als je verder weg woont.",
+    "title": "Horecawerk in Veghel, Gemert, Tilburg en Zoelen | TribeCrew",
+    "desc": "TribeCrew werkt nu in Veghel, Gemert, Tilburg en Zoelen, met Oss als thuisbasis. Lees ook wat het betekent als je verder weg woont.",
     "h1": "Hier werken we nu",
-    "lead": "Ons werk is op dit moment vooral in en rond Veghel. We zijn net begonnen, dus we noemen alleen de plek waar we echt vaak werken.",
+    "lead": "In Veghel, Gemert, Tilburg en Zoelen. We zijn net begonnen, dus je ziet hier alleen de plekken waar nu echt werk is.",
     "info_h2": "Waar het werk is",
     "info": [
-        ("Veghel en omgeving", "Hier hebben we nu het meeste werk, op evenementen, feesten en in de horeca."),
-        ("Oss", "Onze thuisbasis. Hier zit TribeCrew, maar je diensten zijn meestal ergens anders."),
-        ("Je woont verder weg", "Je bent welkom. Kijk wel of de reis naar Veghel voor jou te doen is, zeker als je dienst laat stopt. Je krijgt €0,23 per kilometer."),
-        ("Andere plaatsen", "Soms is er een losse klus ergens anders. Komt er een plaats bij waar we vaker werken, dan zetten we die hier neer."),
+        ("Veghel", "Hier werken we nu het vaakst, op evenementen en in de horeca."),
+        ("Gemert", "Hier werken we op feesten en evenementen."),
+        ("Tilburg", "Hier werken we bij catering en in de horeca."),
+        ("Zoelen", "In Gelderland, vlak bij Tiel. Ook hier werken we op feesten en evenementen."),
+        ("Oss", "Onze thuisbasis. Hier zit TribeCrew. Je diensten zijn op de plekken hierboven."),
+        ("Wat past bij jou", "Je hoeft niet op alle plekken te werken. Kijk vooral of je er kunt komen en 's avonds laat ook weer thuis kunt komen. Je krijgt €0,23 per kilometer."),
     ],
-    "vraag": ("Hebben jullie ook diensten in Eindhoven, Den Bosch, Tilburg of Breda?", [
-        "Nee, daar hebben we nu geen vaste diensten. Er kan een keer een losse klus zijn, maar daar kun je niet op rekenen.",
-        "Woon je daar en wil je wel naar Veghel reizen, dan kun je je gewoon aanmelden.",
+    "vraag": ("Hebben jullie ook diensten in Eindhoven, Den Bosch of Breda?", [
+        "Nee, daar hebben we nu geen vaste diensten. Er kan een keer een losse klus zijn, maar daar kun je niet op rekenen. Komt er een plek bij waar we vaker werken, dan zetten we die op deze pagina.",
+        "Woon je daar en wil je wel naar een van onze plekken reizen, dan kun je je gewoon aanmelden.",
     ]),
     "faq": [
-        ("Moet ik in de buurt van Veghel wonen?", "Nee, maar je moet er wel kunnen komen en weer thuis kunnen komen. Vertel bij het kennismaken hoe je reist, dan kijken we samen of het past."),
+        ("Moet ik in de buurt wonen?", "Nee, maar je moet er wel kunnen komen en weer thuis kunnen komen. Vertel bij het kennismaken hoe je reist, dan kijken we samen of het past."),
         ("Weet ik vooraf waar ik moet zijn?", "Ja. Bij elke dienst in <a href=\"/fleks/\">Fleks</a> staat het adres. Je ziet dat voordat je je aanmeldt voor de dienst."),
     ],
 }
@@ -553,8 +555,8 @@ ZOEKPAGINAS = [
     {
         "slug": "vakantiewerk", "kaarttitel": "Vakantiewerk", "kaarttekst": "Werken in de zomer, met kerst of rond carnaval, en daarna doorgaan als je wilt.",
         "img": "runner.webp", "alt": "Drie crewleden aan het werk achter een drukke festivalbar",
-        "title": "Vakantiewerk in de horeca in Veghel en omgeving | TribeCrew",
-        "desc": "Vakantiewerk in Veghel en omgeving? Werk in je vakantie op evenementen, feesten en in de horeca. Vanaf 17 jaar, zonder ervaring en elke week je loon.",
+        "title": "Vakantiewerk in de horeca in Veghel en Tilburg | TribeCrew",
+        "desc": "Vakantiewerk in Veghel, Gemert, Tilburg of Zoelen? Werk op evenementen, feesten en in de horeca. Vanaf 17 jaar, zonder ervaring en elke week je loon.",
         "eb": "In je vakantie", "h1": "Vakantiewerk in de horeca",
         "lead": "Vrij van school en zin om te verdienen? Werk in je vakantie in de horeca en op evenementen. Jij geeft door wanneer je kunt.",
         "info_h2": "Werken in je vakantie",
