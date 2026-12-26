@@ -352,3 +352,38 @@ section{padding:60px 0}
 .zonlijst li{display:block;position:relative;padding-left:38px}
 .zonlijst li::before{position:absolute;left:0;top:.45em;margin:0}
 @media(max-width:380px){.vac h3{font-size:22px}.kop h2{font-size:clamp(34px,10.6vw,46px)}}
+/* ===== foto's en warme vlakken op de subpagina's ===== */
+.vlak{background:radial-gradient(70% 90% at 100% 0%,rgba(245,154,8,.13),transparent 70%),radial-gradient(60% 80% at 0% 100%,rgba(216,51,111,.13),transparent 70%),#17100f}
+.vlak .kaart{background:#221817;border-color:rgba(255,255,255,.1)}
+main .vlak+.na{padding-top:clamp(60px,11vh,110px)}
+/* kaart met foto bovenaan */
+.rel .kaart{--p:24px;padding:0 var(--p) var(--p);overflow:hidden}
+.rel .kaart>img{width:calc(100% + 2*var(--p));max-width:none;margin:0 calc(-1*var(--p)) 14px;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 25%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:no-preference){.rel .kaart:hover>img{transform:scale(1.04)}}
+/* grote foto naast de tekst */
+.tegel{margin:0;border-radius:24px;overflow:hidden;position:relative;min-height:300px}
+.tegel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.tegel.f-home img{object-position:62% 30%}.tegel.f-captain img{object-position:36% 30%}.tegel.f-core-crew img{object-position:48% 30%}
+.metfoto{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:18px}
+.grid2.metteg{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* kort antwoord: warm paneel met het patroon van het shirt */
+#antwoord .blok{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,4vw,56px);padding-left:calc(clamp(20px,3vw,40px) + clamp(28px,4vw,52px));background:linear-gradient(120deg,#33141f,#24110f 60%,#2b1a08)}
+#antwoord .blok::before{content:"";position:absolute;left:0;top:0;bottom:0;width:clamp(20px,3vw,40px);background:#000 url(/img/patroon.svg) 50% 0/78% auto repeat-y}
+#antwoord .blok>div:first-child{position:static}
+@media(max-width:1080px){.metfoto,.grid2.metteg{grid-template-columns:minmax(0,1fr)}.tegel{min-height:0;aspect-ratio:2/1}}
+@media(max-width:760px){
+.tegel{aspect-ratio:16/10}
+.rel .kaart{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 16px;padding:0 18px 0 0;align-content:center}
+.rel .kaart>*{grid-column:2}.rel .kaart>:nth-child(2){padding-top:16px;margin-top:0}
+.rel .kaart>img{grid-column:1;grid-row:1/span 5;width:112px;height:100%;min-height:150px;aspect-ratio:auto;margin:0;position:absolute;inset:0 auto 0 0}
+.rel .kaart .meer{padding-bottom:16px}
+main:has(#verhaal) .metfoto .tegel{display:none}
+}
+html[data-thema=licht] .vlak{background:radial-gradient(70% 90% at 100% 0%,rgba(251,211,19,.28),transparent 70%),#f6e7cf}
+html[data-thema=licht] .vlak .kaart{background:#fff;border-color:rgba(20,16,18,.1)}
+html[data-thema=licht] #antwoord .blok{background:linear-gradient(120deg,#ffe0c2,#ffeec4)}
+#antwoord .blok h2{font-size:clamp(32px,min(3.4vw,7vh),46px);line-height:1.04;margin-bottom:0}
+.rel.vier .eb,.rel:has(>:nth-child(4)) .eb{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--mut)}
+.rel.vier .eb::before{display:none}
+@media(max-width:760px){.rel .f-home>img{object-position:36% 0}.rel .f-team>img{object-position:88% 20%}.rel .f-bar>img{object-position:62% 20%}.rel .f-runner>img{object-position:80% 20%}.rel .f-keuken>img{object-position:72% 0}.rel .f-tussenjaar>img{object-position:52% 0}.rel .f-bediening>img{object-position:54% 0}}
+html[data-thema=licht] .lvl .kaart small{color:#6b5f5c}
