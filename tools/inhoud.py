@@ -46,7 +46,7 @@ Q = {
     "allin": ("Wat betekent all-in?", "Je uurloon plus 8% vakantiegeld plus 9,61% voor je vakantie-uren. Dat sparen we niet voor je op, het komt elke week meteen mee met je loon."),
     "erv": ("Heb ik ervaring nodig?", "Nee. We leren het je op de vloer, samen met mensen die het vak kennen. Heb je al ervaring, dan is dat mooi meegenomen."),
     "tijd": ("Wanneer werk ik?", "Vooral op avonden en in het weekend. Jij geeft in onze <a href=\"/fleks/\">planningsapp</a> door wanneer je kunt, wij plannen daaromheen."),
-    "start": ("Wanneer kan ik beginnen?", "TribeCrew start in januari 2027. Je kunt nu al een appje sturen, dan maken we alvast kennis."),
+    "start": ("Wanneer kan ik beginnen?", "We zijn begonnen, dus je kunt nu instappen. Vanaf januari 2027 bouwen we het aantal diensten rustig op. Stuur een appje, dan kijken we samen wanneer jij kunt beginnen."),
     "sol": ("Hoe meld ik me aan?", "Stuur een appje met je naam en de functie die je leuk lijkt. Binnen 2 werkdagen bellen of appen we je voor een kort gesprek. Een cv hoeft niet, maar stuur je er een mee, dan maak je meer kans. Hoe het verder gaat, lees je op <a href=\"/solliciteren/\">solliciteren</a>."),
     "groei": ("Kan ik doorgroeien?", "Ja. Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Lees meer bij <a href=\"/groeien/\">groeien</a>."),
     "waar": ("Waar werk ik?", "Op festivals, feesten, evenementen en in de horeca in Brabant. Waar precies, hangt af van het werk. We zoeken mensen uit heel Brabant, van Bergen op Zoom tot Helmond en van Den Bosch tot Eindhoven."),
@@ -234,7 +234,7 @@ VACATURES = {
     "lead": "Medewerker bediening, barkeeper, medewerker partycatering of keukenhulp. Je hebt geen ervaring nodig, je ziet vooraf wat je verdient en je krijgt het elke week uitbetaald.",
     "info_h2": "Werken bij TribeCrew",
     "info": [
-        ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. We starten in januari 2027 en zoeken mensen uit heel Brabant voor vier functies."),
+        ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. We zijn begonnen en zoeken mensen uit heel Brabant voor vier functies."),
         ("Wat doe je?", "Dat hangt af van je plek: gasten bedienen, achter de bar staan, een feest opbouwen en aanvullen, of helpen in de keuken. Je werkt vooral op avonden en in het weekend."),
         ("Wat krijg je?", KRIJG),
         ("Hoe gaat het?", "Tik op Meld je aan en vul in wat je leuk lijkt. Je bericht staat dan klaar in WhatsApp, je hoeft het alleen nog te versturen. Daarna bellen we je voor een kort gesprek."),
@@ -293,11 +293,11 @@ DOELGROEPEN = [
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Je geeft door wanneer je kunt, wij plannen daaromheen."),
         ],
         "vraag": ("Kun je in je tussenjaar veel werken en sparen?", [
-            "Je pakt zoveel diensten als je wilt. Hoeveel dat er worden, hangt af van wat er te doen is. TribeCrew start in januari 2027 en we bouwen het werk samen met de crew op.",
+            "Je pakt zoveel diensten als je wilt. Hoeveel dat er worden, hangt af van wat er te doen is. TribeCrew is net begonnen en we bouwen het werk samen met de crew op.",
             "Wat je verdient, krijg je elke week, inclusief je vakantiegeld en vakantie-uren. Dat sparen we niet voor je op, het komt meteen mee. Zo groeit je spaarrekening elke week.",
         ]),
         "faq": [
-            ("Kan ik veel diensten draaien?", "Je pakt zoveel diensten als je wilt. Hoeveel dat er worden, hangt af van wat er te doen is. We starten in januari 2027 en bouwen het werk samen met de crew op."),
+            ("Kan ik veel diensten draaien?", "Je pakt zoveel diensten als je wilt. Hoeveel dat er worden, hangt af van wat er te doen is. We zijn net begonnen en bouwen het werk samen met de crew op."),
             ("Krijg ik vakantiegeld?", "Ja, en niet pas in mei. Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom noemen we het all-in bedrag."),
             ("Wat heb ik er later aan?", "Werken in een team, overzicht houden als het druk wordt en omgaan met gasten. Dat leer je op de vloer, en dat neem je mee naar je studie of je volgende baan."),
         ] + q("loon", "week", "erv", "groei", "start"),
@@ -452,7 +452,7 @@ GROEIPAGINA = {
     ],
     "vraag": ("Hoe groei je door van Crew naar Chief?", [
         "Door te laten zien dat je het kunt en wilt. Als Crew leer je hoe een bar, een zaal of een festivalterrein draait. Als Core Crew pak je zelf dingen op en help je nieuwe mensen op weg. Als Captain stuur je een klein team aan, en als Chief ben je regiomanager en verantwoordelijk voor een hele regio.",
-        "TribeCrew start in januari 2027 en we bouwen nu onze eerste crew op. Wie nu instapt, groeit mee: met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.",
+        "TribeCrew is net begonnen en we bouwen nu onze eerste crew op. Wie nu instapt, groeit mee: met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.",
     ]),
     "faq": [
         ("Begint iedereen als Crew?", "Ja. Je begint als Crew, ook als je al ervaring hebt. Met ervaring zetten we je wel graag in op de plek waar je die hebt."),
@@ -487,16 +487,48 @@ SOLPAGINA = {
     ] + q("reactie", "min", "reis", "kleding", "buddy", "afmeld", "cv", "id", "start", "contact"),
 }
 
-# Het team op /over-tribecrew/. Alleen echte mensen die het goed vinden om op de site te staan.
-# Iemand toevoegen: foto in img/ zetten, tools/afbeeldingen.py draaien en hier een regel erbij.
+# Het team: op de homepage, op /team/ en op /over-tribecrew/. Iedereen die bij ons werkt mag erop,
+# maar alleen echte mensen die het zelf goed vinden. Iemand toevoegen: foto in img/ zetten,
+# tools/afbeeldingen.py draaien en hier een regel erbij. "tekst" is een eigen zin van die persoon.
 TEAM = [
     {"naam": "Bradley Shoolbred", "rol": "Oprichter", "img": "bradley.webp",
      "tekst": "Een goed team en een volle tent, daar doe ik het voor. Je komt me gewoon tegen op de vloer."},
-    # nog geen foto of zin: dan verschijnt de eerste letter groot op een zwart vlak
+    # nog geen foto of zin: dan verschijnt de eerste letter groot, met wat iemand in die rol doet
     {"naam": "Kevin Kruchten", "rol": "Chief"},
     {"naam": "Gideon", "rol": "Core Crew"},
     {"naam": "Robert", "rol": "Core Crew"},
 ]
+ROLZIN = {
+    "Chief": "Regiomanager, en elke week zelf op de vloer",
+    "Captain": "Stuurt een klein team aan op de vloer",
+    "Core Crew": "Vaste kracht, helpt nieuwe mensen op weg",
+    "Crew": "Draait mee op de vloer",
+}
+
+TEAMPAGINA = {
+    # geen foto bovenaan: hier staan alleen echte mensen, geen modellen
+    "title": "Het team van TribeCrew: maak kennis met de crew",
+    "desc": "Maak kennis met de crew van TribeCrew. Iedereen die bij ons werkt, krijgt hier een eigen plek, van de eerste bijbaan tot regiomanager. Eén team, één taak.",
+    "h1": "Één team, één taak",
+    "lead": "Samen zorgen dat de gast een topavond heeft. Dat doe je met mensen, niet met nummers. Daarom krijgt iedereen hier een eigen plek.",
+    "info_h2": "Zo zorgen we voor elkaar",
+    "info": [
+        ("Je eerste dienst", "Afhankelijk van je ervaring krijg je een buddy. Die laat je zien waar alles staat en je kunt alles vragen."),
+        ("Je naam", "We willen weten wie je bent, wat je leuk vindt en waar je goed in bent. Voor elke dienst weet je met wie je staat."),
+        ("Als het druk wordt", "Dan springt er iemand bij. Loopt er iets mis, dan lossen we het samen op."),
+        ("Als je meer wilt", "Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. We kijken samen wat bij je past."),
+    ],
+    "vraag": ("Kom ik ook op deze pagina?", [
+        "Ja, als jij dat leuk vindt. Iedereen die bij ons werkt krijgt een eigen plek, van je eerste bijbaan tot regiomanager. Nu zijn we nog met een paar. Zijn we straks met 300, dan staan er hier 300.",
+        "Je kiest zelf je foto en wat erbij staat. Wil je er liever niet op, of er later weer af? Eén appje en het is geregeld.",
+    ]),
+    "faq": [
+        ("Moet ik met mijn foto op de site?", "Nee, je kiest zelf. Zonder foto kan ook: dan staat je voorletter er. En wil je er helemaal niet op, dan is dat ook goed."),
+        ("Met wie sta ik op mijn eerste dienst?", "Dat weet je van tevoren. Afhankelijk van je ervaring krijg je een buddy die je op weg helpt."),
+        ("Bij wie kan ik terecht als er iets is?", "Bij je buddy of de Captain op de vloer, en je kunt Bradley altijd appen."),
+        ("Kan ik samen met een vriend of vriendin komen?", "Ja, leuk. Zet het erbij als je je aanmeldt, dan kijken we of jullie samen kunnen beginnen."),
+    ] + q("buddy", "nieuw"),
+}
 
 OVERPAGINA = {
     "img": "bradley.webp", "alt": "Bradley Shoolbred, oprichter van TribeCrew, in een zwart TribeCrew-shirt",
@@ -506,19 +538,19 @@ OVERPAGINA = {
     "lead": "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca in Brabant. Opgericht door Bradley Shoolbred, die zelf ook gewoon meewerkt.",
     "info_h2": "Wie we zijn",
     "info": [
-        ("Wat is het?", "Een nieuwe crew voor festivals, evenementen en horeca. We starten in januari 2027, hebben onze thuisbasis in Oss en zoeken mensen uit heel Brabant."),
+        ("Wat is het?", "Een nieuwe crew voor festivals, evenementen en horeca. We zijn net begonnen, hebben onze thuisbasis in Oss en zoeken mensen uit heel Brabant."),
         ("Wie zit erachter?", "Bradley Shoolbred uit Oss, samen met een klein team dat nu groeit. Hij kent de horeca van binnenuit en staat zelf ook op de vloer."),
         ("Waar staan we voor?", "Er voor elkaar staan, kwaliteit leveren en vaste gezichten. Je bent geen nummer op een lijst, je hoort erbij. Daar staat \"Eén tribe\" voor."),
         ("Hoe werken we?", "Met een vaste groep mensen die we zelf kennen. Voor elke dienst weet je met wie je staat, wat er van je verwacht wordt en bij wie je terechtkunt."),
     ],
     "vraag": ("Wat voor bedrijf is TribeCrew?", [
         "TribeCrew is een crew voor festivals, evenementen en horeca. We zorgen voor mensen achter de bar, in de bediening, in de keuken en bij de catering. We doen dat met een vaste ploeg die elkaar kent en op elkaar kan rekenen.",
-        "We beginnen in januari 2027, en wie nu instapt, is er vanaf het begin bij.",
+        "We zijn net begonnen: vanaf januari 2027 bouwen we het rustig op. Wie nu instapt, is er vanaf het begin bij.",
     ]),
     "faq": [
         ("Wie heeft TribeCrew opgericht?", "Bradley Shoolbred. Hij werkt al sinds 2019 in de horeca en op evenementen in Brabant."),
         ("Waar zit TribeCrew?", "Onze thuisbasis is Oss. Van daaruit zoeken we mensen uit heel Brabant."),
-        ("Sinds wanneer bestaat TribeCrew?", "We starten in januari 2027 en bouwen nu onze eerste crew op."),
+        ("Sinds wanneer bestaat TribeCrew?", "We zijn begonnen rond de jaarwisseling van 2026 op 2027 en bouwen nu onze eerste crew op."),
         ("Wat betekent \"Eén tribe\"?", "Dat je geen nummer bent, maar erbij hoort. We werken met een vaste groep mensen die elkaar kennen en voor elkaar gaan."),
         ("Wat zijn de bedrijfsgegevens?", "TribeCrew is een handelsnaam van Shoolbred Freelance, KvK-nummer 74853589, Grutto 178, 5348 VP Oss."),
     ] + q("nieuw", "contact"),
@@ -533,14 +565,14 @@ WERKGEBIED = {
     "lead": "We zoeken mensen uit heel Brabant. Onze thuisbasis is Oss, maar je hoeft daar niet te wonen om bij de crew te horen.",
     "info_h2": "Ons werkgebied",
     "info": [
-        ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, feesten, evenementen en horeca in Brabant. We starten in januari 2027."),
+        ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, feesten, evenementen en horeca in Brabant. We zijn net begonnen."),
         ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je werkt vooral op avonden en in het weekend."),
         ("Wat krijg je?", KRIJG),
         ("Hoe gaat het?", "Waar je precies werkt, hangt af van het werk. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
     ],
     "vraag": ("Kun je bij TribeCrew werken als je niet in Oss woont?", [
         "Ja. Oss is onze thuisbasis en ons adres, maar we zoeken mensen uit heel Brabant. Of je nu in Den Bosch ('s-Hertogenbosch), Eindhoven, Tilburg, Breda, Helmond of een dorp daartussen woont: je bent welkom.",
-        "We werken op festivals, feesten, evenementen en in de horeca. Waar precies, hangt af van het werk. TribeCrew start in januari 2027 en we bouwen het werk samen met de crew op.",
+        "We werken op festivals, feesten, evenementen en in de horeca. Waar precies, hangt af van het werk. TribeCrew is net begonnen en we bouwen het werk samen met de crew op.",
     ]),
     "faq": [
         ("Waarom staat jullie adres in Oss?", "Oss is onze thuisbasis. Daar zit het bedrijf. Van daaruit zoeken we mensen uit heel Brabant."),
@@ -579,7 +611,7 @@ REGIOS = [
         "h1": "Horecabijbaan regio Eindhoven", "kort": "De grootste stad van Brabant, vol studenten.",
         "lead": "Eindhoven is de grootste stad van Brabant. Woon of studeer je in Eindhoven of in de regio eromheen? We zoeken mensen uit heel Brabant, dus ook uit Eindhoven.",
         "info": [
-            ("Wat is het?", "Werk in de horeca en op evenementen, bij een nieuwe crew die in januari 2027 begint. Onze thuisbasis is Oss, maar we zoeken crew in heel Brabant."),
+            ("Wat is het?", "Werk in de horeca en op evenementen, bij een nieuwe crew die net begonnen is. Onze thuisbasis is Oss, maar we zoeken crew in heel Brabant."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je kiest zelf wat je leuk lijkt en leert het op de vloer."),
             ("Wat krijg je?", "Je loon hangt van je leeftijd af en staat elke week op je rekening. Vakantiegeld en vakantie-uren zitten er meteen bij."),
             ("Hoe gaat het?", "Een appje is genoeg. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
@@ -589,7 +621,7 @@ REGIOS = [
             "Studeer je aan de TU/e of Fontys? Dan is een bijbaan die zich aanpast aan je rooster handig: jij geeft door wanneer je kunt, wij plannen daaromheen.",
         ]),
         "faq": [
-            ("Werkt TribeCrew in Eindhoven?", "We zoeken mensen uit heel Brabant, ook uit Eindhoven. Waar het werk is, verschilt per evenement of zaak. We starten in januari 2027 en bouwen het werk samen met de crew op."),
+            ("Werkt TribeCrew in Eindhoven?", "We zoeken mensen uit heel Brabant, ook uit Eindhoven. Waar het werk is, verschilt per evenement of zaak. We zijn net begonnen en bouwen het werk samen met de crew op."),
             ("Komen jullie uit Eindhoven?", "Nee, onze thuisbasis is Oss. Van daaruit zoeken we crew in heel Brabant."),
             ("Ik studeer in Eindhoven. Past dit naast mijn studie?", "Ja. Je werkt vooral op avonden en in het weekend, en jij geeft door wanneer je kunt."),
         ] + q("loon", "week", "erv"),
@@ -623,7 +655,7 @@ REGIOS = [
         "h1": "Horecabijbaan regio Breda", "kort": "De grootste stad van West-Brabant.",
         "lead": "Breda is de grootste stad van West-Brabant. Woon of studeer je in Breda? We zoeken mensen uit heel Brabant, dus ook uit Breda en omgeving.",
         "info": [
-            ("Wat is het?", "Werken op festivals, feesten, evenementen en in de horeca, bij een nieuwe crew die in januari 2027 van start gaat."),
+            ("Wat is het?", "Werken op festivals, feesten, evenementen en in de horeca, bij een nieuwe crew die net van start is gegaan."),
             ("Wat doe je?", "Je kiest je plek: bediening, bar, partycatering of keukenhulp. Met ervaring zetten we je graag in waar je die hebt."),
             ("Wat krijg je?", "Ervaring op de vloer, een groeipad van Crew tot Chief en je loon elke week uitbetaald."),
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Jij geeft door wanneer je kunt, wij plannen daaromheen."),
@@ -645,7 +677,7 @@ REGIOS = [
         "h1": "Horecabijbaan in Oss, Uden en Veghel", "kort": "Onze thuisbasis in Noordoost-Brabant.",
         "lead": "Oss is onze thuisbasis. Hier is TribeCrew begonnen, en Uden en Veghel liggen er vlak naast. Woon je in Oss, Maashorst of Meierijstad? Dan zit je dicht bij de basis.",
         "info": [
-            ("Wat is het?", "Hier is TribeCrew begonnen. Van hieruit bouwen we vanaf januari 2027 een vaste crew op, met mensen uit heel Brabant."),
+            ("Wat is het?", "Hier is TribeCrew begonnen. Van hieruit bouwen we nu een vaste crew op, met mensen uit heel Brabant."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp, op festivals, feesten, evenementen en in de horeca."),
             ("Wat krijg je?", KRIJG),
             ("Hoe gaat het?", "Je appt ons, we bellen of appen je terug en dan maken we kennis. Jij geeft door wanneer je kunt."),
@@ -691,13 +723,13 @@ ZOEKPAGINAS = [
         ],
         "vraag": ("Hoe kom je aan werk op een festival in Brabant?", [
             "Stuur ons een appje met je naam en wat je leuk lijkt. We bellen of appen je terug, maken kennis en regelen je contract. Daarna geef je in de Fleks-app door wanneer je kunt werken en kies je je diensten.",
-            "Ervaring heb je niet nodig. Rustig starten kan ook: begin in de partycatering of in de bediening bij een kleiner feest en pak later een drukke festivalbar mee. TribeCrew start in januari 2027, dus je bent er vanaf het begin bij.",
+            "Ervaring heb je niet nodig. Rustig starten kan ook: begin in de partycatering of in de bediening bij een kleiner feest en pak later een drukke festivalbar mee. TribeCrew is net begonnen, dus je bent er vanaf het begin bij.",
         ]),
         "faq": [
             ("Welke functie past bij mij op een festival?", "Hou je van tempo en contact met gasten, dan is <a href=\"/vacatures/bar/\">de bar</a> iets voor jou. Loop je liever rond en wil je van alles doen, kijk dan bij <a href=\"/vacatures/partycatering/\">partycatering</a>. Sta je liever achter de schermen, dan is <a href=\"/vacatures/keukenhulp/\">keukenhulp</a> een goede plek."),
             ("Wat neem je mee naar een festivaldienst?", "Dichte schoenen waar je lang op kunt staan, je ID en genoeg water. Wat je aantrekt en wat je nog meer meeneemt, hoor je voor je dienst van ons."),
             ("Kan ik samen met vrienden werken?", "Meld je allebei aan en tik in het formulier aan dat je samen komt. Als het past in de planning, kijken we of jullie samen ingedeeld kunnen worden. Beloven kunnen we dat niet."),
-            ("Weten jullie al op welke festivals ik sta?", "Nog niet. We starten in januari 2027 en bouwen het werk nu op. Zodra diensten bekend zijn, zie je ze in <a href=\"/fleks/\">Fleks</a>."),
+            ("Weten jullie al op welke festivals ik sta?", "Nog niet. We zijn net begonnen en bouwen het werk nu op. Zodra diensten bekend zijn, zie je ze in <a href=\"/fleks/\">Fleks</a>."),
         ] + q("leeftijd", "week", "erv", "sol"),
     },
     {
@@ -741,7 +773,7 @@ ZOEKPAGINAS = [
         ],
         "vraag": ("Wanneer moet je je aanmelden voor vakantiewerk?", [
             "Het liefst een paar weken voordat je vakantie begint. Dan is er tijd om kennis te maken, je contract te regelen en je alvast een keer mee te laten draaien.",
-            "Voor de zomer kun je je in het voorjaar al melden. TribeCrew start in januari 2027 en we bouwen het werk nu op. Hoeveel diensten er in een vakantie zijn, hangt af van wat er te doen is.",
+            "Voor de zomer kun je je in het voorjaar al melden. TribeCrew is net begonnen en we bouwen het werk nu op. Hoeveel diensten er in een vakantie zijn, hangt af van wat er te doen is.",
         ]),
         "faq": [
             ("Kan ik alleen in de vakantie werken?", "Ja, geef dat aan als je je meldt. We zoeken vooral mensen die vaker mee willen draaien, maar we kijken graag wat er past."),

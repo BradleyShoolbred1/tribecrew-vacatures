@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from inhoud import (AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
-                    OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, TEAM, VAC, VACATURES, WERKGEBIED)
+                    OVERPAGINA, REGIOS, ROLZIN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tribecrew.nl"
@@ -76,7 +76,7 @@ INFOFOTO = {
     "vacatures/": "captain", "vacatures/bediening/": "terras", "vacatures/bar/": "level-crew", "vacatures/partycatering/": "core-crew",
     "vacatures/keukenhulp/": "core-crew", "bijbaan/": "captain", "tussenjaar/": "terras", "horecaliefhebbers/": "captain",
     "werken-op-festivals/": "captain", "bijbaan-17-jaar/": "terras", "vakantiewerk/": "tussenjaar", "horeca-zonder-ervaring/": "captain",
-    "loon/": "terras", "groeien/": "tussenjaar", "solliciteren/": "core-crew", "over-tribecrew/": "level-crew", "werkgebied/": "captain",
+    "loon/": "terras", "groeien/": "tussenjaar", "solliciteren/": "core-crew", "over-tribecrew/": "level-crew", "team/": "home", "werkgebied/": "captain",
     "werkgebied/den-bosch/": "core-crew", "werkgebied/eindhoven/": "captain", "werkgebied/tilburg/": "core-crew", "werkgebied/breda/": "captain",
     "werkgebied/oss-uden-veghel/": "core-crew",
 }
@@ -104,7 +104,7 @@ ORG = {
     "url": SITE + "/",
     "logo": SITE + "/img/logo-512.png",
     "image": SITE + OG_IMG,
-    "description": "Nieuwe crew voor festivals, evenementen en horeca in Brabant, met de thuisbasis in Oss. Start in januari 2027 en zoekt scholieren, mensen met een tussenjaar en horecaliefhebbers uit heel Brabant.",
+    "description": "Nieuwe crew voor festivals, evenementen en horeca in Brabant, met de thuisbasis in Oss. Net begonnen en op zoek naar scholieren, mensen met een tussenjaar en horecaliefhebbers uit heel Brabant.",
     "email": GEG["email"],
     "telephone": GEG["tel"],
     "address": {"@type": "PostalAddress", "streetAddress": GEG["straat"], "postalCode": GEG["postcode"],
@@ -134,7 +134,7 @@ NAV = [("Home", "/", "#top"), ("Vacatures", "/vacatures/", "#vacatures"), ("Loon
 
 
 # uitklapmenu; op de homepage staat dezelfde regel in index.html
-SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/over-tribecrew/#team">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
+SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
 
 
 def header(aan):
@@ -208,11 +208,20 @@ def meldform(f=""):
   </form>'''
 
 
-def team_blok():
-    foto = lambda t: f'<figure>{img(t["img"], t["naam"])}</figure>' if t.get("img") else f'<figure class="letter"><b aria-hidden="true">{e(t["naam"][0])}</b></figure>'
-    tekst = lambda t: f'<p>{e(t["tekst"])}</p>' if t.get("tekst") else ""
-    mensen = "".join(f'<div class="kaart">{foto(t)}<div class="in"><small>{e(t["rol"])}</small><h3>{e(t["naam"])}</h3>{tekst(t)}</div></div>' for t in TEAM)
-    return f'''<div class="team">{mensen}<div class="kaart klik"><figure><b aria-hidden="true">Jij?</b></figure><div class="in"><small>Crew</small><h3><a href="#aanmelden">Hier kom jij te staan</a></h3><p>Word een van onze eerste crewleden en bouw vanaf het begin mee.</p><span class="meer">Meld je aan</span></div></div></div>'''
+def team_blok(mensen=None):
+    """Muur met de crew. De eerste staat groot, de rest eromheen; groeit vanzelf mee."""
+    def mens(i, t):
+        beeld = (img(t["img"], t["naam"]) if t.get("img") else f'<b class="l{i % 3}" aria-hidden="true">{e(t["naam"][0])}</b>')
+        zin = f'<q>{e(t["tekst"])}</q>' if t.get("tekst") else f'<span>{e(ROLZIN.get(t["rol"], ""))}</span>'
+        return f'<li class="mens{" groot" if i == 0 else ""}">{beeld}<div><small>{e(t["rol"])}</small><h3>{e(t["naam"])}</h3>{zin}</div></li>'
+    m = "".join(mens(i, t) for i, t in enumerate(TEAM if mensen is None else mensen))
+    return f'''<ul class="muur">{m}<li class="mens jij klik"><b aria-hidden="true">Jij?</b><div><small>Crew</small><h3><a href="#aanmelden">Hier kom jij te staan</a></h3><span>Meld je aan en bouw mee</span></div></li></ul>'''
+
+
+def team_sectie(kort=False):
+    onder = '''<div class="muuronder"><p><b>Nu nog met een paar, straks misschien met 300.</b> Dan hangen er hier 300. Iedereen die bij ons werkt krijgt een plek, als je dat zelf leuk vindt.</p><a class="btn ol" href="/team/">Zo zorgen we voor elkaar</a></div>'''
+    return sectie("Één team, één taak", team_blok(TEAM[:4] if kort else None) + onder, eb="Het team", id_="team",
+                  kop_p="Samen zorgen dat de gast een topavond heeft. Dat doe je met mensen, niet met nummers. Maak kennis.")
 
 
 def merkbeeld(knop=True):
@@ -348,7 +357,7 @@ def cijfers(items):
 
 
 STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("Tot €17,98", "Per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren", "/loon/"),
-               ("Geen", "Ervaring nodig. We leren het je.", "/bijbaan/"), ("Jan 2027", "Dan starten we", "/over-tribecrew/#we-beginnen-net")]
+               ("Geen", "Ervaring nodig. We leren het je.", "/bijbaan/"), ("Gestart", "We zijn begonnen, dus je kunt nu instappen", "")]
 
 
 # ------------------------------------------------------------------ pagina
@@ -444,13 +453,13 @@ def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), 
     """Kop (foto, h1, lead) -> info -> de vraag -> extra secties -> veelgestelde vragen -> WhatsApp."""
     vraag, paras = p["vraag"]
     body = (phero(cr, eb, e(p["h1"]), e(p["lead"]), knop if knop is not None else knoppen(tweede=("/vacatures/", "Bekijk de vacatures")),
-                  (p["img"], p["alt"]), onder, eby=eby)
+                  (p["img"], p["alt"]) if p.get("img") else None, onder, eby=eby)
             + voor + sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"], INFOFOTO.get(pad, "")), na=False)
             + extra
             + blok("Kort antwoord", e(vraag), [e(x) for x in paras], "", id_="antwoord")
             + na_vraag
             + faq(p["faq"]))
-    d = dict(pad=pad, nav=nav, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}',
+    d = dict(pad=pad, nav=nav, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}' if p.get("img") else "",
              ld=[*ld_extra, kruimel_ld(cr), faq_ld(p["faq"])], body=body)
     if wa_:
         d["wa"] = wa_
@@ -528,7 +537,7 @@ def paginas():
                         + "<p>Loon per leeftijd, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
                           "Met 17 jaar is dat €9,00 per uur, vanaf 21 jaar €17,98.</p>"
                           "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft, minimaal één dag per week. Ervaring en diploma's zijn niet nodig. Je krijgt €0,23 per kilometer reiskosten.</p>"
-                          f"<p>We zoeken mensen uit heel Brabant. TribeCrew start in januari 2027. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
+                          f"<p>We zoeken mensen uit heel Brabant. TribeCrew is net begonnen. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
         job = {
             "@context": "https://schema.org", "@type": "JobPosting",
             "title": v["functie"], "description": beschrijving,
@@ -579,7 +588,7 @@ def paginas():
 
     def zoinfo(pad, naam, eb, p, tweede, body):
         cr = [H, (naam, f"/{pad}")]
-        P.append(dict(pad=pad, nav="", title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}',
+        P.append(dict(pad=pad, nav="", title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}' if p.get("img") else "",
                       ld=[kruimel_ld(cr), faq_ld(p["faq"])],
                       body=phero(cr, eb, e(p["h1"]), e(p["lead"]), knoppen(tweede=tweede), (p["img"], p["alt"])) + body
                       + blok("Kort antwoord", e(p["vraag"][0]), [e(x) for x in p["vraag"][1]], "", id_="antwoord")
@@ -684,9 +693,7 @@ def paginas():
     </div>
   </div>
 </div></section>'''
-    over_extra = (sectie("Het team", team_blok(), eb="Wie je tegenkomt", id_="team",
-                         kop_p="We beginnen net en bouwen nu onze eerste crew op. Er is dus nog plek voor jou.")
-        + blok("Hoi, ik ben Bradley", "Wie er achter zit", [
+    over_extra = (blok("Hoi, ik ben Bradley", "Wie er achter zit", [
         "In 2019 begon ik voor mezelf in de horeca en op evenementen. Ik stond achter de bar, liep in de bediening en stuurde teams aan als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
         "Wat ik daar heb geleerd? Met de juiste mensen naast je is de drukste avond ook de leukste. Je hebt aan een half woord genoeg, je springt voor elkaar in en je gaat met een goed gevoel naar huis.",
         "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "")
@@ -703,9 +710,9 @@ def paginas():
       <ul><li>Je komt je afspraken na en bent op tijd</li><li>Je hebt zin in de dienst en bent vriendelijk tegen gasten</li><li>Je helpt je collega's als het druk wordt</li><li>Je durft te vragen als je iets niet weet</li><li>Je laat je plek netjes achter</li></ul></div>
   </div>''', eb="Waarden")
         + '''<section class="na" id="we-beginnen-net"><div class="w"><div class="start">
-    <div><span class="eb y">Eerlijk is eerlijk</span><h3>We beginnen net</h3></div>
+    <div><span class="eb y">Eerlijk is eerlijk</span><h3>We zijn net begonnen</h3></div>
     <ul>
-      <li><span><b>We zijn nieuw.</b> TribeCrew start in januari 2027 en we bouwen nu onze eerste crew op.</span></li>
+      <li><span><b>We zijn begonnen.</b> Vanaf januari 2027 bouwen we het rustig op, samen met onze eerste crew.</span></li>
       <li><span><b>Je bent er vanaf het begin bij.</b> Je denkt mee over hoe we het doen en kent iedereen die er na jou bij komt.</span></li>
       <li><span><b>Wie nu instapt, groeit mee.</b> Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.</span></li>
     </ul>
@@ -716,11 +723,19 @@ def paginas():
     <dt>Adres</dt><dd>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</dd>
     <dt>WhatsApp</dt><dd><a href="{e(wa())}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></dd><dt>E-mail</dt><dd><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></dd>
   </dl></div>''', eb="Contact")
-    P.append(landing("over-tribecrew/", "Over ons", OVERPAGINA, cr, "Over ons", eby=True, voor=verhaal,
+    P.append(landing("over-tribecrew/", "Over ons", OVERPAGINA, cr, "Over ons", eby=True, voor=team_sectie() + verhaal,
                      knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="#team">Ontmoet het team</a></div>', ld_extra=[dict(ORG)],
                      onder=cijfers([("2019", "Sinds dan staat Bradley op de vloer", ""), ("Brabant", "Daar zoeken we mensen", ""),
-                                    ("Jan 2027", "Start van TribeCrew", ""), ("Elke week", "Je loon op je rekening", "")]),
+                                    ("Gestart", "We zijn begonnen met onze eerste crew", ""), ("Elke week", "Je loon op je rekening", "")]),
                      extra=over_extra, na_vraag=gegevens))
+
+    # het team
+    cr = [H, ("Het team", "/team/")]
+    P.append(landing("team/", "Over ons", TEAMPAGINA, cr, "Het team", eby=True,
+                     voor=sectie("Dit zijn we", team_blok(), eb="Maak kennis", id_="team", na=False,
+                                 kop_p="Nu nog met een paar, en jij kunt erbij."),
+                     knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="#team">Bekijk de crew</a></div>',
+                     extra=sectie("Vacatures bij TribeCrew", vac_rel(), eb="Kom erbij", kop_p="We zoeken mensen uit heel Brabant, met of zonder ervaring.")))
 
     # werkgebied: Brabant
     cr = [H, ("Werkgebied", "/werkgebied/")]
@@ -797,7 +812,7 @@ def paginas():
 # ------------------------------------------------------------------ homepage (alleen gemarkeerde stukken)
 def band_html():
     items = [("Barkeepers gezocht", "", "/vacatures/bar/"), ("Vanaf 17 jaar", "g", "/loon/"),
-             ("Bediening gezocht", "", "/vacatures/bediening/"), ("Start januari 2027", "p", "/over-tribecrew/#we-beginnen-net"),
+             ("Bediening gezocht", "", "/vacatures/bediening/"), ("Maak kennis met het team", "p", "/team/"),
              ("Partycatering gezocht", "", "/vacatures/partycatering/"), ("Heel Brabant", "g", "/werkgebied/"),
              ("Keukenhulp gezocht", "", "/vacatures/keukenhulp/"), ("Geen ervaring? Kom toch", "p", "/bijbaan/")]
 
@@ -830,6 +845,7 @@ def bouw_home():
     doc = f.read_text(encoding="utf-8")
     doc = vervang(doc, "kop", home_kop())
     doc = vervang(doc, "band", band_html())
+    doc = vervang(doc, "team", team_sectie(kort=True))
     doc = vervang(doc, "meld", meldblok())
     doc = vervang(doc, "merk", f'<section class="na"><div class="w">{merkbeeld()}</div></section>')
     doc = vervang(doc, "vacatures", f'<div class="vacs" id="lijst">{"".join(vac_kaart(v) for v in VAC)}</div>')
