@@ -20,8 +20,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inhoud import (AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
-                    OVERPAGINA, REGIOS, ROLZIN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
+from inhoud import (Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
+                    OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tribecrew.nl"
@@ -60,7 +60,7 @@ FOTO_ALT = {
     "captain": "Crewlid met portofoon legt iets uit aan een collega", "core-crew": "Lachend crewlid achter de bar op een festival",
     "crew": "Medewerker met een dienblad vol glazen", "home": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
     "keuken": "Twee keukenhulpen beleggen broodjes", "level-crew": "Jong crewlid achter de tap op een festival",
-    "regiomanager": "Leidinggevende met klembord op een festivalterrein", "runner": "Twee crewleden met bekers en een krat drinken",
+    "regiomanager": "Leidinggevende met klembord op een festivalterrein", "runner": "Drie crewleden aan het werk achter een drukke festivalbar",
     "team": "Lachende crewleden in TribeCrew-shirts", "terras": "Medewerker met een dienblad vol drankjes op een festivalterras",
     "tussenjaar": "Medewerker zet een drankje neer bij gasten op een terras",
 }
@@ -147,12 +147,6 @@ def header(aan):
 </nav></header>'''
 
 
-def handig(behalve=None):
-    """Kaarten naar de pagina's met veelgezochte vragen."""
-    return sectie("Handig om te weten", rel([("", z["kaarttitel"], e(z["kaarttekst"]), f'/{z["slug"]}/', "Lees meer")
-                                              for z in ZOEKPAGINAS if z["slug"] != behalve], vier=behalve is None), eb="Goed voorbereid")
-
-
 # eigen pagina's van TribeCrew; staan onderin de site en in de gegevens voor Google (sameAs)
 SOCIALS = [
     ("Instagram", "https://www.instagram.com/tribecrewhq/", '<path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>'),
@@ -208,25 +202,19 @@ def meldform(f=""):
   </form>'''
 
 
-def team_blok(mensen=None):
+def team_blok():
     """Muur met de crew. De eerste staat groot, de rest eromheen; groeit vanzelf mee."""
     def mens(i, t):
         beeld = (img(t["img"], t["naam"]) if t.get("img") else f'<b class="l{i % 3}" aria-hidden="true">{e(t["naam"][0])}</b>')
-        zin = f'<q>{e(t["tekst"])}</q>' if t.get("tekst") else f'<span>{e(ROLZIN.get(t["rol"], ""))}</span>'
+        zin = f'<q>{e(t["tekst"])}</q>' if t.get("tekst") else ""
         return f'<li class="mens{" groot" if i == 0 else ""}">{beeld}<div><small>{e(t["rol"])}</small><h3>{e(t["naam"])}</h3>{zin}</div></li>'
-    m = "".join(mens(i, t) for i, t in enumerate(TEAM if mensen is None else mensen))
+    m = "".join(mens(i, t) for i, t in enumerate(TEAM))
     return f'''<ul class="muur">{m}<li class="mens jij klik"><b aria-hidden="true">Jij?</b><div><small>Crew</small><h3><a href="#aanmelden">Hier kom jij te staan</a></h3><span>Meld je aan en bouw mee</span></div></li></ul>'''
 
 
-def team_sectie(kort=False):
-    onder = '''<div class="muuronder"><p><b>Nu nog met een paar, straks misschien met 300.</b> Dan hangen er hier 300. Iedereen die bij ons werkt krijgt een plek, als je dat zelf leuk vindt.</p><a class="btn ol" href="/team/">Zo zorgen we voor elkaar</a></div>'''
-    return sectie("Één team, één taak", team_blok(TEAM[:4] if kort else None) + onder, eb="Het team", id_="team",
-                  kop_p="Samen zorgen dat de gast een topavond heeft. Dat doe je met mensen, niet met nummers. Maak kennis.")
-
-
-def merkbeeld(knop=True):
-    k = '<a class="btn p" href="#aanmelden">Meld je aan</a>' if knop else ""
-    return f'''<div class="merk">{img("team.webp", "Vijf lachende crewleden in zwarte TribeCrew-shirts bij een festivalpodium")}<div><div><h2>Eén tribe</h2><p>Het team achter de energie.</p></div>{k}</div></div>'''
+def merkbeeld():
+    """Grote foto met de weg naar het team (homepage en over ons)."""
+    return f'''<div class="merk">{img("team.webp", "Vijf lachende crewleden in zwarte TribeCrew-shirts bij een festivalpodium")}<div><div><h2>Één team, één taak</h2><p>Samen zorgen dat de gast een topavond heeft.</p></div><a class="btn p" href="/team/">Ontmoet het team</a></div></div>'''
 
 
 def meldblok():
@@ -357,7 +345,7 @@ def cijfers(items):
 
 
 STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("Tot €17,98", "Per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren", "/loon/"),
-               ("Geen", "Ervaring nodig. We leren het je.", "/bijbaan/"), ("Gestart", "We zijn begonnen, dus je kunt nu instappen", "")]
+               ("Geen", "Ervaring nodig. We leren het je.", "/bijbaan/"), ("€0,23", "Reiskosten per kilometer", "")]
 
 
 # ------------------------------------------------------------------ pagina
@@ -449,18 +437,30 @@ def afspraken(na=True):
     return sectie("Goed om te weten", f'<div class="grid3 afspraken">{k}</div>', id_="afspraken", na=na)
 
 
+# Vragen die overal terugkwamen, staan nu alleen nog op de pagina waar ze horen.
+ALGEMEEN = {v[0] for v in Q.values()}
+VASTE_PLEK = {
+    "loon/": {"loon", "reis"}, "vacatures/": {"ervaring", "leeftijd", "wanneer", "start"}, "werkgebied/": {"waar"},
+    "solliciteren/": {"min", "kleding", "buddy", "afmeld", "cv", "id", "start", "contact"},
+}
+
+
+def eigen_vragen(p, pad):
+    """De hoofdvraag van de pagina eerst, daarna alleen vragen die bij dit onderwerp horen."""
+    mag = {Q[k][0] for k in VASTE_PLEK.get(pad, ()) if k in Q}
+    v, paras = p["vraag"]
+    return [(v, " ".join(e(x) for x in paras))] + [f for f in p["faq"] if f[0] != v and (f[0] not in ALGEMEEN or f[0] in mag)]
+
+
 def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), wa_=None, onder="", eby=False, voor=""):
-    """Kop (foto, h1, lead) -> info -> de vraag -> extra secties -> veelgestelde vragen -> WhatsApp."""
-    vraag, paras = p["vraag"]
+    """Kop (foto, h1, lead) -> het onderwerp van de pagina -> eigen vragen -> aanmelden."""
+    vragen = eigen_vragen(p, pad)
+    info = sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"], INFOFOTO.get(pad, "")), na=False) if p.get("info") else ""
     body = (phero(cr, eb, e(p["h1"]), e(p["lead"]), knop if knop is not None else knoppen(tweede=("/vacatures/", "Bekijk de vacatures")),
                   (p["img"], p["alt"]) if p.get("img") else None, onder, eby=eby)
-            + voor + sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"], INFOFOTO.get(pad, "")), na=False)
-            + extra
-            + blok("Kort antwoord", e(vraag), [e(x) for x in paras], "", id_="antwoord")
-            + na_vraag
-            + faq(p["faq"]))
+            + voor + info + extra + na_vraag + faq(vragen))
     d = dict(pad=pad, nav=nav, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}' if p.get("img") else "",
-             ld=[*ld_extra, kruimel_ld(cr), faq_ld(p["faq"])], body=body)
+             ld=[*ld_extra, kruimel_ld(cr), faq_ld(vragen)], body=body)
     if wa_:
         d["wa"] = wa_
     return d
@@ -468,14 +468,6 @@ def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), 
 
 def regio_rel(behalve=None):
     return rel([("", r["naam"], e(r["kort"]), f'/werkgebied/{r["slug"]}/', f'Werken in {r["naam"]}') for r in REGIOS if r["slug"] != behalve])
-
-
-def loonblok():
-    return f'''<div class="loon"><div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
-      <p style="margin:0">All-in betekent: je uurloon plus 8% vakantiegeld plus je vakantie-uren. Dat komt elke week gewoon mee met je loon.</p></div>
-      <div class="lijst"><div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald.</p></div></div>
-      <div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Het wettelijk minimumloon</h3><p>Je loon hoort bij je leeftijd. Stijgt het minimumloon, dan stijgt jouw loon mee.</p></div></div>
-      <div class="kaart klik"><span class="ic" aria-hidden="true"></span><div><h3><a href="/loon/">Alles over je loon</a></h3><p>Hoe all-in werkt en wat er gebeurt als de nieuwe cao komt.</p></div></div></div></div>'''
 
 
 def app_blok():
@@ -519,10 +511,11 @@ def paginas():
 
     # vacatures-overzicht
     cr = [H, ("Vacatures", "/vacatures/")]
+    soorten = [(d["kaarttitel"], d["kaarttekst"], d["slug"]) for d in [*DOELGROEPEN, *ZOEKPAGINAS]]
     P.append(landing("vacatures/", "Vacatures", VACATURES, cr, "Vacatures", knop=knoppen(), onder=cijfers(STD_CIJFERS),
-                     extra=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>',
-                                  kop_p="Tik bij je favoriete functie op Meld je aan. Die staat dan al aangevinkt in het formulier."),
-                     na_vraag=sectie("Welke past bij jou?", rel([(d["nr"], d["kaarttitel"], e(d["kaarttekst"]), f'/{d["slug"]}/', "Lees meer") for d in DOELGROEPEN]), eb="Voor wie", vlak=True) + handig()))
+                     voor=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>', na=False,
+                                 kop_p="Tik bij je favoriete functie op Meld je aan. Die staat dan al aangevinkt in het formulier."),
+                     na_vraag=sectie("Wat past bij jouw situatie?", rel([("", t, e(x), f"/{u}/", "Lees meer") for t, x, u in soorten], vier=True), eb="Voor wie", vlak=True)))
 
     # per vacature
     for v in VAC:
@@ -556,10 +549,11 @@ def paginas():
             "industry": "Horeca en evenementen", "workHours": "Avonden en weekenden, in overleg",
             "url": f'{SITE}/vacatures/{v["slug"]}/',
         }
-        lijsten = sectie("Wat je doet en wie je bent", f'''<div class="grid2">
+        lijsten = sectie("Wat je doet en wie je bent", f'''<div class="grid2 metteg">
+    {tegel(INFOFOTO[f'vacatures/{v["slug"]}/'])}
     <div class="kaart"><h3>Wat ga je doen</h3><ul class="zonlijst">{taken}</ul></div>
     <div class="kaart"><h3>Wie ben jij</h3><ul class="zonlijst">{jij}</ul></div>
-  </div>''', eb="Het werk") + afspraken()
+  </div>''', eb="Het werk", na=False) + afspraken()
         P.append(landing(f'vacatures/{v["slug"]}/', "Vacatures", v, cr, f'Vacature · {v["tag"]}', knop=knoppen(v["f"]), onder=cijfers(cf),
                          extra=lijsten, ld_extra=[job],
                          na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), vlak=True),
@@ -569,15 +563,13 @@ def paginas():
     for d in DOELGROEPEN:
         cr = [H, (d["h1"], f'/{d["slug"]}/')]
         P.append(landing(f'{d["slug"]}/', "Voor wie", d, cr, d["eb"], onder=cijfers(STD_CIJFERS),
-                         extra=sectie("Wat je verdient", loonblok(), eb="Loon"),
-                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True) + handig()))
+                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
 
     # veelgezochte vragen
     for z in ZOEKPAGINAS:
         cr = [H, (z["kaarttitel"], f'/{z["slug"]}/')]
         P.append(landing(f'{z["slug"]}/', "Voor wie", z, cr, z["eb"], onder=cijfers(STD_CIJFERS),
-                         extra=sectie("Wat je verdient", loonblok(), eb="Loon"),
-                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True) + handig(z["slug"])))
+                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
 
     # Fleks (planning) en Staffable (payroll): twee aparte pagina's
     def stapkaarten(items, soort):
@@ -589,52 +581,29 @@ def paginas():
     def zoinfo(pad, naam, eb, p, tweede, body):
         cr = [H, (naam, f"/{pad}")]
         P.append(dict(pad=pad, nav="", title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}' if p.get("img") else "",
-                      ld=[kruimel_ld(cr), faq_ld(p["faq"])],
+                      ld=[kruimel_ld(cr), faq_ld(eigen_vragen(p, "loon/"))],
                       body=phero(cr, eb, e(p["h1"]), e(p["lead"]), knoppen(tweede=tweede), (p["img"], p["alt"])) + body
-                      + blok("Kort antwoord", e(p["vraag"][0]), [e(x) for x in p["vraag"][1]], "", id_="antwoord")
-                      + faq(p["faq"])))
+                      + faq(eigen_vragen(p, "loon/"))))
 
     p = FLEKSPAGINA
     zoinfo("fleks/", "Fleks", "Onze planningsapp", p, ("#stappen", "Zo werkt het"),
            sectie("Alles in één app", app_blok(), eb="De app", na=False, id_="app",
                   kop_p="Geen lijstjes in een groepsapp, maar één plek waar je je diensten en uren terugvindt.")
-           + sectie("Aangenomen? Dit regel je eerst", '''<div class="grid3">
-    <div class="kaart stap"><b>01</b><h3>Je account in Fleks</h3><p>Je krijgt een uitnodiging en maakt je account aan. Daarmee kun je op diensten reageren.</p></div>
-    <div class="kaart stap klik"><b>02</b><h3><a href="/staffable/">Je gegevens bij Staffable</a></h3><p>Je krijgt een uitnodiging om je gegevens door te geven. Die zijn nodig voor je contract en je loon.</p></div>
-    <div class="kaart stap"><b>03</b><h3>Klaar voor je eerste dienst</h3><p>Is alles rond, dan kun je aan het werk. Mis je een van de twee, dan kan dat nog niet.</p></div>
-  </div>''', eb="Voor je begint", id_="aangenomen", kop_p="Zodra je bent aangenomen, krijg je twee uitnodigingen. Je hebt ze allebei nodig om te kunnen werken.")
-           + sectie("Van vrije dag tot gewerkte dienst", stapkaarten(p["stappen"], "grid3 stappen"), eb="Stap voor stap", id_="stappen",
-                    kop_p="Zo gaat het elke keer, of je nu één dienst in de maand doet of elk weekend werkt.")
-           + sectie("De knoppen onderin", uitleglijst(p["knoppen"]), eb="Wat zit waar", id_="knoppen",
-                    kop_p="Deze vijf knoppen zie je onderin de app. Meer hoef je eigenlijk niet te kennen.")
+           + sectie("Van ingepland tot uitbetaald", stapkaarten(p["stappen"], "grid4"), eb="Stap voor stap", id_="stappen",
+                    kop_p="Je hebt je aangemeld voor een dienst. En dan?")
            + sectie("Zo begin je", '''<div class="grid2 metteg">
     ''' + tegel("tussenjaar") + '''
     <div class="kaart"><h3>De app installeren</h3><ul class="zonlijst"><li>Ben je aangenomen, dan krijg je een uitnodiging voor Fleks.</li><li>Zoek op Fleks in de <a href="https://apps.apple.com/nl/app/fleks/id1390468228" target="_blank" rel="noopener">App Store</a> of in Google Play en download de app.</li><li>Maak je account aan en controleer je gegevens.</li><li>Geef door wanneer je kunt werken.</li></ul></div>
     <div class="kaart"><h3>Handig om te doen</h3><ul class="zonlijst"><li>Zet meldingen aan, dan mis je geen nieuwe diensten.</li><li>Houd bij wanneer je kunt. Dan vragen we je niet voor dagen dat je les hebt.</li><li>Kijk de dag ervoor nog even naar de tijd en het adres.</li><li>Kun je toch niet? Meld je af, uiterlijk 48 uur voor je dienst.</li></ul></div>
-  </div>''', eb="Aan de slag", id_="beginnen", vlak=True)
-           + sectie("En je loon?", '''<div class="grid2">
-    <div class="kaart klik"><h3><a href="/staffable/">Staffable regelt je contract en loon</a></h3><p>Fleks is voor je planning. Je contract, je loon en je loonstrook lopen via Staffable, onze payroller.</p><span class="meer">Lees meer over Staffable</span></div>
-    <div class="kaart klik"><h3><a href="/loon/">Wat je per uur verdient</a></h3><p>Je loon hangt af van je leeftijd. Alle bedragen staan in de tabel.</p><span class="meer">Bekijk de loontabel</span></div>
-  </div>''', eb="Ook goed om te weten"))
+  </div>''', eb="Aan de slag", id_="beginnen", vlak=True))
 
     p = STAFFABLEPAGINA
     zoinfo("staffable/", "Staffable", "Onze payroller", p, ("#wie-doet-wat", "Wie doet wat?"),
-           sectie("Jij, TribeCrew en Staffable", '''<div class="driehoek">
-    <div class="kaart"><small>Jij</small><h3>Je doet het werk</h3><p>Je kiest je diensten, staat op de vloer en leert het vak.</p></div>
-    <span class="pijl" aria-hidden="true"></span>
-    <div class="kaart"><small>TribeCrew</small><h3>Wij begeleiden je</h3><p>We nemen je aan, plannen je in en geven je uren door.</p></div>
-    <span class="pijl" aria-hidden="true"></span>
-    <div class="kaart"><small>Staffable</small><h3>Zij betalen je</h3><p>Ze regelen je contract, je loon en alles wat daarbij hoort.</p></div>
-  </div>''', eb="Hoe het zit", na=False, kop_p="Je hebt met twee bedrijven te maken. Wij zijn er voor je werk, Staffable voor de papieren en het geld.")
-           + sectie("Wie doet wat?", '''<div class="grid2">
+           sectie("Wie doet wat?", '''<div class="grid2">
     <div class="kaart"><h3>Hiervoor ben je bij TribeCrew</h3><ul class="zonlijst"><li>Solliciteren en kennismaken</li><li>Je planning en je diensten in <a href="/fleks/">Fleks</a></li><li>Uitleg en begeleiding op de vloer</li><li>Een vraag over je uren</li><li><a href="/groeien/">Doorgroeien</a> van Crew tot Chief</li></ul></div>
     <div class="kaart"><h3>Hiervoor zorgt Staffable</h3><ul class="zonlijst"><li>Je arbeidscontract</li><li>Je loon op je rekening</li><li>Je loonstrook en je jaaropgave</li><li>Loonheffing, premies en pensioen</li><li>Begeleiding als je langer ziek bent</li></ul></div>
-  </div>''', eb="Taken", id_="wie-doet-wat")
-           + sectie("Aangenomen? Dit regel je eerst", '''<div class="grid3">
-    <div class="kaart stap klik"><b>01</b><h3><a href="/fleks/">Je account in Fleks</a></h3><p>Je krijgt een uitnodiging en maakt je account aan. Daarmee kun je op diensten reageren.</p></div>
-    <div class="kaart stap"><b>02</b><h3>Je gegevens bij Staffable</h3><p>Je krijgt een uitnodiging om je gegevens door te geven. Die zijn nodig voor je contract en je loon.</p></div>
-    <div class="kaart stap"><b>03</b><h3>Klaar voor je eerste dienst</h3><p>Is alles rond, dan kun je aan het werk. Mis je een van de twee, dan kan dat nog niet.</p></div>
-  </div>''', eb="Voor je begint", id_="aangenomen", kop_p="Zodra je bent aangenomen, krijg je twee uitnodigingen. Je hebt ze allebei nodig om te kunnen werken.")
+  </div>''', eb="Taken", id_="wie-doet-wat", na=False,
+                  kop_p="Je hebt met twee bedrijven te maken. Wij zijn er voor je werk, Staffable voor de papieren en het geld.")
            + sectie("Van kennismaking tot contract", stapkaarten(p["stappen"], "grid4"), eb="Stap voor stap", id_="stappen",
                     kop_p="Dit regel je één keer, voordat je begint.")
            + sectie("Dit heb je nodig", '''<div class="grid2 metteg">
@@ -647,7 +616,7 @@ def paginas():
 
     # loon
     cr = [H, ("Loon", "/loon/")]
-    loontab = f'''<section class="na"><div class="w">
+    loontab = f'''<section><div class="w">
   <div class="kop"><div><span class="eb y">Loontabel</span><h2>Per uur, per leeftijd</h2></div>
     <p>Bruto bedragen vanaf 1 januari 2027, voor werk zonder vakdiploma.</p></div>
   <div class="loon">
@@ -659,23 +628,20 @@ def paginas():
       <div class="kaart" id="all-in"><span class="ic" aria-hidden="true"></span><div><h3>Vakantiegeld en vakantie-uren erbij</h3><p>Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom staat in de tabel het all-in bedrag.</p></div></div>
     </div>
   </div>
-  <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren. Je verdient het wettelijk minimumloon dat bij je leeftijd hoort. Stijgt het minimumloon, dan stijgt jouw loon mee. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet.</p>
+  <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet.</p>
 </div></section>'''
-    P.append(landing("loon/", "Loon", LOONPAGINA, cr, "Loon", eby=True, extra=loontab,
-                     na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
+    P.append(landing("loon/", "Loon", LOONPAGINA, cr, "Loon", eby=True, voor=loontab))
 
     # groeien
     cr = [H, ("Groeien", "/groeien/")]
     P.append(landing("groeien/", "Over ons", GROEIPAGINA, cr, "Groeien", knop=knoppen(tweede=("/horecaliefhebbers/", "Voor horecaliefhebbers")),
-                     voor=sectie("De vier levels", f'<div class="pad vol">{groeipad()}</div>', eb="Groeipad", na=False),
-                     extra=""))
+                     voor=sectie("De vier levels", f'<div class="pad vol">{groeipad()}</div>', eb="Groeipad", na=False)))
 
     # solliciteren
     cr = [H, ("Solliciteren", "/solliciteren/")]
     st = "".join(f'<div class="kaart stap" id="stap-{i + 1}"><b>0{i + 1}</b><h3>{n}</h3><p>{k}</p><p style="margin-top:12px;color:var(--mut)">{l}</p></div>' for i, (n, k, l) in enumerate(STAPPEN))
     P.append(landing("solliciteren/", "", SOLPAGINA, cr, "Zo werkt het", eby=True,
-                     extra=sectie("In vier stappen", f'<div class="grid2 stappen2">{st}</div>'),
-                     na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
+                     voor=sectie("In vier stappen", f'<div class="grid2 stappen2">{st}</div>', na=False)))
 
     # over
     cr = [H, ("Over TribeCrew", "/over-tribecrew/")]
@@ -717,16 +683,16 @@ def paginas():
       <li><span><b>Wie nu instapt, groeit mee.</b> Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.</span></li>
     </ul>
   </div></div></section>'''
-        + sectie("Vacatures bij TribeCrew", vac_rel(), eb="Kom erbij", kop_p="We zoeken mensen uit heel Brabant, met of zonder ervaring."))
+)
     gegevens = sectie("Bedrijfsgegevens", f'''<div class="kaart" style="max-width:720px"><dl class="gegevens">
     <dt>Naam</dt><dd>{e(GEG["handelsnaam"])}</dd><dt>KvK-nummer</dt><dd>{GEG["kvk"]}</dd>
     <dt>Adres</dt><dd>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</dd>
     <dt>WhatsApp</dt><dd><a href="{e(wa())}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></dd><dt>E-mail</dt><dd><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></dd>
   </dl></div>''', eb="Contact")
-    P.append(landing("over-tribecrew/", "Over ons", OVERPAGINA, cr, "Over ons", eby=True, voor=team_sectie() + verhaal,
-                     knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="#team">Ontmoet het team</a></div>', ld_extra=[dict(ORG)],
+    P.append(landing("over-tribecrew/", "Over ons", OVERPAGINA, cr, "Over ons", eby=True, voor=verhaal,
+                     knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="/team/">Ontmoet het team</a></div>', ld_extra=[dict(ORG)],
                      onder=cijfers([("2019", "Sinds dan staat Bradley op de vloer", ""), ("Brabant", "Daar zoeken we mensen", ""),
-                                    ("Gestart", "We zijn begonnen met onze eerste crew", ""), ("Elke week", "Je loon op je rekening", "")]),
+                                    ("Oss", "Onze thuisbasis", ""), ("Elke week", "Je loon op je rekening", "")]),
                      extra=over_extra, na_vraag=gegevens))
 
     # het team
@@ -734,21 +700,18 @@ def paginas():
     P.append(landing("team/", "Over ons", TEAMPAGINA, cr, "Het team", eby=True,
                      voor=sectie("Dit zijn we", team_blok(), eb="Maak kennis", id_="team", na=False,
                                  kop_p="Nu nog met een paar, en jij kunt erbij."),
-                     knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="#team">Bekijk de crew</a></div>',
-                     extra=sectie("Vacatures bij TribeCrew", vac_rel(), eb="Kom erbij", kop_p="We zoeken mensen uit heel Brabant, met of zonder ervaring.")))
+                     knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="#team">Bekijk de crew</a></div>'))
 
     # werkgebied: Brabant
     cr = [H, ("Werkgebied", "/werkgebied/")]
     P.append(landing("werkgebied/", "", WERKGEBIED, cr, "Werkgebied · Brabant", onder=cijfers(STD_CIJFERS),
-                     extra=sectie("Waar woon jij?", regio_rel(), eb="Regio's",
-                                  kop_p="Per regio lees je hoe werken bij TribeCrew er vanuit jouw woonplaats uitziet."),
-                     na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
+                     voor=sectie("Waar woon jij?", regio_rel(), eb="Regio's", na=False,
+                                  kop_p="Per regio lees je hoe werken bij TribeCrew er vanuit jouw woonplaats uitziet.")))
     for r in REGIOS:
         cr = [H, ("Werkgebied", "/werkgebied/"), (r["naam"], f'/werkgebied/{r["slug"]}/')]
         r = dict(r, info_h2=f'Zo werkt het vanuit {r["naam"]}')
         P.append(landing(f'werkgebied/{r["slug"]}/', "", r, cr, f'Werkgebied · {r["naam"]}', onder=cijfers(STD_CIJFERS),
-                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)
-                         + sectie("Andere regio's in Brabant", regio_rel(r["slug"]), eb="Werkgebied")))
+                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
 
     # cookies
     cr = [H, ("Cookies", "/cookies/")]
@@ -845,13 +808,10 @@ def bouw_home():
     doc = f.read_text(encoding="utf-8")
     doc = vervang(doc, "kop", home_kop())
     doc = vervang(doc, "band", band_html())
-    doc = vervang(doc, "team", team_sectie(kort=True))
     doc = vervang(doc, "meld", meldblok())
     doc = vervang(doc, "merk", f'<section class="na"><div class="w">{merkbeeld()}</div></section>')
     doc = vervang(doc, "vacatures", f'<div class="vacs" id="lijst">{"".join(vac_kaart(v) for v in VAC)}</div>')
-    doc = vervang(doc, "app", app_blok())
     doc = vervang(doc, "wa", waband(bouw=True))
-    doc = vervang(doc, "pad", groeipad("/groeien/"))
     doc = vervang(doc, "voet", footer())
     v = css_versie()
     doc = re.sub(r'(?<=")(/css/pagina\.css|/js/site\.js|/anim\.css|/anim\.js|/licht\.css|/thema\.js)(?:\?v=\w+)?(?=\")', lambda m: f"{m.group(1)}?v={v}", doc)

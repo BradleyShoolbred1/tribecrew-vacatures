@@ -117,13 +117,6 @@ VAC = [
         "desc": "Bijbaan in de bediening op evenementen en in de horeca in heel Brabant. Ervaring niet nodig, tot €17,98 per uur all-in en elke week uitbetaald.",
         "h1": "Medewerker bediening",
         "lead": "Je ontvangt gasten, brengt drankjes en eten rond en houdt de zaal op orde. Op een feest, bij een diner of gewoon in een drukke zaak.",
-        "info_h2": "Alles over de bediening",
-        "info": [
-            ("Wat is het?", "In de bediening ben je het eerste gezicht dat de gast ziet. Je zorgt dat mensen zich welkom voelen, dat ze krijgen wat ze besteld hebben en dat de zaal er netjes bij staat."),
-            ("Wat doe je?", "Je zet tafels klaar, neemt bestellingen op, serveert en ruimt weer af. Bij een evenement kan het ook zijn dat je rondgaat met een dienblad vol drankjes of hapjes. Aan het eind reken je af met pin of kassa."),
-            ("Wat krijg je?", KRIJG),
-            ("Hoe gaat het?", HOE),
-        ],
         "taken": ["Gasten ontvangen en een plek geven", "Drankjes en gerechten serveren", "Tafels afruimen en de zaal netjes houden", "Afrekenen met pin of kassa"],
         "jij": ["Je bent gastvrij en houdt overzicht als het druk wordt", "Ervaring is mooi meegenomen, maar we leren het je ook"],
         "vraag": ("Kun je zonder ervaring in de bediening werken?", [
@@ -131,7 +124,6 @@ VAC = [
             "Wat wel helpt: je bent gastvrij en je houdt overzicht als het druk wordt. Heb je al eens in de bediening gestaan? Dan is dat mooi meegenomen en zetten we je daar ook graag op in.",
         ]),
         "faq": [
-            ("Wat doe je precies in de bediening?", "Gasten ontvangen en een plek geven, drankjes en gerechten serveren, tafels afruimen, de zaal netjes houden en afrekenen met pin of kassa."),
             ("Werk ik ook op evenementen?", "Ja. Bediening is er in de horeca en op evenementen. Op een evenement kan het zijn dat je rondgaat met een dienblad vol drankjes of hapjes."),
             ("Moet ik kunnen afrekenen?", "Afrekenen met pin of kassa hoort erbij. Hoe dat werkt, leggen we je uit."),
         ] + q("erv", "loon", "waar", "week", "tijd", "cv", "start", "groei"),
@@ -145,13 +137,6 @@ VAC = [
         "desc": "Achter de bar op festivals, feesten en in de horeca in heel Brabant. Vanaf 17 jaar, ervaring niet nodig. Tot €17,98 per uur all-in, elke week betaald.",
         "h1": "Barkeeper",
         "lead": "Tappen, drankjes maken en afrekenen, zo snel en vriendelijk dat de rij blijft doorlopen. Op festivals, feesten en in de horeca.",
-        "info_h2": "Alles over werken achter de bar",
-        "info": [
-            ("Wat is het?", "Achter de bar draait alles om tempo en overzicht. Jij zorgt dat iedereen snel zijn drankje heeft, ook als het drie rijen dik staat."),
-            ("Wat doe je?", "Je tapt bier, schenkt fris en wijn, maakt drankjes en rekent af. Tussendoor hou je de bar schoon en de koeling gevuld, zodat je niet misgrijpt als het vol staat."),
-            ("Wat krijg je?", KRIJG + " Ben je 17? Dan kun je ook gewoon achter de bar."),
-            ("Hoe gaat het?", HOE + " Tappen leer je in je eerste diensten."),
-        ],
         "taken": ["Bier tappen en drankjes maken", "Snel en vriendelijk afrekenen", "Bar en koeling op peil houden", "Leeftijd checken bij twijfel (NIX18)"],
         "jij": ["Barervaring is mooi meegenomen; tappen leer je bij ons snel", "Je houdt het hoofd koel als het drie rijen dik staat"],
         "vraag": ("Kun je zonder ervaring achter de bar?", [
@@ -169,19 +154,12 @@ VAC = [
     },
     {
         "slug": "partycatering", "wa_h2": "Zin in partycatering?", "f": "Partycatering", "functie": "Medewerker partycatering",
-        "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken", "tag": "Feesten en festivals",
+        "img": "runner.webp", "alt": "Drie crewleden aan het werk achter een drukke festivalbar", "tag": "Feesten en festivals",
         "kort": "Opbouwen, aanvullen en zorgen dat alles klaarstaat.",
         "title": "Vacature medewerker partycatering in Brabant | TribeCrew",
         "desc": "Opbouwen, aanvullen en afruimen op feesten, festivals en evenementen in heel Brabant. Ervaring niet nodig, loon elke week uitbetaald.",
         "h1": "Medewerker partycatering",
         "lead": "Jij zet het feest klaar en houdt het draaiend. Je bouwt mee op, vult de bar en de buffetten aan en ruimt na afloop weer af.",
-        "info_h2": "Alles over partycatering",
-        "info": [
-            ("Wat is het?", "Partycatering is eten en drinken verzorgen op feesten, festivals en evenementen. Jij zorgt dat glazen, voorraad en materiaal op de goede plek staan, zodat de bar, de keuken en de bediening door kunnen."),
-            ("Wat doe je?", "Voor de gasten er zijn, laad je spullen uit, zet je tafels neer en richt je de bar in. Tijdens het feest breng je drankjes, eten en schone glazen waar ze nodig zijn. Na afloop help je met afruimen en afbouwen."),
-            ("Wat krijg je?", KRIJG),
-            ("Hoe gaat het?", HOE + " Je hoeft niks te kunnen behalve aanpakken."),
-        ],
         "taken": ["Helpen bij opbouw en afbouw", "Tafels dekken en de bar inrichten", "Glazen, drank en eten aanvullen", "Afruimen en schoonhouden"],
         "jij": ["Je steekt de handen uit de mouwen, ook bij tillen en sjouwen", "Je ziet zelf wat er moet gebeuren"],
         "vraag": ("Wat doet een medewerker partycatering?", [
@@ -204,13 +182,6 @@ VAC = [
         "desc": "Keukenhulp bij catering en evenementen in Brabant: voorbereiden, afwas en uitgifte. Geen ervaring nodig, tot €17,98 per uur all-in, wekelijks betaald.",
         "h1": "Keukenhulp",
         "lead": "Achter de schermen zorg jij dat de keuken blijft draaien. Je helpt met voorbereiden, houdt de afwas bij en helpt bij de uitgifte.",
-        "info_h2": "Alles over werken als keukenhulp",
-        "info": [
-            ("Wat is het?", "Als keukenhulp doe je het werk waar een goede dienst op draait. Bij catering en evenementen zorg jij achter de schermen dat de keuken door kan."),
-            ("Wat doe je?", "Groenten snijden, borden klaarzetten, de spoelkeuken bijhouden en alles schoon achterlaten. Bij de uitgifte help je om de borden op tijd de zaal in te krijgen."),
-            ("Wat krijg je?", KRIJG),
-            ("Hoe gaat het?", HOE + " Waar je op moet letten met hygiëne, leggen we je uit."),
-        ],
         "taken": ["Helpen met eenvoudige voorbereiding", "Afwas en spoelkeuken draaiend houden", "Keuken en werkplek schoonhouden", "Helpen bij de uitgifte"],
         "jij": ["Keukenervaring is fijn, maar we leggen je alles uit", "Je werkt netjes en hygiënisch, ook als het druk is"],
         "vraag": ("Moet je kunnen koken om keukenhulp te worden?", [
@@ -232,13 +203,6 @@ VACATURES = {
     "desc": "Vier vacatures in heel Brabant: medewerker bediening, barkeeper, medewerker partycatering en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
     "h1": "Horecavacatures in Brabant",
     "lead": "Medewerker bediening, barkeeper, medewerker partycatering of keukenhulp. Je hebt geen ervaring nodig, je ziet vooraf wat je verdient en je krijgt het elke week uitbetaald.",
-    "info_h2": "Werken bij TribeCrew",
-    "info": [
-        ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. We zijn begonnen en zoeken mensen uit heel Brabant voor vier functies."),
-        ("Wat doe je?", "Dat hangt af van je plek: gasten bedienen, achter de bar staan, een feest opbouwen en aanvullen, of helpen in de keuken. Je werkt vooral op avonden en in het weekend."),
-        ("Wat krijg je?", KRIJG),
-        ("Hoe gaat het?", "Tik op Meld je aan en vul in wat je leuk lijkt. Je bericht staat dan klaar in WhatsApp, je hoeft het alleen nog te versturen. Daarna bellen we je voor een kort gesprek."),
-    ],
     "vraag": ("Welke vacature past bij jou?", [
         "Hou je van contact met gasten, dan past de bediening. Hou je van tempo en staat de rij je niet in de weg, kies dan de bar. Ben je graag bezig en steek je de handen uit de mouwen, dan is partycatering iets voor jou. Liever achter de schermen? Dan is keukenhulp je plek.",
         "Weet je het nog niet? Zeg dat gewoon in je appje. Bij het kennismaken bespreken we wat je wilt doen en kijken we samen.",
@@ -272,7 +236,6 @@ DOELGROEPEN = [
             "Ben je jonger dan 18? Dan gelden er wettelijke regels over hoe laat en hoe lang je mag werken en wat voor werk je mag doen. Daar houden we rekening mee als we je inplannen.",
         ]),
         "faq": [
-            ("Wat verdien ik als scholier?", "Dat hangt van je leeftijd af. Met 17 jaar krijg je €9,00 per uur all-in, met 18 jaar €11,24 en met 19 jaar €13,49. All-in betekent inclusief vakantiegeld en vakantie-uren. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
             ("Hoeveel moet ik werken?", "Minimaal één dag per week. Jij geeft door wanneer je kunt, wij plannen daaromheen. Zo past het naast school of je studie."),
             ("Kan ik in een toetsweek minder werken?", "Ja. Geef het op tijd door, dan houden we daar rekening mee in de planning."),
         ] + q("erv", "week", "reis", "jong", "leeftijd", "cv", "sol"),
@@ -289,7 +252,7 @@ DOELGROEPEN = [
         "info": [
             ("Wat is het?", "Een jaar werken op festivals, feesten, evenementen en in de horeca, met een vaste crew. Je pakt zoveel diensten als je wilt."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je kiest wat je leuk vindt en je leert het vak op de vloer."),
-            ("Wat krijg je?", "Met 21 jaar of ouder €17,98 per uur all-in. Je vakantiegeld en vakantie-uren krijg je elke week meteen mee, dus je ziet precies wat je hebt verdiend."),
+            ("Wat krijg je?", "Met 18 jaar €11,24 per uur all-in, met 19 jaar €13,49, met 20 jaar €15,74 en vanaf 21 jaar €17,98. Je vakantiegeld en vakantie-uren krijg je elke week meteen mee, dus je ziet precies wat je hebt verdiend."),
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Je geeft door wanneer je kunt, wij plannen daaromheen."),
         ],
         "vraag": ("Kun je in je tussenjaar veel werken en sparen?", [
@@ -297,8 +260,6 @@ DOELGROEPEN = [
             "Wat je verdient, krijg je elke week, inclusief je vakantiegeld en vakantie-uren. Dat sparen we niet voor je op, het komt meteen mee. Zo groeit je spaarrekening elke week.",
         ]),
         "faq": [
-            ("Kan ik veel diensten draaien?", "Je pakt zoveel diensten als je wilt. Hoeveel dat er worden, hangt af van wat er te doen is. We zijn net begonnen en bouwen het werk samen met de crew op."),
-            ("Krijg ik vakantiegeld?", "Ja, en niet pas in mei. Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom noemen we het all-in bedrag."),
             ("Wat heb ik er later aan?", "Werken in een team, overzicht houden als het druk wordt en omgaan met gasten. Dat leer je op de vloer, en dat neem je mee naar je studie of je volgende baan."),
         ] + q("loon", "week", "erv", "groei", "start"),
     },
@@ -322,8 +283,6 @@ DOELGROEPEN = [
             "Bij TribeCrew staat de baas zelf ook op de vloer. Oprichter Bradley doet dit werk al sinds 2019 en draait nog steeds mee. Je werkt dus met mensen die weten hoe een drukke dienst voelt.",
         ]),
         "faq": [
-            ("Begin ik met ervaring ook als Crew?", "Ja, iedereen begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Met ervaring zetten we je graag in op de plek waar je die hebt."),
-            ("Hoe ziet het groeipad eruit?", "Crew, Core Crew, Captain en Chief. Op de pagina <a href=\"/groeien/\">groeien</a> lees je wat elk level inhoudt."),
             ("Werk ik met vaste collega's?", "Dat is wel de bedoeling. We bouwen een vaste groep, zodat je vaker met dezelfde collega's werkt, de plekken kent en weet wat je aan elkaar hebt."),
             ("Wie zit er achter TribeCrew?", "Bradley Shoolbred. Zelf ook een horecaliefhebber, die nog altijd meedraait op de vloer. Op <a href=\"/over-tribecrew/\">over ons</a> lees je zijn verhaal."),
         ] + q("cao", "loon", "week", "nieuw"),
@@ -337,46 +296,27 @@ LOONPAGINA = {
     "desc": "Wat verdien je bij TribeCrew? Bekijk het uurloon per leeftijd, tot €17,98 all-in per uur en elke week uitbetaald.",
     "h1": "Wat verdien je in de horeca?",
     "lead": "Geen verrassingen: je ziet hier per leeftijd wat je per uur krijgt. Vakantiegeld en vakantie-uren krijg je meteen mee, en je krijgt alles elke week uitbetaald.",
-    "info_h2": "Zo zit je loon in elkaar",
-    "info": [
-        ("Wat is het?", "Een vast bedrag per uur dat van je leeftijd afhangt. Je verdient het wettelijk minimumloon dat bij je leeftijd hoort."),
-        ("Wat krijg je?", "Een uurloon plus 8% vakantiegeld plus 9,61% voor je vakantie-uren. Samen is dat het all-in bedrag in de tabel."),
-        ("Wanneer krijg je het?", "Elke week. De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten."),
-        ("Hoe gaat het verder?", "Stijgt het minimumloon, dan stijgt jouw loon mee. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet."),
-    ],
     "vraag": ("Hoeveel verdien je per uur bij TribeCrew?", [
         "Met 21 jaar of ouder verdien je €15,29 per uur. Daar komt 8% vakantiegeld bij en 9,61% voor je vakantie-uren. Samen is dat €17,98 per uur all-in.",
         "Ben je jonger, dan hangt het af van je leeftijd: €15,74 met 20 jaar, €13,49 met 19, €11,24 met 18 en €9,00 met 17, steeds all-in. Bij de meeste werkgevers spaar je vakantiegeld op en krijg je het één keer per jaar. Bij ons zit het gewoon elke week in je loon.",
     ]),
     "faq": [
-        ("Krijg ik vakantiegeld in mei?", "Nee, je krijgt het elke week meteen mee. Daarom staat in de tabel het all-in bedrag."),
-        ("Zijn dit bruto bedragen?", "Ja. Het zijn bruto bedragen per uur, vanaf 1 januari 2027, voor werk zonder vakdiploma."),
         ("Waarom hangt mijn loon van mijn leeftijd af?", "Zo werkt het wettelijk minimumloon in Nederland: tot je 21e loopt het per jaar op."),
-        ("Volgt mijn loon de Horeca-cao?", "Stijgt het minimumloon, dan stijgt jouw loon mee. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet."),
         ("Krijg ik toeslagen?", "Welke afspraken voor jou gelden, bespreken we bij het kennismaken. Ze staan ook in je contract, dus je weet het voordat je begint."),
     ] + q("allin", "week", "reis", "leeftijd"),
 }
 
 FLEKSPAGINA = {
-    "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
+    "img": "runner.webp", "alt": "Drie crewleden aan het werk achter een drukke festivalbar",
     "title": "Fleks: de planningsapp van TribeCrew | Zo werkt het",
     "desc": "Bij TribeCrew regel je je diensten in de Fleks-app: beschikbaarheid doorgeven, diensten kiezen, inchecken en je uren bijhouden. Zo werkt het.",
     "h1": "Je planning op zak",
     "lead": "Bij TribeCrew plannen we met Fleks. In die app geef je door wanneer je kunt, kies je je diensten en houd je je uren bij. Hier lees je stap voor stap hoe dat gaat.",
     "stappen": [
-        ("Geef door wanneer je kunt", "Je zet in de app op welke dagen je kunt werken. Heb je tentamens of ga je op vakantie? Dan geef je dat ook door, en plannen we je niet in."),
-        ("Kies een dienst", "Bij Open jobs staan de diensten die nog open zijn. Je ziet de plek, de datum, de tijd en wat je gaat doen. Lijkt het je wat? Dan meld je je aan. Je kunt er een opmerking bij zetten."),
         ("Je wordt ingepland", "Wij kijken wie er het beste past en plannen je in. Je krijgt daar een melding van. Pas als je bent ingepland, is de dienst van jou."),
         ("Bereid je voor", "Bij je dienst staat wat je moet weten: het adres, hoe laat je er moet zijn, wat je aandoet en bij wie je je meldt."),
         ("Check in en uit", "Ben je er? Dan check je in met je telefoon. Aan het eind check je weer uit. Zo staan je tijden meteen goed."),
         ("Je uren worden nagekeken", "We kijken je uren na en geven ze door aan <a href=\"/staffable/\">Staffable</a>, dat je loon betaalt. Klopt er iets niet? Laat het weten, dan passen we het aan."),
-    ],
-    "knoppen": [
-        ("Open jobs", "Alle diensten waar nog plek is. Hier meld je je aan."),
-        ("Mijn jobs", "De diensten waar jij voor bent ingepland of je voor hebt aangemeld."),
-        ("Agenda", "Je dagen op een rij, zodat je ziet wanneer je werkt."),
-        ("Notificaties", "Je meldingen, bijvoorbeeld over een nieuwe dienst of een andere tijd."),
-        ("Meer", "Al het andere, zoals je eigen gegevens."),
     ],
     "vraag": ("Moet je zelf je diensten kiezen of word je ingepland?", [
         "Allebei een beetje. Jij geeft door wanneer je kunt en meldt je aan voor diensten die je leuk vindt. Wij maken daar een planning van en zorgen dat er een goed team staat.",
@@ -393,7 +333,6 @@ FLEKSPAGINA = {
         ("Hoe zit het met mijn pauze?", "Je pauze is standaard onbetaald en gaat van je uren af. Is het op een dienst anders gelopen, dan kun je in de app een aanpassing aanvragen."),
         ("Kan ik onkosten doorgeven?", "Ja. Heb je kosten gemaakt die we van tevoren hebben afgesproken, zoals een OV-reis, dan dien je die in de app in met een foto van je bonnetje."),
         ("Ik ben niet zo handig met apps. Lukt het dan wel?", "Ja. We lopen het samen met je door, en daarna is het vooral een kwestie van een paar keer doen. Kom je er niet uit, dan app je ons."),
-        ("Staat mijn loon ook in Fleks?", "Fleks is voor je planning en je uren. Voor je contract, je loon en je loonstrook moet je bij <a href=\"/staffable/\">Staffable</a> zijn."),
     ],
 }
 
@@ -423,7 +362,6 @@ STAFFABLEPAGINA = {
         "Waarom we het zo doen? Contracten, belasting en ziekmeldingen moeten kloppen. Staffable doet dat al meer dan twintig jaar voor horecabedrijven. Zo houden wij tijd over voor de crew.",
     ]),
     "faq": [
-        ("Wat is een payroller?", "Een bedrijf dat op papier de werkgever is en alles rond je contract en loon regelt. Het werk zelf doe je bij het bedrijf dat je heeft aangenomen, in dit geval TribeCrew."),
         ("Heb ik minder rechten als ik via een payroller werk?", "Nee. Je hebt een gewone arbeidsovereenkomst, met dezelfde wettelijke bescherming als wanneer je direct bij een werkgever in dienst bent. Welk uurloon je krijgt, staat op de pagina <a href=\"/loon/\">loon</a>."),
         ("Kost het mij geld dat Staffable ertussen zit?", "Nee. De kosten voor Staffable betaalt TribeCrew. Die gaan niet van je loon af."),
         ("Wanneer moet ik mijn gegevens doorgeven?", "Zodra je bent aangenomen. Je krijgt dan een uitnodiging, net als voor <a href=\"/fleks/\">Fleks</a>. Doe het liefst meteen, want pas als alles binnen is, kun je je eerste dienst draaien."),
@@ -432,7 +370,6 @@ STAFFABLEPAGINA = {
         ("Waar vind ik mijn loonstrook en jaaropgave?", "In de app waar Staffable mee werkt. Die heet Tigris. Onderin tik je op Loonstrook. Je krijgt van Staffable te horen hoe je inlogt."),
         ("Wat is loonheffingskorting?", "Korting op de belasting over je loon. Je houdt er netto meer aan over. Je mag de korting maar bij één werkgever tegelijk gebruiken. Heb je twee banen, kies dan meestal de baan waar je het meest verdient."),
         ("Wat doe ik als ik ziek ben?", "Laat het eerst ons weten, dan regelen we je dienst. Bel daarna voor 10.00 uur met Staffable op 043 205 10 01. Zij regelen de ziekmelding verder met je."),
-        ("Bij wie moet ik zijn met een vraag?", "Gaat het over je werk of je planning, dan app je ons. Gaat het over je contract of loonstrook, dan kun je Staffable mailen via support@staffable.com. Weet je het niet? Vraag het ons, dan zoeken we het samen uit."),
         ("Is Staffable hetzelfde als Fleks?", "Nee. <a href=\"/fleks/\">Fleks</a> is de app waarin je je diensten kiest en je uren bijhoudt. Staffable regelt je contract en je loon."),
     ],
 }
@@ -443,45 +380,27 @@ GROEIPAGINA = {
     "desc": "Bij TribeCrew begin je als Crew en groei je door naar Core Crew, Captain en Chief. Zo werkt het groeipad, stap voor stap en in je eigen tempo.",
     "h1": "Van Crew tot Chief",
     "lead": "Je begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap, in je eigen tempo.",
-    "info_h2": "Zo werkt het groeipad",
-    "info": [
-        ("Wat is het?", "Een groeipad met vier levels: Crew, Core Crew, Captain en Chief. Iedereen begint als Crew, met of zonder ervaring."),
-        ("Wat doe je?", "Hoe hoger je komt, hoe meer overzicht je houdt. Van je eigen plek, naar nieuwe mensen op weg helpen, naar een team aansturen, tot de verantwoordelijkheid voor een hele regio."),
-        ("Wat krijg je?", "Meer verantwoordelijkheid en meer overzicht. Je leert het vak van alle kanten kennen, van de vloer tot de leiding over een regio."),
-        ("Hoe gaat het?", "In je eigen tempo. Laat je zien dat je het kunt en wilt, dan groei je bij ons door."),
-    ],
     "vraag": ("Hoe groei je door van Crew naar Chief?", [
         "Door te laten zien dat je het kunt en wilt. Als Crew leer je hoe een bar, een zaal of een festivalterrein draait. Als Core Crew pak je zelf dingen op en help je nieuwe mensen op weg. Als Captain stuur je een klein team aan, en als Chief ben je regiomanager en verantwoordelijk voor een hele regio.",
         "TribeCrew is net begonnen en we bouwen nu onze eerste crew op. Wie nu instapt, groeit mee: met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.",
     ]),
     "faq": [
-        ("Begint iedereen als Crew?", "Ja. Je begint als Crew, ook als je al ervaring hebt. Met ervaring zetten we je wel graag in op de plek waar je die hebt."),
-        ("Hoe snel kan ik doorgroeien?", "In je eigen tempo. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap."),
         ("Staat een Chief zelf nog op de vloer?", "Ja, dat vinden we belangrijk. Een Chief draait minimaal één à twee keer per week zelf mee en is er zeker bij als er een groot evenement is. Zo blijf je weten hoe het werk echt gaat."),
         ("Heb ik ervaring nodig om door te groeien?", "Nee. Iedereen begint als Crew en leert het vak op de vloer, van mensen die het zelf elke week doen."),
     ] + q("nieuw", "start"),
 }
 
 SOLPAGINA = {
-    "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
+    "img": "runner.webp", "alt": "Drie crewleden aan het werk achter een drukke festivalbar",
     "title": "Solliciteren bij TribeCrew: van appje tot eerste dienst",
     "desc": "Solliciteren bij TribeCrew gaat via WhatsApp. Stuur je naam en de functie die je leuk vindt, wij bellen terug. Een cv hoeft niet, maar geeft je wel meer kans.",
     "h1": "Van appje tot eerste dienst",
     "lead": "Solliciteren bij TribeCrew is simpel. Je stuurt een appje, we bellen terug en maken kennis. Een cv hoeft niet, maar met een cv maak je meer kans.",
-    "info_h2": "Zo solliciteer je",
-    "info": [
-        ("Wat is het?", "Solliciteren via WhatsApp. Je vult een kort formulier in en je bericht staat klaar, je hoeft het alleen nog te versturen."),
-        ("Wat doe je?", "Je stuurt je naam en de functie die je leuk vindt, en je cv als je die hebt. Weet je het nog niet? Zeg dat gewoon, dan kijken we samen."),
-        ("Wat krijg je?", "Een kort gesprek om kennis te maken. Je hoort wat je verdient, we spreken af wanneer je kunt en je krijgt een vast aanspreekpunt."),
-        ("Hoe gaat het?", "Appje, even bellen, kennismaken en aan de slag. Hieronder staan de vier stappen."),
-    ],
     "vraag": ("Hoe solliciteer je bij TribeCrew?", [
         "Stuur een appje naar 06 11 16 81 59 met je naam en de functie die je leuk vindt. Binnen 2 werkdagen bellen of appen we je voor een kort gesprek. Gewoon kennismaken, geen examen.",
         "In dat gesprek bespreken we wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan maak je een account in Fleks, geef je je gegevens door aan Staffable en krijg je uitleg voor je eerste dienst.",
     ]),
     "faq": [
-        ("Is het gesprek een sollicitatiegesprek?", "Het is gewoon kennismaken, geen examen. We willen vooral weten wie je bent en wat je zoekt."),
-        ("Wat bespreken we bij het kennismaken?", "Wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan krijg je een uitnodiging voor Fleks en Staffable."),
         ("Moet ik al weten welke functie ik wil?", "Nee. Zeg in je appje gewoon wat je leuk lijkt of dat je het nog niet weet. Dan kijken we samen."),
         ("Wat gebeurt er met mijn gegevens?", "We gebruiken ze alleen voor je sollicitatie. Hoe lang we ze bewaren en wat je rechten zijn, lees je in onze <a href=\"/privacy/\">privacyverklaring</a>."),
     ] + q("reactie", "min", "reis", "kleding", "buddy", "afmeld", "cv", "id", "start", "contact"),
@@ -493,17 +412,11 @@ SOLPAGINA = {
 TEAM = [
     {"naam": "Bradley Shoolbred", "rol": "Oprichter", "img": "bradley.webp",
      "tekst": "Een goed team en een volle tent, daar doe ik het voor. Je komt me gewoon tegen op de vloer."},
-    # nog geen foto of zin: dan verschijnt de eerste letter groot, met wat iemand in die rol doet
+    # "tekst" is iets persoonlijks van die persoon zelf, nooit een functieomschrijving; zonder tekst staan er alleen naam en level
     {"naam": "Kevin Kruchten", "rol": "Chief"},
     {"naam": "Gideon", "rol": "Core Crew"},
     {"naam": "Robert", "rol": "Core Crew"},
 ]
-ROLZIN = {
-    "Chief": "Regiomanager, en elke week zelf op de vloer",
-    "Captain": "Stuurt een klein team aan op de vloer",
-    "Core Crew": "Vaste kracht, helpt nieuwe mensen op weg",
-    "Crew": "Draait mee op de vloer",
-}
 
 TEAMPAGINA = {
     # geen foto bovenaan: hier staan alleen echte mensen, geen modellen
@@ -524,7 +437,6 @@ TEAMPAGINA = {
     ]),
     "faq": [
         ("Moet ik met mijn foto op de site?", "Nee, je kiest zelf. Zonder foto kan ook: dan staat je voorletter er. En wil je er helemaal niet op, dan is dat ook goed."),
-        ("Met wie sta ik op mijn eerste dienst?", "Dat weet je van tevoren. Afhankelijk van je ervaring krijg je een buddy die je op weg helpt."),
         ("Bij wie kan ik terecht als er iets is?", "Bij je buddy of de Captain op de vloer, en je kunt Bradley altijd appen."),
         ("Kan ik samen met een vriend of vriendin komen?", "Ja, leuk. Zet het erbij als je je aanmeldt, dan kijken we of jullie samen kunnen beginnen."),
     ] + q("buddy", "nieuw"),
@@ -536,23 +448,14 @@ OVERPAGINA = {
     "desc": "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca in Brabant, opgericht door Bradley Shoolbred. Hij staat zelf sinds 2019 op de vloer.",
     "h1": "Eén tribe, ontstaan op de vloer",
     "lead": "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca in Brabant. Opgericht door Bradley Shoolbred, die zelf ook gewoon meewerkt.",
-    "info_h2": "Wie we zijn",
-    "info": [
-        ("Wat is het?", "Een nieuwe crew voor festivals, evenementen en horeca. We zijn net begonnen, hebben onze thuisbasis in Oss en zoeken mensen uit heel Brabant."),
-        ("Wie zit erachter?", "Bradley Shoolbred uit Oss, samen met een klein team dat nu groeit. Hij kent de horeca van binnenuit en staat zelf ook op de vloer."),
-        ("Waar staan we voor?", "Er voor elkaar staan, kwaliteit leveren en vaste gezichten. Je bent geen nummer op een lijst, je hoort erbij. Daar staat \"Eén tribe\" voor."),
-        ("Hoe werken we?", "Met een vaste groep mensen die we zelf kennen. Voor elke dienst weet je met wie je staat, wat er van je verwacht wordt en bij wie je terechtkunt."),
-    ],
     "vraag": ("Wat voor bedrijf is TribeCrew?", [
         "TribeCrew is een crew voor festivals, evenementen en horeca. We zorgen voor mensen achter de bar, in de bediening, in de keuken en bij de catering. We doen dat met een vaste ploeg die elkaar kent en op elkaar kan rekenen.",
         "We zijn net begonnen: vanaf januari 2027 bouwen we het rustig op. Wie nu instapt, is er vanaf het begin bij.",
     ]),
     "faq": [
-        ("Wie heeft TribeCrew opgericht?", "Bradley Shoolbred. Hij werkt al sinds 2019 in de horeca en op evenementen in Brabant."),
         ("Waar zit TribeCrew?", "Onze thuisbasis is Oss. Van daaruit zoeken we mensen uit heel Brabant."),
         ("Sinds wanneer bestaat TribeCrew?", "We zijn begonnen rond de jaarwisseling van 2026 op 2027 en bouwen nu onze eerste crew op."),
         ("Wat betekent \"Eén tribe\"?", "Dat je geen nummer bent, maar erbij hoort. We werken met een vaste groep mensen die elkaar kennen en voor elkaar gaan."),
-        ("Wat zijn de bedrijfsgegevens?", "TribeCrew is een handelsnaam van Shoolbred Freelance, KvK-nummer 74853589, Grutto 178, 5348 VP Oss."),
     ] + q("nieuw", "contact"),
 }
 
@@ -563,19 +466,11 @@ WERKGEBIED = {
     "desc": "TribeCrew zoekt mensen uit heel Brabant: Den Bosch, Eindhoven, Tilburg, Breda en Oss, Uden en Veghel. Ervaring niet nodig, elke week uitbetaald.",
     "h1": "Werken in heel Brabant",
     "lead": "We zoeken mensen uit heel Brabant. Onze thuisbasis is Oss, maar je hoeft daar niet te wonen om bij de crew te horen.",
-    "info_h2": "Ons werkgebied",
-    "info": [
-        ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, feesten, evenementen en horeca in Brabant. We zijn net begonnen."),
-        ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je werkt vooral op avonden en in het weekend."),
-        ("Wat krijg je?", KRIJG),
-        ("Hoe gaat het?", "Waar je precies werkt, hangt af van het werk. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
-    ],
     "vraag": ("Kun je bij TribeCrew werken als je niet in Oss woont?", [
         "Ja. Oss is onze thuisbasis en ons adres, maar we zoeken mensen uit heel Brabant. Of je nu in Den Bosch ('s-Hertogenbosch), Eindhoven, Tilburg, Breda, Helmond of een dorp daartussen woont: je bent welkom.",
         "We werken op festivals, feesten, evenementen en in de horeca. Waar precies, hangt af van het werk. TribeCrew is net begonnen en we bouwen het werk samen met de crew op.",
     ]),
     "faq": [
-        ("Waarom staat jullie adres in Oss?", "Oss is onze thuisbasis. Daar zit het bedrijf. Van daaruit zoeken we mensen uit heel Brabant."),
         ("Ik woon in Helmond, Waalwijk, Boxtel, Roosendaal of Bergen op Zoom. Kan dat ook?", "Ja. We zoeken mensen uit heel Brabant, dus ook daar. App ons waar je woont en wanneer je kunt, dan kijken we samen wat past."),
         ("Werk ik altijd bij mij in de buurt?", "Dat hangt af van waar het werk is. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
     ] + q("brabant", "waar", "erv", "loon", "start"),
@@ -599,7 +494,6 @@ REGIOS = [
             "Ervaring heb je niet nodig. Je leert het vak op de vloer, van mensen die het zelf elke week doen, en je werkt met een vaste groep collega's.",
         ]),
         "faq": [
-            ("Zoeken jullie mensen in Den Bosch?", "Ja. We zoeken mensen uit heel Brabant, en Den Bosch ligt dicht bij Oss, onze thuisbasis."),
             ("Werk ik dan ook in Den Bosch?", "Dat hangt af van waar het werk is. We werken op festivals, feesten, evenementen en in de horeca in Brabant."),
             ("Ik woon in Rosmalen. Kan dat ook?", "Zeker. Rosmalen hoort bij Den Bosch en ligt nog dichter bij Oss."),
         ] + q("loon", "erv", "start"),
@@ -643,9 +537,6 @@ REGIOS = [
             "Wat je verdient hangt van je leeftijd af, en je krijgt elke week betaald. Waar je precies werkt, hangt af van het werk; dat bespreken we bij het kennismaken.",
         ]),
         "faq": [
-            ("Zoeken jullie mensen in Tilburg?", "Ja. We zoeken mensen uit heel Brabant, ook uit Tilburg en omgeving."),
-            ("Is dit een bijbaan naast mijn studie?", "Dat kan prima. Je werkt vooral op avonden en in het weekend, en jij geeft door wanneer je kunt."),
-            ("Hoe gaat het eerste contact?", "Gewoon via WhatsApp. Je stuurt een appje en we bellen of appen je terug voor een kort gesprek."),
         ] + q("loon", "erv", "start"),
     },
     {
@@ -665,13 +556,12 @@ REGIOS = [
             "Ook zonder zo'n studie ben je welkom. Ervaring heb je niet nodig, we leren het je.",
         ]),
         "faq": [
-            ("Zoeken jullie mensen in Breda?", "Ja. We zoeken mensen uit heel Brabant, ook uit Breda en de rest van West-Brabant."),
             ("Werk ik dan in Breda?", "Dat hangt af van waar het werk is. Bij het kennismaken bespreken we wanneer je kunt en wat je wilt doen."),
             ("Kan ik doorgroeien naar een leidinggevende rol?", "Ja. Als Captain stuur je een klein team aan op de vloer, als Chief ben je regiomanager en verantwoordelijk voor een hele regio. Zie <a href=\"/groeien/\">groeien</a>."),
         ] + q("loon", "week", "tijd"),
     },
     {
-        "slug": "oss-uden-veghel", "naam": "Oss, Uden en Veghel", "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
+        "slug": "oss-uden-veghel", "naam": "Oss, Uden en Veghel", "img": "runner.webp", "alt": "Drie crewleden aan het werk achter een drukke festivalbar",
         "title": "Bijbaan in de horeca in Oss, Uden en Veghel | TribeCrew",
         "desc": "Woon je in Oss, Uden of Veghel? Daar zit onze thuisbasis. TribeCrew zoekt crew voor bediening, bar, catering en keuken. Geen ervaring nodig.",
         "h1": "Horecabijbaan in Oss, Uden en Veghel", "kort": "Onze thuisbasis in Noordoost-Brabant.",
@@ -753,13 +643,12 @@ ZOEKPAGINAS = [
         "faq": [
             ("Mag ik met 17 jaar op een festival werken?", "Ja, zolang je dienst voor 23.00 uur stopt. Daar plannen we op. Lees ook hoe <a href=\"/werken-op-festivals/\">werken op festivals</a> eruitziet."),
             ("Ik ben 16. Kan ik ook komen werken?", "Onze loontabel begint bij 17 jaar. App ons gerust, dan kijken we wat er kan of houden we contact tot je 17 bent."),
-            ("Kan ik werken in een toetsweek?", "Dat bepaal je zelf. Geef je toetsweek op tijd door, dan houden we er rekening mee."),
             ("Waar staan deze regels?", "Op <a href=\"https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-arbeid-door-jongeren/\" rel=\"noopener\">Ondernemersplein van de overheid</a>. Verandert er iets, dan houden we ons aan de nieuwe regels."),
         ] + q("erv", "week", "cv", "sol"),
     },
     {
         "slug": "vakantiewerk", "kaarttitel": "Vakantiewerk", "kaarttekst": "Werken in de zomer, met kerst of rond carnaval, en daarna doorgaan als je wilt.",
-        "img": "runner.webp", "alt": "Twee crewleden op een festival: de een stapelt bekers, de ander draagt een krat drinken",
+        "img": "runner.webp", "alt": "Drie crewleden aan het werk achter een drukke festivalbar",
         "title": "Vakantiewerk in de horeca en op evenementen Brabant | TribeCrew",
         "desc": "Vakantiewerk in Brabant? Werk in je vakantie op evenementen, feesten en in de horeca. Vanaf 17 jaar, zonder ervaring en elke week je loon.",
         "eb": "In je vakantie", "h1": "Vakantiewerk in Brabant",
