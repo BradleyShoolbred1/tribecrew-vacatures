@@ -63,7 +63,7 @@ def q(*keys):
     return [Q[k] for k in keys]
 
 
-KRIJG = "Loon volgens de KHN Horeca-cao, tot €17,98 per uur all-in vanaf 21 jaar, en dat elke week op je rekening. Daarbij uitleg voor je eerste dienst, een vast aanspreekpunt en vaste collega's."
+KRIJG = "Loon volgens de KHN Horeca-cao, tot €17,98 per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren. Elke week op je rekening. Daarbij uitleg voor je eerste dienst, een vast aanspreekpunt en vaste collega's."
 HOE = "Je appt ons, we bellen of appen terug en maken kennis. Daarna plannen we je in op momenten dat jij kunt, meestal op avonden en in het weekend. Je begint als Crew en leert het vak op de vloer."
 
 # ---------------------------------------------------------------- groeipad en stappen
@@ -80,7 +80,7 @@ LEVELS = [
 
 STAPPEN = [
     ("App ons", "Stuur een berichtje met je naam en de functie die je leuk vindt.",
-     "Tik op een van de WhatsApp-knoppen op de site. Je bericht staat dan al klaar, je zet er alleen nog je naam onder. Heb je een cv? Stuur die meteen mee, dan maak je meer kans. Weet je nog niet welke functie? Zeg dat gewoon, dan kijken we samen."),
+     "Tik op Meld je aan en vul het formulier in. Je bericht staat dan klaar in WhatsApp, je hoeft het alleen nog te versturen. Heb je een cv? Stuur die meteen mee, dan maak je meer kans. Weet je nog niet welke functie? Zeg dat gewoon, dan kijken we samen."),
     ("Even bellen", "We bellen of appen je terug voor een kort gesprek. Gewoon kennismaken, geen examen.",
      "We willen vooral weten wie je bent en wat je zoekt. Heb je een cv meegestuurd, dan nemen we die erbij. Ervaring is mooi meegenomen, maar geen voorwaarde."),
     ("Kennismaken", "We bespreken wanneer je kunt, wat je wilt doen en wat je verdient. Klikt het, dan krijg je een uitnodiging voor Fleks en Staffable.",
@@ -217,7 +217,7 @@ VACATURES = {
         ("Wat is het?", "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. We starten in januari 2027 en zoeken mensen uit heel Brabant voor vier functies."),
         ("Wat doe je?", "Dat hangt af van je plek: gasten bedienen, achter de bar staan, runnen en bijspringen, of helpen in de keuken. Je werkt vooral op avonden en in het weekend."),
         ("Wat krijg je?", KRIJG),
-        ("Hoe gaat het?", "Tik op de knop bij de functie die je leuk lijkt. Je bericht staat dan al klaar in WhatsApp, je zet er alleen nog je naam onder. Daarna bellen we je voor een kort gesprek."),
+        ("Hoe gaat het?", "Tik op Meld je aan en vul in wat je leuk lijkt. Je bericht staat dan klaar in WhatsApp, je hoeft het alleen nog te versturen. Daarna bellen we je voor een kort gesprek."),
     ],
     "vraag": ("Welke vacature past bij jou?", [
         "Hou je van contact met gasten, dan past de bediening. Hou je van tempo en staat de rij je niet in de weg, kies dan de bar. Ben je graag bezig en steek je de handen uit de mouwen, dan is allround of runner iets voor jou. Liever achter de schermen? Dan is keukenhulp je plek.",
@@ -435,12 +435,9 @@ GROEIPAGINA = {
     "faq": [
         ("Begint iedereen als Crew?", "Ja. Je begint als Crew, ook als je al ervaring hebt. Met ervaring zetten we je wel graag in op de plek waar je die hebt."),
         ("Hoe snel kan ik doorgroeien?", "In je eigen tempo. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap."),
-        ("Wat is Core Crew?", "Een vaste kracht. Je kent de plekken en de collega's, je pakt zelf dingen op en helpt nieuwe mensen op weg."),
-        ("Wat doet een Captain?", "Een Captain stuurt een klein team aan op de vloer: taken verdelen, overzicht houden en zorgen dat het team lekker draait."),
-        ("Wat doet een Chief?", "Een Chief is regiomanager. Je bent verantwoordelijk voor alles wat er in jouw regio gebeurt en het aanspreekpunt voor de crew en de Captains daar."),
         ("Staat een Chief zelf nog op de vloer?", "Ja, dat vinden we belangrijk. Een Chief draait minimaal één à twee keer per week zelf mee en is er zeker bij als er een groot evenement is. Zo blijf je weten hoe het werk echt gaat."),
         ("Heb ik ervaring nodig om door te groeien?", "Nee. Iedereen begint als Crew en leert het vak op de vloer, van mensen die het zelf elke week doen."),
-    ] + q("nieuw"),
+    ] + q("nieuw", "start"),
 }
 
 SOLPAGINA = {
@@ -451,7 +448,7 @@ SOLPAGINA = {
     "lead": "Solliciteren bij TribeCrew is simpel. Je stuurt een appje, we bellen terug en maken kennis. Een cv hoeft niet, maar met een cv maak je meer kans.",
     "info_h2": "Zo solliciteer je",
     "info": [
-        ("Wat is het?", "Solliciteren via WhatsApp. Eén tik op een knop en je bericht staat klaar, je zet er alleen nog je naam onder."),
+        ("Wat is het?", "Solliciteren via WhatsApp. Je vult een kort formulier in en je bericht staat klaar, je hoeft het alleen nog te versturen."),
         ("Wat doe je?", "Je stuurt je naam en de functie die je leuk vindt, en je cv als je die hebt. Weet je het nog niet? Zeg dat gewoon, dan kijken we samen."),
         ("Wat krijg je?", "Een kort gesprek om kennis te maken. Je hoort wat je verdient, we spreken af wanneer je kunt en je krijgt een vast aanspreekpunt."),
         ("Hoe gaat het?", "Appje, even bellen, kennismaken en aan de slag. Hieronder staan de vier stappen."),

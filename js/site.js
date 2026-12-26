@@ -58,6 +58,9 @@ document.querySelectorAll('.meldform').forEach(f=>{
   f.addEventListener('input',zet);f.addEventListener('change',zet);
   f.addEventListener('submit',e=>{e.preventDefault();zet();knop.click()});
   knop.addEventListener('click',()=>{ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je appje.'});
+  /* Knop bij een vacature: die functie staat alvast aangevinkt */
+  document.querySelectorAll('[data-functie]').forEach(a=>a.addEventListener('click',()=>{
+    f.querySelectorAll('input[name=functie]').forEach(c=>{if(c.value===a.dataset.functie)c.checked=true;else if(c.value==='Weet ik nog niet')c.checked=false});zet()}));
   addEventListener('pageshow',zet);zet();
 });
 

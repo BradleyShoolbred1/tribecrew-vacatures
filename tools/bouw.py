@@ -186,18 +186,20 @@ def meldblok():
 
 
 def groeipad(naar=""):
-    """Vier levels met foto, op de homepage (naar="/groeien/") en op de groeipagina."""
+    """Vier levels met foto. Homepage (naar="/groeien/"): kort en klikbaar. Groeipagina: met de hele uitleg."""
     foto = {"crew": ("level-crew.webp", "Lachend crewlid achter de bar op een festival"),
             "core-crew": ("core-crew.webp", "Vaste kracht achter de bar op een festival"),
             "captain": ("captain.webp", "Captain legt een collega uit wat er moet gebeuren"),
             "chief": ("regiomanager.webp", "Regiomanager met een oortje en een klembord op een festivalterrein")}
+    if not naar:
+        return "".join(f'<div class="lvl" id="{s}"><span class="dot">{i + 1}</span><div class="kaart"><figure class="f-{s}">{img(*foto[s])}</figure><div><small>Level {i + 1}</small><h3>{n}</h3><p>{k}</p><p>{l}</p></div></div></div>' for i, (s, n, k, l) in enumerate(LEVELS))
     return "".join(f'<div class="lvl klik"><span class="dot">{i + 1}</span><div class="kaart"><figure class="f-{s}">{img(*foto[s])}</figure><div><small>Level {i + 1}</small><h3><a href="{naar}#{s}">{n}</a></h3><p>{k}</p></div></div></div>' for i, (s, n, k, _) in enumerate(LEVELS))
 
 
 def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en stuur je appje. Dan nemen we contact met je op.", bouw=False):
     if bouw:  # onderaan de homepage: het formulier staat daar al bovenaan
         stappen = "".join(f'<li><i>{n}</i><div><h3>{t}</h3><p>{p}</p></div></li>' for n, (t, p) in enumerate((
-            ("Stuur een appje", "Tik op de knop, je bericht staat al klaar. Zet je naam erbij en wat je leuk lijkt."),
+            ("Vul het formulier in", "Tik aan wat je leuk lijkt. Je appje staat daarna klaar, je hoeft het alleen nog te versturen."),
             ("We bellen je", "Een kort gesprek over wat je zoekt en wanneer je kunt."),
             ("Je gaat aan de slag", "Past het? Dan kies je de diensten die jou uitkomen.")), 1))
         ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -207,7 +209,7 @@ def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en st
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail ons</small><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></div></li>
     <li>{ic}<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Hier werken we</small><a href="/werkgebied/">Heel Brabant</a></div></li></ul></div>
   <div class="stapkaart"><small>In 3 stappen geregeld</small><ol>{stappen}</ol>
-    <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=24)}<span>Meld je aan via WhatsApp</span></a><p class="klein">Ervaring is niet nodig</p></div>
+    <a class="wabtn" href="#aanmelden"><span>Meld je aan</span></a><p class="klein">Ervaring is niet nodig</p></div>
 </div></div>'''
     return f'''<div class="waband metform" id="aanmelden"><div class="w">
   <div><h2>{h2}</h2><p>{p}</p></div>
@@ -234,7 +236,7 @@ def phero(crumbs, eb, h1, lead, knoppen="", foto=None, onder="", eby=False):
 
 
 def knoppen(f="", tweede=("/loon/", "Bekijk je loon")):
-    k = f'<a class="btn p" href="{e(wa(f))}" target="_blank" rel="noopener">Reageer via WhatsApp</a>'
+    k = '<a class="btn p" href="#aanmelden">Meld je aan</a>'
     if tweede:
         k += f'<a class="btn ol" href="{tweede[0]}">{tweede[1]}</a>'
     return k
@@ -245,7 +247,7 @@ def vac_kaart(v):
     return f'''<article class="kaart vac klik">{img(v["img"], v["alt"])}<div class="in">
   <span class="t">{e(v["tag"])}</span><h3><a href="/vacatures/{v["slug"]}/">{e(v["f"])}</a></h3>
   <p class="kort">{e(v["kort"])}</p><h4>Wat ga je doen</h4><ul>{taken}</ul>
-  <div class="sp"></div><span class="meer">Lees de hele vacature</span><a class="btn p wa" href="{e(wa(v["f"]))}" target="_blank" rel="noopener">{WA_SVG.format(s=20)}<span>Reageer via WhatsApp</span></a></div></article>'''
+  <div class="sp"></div><span class="meer">Lees de hele vacature</span><a class="btn p" href="#aanmelden" data-functie="{e(v["f"])}" aria-label="Meld je aan voor {e(v["f"])}">Meld je aan</a></div></article>'''
 
 
 def rel(items, vier=False):
@@ -290,7 +292,7 @@ def blok(eb, h2, paras, rechts, id_="", na=True):
 def loontabel():
     rij = "".join(f'<tr{" class=\"top\"" if i == 0 else ""}><td>{a}</td><td>€{u}</td><td class="inc">€{i_}</td></tr>' for i, (a, u, i_) in enumerate(LOON))
     return f'''<table class="tabel" style="margin-top:18px">
-        <thead><tr><th>Leeftijd</th><th>Uurloon</th><th>All-in</th></tr></thead>
+        <thead><tr><th>Leeftijd</th><th>Uurloon</th><th>All-in<small>met vakantiegeld en vakantie-uren</small></th></tr></thead>
         <tbody>{rij}</tbody>
       </table>'''
 
@@ -301,7 +303,7 @@ def cijfers(items):
     return f'<div class="cijfers">{d}</div>'
 
 
-STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("Tot €17,98", "Per uur all-in, vanaf 21 jaar", "/loon/"),
+STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("Tot €17,98", "Per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren", "/loon/"),
                ("Geen", "Ervaring nodig, wij leren het je", "/bijbaan/"), ("Jan 2027", "Dan starten we", "/over-tribecrew/#we-beginnen-net")]
 
 
@@ -460,7 +462,7 @@ def paginas():
     cr = [H, ("Vacatures", "/vacatures/")]
     P.append(landing("vacatures/", "Vacatures", VACATURES, cr, "Vacatures", knop=knoppen(), onder=cijfers(STD_CIJFERS),
                      extra=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>', eb="Vacatures",
-                                  kop_p="Tik op de knop bij de functie die je leuk lijkt. Je bericht staat dan al klaar in WhatsApp, je zet er alleen nog je naam onder."),
+                                  kop_p="Tik bij je favoriete functie op Meld je aan. Die staat dan al aangevinkt in het formulier."),
                      na_vraag=sectie("Welke past bij jou?", rel([(d["nr"], d["kaarttitel"], e(d["kaarttekst"]), f'/{d["slug"]}/', "Lees meer") for d in DOELGROEPEN]), eb="Voor wie") + handig()))
 
     # per vacature
@@ -502,7 +504,7 @@ def paginas():
         P.append(landing(f'vacatures/{v["slug"]}/', "Vacatures", v, cr, f'Vacature · {v["tag"]}', knop=knoppen(v["f"]), onder=cijfers(cf),
                          extra=lijsten, ld_extra=[job],
                          na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), eb="Vacatures"),
-                         wa_=dict(f=v["f"], h2=v["wa_h2"], p="Tik op de knop. Je bericht staat al klaar, je zet er alleen nog je naam onder.")))
+                         wa_=dict(f=v["f"], h2=v["wa_h2"], p="Vul in wie je bent, dan staat je appje klaar. Je hoeft het alleen nog te versturen.")))
 
     # doelgroepen
     for d in DOELGROEPEN:
@@ -603,10 +605,9 @@ def paginas():
 
     # groeien
     cr = [H, ("Groeien", "/groeien/")]
-    lv = "".join(f'''<div class="kaart" id="{s}"><span class="eb{" y" if i % 2 == 0 else ""}">Level {i + 1}</span><h3 style="font:900 40px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:10px 0 12px">{n}</h3><p>{l}</p></div>''' for i, (s, n, k, l) in enumerate(LEVELS))
     P.append(landing("groeien/", "Over ons", GROEIPAGINA, cr, "Groeien", knop=knoppen(tweede=("/horecaliefhebbers/", "Voor horecaliefhebbers")),
-                     extra=f'<section class="na"><div class="w"><div class="pad">{groeipad()}</div></div></section>'
-                     + sectie("Wat elk level inhoudt", f'<div class="grid2">{lv}</div>', eb="De levels")))
+                     voor=sectie("De vier levels", f'<div class="pad vol">{groeipad()}</div>', eb="Groeipad", na=False),
+                     extra=""))
 
     # solliciteren
     cr = [H, ("Solliciteren", "/solliciteren/")]
@@ -641,9 +642,6 @@ def paginas():
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
     <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij mag ons daar ook op aanspreken.</p></div>
-    <div class="kaart"><h3>Vaste gezichten</h3><p>We bouwen een vaste groep. Zo werk je vaker met dezelfde collega's, ken je de plekken en weet je wat je aan elkaar hebt.</p></div>
-    <div class="kaart"><h3>Je leert het vak</h3><p>Geen ervaring? Dan leer je het van mensen die het zelf elke week doen. Tappen, bedienen, overzicht houden: je groeit stap voor stap.</p></div>
-    <div class="kaart"><h3>Zelf op de vloer</h3><p>We weten hoe een drukke dienst voelt, want we staan er zelf ook. Je baas staat niet achter een bureau, maar naast je achter de bar.</p></div>
     <div class="kaart"><h3>Eerlijk en duidelijk</h3><p>Loon volgens de Horeca-cao, elke week uitbetaald, en één aanspreekpunt via WhatsApp. Geen kleine lettertjes, gewoon afspraken die kloppen.</p></div>
   </div>
   <div class="afspraak">

@@ -59,7 +59,5 @@ html.anim .lvl:hover small{color:var(--y)}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 /* klikbare tags en items */
-.tags a{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--ink);text-decoration:none;transition:border-color .25s,background .25s,transform .25s}
-.tags a:hover{border-color:var(--y);background:rgba(251,211,19,.12);transform:translateY(-2px)}
-.tags a::after{content:" →";opacity:.55;transition:opacity .25s}
-.tags a:hover::after{opacity:1}
+.tags a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15.5px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(251,211,19,.55);text-decoration-thickness:1.5px;text-underline-offset:6px;transition:color .25s,text-decoration-color .25s}
+.tags a:hover{color:#fbd313;text-decoration-color:#fbd313}

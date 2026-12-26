@@ -319,3 +319,20 @@ section{padding:60px 0}
 [data-p=home] .pad .lvl .dot{position:absolute;left:10px;top:10px;z-index:2;width:36px;height:36px;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 }
 @media(max-width:760px){[data-p=home] .stapkaart{background:none;padding:0;box-shadow:none;border-radius:0}[data-p=home] .stapkaart .klein{display:none}}
+/* rustige links onder de twee grote knoppen */
+.tags{gap:0 26px;margin-top:18px}
+/* loon: uurloon goed leesbaar, all-in uitgelegd in de kop */
+.tabel th{vertical-align:bottom}.tabel th small{display:block;margin:3px 0 0 auto;max-width:13em;font-weight:500;font-size:13.5px;line-height:1.3;letter-spacing:0;text-transform:none}
+.tabel td:nth-child(2){font-weight:700;font-size:19px;color:var(--ink)}.tabel td.inc,.tabel tr.top td.inc{font-size:30px}
+@media(min-width:1081px){html .tabel th small{font-size:15px}}
+/* groeipagina: hele uitleg in de kaart */
+.pad.vol .kaart p+p{margin-top:12px;color:var(--mut)}
+@media(max-width:760px){
+.tags{gap:0 22px}
+.pad.vol{gap:12px}.pad.vol .lvl .kaart{margin-top:0}.pad.vol .lvl{position:relative}
+.pad.vol .lvl .dot{position:absolute;left:10px;top:10px;z-index:2;width:36px;height:36px;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.pad.vol .lvl .kaart{grid-template-columns:104px minmax(0,1fr)}
+.team{gap:12px;grid-template-columns:minmax(0,1fr)}.team .kaart{display:grid;grid-template-columns:116px minmax(0,1fr)}.team figure{aspect-ratio:auto;height:100%;min-height:116px}.team .in{padding:16px 18px;align-self:center}
+}
+/* Over ons op de telefoon: waarden staan al bij Wie we zijn */
+@media(max-width:760px){main:has(#verhaal) .waarden,main:has(#verhaal) section:has(>.w>.merk){display:none}}
