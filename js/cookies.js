@@ -1,4 +1,5 @@
 /* Cookiekeuze van TribeCrew.
+   Zonder projectsleutel wordt er niks gemeten en komt er dus ook geen melding in beeld.
    Bewaart de keuze (localStorage tc-cookies). PostHog laadt pas na een ja, en alleen als er een
    projectsleutel is ingevuld (POSTHOG in tools/inhoud.py, komt als data-ph op de footer).
    Met een sleutel telt een oude keuze niet meer en vragen we het iedereen opnieuw. */
@@ -26,5 +27,5 @@ const open=vanKnop=>{if(balk)return;balk=document.createElement('section');balk.
   balk.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k)kies(k.dataset.k==='1')});
   document.body.append(balk);if(vanKnop){vorige=vanKnop;balk.querySelector('button').focus()}};
 document.querySelectorAll('[data-cookies]').forEach(b=>b.addEventListener('click',()=>open(b)));
-stand();const k=lees();if(!k)open();else if(k.stat)laad();
+stand();const k=lees();if(!k){if(PH)open()}else if(k.stat)laad();
 })();

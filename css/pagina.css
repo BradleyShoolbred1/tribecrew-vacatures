@@ -64,7 +64,7 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .rel.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fg{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
 .onder span+span{color:var(--mut)}
-#privacy h2,.tekst h2.klein2{font-size:32px;margin:36px 0 8px;color:var(--y)}
+#privacy h2{font-size:32px;margin:36px 0 8px;color:var(--y)}
 @media(max-width:1080px){.fg,.rel,.rel.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.phero .grid,.blok{grid-template-columns:minmax(0,1fr)}.blok>div:first-child{position:static}.phero figure{max-width:640px}}
 @media(max-width:760px){.fg,.grid2,.rel,.rel.vier{grid-template-columns:minmax(0,1fr)}.phero{padding-top:120px}.gegevens{grid-template-columns:minmax(0,1fr);gap:0}.gegevens dd{margin-bottom:10px}}
 @media(min-width:1260px){.phero{max-width:1228px;margin:0 auto;border-radius:0 0 32px 32px;overflow:hidden}}
@@ -105,10 +105,6 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .uitleg{margin:0;display:grid;border-top:1px solid var(--line)}
 .uitleg>div{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
 .uitleg dt{font-weight:700;font-size:19px;color:var(--ink)}.uitleg dd{margin:0}
-.driehoek{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:center}
-.driehoek .kaart{height:100%}.driehoek small{display:block;margin-bottom:8px;font:900 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--amb,var(--y))}.driehoek p{margin:0}
-.pijl::before{content:"\2194";display:block;text-align:center;font-size:26px;line-height:1;color:var(--p)}
-@media(max-width:860px){.driehoek{grid-template-columns:minmax(0,1fr)}.pijl{padding:8px 0}.pijl::before{content:"\2195"}}
 @media(max-width:1080px) and (min-width:761px){.stappen{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.uitleg>div{grid-template-columns:minmax(0,1fr)}}
 /* aanmelden */
@@ -126,6 +122,7 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .chips input:checked+span{background:#fbd313;border-color:#fbd313;color:#141012}
 .chips input:focus-visible+span{outline:3px solid #fbd313;outline-offset:3px}
 .velden{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.velden .breed{grid-column:1/-1}
 .velden label{display:grid;gap:8px;font-weight:700;color:var(--ink);font-size:16px}
 .velden input{width:100%;min-height:50px;box-sizing:border-box;padding:10px 16px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;background:#000000;color:#efede9;font:500 16px "Bricolage Grotesque",sans-serif}
 .velden input:focus{outline:3px solid #fbd313;outline-offset:1px;border-color:transparent}
@@ -152,22 +149,12 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 html .muur .mens.jij h3 a:any-link{color:#141012!important}
 html .mens.jij>b,html .mens.jij small,html .mens.jij h3,html .muur .mens.jij h3 a:any-link,html .mens.jij span{color:#141012}
 .mens.jij>b{font-size:clamp(60px,6.6vw,90px)}
-.muuronder{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:26px}.muuronder p{margin:0;max-width:62ch}
 @media(hover:hover){.mens:hover>img{transform:scale(1.03)}}
 @media(prefers-reduced-motion:reduce){.mens>img{transition:none}}
 @media(max-width:1080px){.muur{grid-template-columns:repeat(2,minmax(0,1fr))}.mens.groot{grid-row:auto;aspect-ratio:16/10}.mens:not(.groot){aspect-ratio:4/3}}
 @media(max-width:560px){.muur{gap:10px}.mens:not(.groot){border-radius:20px;aspect-ratio:auto;min-height:216px}.mens.groot{border-radius:26px;aspect-ratio:1}.mens>b{padding:14px 14px 0;font-size:68px}.mens.jij>b{font-size:56px}.mens>div{padding:12px 14px 14px}.mens h3{font-size:23px}}
 @media(max-width:480px){.nav .cta{padding:8px 18px;font-size:16px}.nav .cta::after{display:none}}
 @media(max-width:560px){.meld .w{padding-top:44px;gap:24px}.meldtekst .zonlijst{display:none}.meldtekst .lead{margin-bottom:0}}
-/* merkbeeld: teamfoto met het patroon uit de huisstijl */
-.merk{position:relative;min-height:clamp(420px,46vw,600px);border-radius:32px;overflow:hidden;display:flex;align-items:flex-end;background:#000;color:#efede9}
-.merk>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.merk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.6) 32%,transparent 62%)}
-.merk::after{content:"";position:absolute;z-index:2;left:0;top:0;bottom:0;width:clamp(26px,4.4vw,56px);background:#000 url(/img/patroon.svg) 50% 0/78% auto repeat-y}
-.merk>div{position:relative;z-index:3;width:100%;box-sizing:border-box;padding:clamp(24px,3.6vw,48px);padding-left:calc(clamp(26px,4.4vw,56px) + clamp(20px,3vw,44px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 32px}
-.merk h2{font-size:clamp(40px,min(5.6vw,9vh),76px);color:#efede9;margin:0}
-.merk p{margin:8px 0 0;color:#fbd313;font-weight:600;font-size:clamp(17px,1.6vw,21px)}
-@media(max-width:560px){.merk{min-height:470px;border-radius:26px}.merk>img{object-position:40% 0;height:78%}.merk::before{background:linear-gradient(0deg,#000 24%,rgba(0,0,0,.5) 48%,transparent 66%)}}
 /* uitklapmenu Over ons */
 .sub{position:relative;display:flex;align-items:stretch}
 .sub>a{padding-right:4px}
@@ -349,7 +336,7 @@ section{padding:60px 0}
 
 }
 /* Over ons op de telefoon: waarden staan al bij Wie we zijn */
-@media(max-width:760px){main:has(#verhaal) .waarden,main:has(#verhaal) section:has(>.w>.merk){display:none}}
+@media(max-width:760px){main:has(#verhaal) .waarden{display:none}}
 /* uitlijning */
 .stap p{grid-column:2}
 @media(max-width:760px){.phero h1,.phero h1.lang{font-size:clamp(38px,12.4vw,60px)}}
@@ -381,9 +368,6 @@ main .vlak+.na{padding-top:clamp(60px,11vh,110px)}
 .metfoto{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:18px}
 .grid2.metteg{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* kort antwoord: warm paneel met het patroon van het shirt */
-#antwoord .blok{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,4vw,56px);padding-left:calc(clamp(20px,3vw,40px) + clamp(28px,4vw,52px));background:linear-gradient(120deg,#33141f,#24110f 60%,#2b1a08)}
-#antwoord .blok::before{content:"";position:absolute;left:0;top:0;bottom:0;width:clamp(20px,3vw,40px);background:#000 url(/img/patroon.svg) 50% 0/78% auto repeat-y}
-#antwoord .blok>div:first-child{position:static}
 @media(max-width:1080px){.metfoto,.grid2.metteg{grid-template-columns:minmax(0,1fr)}.tegel{min-height:0;aspect-ratio:2/1}}
 @media(max-width:760px){
 .tegel{aspect-ratio:16/10}
@@ -395,11 +379,9 @@ main:has(#verhaal) .metfoto .tegel{display:none}
 }
 html[data-thema=licht] .vlak{background:radial-gradient(70% 90% at 100% 0%,rgba(251,211,19,.28),transparent 70%),#f6e7cf}
 html[data-thema=licht] .vlak .kaart{background:#fff;border-color:rgba(20,16,18,.1)}
-html[data-thema=licht] #antwoord .blok{background:linear-gradient(120deg,#ffe0c2,#ffeec4)}
-#antwoord .blok h2{font-size:clamp(32px,min(3.4vw,7vh),46px);line-height:1.04;margin-bottom:0}
 .rel.vier .eb,.rel:has(>:nth-child(4)) .eb{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--mut)}
 .rel.vier .eb::before{display:none}
-@media(max-width:760px){.rel .f-home>img{object-position:36% 0}.rel .f-team>img{object-position:88% 20%}.rel .f-bar>img{object-position:62% 20%}.rel .f-runner>img{object-position:80% 20%}.rel .f-keuken>img{object-position:72% 0}.rel .f-tussenjaar>img{object-position:52% 0}.rel .f-bediening>img{object-position:40% 0}.rel .f-terras>img{object-position:66% 0}.vac img[src*="runner"]{object-position:3% 40%}.vac img[src*="bediening"]{object-position:40% 40%}}
+@media(max-width:760px){.rel .f-home>img{object-position:36% 0}.rel .f-bar>img{object-position:62% 20%}.rel .f-runner>img{object-position:80% 20%}.rel .f-keuken>img{object-position:72% 0}.rel .f-tussenjaar>img{object-position:52% 0}.rel .f-bediening>img{object-position:40% 0}.rel .f-terras>img{object-position:66% 0}.vac img[src*="runner"]{object-position:3% 40%}.vac img[src*="bediening"]{object-position:40% 40%}}
 html[data-thema=licht] .lvl .kaart small{color:#6b5f5c}
 /* homepage: warme vlakken om en om */
 .vlak .lvl .dot{box-shadow:0 0 0 6px #17100f}html[data-thema=licht] .vlak .lvl .dot{box-shadow:0 0 0 6px #f6e7cf}
@@ -420,3 +402,5 @@ html .meldform .metwie p{margin:0;max-width:none;font-size:16px;line-height:1.45
 @media(min-width:621px) and (max-width:1080px){.grid3.afspraken{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* homepage: wat je van ons krijgt */
 .krijg .kaart>b{display:block;margin-bottom:14px;font:900 clamp(34px,3.1vw,44px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--amb,var(--y))}
+footer .sfeer{margin:14px 0 0;font-size:14.5px;color:var(--mut)}
+footer .fg ul:not(.fsoc) a{padding:6px 0;line-height:1.35}

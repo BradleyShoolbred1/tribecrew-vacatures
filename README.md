@@ -11,14 +11,13 @@ DNS staat bij Cloud86: vier A- en vier AAAA-records voor `@` naar GitHub Pages e
 | Adres | Wat |
 |---|---|
 | `/` | homepage (one-pager) |
-| `/vacatures/`, `/vacatures/bediening/`, `/bar/`, `/allround-runner/`, `/keukenhulp/` | overzicht en één pagina per vacature (met JobPosting voor Google) |
+| `/vacatures/`, `/vacatures/bediening/`, `/bar/`, `/partycatering/`, `/keukenhulp/` | overzicht en één pagina per vacature (met JobPosting voor Google) |
 | `/bijbaan/`, `/tussenjaar/`, `/horecaliefhebbers/` | per doelgroep |
 | `/loon/`, `/groeien/`, `/solliciteren/`, `/over-tribecrew/` | loontabel, groeipad, zo werkt solliciteren, over Bradley en TribeCrew |
-| `/werkgebied/` | heel Brabant, met kaarten naar de regio's |
-| `/werkgebied/den-bosch/`, `/eindhoven/`, `/tilburg/`, `/breda/`, `/oss-uden-veghel/` | regiopagina's (elk eigen tekst) |
-| `/werkgebied/oss/`, `/uden/`, `/veghel/` | oude adressen, sturen door naar `/werkgebied/oss-uden-veghel/` (noindex, niet in de sitemap) |
+| `/werkgebied/` | waar nu echt diensten zijn (in en rond Veghel, thuisbasis Oss) |
+| `/werkgebied/oss/`, `/veghel/`, `/eindhoven/`, `/den-bosch/`, `/tilburg/`, `/breda/` enzovoort | oude adressen, sturen door naar `/werkgebied/` (noindex, niet in de sitemap) |
 
-Elke landingspagina heeft dezelfde opbouw: kop met foto, h1 en korte lead → info (wat is het, wat doe je, wat krijg je, hoe gaat het) → de vraag die de pagina beantwoordt → 6 tot 10 veelgestelde vragen (ook als FAQPage) → WhatsApp. Alle tekst staat in `tools/inhoud.py`. Regio is heel Brabant; Oss is alleen thuisbasis en adres.
+Elke landingspagina heeft dezelfde opbouw: kop met foto, h1 en korte lead → info (wat is het, wat doe je, wat krijg je, hoe gaat het) → de vraag die de pagina beantwoordt → 6 tot 10 veelgestelde vragen (ook als FAQPage) → WhatsApp. Alle tekst staat in `tools/inhoud.py`. Noem alleen plaatsen waar nu diensten zijn (Veghel en omgeving); Oss is thuisbasis en adres.
 | `/privacy/` | privacy voor sollicitanten (oude links met `#privacy` sturen hierheen door) |
 | `404.html` | pagina voor links die niet bestaan |
 

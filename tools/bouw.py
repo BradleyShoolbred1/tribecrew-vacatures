@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from inhoud import (Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
-                    OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
+                    OVERPAGINA, PLEK, PLEK_STAD, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tribecrew.nl"
@@ -67,9 +67,7 @@ FOTO_ALT = {
 KAARTFOTO = {
     "/vacatures/bediening/": "bediening", "/vacatures/bar/": "bar", "/vacatures/partycatering/": "runner", "/vacatures/keukenhulp/": "keuken",
     "/bijbaan/": "terras", "/tussenjaar/": "tussenjaar", "/horecaliefhebbers/": "regiomanager",
-    "/werken-op-festivals/": "team", "/bijbaan-17-jaar/": "level-crew", "/vakantiewerk/": "home", "/horeca-zonder-ervaring/": "core-crew",
-    "/werkgebied/den-bosch/": "terras", "/werkgebied/eindhoven/": "team", "/werkgebied/tilburg/": "tussenjaar", "/werkgebied/breda/": "crew",
-    "/werkgebied/oss-uden-veghel/": "level-crew",
+    "/werken-op-festivals/": "captain", "/bijbaan-17-jaar/": "level-crew", "/vakantiewerk/": "home", "/horeca-zonder-ervaring/": "core-crew",
 }
 # grote foto naast "Zo zit het"; steeds een andere dan bovenaan en in de kaarten eronder
 INFOFOTO = {
@@ -77,8 +75,6 @@ INFOFOTO = {
     "vacatures/keukenhulp/": "core-crew", "bijbaan/": "captain", "tussenjaar/": "terras", "horecaliefhebbers/": "captain",
     "werken-op-festivals/": "captain", "bijbaan-17-jaar/": "terras", "vakantiewerk/": "tussenjaar", "horeca-zonder-ervaring/": "captain",
     "loon/": "terras", "groeien/": "tussenjaar", "solliciteren/": "core-crew", "over-tribecrew/": "level-crew", "team/": "home", "werkgebied/": "captain",
-    "werkgebied/den-bosch/": "core-crew", "werkgebied/eindhoven/": "captain", "werkgebied/tilburg/": "core-crew", "werkgebied/breda/": "captain",
-    "werkgebied/oss-uden-veghel/": "core-crew",
 }
 
 
@@ -104,12 +100,12 @@ ORG = {
     "url": SITE + "/",
     "logo": SITE + "/img/logo-512.png",
     "image": SITE + OG_IMG,
-    "description": "Nieuwe crew voor festivals, evenementen en horeca in Brabant, met de thuisbasis in Oss. Net begonnen en op zoek naar scholieren, mensen met een tussenjaar en horecaliefhebbers uit heel Brabant.",
+    "description": "Nieuwe crew voor festivals, evenementen en horeca. Thuisbasis in Oss, nu vooral aan het werk in en rond Veghel. Net begonnen en op zoek naar scholieren, mensen met een tussenjaar en horecaliefhebbers.",
     "email": GEG["email"],
     "telephone": GEG["tel"],
     "address": {"@type": "PostalAddress", "streetAddress": GEG["straat"], "postalCode": GEG["postcode"],
                 "addressLocality": GEG["plaats"], "addressRegion": GEG["provincie"], "addressCountry": "NL"},
-    "areaServed": {"@type": "State", "name": GEG["provincie"]},
+    "areaServed": {"@type": "City", "name": PLEK_STAD},
     "founder": {"@type": "Person", "name": GEG["oprichter"]}, "sameAs": ["https://www.instagram.com/tribecrewhq/", "https://www.linkedin.com/company/tribecrewhq/", "https://www.tiktok.com/@tribecrewhq", "https://www.facebook.com/tribecrewhq"],
     "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": GEG["kvk"]},
     "contactPoint": {"@type": "ContactPoint", "contactType": "recruitment", "telephone": GEG["tel"],
@@ -163,23 +159,29 @@ def footer():
     ic = lambda d: f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
     pin = ic('<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>')
     mail = ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')
-    plaatsen = "".join(f'<li><a href="/werkgebied/{r["slug"]}/">{pin}{e(r["naam"])}</a></li>' for r in REGIOS)
     return f'''<footer id="contact"{f' data-ph="{POSTHOG}"' if POSTHOG else ""}><div class="w">
   <div class="fg">
-    <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
+    <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
     <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
   </div>
-  <div class="fplaatsen"><h3>Werken in heel Brabant</h3><ul>{plaatsen}<li><a class="alle" href="/werkgebied/">Alle regio's</a></li></ul></div>
+  <div class="fplaatsen"><h3>Hier werken we nu</h3><ul><li><a href="/werkgebied/">{pin}{PLEK}</a></li></ul></div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy voor sollicitanten</a> · <a href="/cookies/">Cookies</a></span></div>
+  <p class="sfeer">De foto's van Bradley en het team zijn van onszelf. De rest is sfeerbeeld.</p>
 </div></footer>'''
 
 
 # Meetprogramma PostHog: vul POSTHOG in tools/inhoud.py in met de projectsleutel (phc_...). Leeg = de site meet niks.
 STATISTIEK = ('''    <div><dt>Statistieken</dt><dd>Alleen als je ja zegt, meten we met PostHog hoe je de site gebruikt: welke pagina's je bekijkt, waar je tikt en waar iets niet werkt. We kunnen je bezoek ook terugkijken, om te zien waar mensen vastlopen. Wat je in het formulier typt, zoals je naam en woonplaats, wordt daarbij onleesbaar gemaakt en niet meegestuurd. De gegevens staan op servers in de EU en we gebruiken ze alleen om de site beter te maken. Je kunt je keuze hierboven altijd weer aanpassen.</dd></div>'''
               if POSTHOG else
-              '''    <div><dt>Statistieken</dt><dd>Die staan nu uit: we meten op dit moment niks. Gaan we dat later doen, dan alleen bij mensen die ja hebben gezegd. We zetten dan hier welk programma we gebruiken en vragen je keuze opnieuw.</dd></div>''')
+              '''    <div><dt>Statistieken</dt><dd>Die staan nu uit: we meten op dit moment niks. Gaan we dat later doen, dan vragen we het je eerst en zetten we hier welk programma we gebruiken.</dd></div>''')
+
+COOKIEKAART = '''  <div class="kaart cookiestand"><h2>Jouw keuze</h2><p data-cookiestand>Je hebt nog geen keuze gemaakt.</p><button class="btn p" type="button" data-cookies>Keuze aanpassen</button></div>
+''' if POSTHOG else '''  <div class="kaart cookiestand"><h2>Je hoeft niks te kiezen</h2><p>We meten niks, dus we vragen je ook niks.</p></div>
+'''
+COOKIEREGEL = '''    <div><dt>Je cookiekeuze</dt><dd>We onthouden wat je hebt gekozen (<code>tc-cookies</code>), zodat we het niet steeds opnieuw vragen. Na zes maanden vragen we het nog een keer. Ook dit blijft op je eigen toestel.</dd></div>
+''' if POSTHOG else ""
 
 
 def meldform(f=""):
@@ -193,9 +195,10 @@ def meldform(f=""):
     <fieldset><legend>Wat lijkt je leuk? <small>Meer mag</small></legend><div class="chips">{f1}</div></fieldset>
     <fieldset><legend>Wat zoek je? <small>Kies er één</small></legend><div class="chips">{f2}</div></fieldset>
     <div class="chips samen"><label><input type="checkbox" name="samen" value="1"><span>Ik kom samen met een vriend of vriendin</span></label></div>
-    <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
+    <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je leeftijd<input type="text" name="leeftijd" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2"></label><label class="breed">Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
     <div class="voorbeeld ph-no-capture" hidden><small>Dit appje staat straks klaar</small><p></p></div>
     <div class="metwie"><img src="/img/bradley-app.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><p><b>App Bradley</b>Je appje komt bij mij binnen. Heb je eerst een vraag? Stel hem gerust.</p></div>
+    <button type="submit" hidden>Meld je aan</button>
     <a class="wabtn wa ph-no-capture" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Meld je aan via WhatsApp</span></a>
     <p class="gelukt" role="status"></p>
     <p class="meldnoot">Je verstuurt het appje zelf in WhatsApp. Liever mailen? <a class="meldmail ph-no-capture" href="mailto:{GEG["email"]}?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
@@ -210,11 +213,6 @@ def team_blok():
         return f'<li class="mens{" groot" if i == 0 else ""}">{beeld}<div><small>{e(t["rol"])}</small><h3>{e(t["naam"])}</h3>{zin}</div></li>'
     m = "".join(mens(i, t) for i, t in enumerate(TEAM))
     return f'''<ul class="muur">{m}<li class="mens jij klik"><b aria-hidden="true">Jij?</b><div><small>Crew</small><h3><a href="#aanmelden">Hier kom jij te staan</a></h3><span>Meld je aan en bouw mee</span></div></li></ul>'''
-
-
-def merkbeeld():
-    """Grote foto met de weg naar het team (homepage en over ons)."""
-    return f'''<div class="merk">{img("team.webp", "Vijf lachende crewleden in zwarte TribeCrew-shirts bij een festivalpodium")}<div><div><h2>Één team, één taak</h2><p>Samen zorgen dat de gast een topavond heeft.</p></div><a class="btn p" href="/team/">Ontmoet het team</a></div></div>'''
 
 
 def meldblok():
@@ -248,7 +246,7 @@ def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en st
   <div><span class="eb y">Aanmelden en contact</span><h2>Zin om erbij te komen? <em>App Bradley gewoon</em></h2><p>Vertel wie je bent en wat je leuk lijkt. Binnen 2 werkdagen hoor je van ons.</p>
     <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{e(wa(f))}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail ons</small><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></div></li>
-    <li>{ic}<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Hier werken we</small><a href="/werkgebied/">Heel Brabant</a></div></li></ul></div>
+    <li>{ic}<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Hier werken we</small><a href="/werkgebied/">{PLEK}</a></div></li></ul></div>
   <div class="stapkaart"><small>In 3 stappen geregeld</small><ol>{stappen}</ol>
     <a class="wabtn" href="#aanmelden"><span>Meld je aan</span></a><p class="klein">Ervaring is niet nodig</p></div>
 </div></div>'''
@@ -344,7 +342,7 @@ def cijfers(items):
     return f'<div class="cijfers">{d}</div>'
 
 
-STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("Tot €17,98", "Per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren", "/loon/"),
+STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("Tot €17,98", "Per uur vanaf 21 jaar, met 17 jaar €9,00. Inclusief vakantiegeld en vakantie-uren", "/loon/"),
                ("Geen", "Ervaring nodig. We leren het je.", "/bijbaan/"), ("€0,23", "Reiskosten per kilometer", "")]
 
 
@@ -379,7 +377,7 @@ def kop(p):
 <meta property="og:image" content="{SITE}{OG_IMG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TribeCrew: kom bij de crew. Bijbaan in horeca en op festivals in Brabant.">
+<meta property="og:image:alt" content="TribeCrew: kom bij de crew. Bijbaan in horeca en op evenementen, Veghel en omgeving.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(p.get("og_title", p["title"]))}">
 <meta name="twitter:description" content="{e(p["desc"])}">
@@ -440,8 +438,8 @@ def afspraken(na=True):
 # Vragen die overal terugkwamen, staan nu alleen nog op de pagina waar ze horen.
 ALGEMEEN = {v[0] for v in Q.values()}
 VASTE_PLEK = {
-    "loon/": {"loon", "reis"}, "vacatures/": {"ervaring", "leeftijd", "wanneer", "start"}, "werkgebied/": {"waar"},
-    "solliciteren/": {"min", "kleding", "buddy", "afmeld", "cv", "id", "start", "contact"},
+    "loon/": {"loon", "reis"}, "vacatures/": {"leeftijd", "start", "waar"},
+    "solliciteren/": {"min", "afmeld", "id", "start"},
 }
 
 
@@ -466,10 +464,6 @@ def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), 
     return d
 
 
-def regio_rel(behalve=None):
-    return rel([("", r["naam"], e(r["kort"]), f'/werkgebied/{r["slug"]}/', f'Werken in {r["naam"]}') for r in REGIOS if r["slug"] != behalve])
-
-
 def app_blok():
     """Telefoon met een eigen voorbeeldscherm dat de Fleks-app volgt (nagebouwd, geen schermafdruk; voorbeelddiensten) en uitleg eromheen."""
     ico = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
@@ -478,8 +472,8 @@ def app_blok():
     dagen = "".join(f'<i{" class=\"aan\"" if n == 16 else ""}>{d}<b>{n}</b></i>' for d, n in
                     (("za", 16), ("zo", 17), ("ma", 18), ("di", 19), ("wo", 20), ("do", 21), ("vr", 22)))
     diensten = "".join(f'<div class="dienst">{img(f, "")}<em>{s}</em><strong>{t}</strong><span>{pin}{w}</span><span>{kal}{d}</span></div>' for f, s, t, w, d in (
-        ("bar.webp", "1 Dienst", "Festival - Bar", "Eindhoven, festivalterrein", "Diensten vanaf 16-01 tot 16-01"),
-        ("bediening.webp", "2 Diensten", "Diner - Bediening", "Den Bosch, centrum", "Diensten vanaf 16-01 tot 17-01")))
+        ("bar.webp", "1 Dienst", "Feest - Bar", "Veghel, feestlocatie", "Diensten vanaf 16-01 tot 16-01"),
+        ("bediening.webp", "2 Diensten", "Diner - Bediening", "Veghel, centrum", "Diensten vanaf 16-01 tot 17-01")))
     tabs = "".join(f'<i{" class=\"aan\"" if n == 0 else ""}>{ico(d)}{t}</i>' for n, (t, d) in enumerate((
         ("Open jobs", '<path d="M3 11 12 3l9 8M5 9.500V21h14V9.500M9.500 21v-6.500h5V21"/>'.replace("500", "5")),
         ("Mijn jobs", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M9 7v13M15 7v13"/>'),
@@ -529,19 +523,16 @@ def paginas():
                         + f"<p><strong>Wat ga je doen</strong></p><ul>{taken}</ul><p><strong>Wie ben jij</strong></p><ul>{jij}</ul>"
                         + "<p>Loon per leeftijd, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
                           "Met 17 jaar is dat €9,00 per uur, vanaf 21 jaar €17,98.</p>"
-                          "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft, minimaal één dag per week. Ervaring en diploma's zijn niet nodig. Je krijgt €0,23 per kilometer reiskosten.</p>"
-                          f"<p>We zoeken mensen uit heel Brabant. TribeCrew is net begonnen. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
+                          "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft, minimaal één dag per week (alleen vakantiewerk kan in overleg). Ervaring en diploma's zijn niet nodig. Je krijgt €0,23 per kilometer reiskosten.</p>"
+                          f"<p>Het werk is nu vooral in en rond Veghel. TribeCrew is net begonnen, de thuisbasis is Oss. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
         job = {
             "@context": "https://schema.org", "@type": "JobPosting",
             "title": v["functie"], "description": beschrijving,
             "identifier": {"@type": "PropertyValue", "name": "TribeCrew", "value": v["slug"]},
             "datePosted": GEPLAATST, "employmentType": "PART_TIME",
             "hiringOrganization": {"@type": "Organization", "@id": ORG_ID, "name": "TribeCrew", "sameAs": SITE + "/", "logo": SITE + "/img/logo-512.png"},
-            # thuisbasis plus de hele provincie; applicantLocationRequirements is alleen voor thuiswerk
-            "jobLocation": [
-                {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": GEG["plaats"], "postalCode": GEG["postcode"],
-                                               "addressRegion": GEG["provincie"], "addressCountry": "NL"}},
-                {"@type": "Place", "address": {"@type": "PostalAddress", "addressRegion": GEG["provincie"], "addressCountry": "NL"}}],
+            # alleen waar nu echt diensten zijn
+            "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": PLEK_STAD, "addressRegion": GEG["provincie"], "addressCountry": "NL"}},
             "baseSalary": {"@type": "MonetaryAmount", "currency": "EUR",
                            "value": {"@type": "QuantitativeValue", "minValue": LOON_MIN, "maxValue": LOON_MAX, "unitText": "HOUR"}},
             "directApply": True,
@@ -649,7 +640,7 @@ def paginas():
   <div class="verhaal">
     <div>
       <span class="eb y">Ons verhaal</span>
-      <h3>Geen los horecateam, maar een crew die voor elkaar gaat</h3>
+      <h3>Een crew die voor elkaar gaat</h3>
     </div>
     <div>
       <p class="lead">Mensen leveren is niet zo moeilijk. Een team neerzetten dat echt klopt, dat is het vak. Daar gaan we voor.</p>
@@ -660,10 +651,9 @@ def paginas():
   </div>
 </div></section>'''
     over_extra = (blok("Hoi, ik ben Bradley", "Wie er achter zit", [
-        "In 2019 begon ik voor mezelf in de horeca en op evenementen. Ik stond achter de bar, liep in de bediening en stuurde teams aan als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten in Brabant.",
+        "In 2019 begon ik voor mezelf in de horeca en op evenementen. Ik stond achter de bar, liep in de bediening en stuurde teams aan als supervisor. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
         "Wat ik daar heb geleerd? Met de juiste mensen naast je is de drukste avond ook de leukste. Je hebt aan een half woord genoeg, je springt voor elkaar in en je gaat met een goed gevoel naar huis.",
         "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "")
-        + f'<section class="na"><div class="w">{merkbeeld()}</div></section>'
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
     <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij ook.</p></div>
@@ -671,7 +661,7 @@ def paginas():
   </div>
   <div class="afspraak">
     <div class="kaart"><span class="eb y">Wat jij van ons mag verwachten</span>
-      <ul><li>Een rooster dat past bij jouw school, studie of planning</li><li>Je loon elke week op je rekening</li><li>Een vast team en vaste gezichten op de vloer</li><li>Uitleg en begeleiding, ook als je nog niks weet</li><li>Iemand die je appt en die gewoon terugappt</li></ul></div>
+      <ul><li>Een rooster dat past bij jouw school, studie of planning</li><li>Je loon elke week op je rekening</li><li>Een ploeg die elkaar leert kennen</li><li>Uitleg en begeleiding, ook als je nog niks weet</li><li>Iemand die je appt en die gewoon terugappt</li></ul></div>
     <div class="kaart"><span class="eb y">Wat wij van jou vragen</span>
       <ul><li>Je komt je afspraken na en bent op tijd</li><li>Je hebt zin in de dienst en bent vriendelijk tegen gasten</li><li>Je helpt je collega's als het druk wordt</li><li>Je durft te vragen als je iets niet weet</li><li>Je laat je plek netjes achter</li></ul></div>
   </div>''', eb="Waarden")
@@ -691,7 +681,7 @@ def paginas():
   </dl></div>''', eb="Contact")
     P.append(landing("over-tribecrew/", "Over ons", OVERPAGINA, cr, "Over ons", eby=True, voor=verhaal,
                      knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="/team/">Ontmoet het team</a></div>', ld_extra=[dict(ORG)],
-                     onder=cijfers([("2019", "Sinds dan staat Bradley op de vloer", ""), ("Brabant", "Daar zoeken we mensen", ""),
+                     onder=cijfers([("2019", "Sinds dan staat Bradley op de vloer", ""), ("Veghel", "Daar en eromheen werken we nu het meest", ""),
                                     ("Oss", "Onze thuisbasis", ""), ("Elke week", "Je loon op je rekening", "")]),
                      extra=over_extra, na_vraag=gegevens))
 
@@ -702,30 +692,21 @@ def paginas():
                                  kop_p="Nu nog met een paar, en jij kunt erbij."),
                      knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="#team">Bekijk de crew</a></div>'))
 
-    # werkgebied: Brabant
-    cr = [H, ("Werkgebied", "/werkgebied/")]
-    P.append(landing("werkgebied/", "", WERKGEBIED, cr, "Werkgebied · Brabant", onder=cijfers(STD_CIJFERS),
-                     voor=sectie("Waar woon jij?", regio_rel(), eb="Regio's", na=False,
-                                  kop_p="Per regio lees je hoe werken bij TribeCrew er vanuit jouw woonplaats uitziet.")))
-    for r in REGIOS:
-        cr = [H, ("Werkgebied", "/werkgebied/"), (r["naam"], f'/werkgebied/{r["slug"]}/')]
-        r = dict(r, info_h2=f'Zo werkt het vanuit {r["naam"]}')
-        P.append(landing(f'werkgebied/{r["slug"]}/', "", r, cr, f'Werkgebied · {r["naam"]}', onder=cijfers(STD_CIJFERS),
-                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
+    # waar we werken
+    cr = [H, ("Waar we werken", "/werkgebied/")]
+    P.append(landing("werkgebied/", "", WERKGEBIED, cr, "Waar we werken", eby=True))
 
     # cookies
     cr = [H, ("Cookies", "/cookies/")]
-    P.append(dict(pad="cookies/", nav="", title="Cookies en je keuze aanpassen | TribeCrew",
-                  desc="Welke gegevens de website van TribeCrew op je telefoon of computer bewaart, waarvoor dat is en hoe je je cookiekeuze op elk moment aanpast.",
+    P.append(dict(pad="cookies/", nav="", title="Cookies en je keuze aanpassen | TribeCrew" if POSTHOG else "Cookies op de site van TribeCrew",
+                  desc="Welke gegevens de website van TribeCrew op je telefoon of computer bewaart, waarvoor dat is en " + ("hoe je je cookiekeuze op elk moment aanpast." if POSTHOG else "hoe je het zelf weer wist."),
                   ld=[kruimel_ld(cr)],
-                  body=phero(cr, "Cookies", "Cookies en jouw keuze", ("We houden het simpel: we meten alleen als jij dat goed vindt, en we verkopen niks. " if POSTHOG else "We houden het simpel: we volgen je niet en verkopen niks. ") + "Hier lees je wat de site bewaart en pas je je keuze aan.", eby=True)
+                  body=phero(cr, "Cookies", "Cookies en jouw keuze" if POSTHOG else "Cookies op deze site", ("We houden het simpel: we meten alleen als jij dat goed vindt, en we verkopen niks. " if POSTHOG else "We houden het simpel: we volgen je niet en verkopen niks. ") + ("Hier lees je wat de site bewaart en pas je je keuze aan." if POSTHOG else "Hier lees je wat de site bewaart."), eby=True)
                   + '''<section><div class="w cookiepagina">
-  <div class="kaart cookiestand"><h2>Jouw keuze</h2><p data-cookiestand>Je hebt nog geen keuze gemaakt.</p><button class="btn p" type="button" data-cookies>Keuze aanpassen</button></div>
-  <h2>Wat de site bewaart</h2>
+''' + COOKIEKAART + '''  <h2>Wat de site bewaart</h2>
   <dl class="uitleg">
     <div><dt>Licht of donker</dt><dd>Als je de weergave verandert, onthoudt je browser dat (<code>tc-thema</code>). Dit is nodig om de site te laten werken zoals jij wilt. Het blijft op je eigen toestel, tot je het wist.</dd></div>
-    <div><dt>Je cookiekeuze</dt><dd>We onthouden wat je hebt gekozen (<code>tc-cookies</code>), zodat we het niet steeds opnieuw vragen. Na zes maanden vragen we het nog een keer. Ook dit blijft op je eigen toestel.</dd></div>
-''' + STATISTIEK + '''
+''' + COOKIEREGEL + '''''' + STATISTIEK + '''
     <div><dt>Reclame</dt><dd>We gebruiken geen reclamecookies en geen volgknoppen van sociale media.</dd></div>
   </dl>
   <h2>Links naar andere sites</h2>
@@ -776,7 +757,7 @@ def paginas():
 def band_html():
     items = [("Barkeepers gezocht", "", "/vacatures/bar/"), ("Vanaf 17 jaar", "g", "/loon/"),
              ("Bediening gezocht", "", "/vacatures/bediening/"), ("Maak kennis met het team", "p", "/team/"),
-             ("Partycatering gezocht", "", "/vacatures/partycatering/"), ("Heel Brabant", "g", "/werkgebied/"),
+             ("Partycatering gezocht", "", "/vacatures/partycatering/"), (PLEK, "g", "/werkgebied/"),
              ("Keukenhulp gezocht", "", "/vacatures/keukenhulp/"), ("Geen ervaring? Kom toch", "p", "/bijbaan/")]
 
     def ul(verborgen):
@@ -786,9 +767,9 @@ def band_html():
 
 
 def home_kop():
-    p = dict(pad="", title="TribeCrew: bijbaan in de horeca en op festivals in Brabant",
-             og_title="Kom bij de crew | TribeCrew in Brabant",
-             desc="Kom bij de crew van TribeCrew in heel Brabant. Werk in de bediening, achter de bar, bij de catering of in de keuken. Ervaring niet nodig, elke week uitbetaald.",
+    p = dict(pad="", title="TribeCrew: bijbaan in de horeca en op evenementen, Veghel e.o.",
+             og_title="Kom bij de crew | TribeCrew",
+             desc="Kom bij de crew, nu vooral in en rond Veghel. Werk in de bediening, achter de bar, in de catering of keuken. Ervaring niet nodig, elke week uitbetaald.",
              preload="/img/home.webp",
              ld=[{"@context": "https://schema.org", "@graph": [
                  {k: v for k, v in ORG.items() if k != "@context"},
@@ -809,7 +790,6 @@ def bouw_home():
     doc = vervang(doc, "kop", home_kop())
     doc = vervang(doc, "band", band_html())
     doc = vervang(doc, "meld", meldblok())
-    doc = vervang(doc, "merk", f'<section class="na"><div class="w">{merkbeeld()}</div></section>')
     doc = vervang(doc, "vacatures", f'<div class="vacs" id="lijst">{"".join(vac_kaart(v) for v in VAC)}</div>')
     doc = vervang(doc, "wa", waband(bouw=True))
     doc = vervang(doc, "voet", footer())

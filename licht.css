@@ -46,7 +46,7 @@ html[data-thema=licht]{
   & .nav{background:rgba(255,255,255,.94);box-shadow:0 8px 30px rgba(20,16,18,.12)}
   & .naarboven{box-shadow:0 8px 24px rgba(20,16,18,.22)}
   & .btn.ol{color:var(--ink);border-color:rgba(20,16,18,.25)}
-  & .hero .btn.ol{color:#efede9;border-color:rgba(255,255,255,.25)}
+  & .hero .btn.ol,& .phero .btn.ol{color:#efede9;border-color:rgba(255,255,255,.25)}
   & .btn.y{box-shadow:0 6px 20px rgba(240,160,0,.35)}
   & .btn.p{box-shadow:0 6px 20px rgba(214,16,90,.3)}
 

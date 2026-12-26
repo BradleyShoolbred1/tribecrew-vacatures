@@ -5,9 +5,11 @@ if(location.hash==='#privacy')location.replace('/privacy/');
 const menu=document.getElementById('menu'),mk=document.querySelector('.menuknop');
 const navs=[...menu.querySelectorAll('a')];
 const dicht=()=>{menu.classList.remove('open');mk.setAttribute('aria-expanded','false')};
-mk.addEventListener('click',()=>{const o=menu.classList.toggle('open');mk.setAttribute('aria-expanded',String(o))});
+mk.addEventListener('click',e=>{const o=menu.classList.toggle('open');mk.setAttribute('aria-expanded',String(o));
+  // met het toetsenbord geopend: meteen naar de eerste link
+  if(o&&e.detail===0)setTimeout(()=>menu.querySelector('a').focus(),60)});
 navs.forEach(a=>a.addEventListener('click',dicht));
-addEventListener('keydown',e=>{if(e.key==='Escape')dicht()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){dicht();mk.focus()}});
 addEventListener('click',e=>{if(menu.classList.contains('open')&&!e.target.closest('.nav'))dicht()});
 
 /* Op de homepage volgt het menu de sectie uit de adresbalk */
@@ -40,21 +42,22 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 /* Aanmelden: keuzes en naam in het WhatsApp-bericht zetten. Er gaat niks naar deze site. */
 document.querySelectorAll('.meldform').forEach(f=>{
   const knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail'),vb=f.querySelector('.voorbeeld'),ok=f.querySelector('.gelukt');
-  /* Alleen met toestemming (js/cookies.js). Nooit de naam of woonplaats zelf, alleen of het veld is ingevuld. */
+  /* Alleen met toestemming (js/cookies.js). Nooit de naam, leeftijd of woonplaats zelf, alleen of het veld is ingevuld. */
   const meet=n=>{const d=new FormData(f);window.posthog?.capture?.(n,{functies:d.getAll('functie'),zoekt:d.get('zoek')||null,samen:!!d.get('samen'),
-    naam_ingevuld:!!(d.get('naam')||'').trim(),plaats_ingevuld:!!(d.get('plaats')||'').trim()})};
+    naam_ingevuld:!!(d.get('naam')||'').trim(),leeftijd_ingevuld:!!(d.get('leeftijd')||'').trim(),plaats_ingevuld:!!(d.get('plaats')||'').trim()})};
   const zet=()=>{
     const d=new FormData(f),fu=d.getAll('functie'),echt=fu.filter(x=>x!=='Weet ik nog niet');
-    const naam=(d.get('naam')||'').trim(),plaats=(d.get('plaats')||'').trim(),zoek=d.get('zoek');
+    const naam=(d.get('naam')||'').trim(),plaats=(d.get('plaats')||'').trim(),zoek=d.get('zoek'),jaar=(d.get('leeftijd')||'').replace(/\D/g,'');
     const t=['Hoi TribeCrew! Ik wil me graag aanmelden.'];
     if(echt.length)t.push('Dit lijkt me leuk: '+echt.join(', ')+'.');
     else if(fu.length)t.push('Ik weet nog niet welke functie bij me past.');
     if(zoek)t.push('Ik zoek '+zoek+'.');
     if(d.get('samen'))t.push('Ik kom graag samen met een vriend of vriendin.');
+    if(jaar)t.push('Ik ben '+jaar+' jaar.');
     if(plaats)t.push('Ik woon in '+plaats+'.');
     t.push(naam?'Mijn naam is '+naam+'.':'Mijn naam is ');
     /* Laat zien wat er verstuurd wordt, zodra er iets is ingevuld */
-    vb.hidden=!(fu.length||zoek||plaats||naam||d.get('samen'));vb.lastElementChild.textContent=t.join('\n')+(naam?'':'…');
+    vb.hidden=!(fu.length||zoek||jaar||plaats||naam||d.get('samen'));vb.lastElementChild.textContent=t.join('\n')+(naam?'':'…');
     const b=encodeURIComponent(t.join('\n'));
     knop.href='https://wa.me/'+f.dataset.wa+'?text='+b;
     mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Aanmelding TribeCrew')+'&body='+b;

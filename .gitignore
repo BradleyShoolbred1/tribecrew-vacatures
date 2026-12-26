@@ -1,2 +1,3 @@
 tools/beeld/*.png
 __pycache__/
+.claude/

@@ -100,7 +100,7 @@ class Pagina(HTMLParser):
 
 
 def html_bestanden():
-    for p in sorted(ROOT.rglob("*.html")):
+    for p in sorted(x for x in ROOT.rglob("*.html") if ".claude" not in x.parts):
         rel = p.relative_to(ROOT)
         if rel.parts[0] in OVERSLAAN or rel.name.startswith("_"):
             continue
@@ -165,7 +165,7 @@ def check_job(r, j, url):
     org = j.get("hiringOrganization") or {}
     if not org.get("name"):
         r.regel("X", "JobPosting: hiringOrganization.name ontbreekt")
-    # plaats is niet verplicht: we werven in heel Noord-Brabant, dus regio + land
+    # plaats is niet verplicht: regio + land is genoeg voor Google
     plekken = j.get("jobLocation") or {}
     for plek in plekken if isinstance(plekken, list) else [plekken]:
         for k in ("addressRegion", "addressCountry"):
