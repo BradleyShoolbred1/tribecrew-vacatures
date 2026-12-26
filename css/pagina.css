@@ -387,3 +387,11 @@ html[data-thema=licht] #antwoord .blok{background:linear-gradient(120deg,#ffe0c2
 .rel.vier .eb::before{display:none}
 @media(max-width:760px){.rel .f-home>img{object-position:36% 0}.rel .f-team>img{object-position:88% 20%}.rel .f-bar>img{object-position:62% 20%}.rel .f-runner>img{object-position:80% 20%}.rel .f-keuken>img{object-position:72% 0}.rel .f-tussenjaar>img{object-position:52% 0}.rel .f-bediening>img{object-position:54% 0}}
 html[data-thema=licht] .lvl .kaart small{color:#6b5f5c}
+/* homepage: warme vlakken om en om */
+.vlak .lvl .dot{box-shadow:0 0 0 6px #17100f}html[data-thema=licht] .vlak .lvl .dot{box-shadow:0 0 0 6px #f6e7cf}
+/* vragen: kop links, vragen rechts, geen leeg gat meer */
+.faq{max-width:none}
+@media(min-width:1081px){#vragen .w{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr);gap:18px;align-items:start}#vragen .kop{position:sticky;top:32px;display:block}}
+/* stappen op solliciteren: twee brede kaarten in plaats van vier smalle kolommen */
+.stappen2 .stap{padding:28px}
+.samen{margin-top:-6px}

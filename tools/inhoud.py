@@ -10,6 +10,9 @@ Elke landingspagina heeft dezelfde opbouw:
 Een vraag is een tuple (vraag, antwoord). Antwoorden mogen links bevatten.
 """
 
+# Projectsleutel van PostHog (phc_..., openbaar). Leeg = de site meet niks.
+POSTHOG = ""
+
 GEG = {
     "merk": "TribeCrew",
     "handelsnaam": "TribeCrew, een handelsnaam van Shoolbred Freelance",
@@ -673,7 +676,7 @@ ZOEKPAGINAS = [
         "faq": [
             ("Welke functie past bij mij op een festival?", "Hou je van tempo en contact met gasten, dan is <a href=\"/vacatures/bar/\">de bar</a> iets voor jou. Loop je liever rond en wil je van alles doen, kijk dan bij <a href=\"/vacatures/allround-runner/\">allround en runner</a>. Sta je liever achter de schermen, dan is <a href=\"/vacatures/keukenhulp/\">keukenhulp</a> een goede plek."),
             ("Wat neem je mee naar een festivaldienst?", "Dichte schoenen waar je lang op kunt staan, je ID en genoeg water. Wat je aantrekt en wat je nog meer meeneemt, hoor je voor je dienst van ons."),
-            ("Kan ik samen met vrienden werken?", "Meld je allebei aan en zet het in je appje. Als het past in de planning, kijken we of jullie samen ingedeeld kunnen worden. Beloven kunnen we dat niet."),
+            ("Kan ik samen met vrienden werken?", "Meld je allebei aan en tik in het formulier aan dat je samen komt. Als het past in de planning, kijken we of jullie samen ingedeeld kunnen worden. Beloven kunnen we dat niet."),
             ("Weten jullie al op welke festivals ik sta?", "Nog niet. We starten in januari 2027 en bouwen het werk nu op. Zodra diensten bekend zijn, zie je ze in <a href=\"/fleks/\">Fleks</a>."),
         ] + q("leeftijd", "week", "erv", "sol"),
     },

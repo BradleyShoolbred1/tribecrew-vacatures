@@ -1,19 +1,28 @@
 /* Cookiekeuze van TribeCrew.
-   Bewaart alleen de keuze (localStorage tc-cookies). Statistieken laden pas na een ja.
-   Statistieken aanzetten: vul STAT_URL in met het script van het meetprogramma, verhoog VERSIE
-   (dan vragen we iedereen opnieuw) en beschrijf het programma op /cookies/ (tools/bouw.py). */
+   Bewaart de keuze (localStorage tc-cookies). PostHog laadt pas na een ja, en alleen als er een
+   projectsleutel is ingevuld (POSTHOG in tools/inhoud.py, komt als data-ph op de footer).
+   Met een sleutel telt een oude keuze niet meer en vragen we het iedereen opnieuw. */
 (()=>{
-const VERSIE=1,STAT_URL='',SLEUTEL='tc-cookies',GELDIG=182*864e5;
+const PH=document.querySelector('footer')?.dataset.ph||'',VERSIE=PH?2:1,SLEUTEL='tc-cookies',GELDIG=182*864e5;
 const lees=()=>{try{const k=JSON.parse(localStorage.getItem(SLEUTEL));return k&&k.v===VERSIE&&Date.now()-k.t<GELDIG?k:null}catch{return null}};
-const laad=()=>{if(!STAT_URL||document.querySelector('script[data-stat]'))return;const s=document.createElement('script');s.src=STAT_URL;s.async=true;s.dataset.stat='';document.head.append(s)};
+/* In een WhatsApp- of maillink staat iemands naam: alles na het vraagteken gaat eraf voor er iets wordt verstuurd */
+const schoon=x=>typeof x==='string'?x.replace(/((?:https?:\/\/)?(?:wa\.me|api\.whatsapp\.com)[^\s"'?]*|mailto:[^\s"'?]*)\?[^\s"']*/gi,'$1'):
+  Array.isArray(x)?x.map(schoon):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,schoon(v)])):x;
+const laad=()=>{if(!PH||document.querySelector('script[data-stat]'))return;const s=document.createElement('script');
+  s.src='https://eu-assets.i.posthog.com/static/array.js';s.async=true;s.crossOrigin='anonymous';s.dataset.stat='';
+  s.onload=()=>window.posthog?.init?.(PH,{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',persistence:'localStorage',
+    person_profiles:'identified_only',respect_dnt:true,capture_pageview:true,capture_pageleave:true,capture_exceptions:true,capture_dead_clicks:true,enable_heatmaps:true,
+    session_recording:{maskAllInputs:true,maskTextSelector:'.voorbeeld'},
+    before_send:e=>e&&(e.event==='$snapshot'?e:{...e,properties:schoon(e.properties)})});
+  document.head.append(s)};
 const stand=()=>{const el=document.querySelector('[data-cookiestand]');if(!el)return;const k=lees();
-  el.textContent=!k?'Je hebt nog geen keuze gemaakt.':k.stat?'Je vindt statistieken goed. Op dit moment meten we nog niks.':'Je hebt gekozen voor alleen noodzakelijk.'};
+  el.textContent=!k?'Je hebt nog geen keuze gemaakt.':k.stat?PH?'Je vindt statistieken goed. Dank je, daar maken we de site beter mee.':'Je vindt statistieken goed. Op dit moment meten we nog niks.':'Je hebt gekozen voor alleen noodzakelijk.'};
 let balk=null,vorige=null;
 const dicht=()=>{if(!balk)return;balk.remove();balk=null;if(vorige)vorige.focus();vorige=null};
 const kies=stat=>{const oud=lees();try{localStorage.setItem(SLEUTEL,JSON.stringify({v:VERSIE,stat,t:Date.now()}))}catch{}
-  dicht();stand();if(stat)laad();else if(oud&&oud.stat&&STAT_URL)location.reload()};
+  dicht();stand();if(stat)laad();else if(oud&&oud.stat&&PH){try{Object.keys(localStorage).filter(k=>/^(ph_|__ph)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}location.reload()}};
 const open=vanKnop=>{if(balk)return;balk=document.createElement('section');balk.className='cookies';balk.setAttribute('aria-label','Cookies');
-  balk.innerHTML='<p><b>Cookies</b>We bewaren alleen wat nodig is, zoals je keuze voor licht of donker. Mogen we later ook meten hoe de site gebruikt wordt? <a href="/cookies/">Lees meer</a></p><div><button type="button" data-k="0">Alleen noodzakelijk</button><button type="button" data-k="1">Alles goed</button></div>';
+  balk.innerHTML='<p><b>Cookies</b>We bewaren alleen wat nodig is, zoals je keuze voor licht of donker. '+(PH?'Mogen we ook meten hoe je de site gebruikt? Daar maken we hem beter van. Wat je typt, zien we niet.':'Mogen we later ook meten hoe de site gebruikt wordt?')+' <a href="/cookies/">Lees meer</a></p><div><button type="button" data-k="0">Alleen noodzakelijk</button><button type="button" data-k="1">Alles goed</button></div>';
   balk.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k)kies(k.dataset.k==='1')});
   document.body.append(balk);if(vanKnop){vorige=vanKnop;balk.querySelector('button').focus()}};
 document.querySelectorAll('[data-cookies]').forEach(b=>b.addEventListener('click',()=>open(b)));

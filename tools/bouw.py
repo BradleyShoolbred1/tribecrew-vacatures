@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inhoud import (ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
+from inhoud import (POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, REGIOS, SOLPAGINA, STAPPEN, TEAM, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,12 +73,12 @@ KAARTFOTO = {
 }
 # grote foto naast "Zo zit het"; steeds een andere dan bovenaan en in de kaarten eronder
 INFOFOTO = {
-    "vacatures/": "captain", "vacatures/bediening/": "terras", "vacatures/bar/": "level-crew", "vacatures/allround-runner/": "home",
+    "vacatures/": "captain", "vacatures/bediening/": "terras", "vacatures/bar/": "level-crew", "vacatures/allround-runner/": "core-crew",
     "vacatures/keukenhulp/": "core-crew", "bijbaan/": "captain", "tussenjaar/": "terras", "horecaliefhebbers/": "captain",
     "werken-op-festivals/": "captain", "bijbaan-17-jaar/": "terras", "vakantiewerk/": "tussenjaar", "horeca-zonder-ervaring/": "captain",
-    "loon/": "home", "groeien/": "home", "solliciteren/": "home", "over-tribecrew/": "home", "werkgebied/": "captain",
-    "werkgebied/den-bosch/": "core-crew", "werkgebied/eindhoven/": "captain", "werkgebied/tilburg/": "home", "werkgebied/breda/": "captain",
-    "werkgebied/oss-uden-veghel/": "home",
+    "loon/": "terras", "groeien/": "tussenjaar", "solliciteren/": "core-crew", "over-tribecrew/": "level-crew", "werkgebied/": "captain",
+    "werkgebied/den-bosch/": "core-crew", "werkgebied/eindhoven/": "captain", "werkgebied/tilburg/": "core-crew", "werkgebied/breda/": "captain",
+    "werkgebied/oss-uden-veghel/": "core-crew",
 }
 
 
@@ -170,7 +170,7 @@ def footer():
     pin = ic('<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>')
     mail = ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')
     plaatsen = "".join(f'<li><a href="/werkgebied/{r["slug"]}/">{pin}{e(r["naam"])}</a></li>' for r in REGIOS)
-    return f'''<footer id="contact"><div class="w">
+    return f'''<footer id="contact"{f' data-ph="{POSTHOG}"' if POSTHOG else ""}><div class="w">
   <div class="fg">
     <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew in heel Brabant. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
@@ -180,6 +180,12 @@ def footer():
   <div class="fplaatsen"><h3>Werken in heel Brabant</h3><ul>{plaatsen}<li><a class="alle" href="/werkgebied/">Alle regio's</a></li></ul></div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy voor sollicitanten</a> · <a href="/cookies/">Cookies</a></span></div>
 </div></footer>'''
+
+
+# Meetprogramma PostHog: vul POSTHOG in tools/inhoud.py in met de projectsleutel (phc_...). Leeg = de site meet niks.
+STATISTIEK = ('''    <div><dt>Statistieken</dt><dd>Alleen als je ja zegt, meten we met PostHog hoe je de site gebruikt: welke pagina's je bekijkt, waar je tikt en waar iets niet werkt. We kunnen je bezoek ook terugkijken, om te zien waar mensen vastlopen. Wat je in het formulier typt, zoals je naam en woonplaats, wordt daarbij onleesbaar gemaakt en niet meegestuurd. De gegevens staan op servers in de EU en we gebruiken ze alleen om de site beter te maken. Je kunt je keuze hierboven altijd weer aanpassen.</dd></div>'''
+              if POSTHOG else
+              '''    <div><dt>Statistieken</dt><dd>Die staan nu uit: we meten op dit moment niks. Gaan we dat later doen, dan alleen bij mensen die ja hebben gezegd. We zetten dan hier welk programma we gebruiken en vragen je keuze opnieuw.</dd></div>''')
 
 
 def meldform(f=""):
@@ -192,11 +198,12 @@ def meldform(f=""):
     return f'''<form class="meldform" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" autocomplete="on">
     <fieldset><legend>Wat lijkt je leuk? <small>Meer mag</small></legend><div class="chips">{f1}</div></fieldset>
     <fieldset><legend>Wat zoek je? <small>Kies er één</small></legend><div class="chips">{f2}</div></fieldset>
+    <div class="chips samen"><label><input type="checkbox" name="samen" value="1"><span>Ik kom samen met een vriend of vriendin</span></label></div>
     <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
-    <div class="voorbeeld" hidden><small>Dit appje staat straks klaar</small><p></p></div>
-    <a class="wabtn wa" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Meld je aan via WhatsApp</span></a>
+    <div class="voorbeeld ph-no-capture" hidden><small>Dit appje staat straks klaar</small><p></p></div>
+    <a class="wabtn wa ph-no-capture" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Meld je aan via WhatsApp</span></a>
     <p class="gelukt" role="status"></p>
-    <p class="meldnoot">Je verstuurt het appje zelf in WhatsApp. Liever mailen? <a class="meldmail" href="mailto:{GEG["email"]}?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
+    <p class="meldnoot">Je verstuurt het appje zelf in WhatsApp. Liever mailen? <a class="meldmail ph-no-capture" href="mailto:{GEG["email"]}?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
   </form>'''
 
 
@@ -301,7 +308,7 @@ def vac_rel(behalve=None):
 def faq(items, titel="Vaak gevraagd"):
     d = "".join(f'<details><summary>{e(v)}</summary><div><p>{a}</p></div></details>' for v, a in items)
     return f'''<section class="na" id="vragen"><div class="w">
-  <div class="kop"><div><span class="eb">Vragen</span><h2>{titel}</h2></div></div>
+  <div class="kop"><div><h2>{titel}</h2></div></div>
   <div class="faq">{d}</div>
 </div></section>'''
 
@@ -432,7 +439,7 @@ def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), 
     vraag, paras = p["vraag"]
     body = (phero(cr, eb, e(p["h1"]), e(p["lead"]), knop if knop is not None else knoppen(tweede=("/vacatures/", "Bekijk de vacatures")),
                   (p["img"], p["alt"]), onder, eby=eby)
-            + voor + sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"], INFOFOTO.get(pad, "")), eb="Zo zit het", na=False)
+            + voor + sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"], INFOFOTO.get(pad, "")), na=False)
             + extra
             + blok("Kort antwoord", e(vraag), [e(x) for x in paras], "", id_="antwoord")
             + na_vraag
@@ -498,7 +505,7 @@ def paginas():
     # vacatures-overzicht
     cr = [H, ("Vacatures", "/vacatures/")]
     P.append(landing("vacatures/", "Vacatures", VACATURES, cr, "Vacatures", knop=knoppen(), onder=cijfers(STD_CIJFERS),
-                     extra=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>', eb="Vacatures",
+                     extra=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>',
                                   kop_p="Tik bij je favoriete functie op Meld je aan. Die staat dan al aangevinkt in het formulier."),
                      na_vraag=sectie("Welke past bij jou?", rel([(d["nr"], d["kaarttitel"], e(d["kaarttekst"]), f'/{d["slug"]}/', "Lees meer") for d in DOELGROEPEN]), eb="Voor wie", vlak=True) + handig()))
 
@@ -540,7 +547,7 @@ def paginas():
   </div>''', eb="Het werk")
         P.append(landing(f'vacatures/{v["slug"]}/', "Vacatures", v, cr, f'Vacature · {v["tag"]}', knop=knoppen(v["f"]), onder=cijfers(cf),
                          extra=lijsten, ld_extra=[job],
-                         na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), eb="Vacatures", vlak=True),
+                         na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), vlak=True),
                          wa_=dict(f=v["f"], h2=v["wa_h2"], p="Vul in wie je bent, dan staat je appje klaar. Je hoeft het alleen nog te versturen.")))
 
     # doelgroepen
@@ -586,7 +593,7 @@ def paginas():
            + sectie("De knoppen onderin", uitleglijst(p["knoppen"]), eb="Wat zit waar", id_="knoppen",
                     kop_p="Deze vijf knoppen zie je onderin de app. Meer hoef je eigenlijk niet te kennen.")
            + sectie("Zo begin je", '''<div class="grid2 metteg">
-    ''' + tegel("home") + '''
+    ''' + tegel("tussenjaar") + '''
     <div class="kaart"><h3>De app installeren</h3><ul class="zonlijst"><li>Ben je aangenomen, dan krijg je een uitnodiging voor Fleks.</li><li>Zoek op Fleks in de <a href="https://apps.apple.com/nl/app/fleks/id1390468228" target="_blank" rel="noopener">App Store</a> of in Google Play en download de app.</li><li>Maak je account aan en controleer je gegevens.</li><li>Geef door wanneer je kunt werken.</li></ul></div>
     <div class="kaart"><h3>Handig om te doen</h3><ul class="zonlijst"><li>Zet meldingen aan, dan mis je geen nieuwe diensten.</li><li>Houd bij wanneer je kunt. Dan vragen we je niet voor dagen dat je les hebt.</li><li>Kijk de dag ervoor nog even naar de tijd en het adres.</li><li>Kun je toch niet? Laat het meteen weten.</li></ul></div>
   </div>''', eb="Aan de slag", id_="beginnen", vlak=True)
@@ -652,7 +659,7 @@ def paginas():
     cr = [H, ("Solliciteren", "/solliciteren/")]
     st = "".join(f'<div class="kaart stap" id="stap-{i + 1}"><b>0{i + 1}</b><h3>{n}</h3><p>{k}</p><p style="margin-top:12px;color:var(--mut)">{l}</p></div>' for i, (n, k, l) in enumerate(STAPPEN))
     P.append(landing("solliciteren/", "", SOLPAGINA, cr, "Zo werkt het", eby=True,
-                     extra=sectie("In vier stappen", f'<div class="grid4">{st}</div>', eb="Stappen"),
+                     extra=sectie("In vier stappen", f'<div class="grid2 stappen2">{st}</div>'),
                      na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
 
     # over
@@ -727,14 +734,14 @@ def paginas():
     P.append(dict(pad="cookies/", nav="", title="Cookies en je keuze aanpassen | TribeCrew",
                   desc="Welke gegevens de website van TribeCrew op je telefoon of computer bewaart, waarvoor dat is en hoe je je cookiekeuze op elk moment aanpast.",
                   ld=[kruimel_ld(cr)],
-                  body=phero(cr, "Cookies", "Cookies en jouw keuze", "We houden het simpel: we volgen je niet en verkopen niks. Hier lees je wat de site bewaart en pas je je keuze aan.", eby=True)
+                  body=phero(cr, "Cookies", "Cookies en jouw keuze", ("We houden het simpel: we meten alleen als jij dat goed vindt, en we verkopen niks. " if POSTHOG else "We houden het simpel: we volgen je niet en verkopen niks. ") + "Hier lees je wat de site bewaart en pas je je keuze aan.", eby=True)
                   + '''<section><div class="w cookiepagina">
   <div class="kaart cookiestand"><h2>Jouw keuze</h2><p data-cookiestand>Je hebt nog geen keuze gemaakt.</p><button class="btn p" type="button" data-cookies>Keuze aanpassen</button></div>
   <h2>Wat de site bewaart</h2>
   <dl class="uitleg">
     <div><dt>Licht of donker</dt><dd>Als je de weergave verandert, onthoudt je browser dat (<code>tc-thema</code>). Dit is nodig om de site te laten werken zoals jij wilt. Het blijft op je eigen toestel, tot je het wist.</dd></div>
     <div><dt>Je cookiekeuze</dt><dd>We onthouden wat je hebt gekozen (<code>tc-cookies</code>), zodat we het niet steeds opnieuw vragen. Na zes maanden vragen we het nog een keer. Ook dit blijft op je eigen toestel.</dd></div>
-    <div><dt>Statistieken</dt><dd>Die staan nu uit: we meten op dit moment niks. Gaan we dat later doen, dan alleen bij mensen die ja hebben gezegd. We zetten dan hier welk programma we gebruiken en vragen je keuze opnieuw.</dd></div>
+''' + STATISTIEK + '''
     <div><dt>Reclame</dt><dd>We gebruiken geen reclamecookies en geen volgknoppen van sociale media.</dd></div>
   </dl>
   <h2>Links naar andere sites</h2>

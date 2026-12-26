@@ -40,6 +40,9 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 /* Aanmelden: keuzes en naam in het WhatsApp-bericht zetten. Er gaat niks naar deze site. */
 document.querySelectorAll('.meldform').forEach(f=>{
   const knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail'),vb=f.querySelector('.voorbeeld'),ok=f.querySelector('.gelukt');
+  /* Alleen met toestemming (js/cookies.js). Nooit de naam of woonplaats zelf, alleen of het veld is ingevuld. */
+  const meet=n=>{const d=new FormData(f);window.posthog?.capture?.(n,{functies:d.getAll('functie'),zoekt:d.get('zoek')||null,samen:!!d.get('samen'),
+    naam_ingevuld:!!(d.get('naam')||'').trim(),plaats_ingevuld:!!(d.get('plaats')||'').trim()})};
   const zet=()=>{
     const d=new FormData(f),fu=d.getAll('functie'),echt=fu.filter(x=>x!=='Weet ik nog niet');
     const naam=(d.get('naam')||'').trim(),plaats=(d.get('plaats')||'').trim(),zoek=d.get('zoek');
@@ -47,17 +50,20 @@ document.querySelectorAll('.meldform').forEach(f=>{
     if(echt.length)t.push('Dit lijkt me leuk: '+echt.join(', ')+'.');
     else if(fu.length)t.push('Ik weet nog niet welke functie bij me past.');
     if(zoek)t.push('Ik zoek '+zoek+'.');
+    if(d.get('samen'))t.push('Ik kom graag samen met een vriend of vriendin.');
     if(plaats)t.push('Ik woon in '+plaats+'.');
     t.push(naam?'Mijn naam is '+naam+'.':'Mijn naam is ');
     /* Laat zien wat er verstuurd wordt, zodra er iets is ingevuld */
-    vb.hidden=!(fu.length||zoek||plaats||naam);vb.lastElementChild.textContent=t.join('\n')+(naam?'':'…');
+    vb.hidden=!(fu.length||zoek||plaats||naam||d.get('samen'));vb.lastElementChild.textContent=t.join('\n')+(naam?'':'…');
     const b=encodeURIComponent(t.join('\n'));
     knop.href='https://wa.me/'+f.dataset.wa+'?text='+b;
     mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Aanmelding TribeCrew')+'&body='+b;
   };
   f.addEventListener('input',zet);f.addEventListener('change',zet);
   f.addEventListener('submit',e=>{e.preventDefault();zet();knop.click()});
-  knop.addEventListener('click',()=>{ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je appje.'});
+  knop.addEventListener('click',()=>{ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je appje. Gebeurt er niks? Stuur dan een mail via de link hieronder.';meet('whatsapp_geopend')});
+  mail.addEventListener('click',()=>meet('mail_geopend'));
+  f.addEventListener('change',()=>meet('aanmelden_begonnen'),{once:true});
   /* Knop bij een vacature: die functie staat alvast aangevinkt */
   document.querySelectorAll('[data-functie]').forEach(a=>a.addEventListener('click',()=>{
     f.querySelectorAll('input[name=functie]').forEach(c=>{if(c.value===a.dataset.functie)c.checked=true;else if(c.value==='Weet ik nog niet')c.checked=false});zet()}));
