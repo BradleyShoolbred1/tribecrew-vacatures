@@ -304,7 +304,7 @@ def cijfers(items):
 
 
 STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("Tot €17,98", "Per uur vanaf 21 jaar, inclusief vakantiegeld en vakantie-uren", "/loon/"),
-               ("Geen", "Ervaring nodig, wij leren het je", "/bijbaan/"), ("Jan 2027", "Dan starten we", "/over-tribecrew/#we-beginnen-net")]
+               ("Geen", "Ervaring nodig. We leren het je.", "/bijbaan/"), ("Jan 2027", "Dan starten we", "/over-tribecrew/#we-beginnen-net")]
 
 
 # ------------------------------------------------------------------ pagina
@@ -414,9 +414,9 @@ def regio_rel(behalve=None):
 def loonblok():
     return f'''<div class="loon"><div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
       <p style="margin:0">All-in betekent: je uurloon plus 8% vakantiegeld plus je vakantie-uren. Dat komt elke week gewoon mee met je loon.</p></div>
-      <div class="lijst"><div class="kaart"><span class="ic">1</span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald.</p></div></div>
-      <div class="kaart"><span class="ic">2</span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca.</p></div></div>
-      <div class="kaart klik"><span class="ic">3</span><div><h3><a href="/loon/">Alles over je loon</a></h3><p>Hoe all-in werkt en wat er gebeurt als de nieuwe cao komt.</p></div></div></div></div>'''
+      <div class="lijst"><div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald.</p></div></div>
+      <div class="kaart"><span class="ic" aria-hidden="true"></span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca.</p></div></div>
+      <div class="kaart klik"><span class="ic" aria-hidden="true"></span><div><h3><a href="/loon/">Alles over je loon</a></h3><p>Hoe all-in werkt en wat er gebeurt als de nieuwe cao komt.</p></div></div></div></div>'''
 
 
 def app_blok():
@@ -427,7 +427,7 @@ def app_blok():
     dagen = "".join(f'<i{" class=\"aan\"" if n == 16 else ""}>{d}<b>{n}</b></i>' for d, n in
                     (("za", 16), ("zo", 17), ("ma", 18), ("di", 19), ("wo", 20), ("do", 21), ("vr", 22)))
     diensten = "".join(f'<div class="dienst">{img(f, "")}<em>{s}</em><strong>{t}</strong><span>{pin}{w}</span><span>{kal}{d}</span></div>' for f, s, t, w, d in (
-        ("bar.webp", "1 Diensten", "Festival - Bar", "Eindhoven, festivalterrein", "Diensten vanaf 16-01 tot 16-01"),
+        ("bar.webp", "1 Dienst", "Festival - Bar", "Eindhoven, festivalterrein", "Diensten vanaf 16-01 tot 16-01"),
         ("bediening.webp", "2 Diensten", "Diner - Bediening", "Den Bosch, centrum", "Diensten vanaf 16-01 tot 17-01")))
     tabs = "".join(f'<i{" class=\"aan\"" if n == 0 else ""}>{ico(d)}{t}</i>' for n, (t, d) in enumerate((
         ("Open jobs", '<path d="M3 11 12 3l9 8M5 9.500V21h14V9.500M9.500 21v-6.500h5V21"/>'.replace("500", "5")),
@@ -593,9 +593,9 @@ def paginas():
     <div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
       <p style="margin:0">Ben je 17? Dan kun je ook gewoon achter de bar.</p></div>
     <div class="lijst">
-      <div class="kaart" id="elke-week"><span class="ic">1</span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten.</p></div></div>
-      <div class="kaart" id="cao"><span class="ic">2</span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca. Zo weet je dat het klopt.</p></div></div>
-      <div class="kaart" id="all-in"><span class="ic">3</span><div><h3>Vakantiegeld en vakantie-uren erbij</h3><p>Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom staat in de tabel het all-in bedrag.</p></div></div>
+      <div class="kaart" id="elke-week"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten.</p></div></div>
+      <div class="kaart" id="cao"><span class="ic" aria-hidden="true"></span><div><h3>Volgens de KHN Horeca-cao</h3><p>Je loon, toeslagen en afspraken volgen de cao voor de horeca. Zo weet je dat het klopt.</p></div></div>
+      <div class="kaart" id="all-in"><span class="ic" aria-hidden="true"></span><div><h3>Vakantiegeld en vakantie-uren erbij</h3><p>Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom staat in de tabel het all-in bedrag.</p></div></div>
     </div>
   </div>
   <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren volgens de Horeca-cao. We betalen per leeftijd het hoogste van het wettelijk minimumloon en het jeugdloon uit de Horeca-cao. De nieuwe cao voor 2027 is nog niet bekend; gaan de bedragen daardoor omhoog, dan krijg jij dat ook.</p>
@@ -641,7 +641,7 @@ def paginas():
         + f'<section class="na"><div class="w">{merkbeeld()}</div></section>'
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
-    <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij mag ons daar ook op aanspreken.</p></div>
+    <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij ook.</p></div>
     <div class="kaart"><h3>Eerlijk en duidelijk</h3><p>Loon volgens de Horeca-cao, elke week uitbetaald, en één aanspreekpunt via WhatsApp. Geen kleine lettertjes, gewoon afspraken die kloppen.</p></div>
   </div>
   <div class="afspraak">
