@@ -112,7 +112,7 @@ if(open_)fetch('/data/diensten.json',{cache:'no-cache'}).then(r=>r.json()).then(
 
 /* Crew inloggen: op een telefoon alleen de knop van je eigen appwinkel */
 const soort=/android/i.test(navigator.userAgent)?'android':/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':'';
-if(soort)document.querySelectorAll('[data-app]').forEach(a=>{if(a.dataset.app!==soort)a.remove();else a.textContent='Open Fleks'});
+if(soort)document.querySelectorAll('[data-app]').forEach(a=>{if(a.dataset.app!==soort)a.remove();else{a.textContent='Open de crew-app';document.querySelectorAll('[data-crewapp]').forEach(k=>{k.href=a.href;k.target='_blank';k.rel='noopener'})}});
 
 /* Loon per week uitrekenen (/loon/) */
 const rek=document.querySelector('.rekenaar');

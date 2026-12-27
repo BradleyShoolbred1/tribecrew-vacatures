@@ -140,7 +140,7 @@ NAV = [("Home", "/", "#top"), ("Vacatures", "/vacatures/", "#vacatures"), ("Loon
 
 
 # uitklapmenu; op de homepage staat dezelfde regel in index.html
-SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/vacatures/">Vacatures bij TribeCrew</a><a href="/crew/">Crew inloggen</a></div></div>'''
+SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
 
 
 def header(aan):
@@ -148,8 +148,8 @@ def header(aan):
                     else f'<a href="{p}"{" class=\"on\"" if n == aan else ""}>{n}</a>' for n, p, _ in NAV)
     return f'''<header><nav class="nav" aria-label="Hoofdmenu">
   <a class="brand" href="/" aria-label="TribeCrew, naar de homepage"><img src="/img/logo-donker.svg" alt="TribeCrew" width="46" height="51"><small>event and hospitality crew</small></a>
-  <div class="links" id="menu">{links}</div>
-  <div class="rechts"><a class="btn y cta" href="#aanmelden">Meld je aan</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
+  <div class="links" id="menu">{links}<a class="crewlink" href="/crew/">Crew login</a></div>
+  <div class="rechts"><a class="crewknop" href="/crew/" aria-label="Crew login"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Crew login</span></a><a class="btn y cta" href="#aanmelden">Meld je aan</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
 </nav></header>'''
 
 
@@ -174,7 +174,7 @@ def footer():
   <div class="fg">
     <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
-    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/voor-ouders/">Voor ouders</a></li><li><a href="/crew/">Crew inloggen</a></li></ul></div>
+    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/voor-ouders/">Voor ouders</a></li><li><a href="/crew/">Crew login</a></li></ul></div>
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
@@ -672,24 +672,28 @@ def paginas():
                       body=phero(cr, eb, e(p["h1"]), e(p["lead"]), knoppen(tweede=tweede), (p["img"], p["alt"])) + body
                       + faq(eigen_vragen(p, "loon/"))))
 
-    # voor wie al bij ons werkt: naar de Fleks-app (de webinlog van Fleks is alleen voor werkgevers)
-    p, cr = CREWPAGINA, [H, ("Crew inloggen", "/crew/")]
+    # Crew login: de webinlog van Fleks is alleen voor werkgevers, dus crew gaat via de app.
+    # Op deze pagina noemen we Fleks bewust niet; uitleg staat op /fleks/ en in de privacyverklaring.
+    p, cr = CREWPAGINA, [H, ("Crew login", "/crew/")]
     appje = lambda t: e(f'https://wa.me/{GEG["wa"]}?text=' + quote(t))
-    kaart = lambda h, x, link: f'<div class="kaart"><h3>{h}</h3><p>{x}</p>{link}</div>'
-    app = lambda tekst, t: f'<a class="meer" href="{appje(t)}" target="_blank" rel="noopener">{tekst}</a>'
+    ic = lambda d: f'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+    uit = ' target="_blank" rel="noopener"'
+    tegels = "".join(f'<div class="kaart klik"><span class="ic">{ic(d)}</span><h3><a href="{u}"{x}>{h}</a></h3><p>{tx}</p></div>' for h, tx, u, x, d in [
+        ("Mijn diensten", "Bekijk waar en hoe laat je werkt.", "#app", " data-crewapp", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+        ("Beschikbaarheid", "Geef door wanneer je kunt werken.", "#app", " data-crewapp", '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
+        ("Loon en contract", "Lees waar je loonstrook en contract staan.", "/staffable/", "", '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'),
+        ("Ziek of kun je niet?", "Kan het niet meer in de app? App of bel meteen.", appje("Hoi Bradley, ik kan niet werken op "), uit, '<path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/>'),
+        ("Uren kloppen niet", "Stuur de datum en de juiste tijden.", appje("Hoi Bradley, mijn uren kloppen niet. Het gaat om de dienst van "), uit, '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+        ("Hulp bij inloggen", "Nog geen uitnodiging of kom je er niet in?", appje("Hoi Bradley, het inloggen lukt niet. Mijn naam is "), uit, '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/>'),
+    ])
     P.append(dict(pad="crew/", nav="", noindex=True, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}', ld=[kruimel_ld(cr)],
-                  body=phero(cr, "Voor de crew", p["h1"], p["lead"],
-                             f'<a class="btn p" data-app="ios" href="{APPSTORE}" target="_blank" rel="noopener">Open Fleks op iPhone</a><a class="btn p" data-app="android" href="{e(PLAYSTORE)}" target="_blank" rel="noopener">Open Fleks op Android</a>',
+                  body=phero(cr, "Crew login", p["h1"], p["lead"],
+                             f'<a class="btn p" id="app" data-app="ios" href="{APPSTORE}" target="_blank" rel="noopener">Open op iPhone</a><a class="btn p" data-app="android" href="{e(PLAYSTORE)}" target="_blank" rel="noopener">Open op Android</a>',
                              (p["img"], p["alt"]), eby=True)
-                  + sectie("Snel regelen", '<div class="grid2 info">'
-                           + kaart("Ziek of kun je niet?", "Tot 48 uur voor je dienst meld je je af in Fleks. Is het later of ben je ziek? App of bel dan meteen.", app("App Bradley", "Hoi Bradley, ik kan niet werken op "))
-                           + kaart("Klopt er iets niet aan je uren?", "Stuur de datum en de juiste tijden. Dan kijken we het na en passen we het aan.", app("Geef je uren door", "Hoi Bradley, mijn uren kloppen niet. Het gaat om de dienst van "))
-                           + kaart("Vraag over je loon of contract?", "Je contract, loonstrook en uitbetaling lopen via Staffable. Je loon krijg je elke week.", '<a class="meer" href="/staffable/">Zo werkt Staffable</a>')
-                           + kaart("Lukt het inloggen niet?", "Nog geen uitnodiging gehad, of kom je er niet in? Stuur een appje, dan kijken we mee.", app("Vraag om hulp", "Hoi Bradley, het inloggen in Fleks lukt niet. Mijn naam is "))
-                           + "</div>", na=False),
+                  + sectie("Wat wil je doen?", f'<div class="grid3 info crewtegels">{tegels}</div><p class="planners">Maak je de planning? <a href="https://app.fleks.works/" target="_blank" rel="noopener">Log in als planner</a></p>', na=False),
                   wa='''<div class="waband ouders" id="aanmelden"><div class="w">
-  <div><h2>Werk je nog niet bij ons?</h2><p>Dan heb je de app nog niet nodig. Meld je eerst aan, dat duurt een minuut.</p></div>
-  <div class="knoppen"><a class="btn p" href="/solliciteren/#aanmelden">Meld je aan</a><a class="btn ol" href="/fleks/">Zo werkt Fleks</a></div>
+  <div><h2>Werk je nog niet bij ons?</h2><p>Meld je eerst aan, dat duurt een minuut. Daarna krijg je een uitnodiging voor de app.</p></div>
+  <div class="knoppen"><a class="btn p" href="/solliciteren/#aanmelden">Meld je aan</a></div>
 </div></div>'''))
 
     p = FLEKSPAGINA
