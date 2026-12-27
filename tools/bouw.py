@@ -382,8 +382,12 @@ def cijfers(items):
     return f'<div class="cijfers">{d}</div>'
 
 
-STD_CIJFERS = [("Elke week", "Je loon op je rekening", "/loon/#elke-week"), ("Tot €17,98", "Per uur vanaf 21 jaar, met 17 jaar €9,00. Inclusief vakantiegeld en vakantie-uren", "/loon/"),
-               ("Geen", "Ervaring nodig. We leren het je.", "/bijbaan/"), ("€0,23", "Reiskosten per kilometer", "")]
+# Bovenaan elke pagina: waarom het leuk is om hier te werken. Loon en reiskosten staan bewust lager (wens Bradley).
+# "Als het past" laten staan: samen ingedeeld worden kunnen we niet beloven.
+STD_CIJFERS = [("Samen", "Neem je vrienden mee. Als het past, sta je op dezelfde dienst.", ""),
+               ("1 team", "Wordt het druk, dan springt er iemand bij.", ""),
+               ("Plezier", "Een dienst moet leuk zijn. Daar zorgen we samen voor.", ""),
+               ("1 buddy", "Nieuw in de horeca? Dan loopt er iemand met je mee.", "")]
 
 
 # ------------------------------------------------------------------ pagina
@@ -594,7 +598,7 @@ def paginas():
         cr = [H, ("Vacatures", "/vacatures/"), (v["f"], f'/vacatures/{v["slug"]}/')]
         cf = list(STD_CIJFERS)
         if v["extra"]:
-            cf[2] = (v["extra"][0], v["extra"][1], "")
+            cf[3] = (v["extra"][0], v["extra"][1], "")
         taken = "".join(f"<li>{e(t)}</li>" for t in v["taken"])
         jij = "".join(f"<li>{e(t)}</li>" for t in v["jij"])
         beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + [re.sub(r"^Ja\. ", "", z) for z in v["vraag"][1]])
@@ -644,10 +648,7 @@ def paginas():
     # veelgezochte vragen
     for z in ZOEKPAGINAS:
         cr = [H, (z["kaarttitel"], f'/{z["slug"]}/')]
-        cz = list(STD_CIJFERS)
-        if z["slug"] == "bijbaan-17-jaar":  # het loon van deze bezoeker, niet het hoogste
-            cz[1] = ("€9,00", "Per uur met 17 jaar, inclusief vakantiegeld en vakantie-uren. Word je 18, dan wordt het €11,24", "")
-        P.append(landing(f'{z["slug"]}/', "Voor wie", z, cr, z["eb"], onder=cijfers(cz),
+        P.append(landing(f'{z["slug"]}/', "Voor wie", z, cr, z["eb"], onder=cijfers(STD_CIJFERS),
                          na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
 
     cr = [H, ("Voor ouders", "/voor-ouders/")]

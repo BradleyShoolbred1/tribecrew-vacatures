@@ -82,7 +82,7 @@ def q(*keys):
 AFSPRAKEN = [
     ("Vier plekken", "Je werkt in Veghel, Gemert, Tilburg of Zoelen. Vooraf weet je waar."),
     ("Minimaal 1 dag per week", "Jij geeft door wanneer je kunt. Alleen vakantiewerk? Dat spreken we apart af."),
-    ("€0,23 per kilometer", "Dat krijg je aan reiskosten."),
+    ("€9,00 tot €17,98 per uur", "Met 17 jaar €9,00, vanaf 21 jaar €17,98, alles inbegrepen. Elke week betaald, plus €0,23 per kilometer reiskosten."),
     ("Zwarte broek, zwart T-shirt", "Zo kom je naar elke dienst."),
     ("Een buddy om te beginnen", "Heb je nog weinig ervaring, dan loopt er bij je eerste dienst iemand met je mee."),
     ("Afmelden tot 48 uur vooraf", "Ben je ziek, dan laat je het ons meteen weten."),
@@ -204,7 +204,7 @@ VACATURES = {
     "title": "Vacatures horeca en evenementen, Veghel en Tilburg | TribeCrew",
     "desc": "Vacatures in Veghel, Gemert, Tilburg en Zoelen: bediening, bar, partycatering en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
     "h1": "Vacatures in de horeca",
-    "lead": "Medewerker bediening, barkeeper, medewerker partycatering of keukenhulp. Je hebt geen ervaring nodig, je ziet vooraf wat je verdient en je krijgt het elke week uitbetaald.",
+    "lead": "Medewerker bediening, barkeeper, medewerker partycatering of keukenhulp. Je hebt geen ervaring nodig en je mag je vrienden meenemen.",
     "vraag": ("Welke vacature past bij jou?", [
         "Hou je van contact met gasten, dan past de bediening. Hou je van tempo en staat de rij je niet in de weg, kies dan de bar. Ben je graag bezig en steek je de handen uit de mouwen, dan is partycatering iets voor jou. Liever achter de schermen? Dan is keukenhulp je plek.",
             ]),
@@ -468,8 +468,8 @@ OVERPAGINA = {
 }
 
 # Labels onder de knoppen op de homepage: (tekst, link)
-STICKERS = [("Vanaf 17", "/bijbaan-17-jaar/"), ("Elke week betaald", "/loon/#elke-week"), ("Ervaring niet nodig", "/horeca-zonder-ervaring/"),
-            ("Tot €17,98 per uur", "/loon/"), ("Meld je samen aan", "#aanmelden")]
+STICKERS = [("Vanaf 17", "/bijbaan-17-jaar/"), ("Kom met vrienden", "#aanmelden"), ("Ervaring niet nodig", "/horeca-zonder-ervaring/"),
+            ("1 team", "/team/")]
 
 # Hoe een dienst verloopt, per functie: (klaarzetten, als het druk is, afsluiten)
 DIENST = {
