@@ -162,7 +162,7 @@ def main():
     if jobs and not diensten:
         print("Velden in het antwoord:", ", ".join(sorted(jobs[0])))
     if os.environ.get("FLEKS_LIVE", "").strip().lower() != "ja":
-        if not jobs:
+        if not jobs and os.environ.get("GITHUB_EVENT_NAME") != "schedule":  # alleen bij een proef met de hand
             try:
                 alles = lijst(ophalen(sleutel))
                 print(f"Zonder filter: {len(alles)} diensten in Fleks.")
