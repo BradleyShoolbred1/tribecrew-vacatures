@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -69,8 +70,17 @@ def tellen(alles, vandaag):
         print(f"{k}:", sum(1 for j in alles if j.get(k)))
     print("Plaats bekend:", sum(1 for j in alles if str(j.get("city") or "").strip().lower() in [p.lower() for p in PLAATSEN]),
           "| functie herkend:", sum(1 for j in alles if functie(j)))
-    uren = sorted(klok(j, "startTime", "startDate")[:2] for j in alles)
-    print("Middelste beginuur:", uren[len(uren) // 2])
+    straks = [j for j, d in zip(alles, dagen) if d and d >= vandaag]
+    print("Straks: vol", sum(1 for j in straks if j.get("isFull")), "| archief", sum(1 for j in straks if j.get("isArchived")),
+          "| open", sum(1 for j in straks if not j.get("isFull") and not j.get("isArchived")),
+          "| daarvan plaats en functie bekend", len(omzetten(straks, vandaag)[0]))
+    for naam, groep in (("alles", alles), ("straks", straks)):
+        for veld in ("startDate", "endDate"):
+            print(f"Uren {veld} {naam}, zoals Fleks ze geeft:", dict(sorted(Counter(str(j.get(veld))[11:13] for j in groep).items())))
+    for j in alles:
+        if isinstance(j.get("jobCategory"), list) and j["jobCategory"]:
+            print("Vorm functie:", vorm(j["jobCategory"][0]))
+            break
     print("Vormen: startDate", vorm(alles[0].get("startDate")), "| endDate", vorm(alles[0].get("endDate")), "| jobCategory", vorm(alles[0].get("jobCategory")))
 
 
@@ -81,8 +91,9 @@ def tijd(waarde):
 
 def functie(job):
     """Zoekt onze eigen functienaam; andere tekst uit Fleks komt nooit op de site."""
-    cat = job.get("jobCategory") or job.get("category") or {}
-    namen = [cat.get("name") if isinstance(cat, dict) else cat, job.get("functionName"), job.get("functionDescription"), job.get("title")]
+    cat = job.get("jobCategory") or job.get("category") or []
+    cats = [c.get("name") if isinstance(c, dict) else c for c in (cat if isinstance(cat, list) else [cat])]
+    namen = [*cats, job.get("functionName"), job.get("functionDescription"), job.get("title")]
     for naam in namen:
         for f, patroon in FUNCTIES:
             if naam and re.search(patroon, str(naam), re.I):
