@@ -10,7 +10,7 @@
     try{localStorage.setItem('tc-thema',n);}catch(e){}
     const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=n==='licht'?'#fbf8f5':'#0a0708';
     const b=document.querySelector('.themaknop');
-    if(b){b.setAttribute('aria-pressed',String(n==='licht'));b.setAttribute('aria-label',n==='licht'?'Donkere weergave':'Lichte weergave');b.title=b.getAttribute('aria-label');}
+    if(b){b.setAttribute('aria-label',n==='licht'?'Donkere weergave':'Lichte weergave');b.title=b.getAttribute('aria-label');}
   };
 
   const knop=()=>{

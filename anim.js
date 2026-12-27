@@ -25,6 +25,24 @@
     k.addEventListener('pointerleave',()=>{k.classList.remove('hov');k.style.transform='';});
   });
 
+  /* ---- uit het prototype: verschijnen bij het scrollen. Wat bij het openen al in beeld staat, blijft gewoon staan. */
+  const later=el=>el.getBoundingClientRect().top>innerHeight*.92;
+  const oog=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('zien');oog.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  const woorden=h=>{let i=0;const loop=n=>[...n.childNodes].forEach(k=>{
+    if(k.nodeType===1)return loop(k);
+    if(k.nodeType!==3||!k.data.trim())return;
+    const f=document.createDocumentFragment();
+    k.data.split(/(\s+)/).forEach(w=>{if(!w)return;if(!w.trim()){f.append(' ');return}
+      const a=document.createElement('span'),b=document.createElement('span');a.className='wd';b.textContent=w;b.style.setProperty('--i',i++);a.append(b);f.append(a)});
+    k.replaceWith(f)});loop(h)};
+  const begin=()=>{
+    $$('main h2').filter(later).forEach(h=>{if(h.closest('[hidden],#privacy,.cookiepagina'))return;woorden(h);oog.observe(h)});
+    $$('.metfoto>.tegel>img,.over>figure>img,.verhaal figure>img').forEach(b=>{if(later(b)){b.classList.add('schuif-in');oog.observe(b.parentElement)}});
+    [['.tijdlijn','li'],['.chat','.scherm>p']].forEach(([a,b])=>$$(a).forEach(r=>{if(!later(r))return;r.classList.add('rijtje');$$(b,r).forEach((s,i)=>{s.classList.add('stukje');s.style.setProperty('--i',i)});oog.observe(r)}));
+  };
+  if(document.readyState==='complete')begin();else addEventListener('load',begin);
+
+
   /* groeipad: komt het in beeld, dan loopt de lijn in één keer helemaal door */
   const pad=document.querySelector('.pad'),lvls=pad?$$('.lvl',pad):[];
   const rij=document.querySelector('.rij');

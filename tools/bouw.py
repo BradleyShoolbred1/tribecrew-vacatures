@@ -14,6 +14,7 @@ import datetime
 import hashlib
 import html
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -21,7 +22,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from inhoud import (Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
-                    OVERPAGINA, GESPREK, LIGGING, PLEK, PLEKKEN, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
+                    OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tribecrew.nl"
@@ -164,11 +165,10 @@ def footer():
   <div class="fg">
     <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
-    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li></ul></div>
+    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/voor-ouders/">Voor ouders</a></li></ul></div>
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
-  <svg class="grootmerk" viewBox="0 0 1000 214" aria-hidden="true"><text y="208" textLength="1000" lengthAdjust="spacingAndGlyphs">TRIBE <tspan>CREW</tspan></text></svg>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy voor sollicitanten</a> · <a href="/cookies/">Cookies</a></span></div>
   <p class="sfeer">De foto's van Bradley en het team zijn van onszelf. De rest is sfeerbeeld.</p>
 </div></footer>'''
@@ -186,24 +186,40 @@ COOKIEREGEL = '''    <div><dt>Je cookiekeuze</dt><dd>We onthouden wat je hebt ge
 ''' if POSTHOG else ""
 
 
+def stickers():
+    return '<div class="stickers">' + "".join(f'<a class="s{i}" href="{h}">{e(x)}</a>' for i, (x, h) in enumerate(STICKERS, 1)) + "</div>"
+
+
+def teambeeld():
+    """Bovenaan de teampagina: draaiende slogan om de zon. Bewust geen foto met modellen: hieronder staan de echte mensen."""
+    return f'''<div class="beeld embleem" aria-hidden="true"><svg class="ring" viewBox="0 0 400 400"><defs><path id="rond" d="M200 200m-164 0a164 164 0 1 1 328 0a164 164 0 1 1 -328 0"/></defs><text><textPath href="#rond" textLength="1015">Altijd gastvrij • Altijd paraat • Eén tribe • </textPath></text></svg><i><img src="/img/logo-donker.svg" alt="" width="150" height="166"></i></div>'''
+
+
+BRADLEYKAART = '<div class="metwie"><img src="/img/bradley-app.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><p><b>Je appt met Bradley</b>Je aanmelding komt bij mij binnen. Heb je eerst een vraag? Stel hem gerust.</p></div>'
+
+
 def meldform(f=""):
     """Aanmelden: de keuzes komen in het WhatsApp-bericht (js/site.js). De site zelf bewaart niks.
     Zonder javascript werkt de knop ook, dan met het standaardbericht."""
     functies = [v["f"] for v in VAC] + ["Weet ik nog niet"]
     f1 = "".join(f'<label><input type="checkbox" name="functie" value="{e(x)}"{" checked" if x == f else ""}><span>{e(x)}</span></label>' for x in functies)
     f2 = "".join(f'<label><input type="radio" name="zoek" value="{e(w)}"><span>{e(t)}</span></label>' for t, w in (
-        ("Bijbaan naast school", "een bijbaan naast school"), ("Werk in mijn tussenjaar", "werk in mijn tussenjaar"), ("Werk in de horeca", "werk in de horeca")))
-    return f'''<form class="meldform" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" autocomplete="on">
-    <fieldset><legend>Wat lijkt je leuk? <small>Meer mag</small></legend><div class="chips">{f1}</div></fieldset>
-    <fieldset><legend>Wat zoek je? <small>Kies er één</small></legend><div class="chips">{f2}</div></fieldset>
-    <div class="chips samen"><label><input type="checkbox" name="samen" value="1"><span>Ik kom samen met een vriend of vriendin</span></label></div>
-    <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je leeftijd<input type="text" name="leeftijd" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2"></label><label class="breed">Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
+        ("Bijbaan", "een bijbaan naast school"), ("Tussenjaar", "werk in mijn tussenjaar"), ("Horecawerk", "werk in de horeca")))
+    return f'''<form class="meldform" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" autocomplete="on" method="dialog">
+    <div class="fkop" hidden><b></b><i><u></u></i><button type="button" class="terug">Terug</button></div>
+    <div class="fstap een"><fieldset><legend>Wat lijkt je leuk? <small>Meer mag</small></legend><div class="chips">{f1}</div></fieldset>
+    <fieldset><legend>Wat zoek je? <small>Kies er één</small></legend><div class="chips drie">{f2}</div></fieldset>
+    <button type="button" class="btn p verder" hidden>Verder</button></div>
+    <div class="fstap twee">
+    <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je leeftijd<input type="text" name="leeftijd" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2"></label><label>Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
+    <p class="tip" role="status"></p>
+    <div class="chips samen"><label><input type="checkbox" name="samen" value="1"><span>Ik meld me samen met iemand aan</span></label></div>
     <div class="voorbeeld ph-no-capture" hidden><small>Dit appje staat straks klaar</small><p></p></div>
-    <div class="metwie"><img src="/img/bradley-app.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><p><b>App Bradley</b>Je appje komt bij mij binnen. Heb je eerst een vraag? Stel hem gerust.</p></div>
     <button type="submit" hidden>Meld je aan</button>
     <a class="wabtn wa ph-no-capture" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Meld je aan via WhatsApp</span></a>
     <p class="gelukt" role="status"></p>
     <p class="meldnoot">Je verstuurt het appje zelf in WhatsApp. Liever mailen? <a class="meldmail ph-no-capture" href="mailto:{GEG["email"]}?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
+    </div>
   </form>'''
 
 
@@ -221,7 +237,7 @@ def meldblok():
     return f'''<section id="aanmelden" class="meld"><div class="w">
   <div class="meldtekst"><span class="eb y">Aanmelden</span><h2>Meld je aan in één minuut</h2>
     <p class="lead">Tik aan wat je leuk vindt en stuur je appje. Binnen 2 werkdagen hoor je van ons.</p>
-    <ul class="zonlijst"><li>Ervaring is niet nodig</li><li>Je kunt beginnen vanaf 17 jaar</li><li>Een cv hoeft niet, maar geeft je wel meer kans</li><li>Je loon elke week op je rekening</li></ul></div>
+    <ul class="zonlijst"><li>Ervaring is niet nodig</li><li>Je kunt beginnen vanaf 17 jaar</li><li>Een cv hoeft niet, maar geeft je wel meer kans</li><li>Je loon elke week op je rekening</li></ul>{BRADLEYKAART}</div>
   {meldform()}
 </div></section>'''
 
@@ -241,7 +257,7 @@ def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en st
     if bouw:  # onderaan de homepage: het formulier staat daar al bovenaan
         stappen = "".join(f'<li><i>{n}</i><div><h3>{t}</h3><p>{p}</p></div></li>' for n, (t, p) in enumerate((
             ("Vul het formulier in", "Tik aan wat je leuk lijkt. Je appje staat daarna klaar, je hoeft het alleen nog te versturen."),
-            ("We bellen je", "Binnen 2 werkdagen, voor een kort gesprek over wat je zoekt en wanneer je kunt."),
+            ("We bellen of appen je", "Binnen 2 werkdagen, voor een kort gesprek over wat je zoekt en wanneer je kunt."),
             ("Je gaat aan de slag", "Past het? Dan kies je de diensten die jou uitkomen.")), 1))
         ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
         return f'''<div class="waband kies"><div class="w">
@@ -253,7 +269,7 @@ def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en st
     <a class="wabtn" href="#aanmelden"><span>Meld je aan</span></a><p class="klein">Ervaring is niet nodig</p></div>
 </div></div>'''
     return f'''<div class="waband metform" id="aanmelden"><div class="w">
-  <div><h2>{h2}</h2><p>{p}</p></div>
+  <div><h2>{h2}</h2><p>{p}</p>{BRADLEYKAART}</div>
   {meldform(f)}
 </div></div>'''
 
@@ -263,11 +279,11 @@ def kruimel(crumbs):
     return f'<nav class="kruimel" aria-label="Kruimelpad"><ol>{li}<li aria-current="page">{e(crumbs[-1][0])}</li></ol></nav>'
 
 
-def phero(crumbs, eb, h1, lead, knoppen="", foto=None, onder="", eby=False):
-    fig = f'<figure>{img(foto[0], foto[1], lazy=False)}</figure>' if foto else ""
+def phero(crumbs, eb, h1, lead, knoppen="", foto=None, onder="", eby=False, beeld=""):
+    fig = beeld or (f'<div class="beeld"><figure>{img(foto[0], foto[1], lazy=False)}</figure></div>' if foto else "")
     return f'''<div class="phero" data-zoom><div class="w">
   {kruimel(crumbs)}
-  <div class="grid{"" if foto else " solo"}"><div>
+  <div class="grid{"" if fig else " solo"}"><div>
     <span class="eb{" y" if eby else ""}">{e(eb)}</span>
     <h1{' class="lang"' if fig and max(map(len, re.sub("<[^>]+>", " ", h1).split())) > 12 else ""}>{h1}</h1>
     <p class="lead">{lead}</p>
@@ -321,11 +337,11 @@ def sectie(h2, inhoud, eb="", id_="", na=True, kop_p="", vlak=False):
 </div></section>'''
 
 
-def blok(eb, h2, paras, rechts, id_="", na=True):
+def blok(eb, h2, paras, rechts, id_="", na=True, links=""):
     p = "".join(f"<p>{x}</p>" for x in paras)
     idattr = f' id="{id_}"' if id_ else ""
     return f'''<section{" class=\"na\"" if na else ""}{idattr}><div class="w"><div class="blok">
-  <div><span class="eb y">{e(eb)}</span><h2>{h2}</h2></div>
+  <div><span class="eb y">{e(eb)}</span><h2>{h2}</h2>{links}</div>
   <div class="tekst">{p}{rechts}</div>
 </div></div></section>'''
 
@@ -336,6 +352,18 @@ def loontabel():
         <thead><tr><th>Leeftijd</th><th>Uurloon</th><th>All-in<small>met vakantiegeld en vakantie-uren</small></th></tr></thead>
         <tbody>{rij}</tbody>
       </table>'''
+
+
+def rekenaar():
+    """Loon per week uitrekenen (js/site.js). Zonder javascript blijft hij weg."""
+    k = "".join(f'<label><input type="radio" name="rl" value="{i_.replace(",", ".")}"{" checked" if a.startswith("18") else ""}><span>{a.replace(" jaar en ouder", "+").replace(" jaar", "")}</span></label>' for a, _, i_ in reversed(LOON))
+    return f'''<section class="na" id="rekenen" hidden><div class="w"><form class="rekenaar">
+    <div><h2>Reken je loon uit</h2>
+      <fieldset><legend>Hoe oud ben je?</legend><div class="chips vijf">{k}</div></fieldset>
+      <label class="schuif"><span>Uren per week <output class="uren">8 uur</output></span><input type="range" name="uren" min="4" max="40" step="1" value="8" aria-label="Uren per week"></label></div>
+    <div class="uitkomst" aria-live="polite"><small>Dan verdien je per week</small><b></b><p></p></div>
+    <p class="klein">Bruto, inclusief vakantiegeld en vakantie-uren. Wat je netto krijgt, verschilt per persoon. Hoeveel uur je werkt, hangt af van wanneer je kunt en welke diensten er zijn.</p>
+  </form></div></section>'''
 
 
 def cijfers(items):
@@ -384,6 +412,7 @@ def kop(p):
 <meta name="twitter:title" content="{e(p.get("og_title", p["title"]))}">
 <meta name="twitter:description" content="{e(p["desc"])}">
 <meta name="twitter:image" content="{SITE}{OG_IMG}">
+<noscript><style>.meldform :is(fieldset,.velden,.samen){{display:none}}</style></noscript>
 {pre}{lds}'''
 
 
@@ -411,7 +440,7 @@ def pagina(p, v):
 
 <main id="top">
 {p["body"]}
-{waband(**p.get("wa", {}))}
+{p["wa"] if isinstance(p.get("wa"), str) else waband(**p.get("wa", {}))}
 </main>
 
 <a href="#top" class="naarboven" aria-label="Terug naar boven">↑</a>
@@ -453,9 +482,9 @@ def kaart_plekken():
   </div>'''
 
 
-def tijdlijn():
-    """Bradleys weg naar TribeCrew: vier kaartjes langs een stippellijn."""
-    li = "".join(f'<li><b>{e(w)}</b><div><h3>{e(k)}</h3><p>{e(x)}</p></div></li>' for w, k, x in TIJDLIJN)
+def tijdlijn(items=TIJDLIJN):
+    """Vier kaartjes langs een stippellijn: Bradleys weg naar TribeCrew en hoe een dienst verloopt."""
+    li = "".join(f'<li><b>{e(w)}</b><div><h3>{e(k)}</h3><p>{e(x)}</p></div></li>' for w, k, x in items)
     return f'<div class="tijdlijn"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 26C150 26 230 26 270 48S390 74 440 52 520 26 590 26 730 28 780 50 900 74 990 40"/></svg><ol>{li}</ol></div>'
 
 
@@ -485,12 +514,11 @@ def eigen_vragen(p, pad):
     return [(v, " ".join(e(x) for x in paras))] + [f for f in p["faq"] if f[0] != v and (f[0] not in ALGEMEEN or f[0] in mag)]
 
 
-def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), wa_=None, onder="", eby=False, voor=""):
+def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), wa_=None, onder="", eby=False, voor="", beeld=""):
     """Kop (foto, h1, lead) -> het onderwerp van de pagina -> eigen vragen -> aanmelden."""
     vragen = eigen_vragen(p, pad)
     info = sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"], INFOFOTO.get(pad, "")), na=False) if p.get("info") else ""
-    body = (phero(cr, eb, e(p["h1"]), e(p["lead"]), knop if knop is not None else knoppen(tweede=("/vacatures/", "Bekijk de vacatures")),
-                  (p["img"], p["alt"]) if p.get("img") else None, onder, eby=eby)
+    body = (phero(cr, eb, e(p["h1"]), e(p["lead"]), knop if knop is not None else knoppen(tweede=("/vacatures/", "Bekijk de vacatures")), beeld=beeld, foto=(p["img"], p["alt"]) if p.get("img") else None, onder=onder, eby=eby)
             + voor + info + extra + na_vraag + faq(vragen))
     d = dict(pad=pad, nav=nav, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}' if p.get("img") else "",
              ld=[*ld_extra, kruimel_ld(cr), faq_ld(vragen)], body=body)
@@ -544,7 +572,8 @@ def paginas():
     P.append(landing("vacatures/", "Vacatures", VACATURES, cr, "Vacatures", knop=knoppen(), onder=cijfers(STD_CIJFERS),
                      voor=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>', na=False,
                                  kop_p="Tik bij je favoriete functie op Meld je aan. Die staat dan al aangevinkt in het formulier."),
-                     na_vraag=sectie("Wat past bij jouw situatie?", rel([("", t, e(x), f"/{u}/", "Lees meer") for t, x, u in soorten], vier=True), eb="Voor wie", vlak=True)))
+                     na_vraag=sectie("Wat past bij jouw situatie?", rel([("", t, e(x), f"/{u}/", "Lees meer") for t, x, u in soorten], vier=True)[:-6]
+                                     + '<article class="kaart klik twijfel"><h3><a href="#aanmelden" data-functie="Weet ik nog niet">Weet je het nog niet?</a></h3><p>Meld je gewoon aan. Dan kijken we samen wat bij je past.</p><span class="meer">Meld je aan</span></article></div>', eb="Voor wie", vlak=True)))
 
     # per vacature
     for v in VAC:
@@ -554,7 +583,7 @@ def paginas():
             cf[2] = (v["extra"][0], v["extra"][1], "")
         taken = "".join(f"<li>{e(t)}</li>" for t in v["taken"])
         jij = "".join(f"<li>{e(t)}</li>" for t in v["jij"])
-        beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + v["vraag"][1])
+        beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + [re.sub(r"^Ja\. ", "", z) for z in v["vraag"][1]])
                         + f"<p><strong>Wat ga je doen</strong></p><ul>{taken}</ul><p><strong>Wie ben jij</strong></p><ul>{jij}</ul>"
                         + "<p>Loon per leeftijd, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
                           "Met 17 jaar is dat €9,00 per uur, vanaf 21 jaar €17,98.</p>"
@@ -579,10 +608,17 @@ def paginas():
     {tegel(INFOFOTO[f'vacatures/{v["slug"]}/'])}
     <div class="kaart"><h3>Wat ga je doen</h3><ul class="zonlijst">{taken}</ul></div>
     <div class="kaart"><h3>Wie ben jij</h3><ul class="zonlijst">{jij}</ul></div>
-  </div>''', eb="Het werk", na=False) + afspraken()
+  </div>''', eb="Het werk", na=False)
+        voor_, druk, na_ = DIENST[v["slug"]]
+        lijsten += sectie("Zo loopt een dienst", tijdlijn([
+            ("Start", "Inchecken", "Je komt op tijd, checkt in met Fleks en hoort waar je staat en met wie."),
+            ("Voor", "Klaarzetten", voor_), ("Druk", "Vol aan de bak", druk), ("Klaar", "Afsluiten", na_)]),
+            kop_p="Elke dienst is anders, maar zo gaat het meestal.") + afspraken()
+        deel = "https://wa.me/?text=" + quote(f'Is dit iets voor jou? {v["functie"]} bij TribeCrew: {SITE}/vacatures/{v["slug"]}/')
         P.append(landing(f'vacatures/{v["slug"]}/', "Vacatures", v, cr, f'Vacature · {v["tag"]}', knop=knoppen(v["f"]), onder=cijfers(cf),
                          extra=lijsten, ld_extra=[job],
-                         na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), vlak=True),
+                         na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), vlak=True,
+                                         kop_p=f'Ken je iemand die dit leuk vindt? <a class="meer" href="{e(deel)}" target="_blank" rel="noopener">App deze vacature door</a>'),
                          wa_=dict(f=v["f"], h2=v["wa_h2"], p="Vul in wie je bent, dan staat je appje klaar. Je hoeft het alleen nog te versturen.")))
 
     # doelgroepen
@@ -594,8 +630,20 @@ def paginas():
     # veelgezochte vragen
     for z in ZOEKPAGINAS:
         cr = [H, (z["kaarttitel"], f'/{z["slug"]}/')]
-        P.append(landing(f'{z["slug"]}/', "Voor wie", z, cr, z["eb"], onder=cijfers(STD_CIJFERS),
+        cz = list(STD_CIJFERS)
+        if z["slug"] == "bijbaan-17-jaar":  # het loon van deze bezoeker, niet het hoogste
+            cz[1] = ("€9,00", "Per uur met 17 jaar, inclusief vakantiegeld en vakantie-uren. Word je 18, dan wordt het €11,24", "")
+        P.append(landing(f'{z["slug"]}/', "Voor wie", z, cr, z["eb"], onder=cijfers(cz),
                          na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
+
+    cr = [H, ("Voor ouders", "/voor-ouders/")]
+    vraag = f'https://wa.me/{GEG["wa"]}?text=' + quote("Hoi Bradley, mijn kind wil bij TribeCrew werken en ik heb een vraag.")
+    P.append(landing("voor-ouders/", "Voor wie", OUDERS, cr, "Voor ouders", eby=True,
+                     knop=f'<a class="btn p" href="{e(vraag)}" target="_blank" rel="noopener">App Bradley</a><a class="btn ol" href="/bijbaan-17-jaar/">Werken met 17 jaar</a>',
+                     wa_=f'''<div class="waband ouders" id="aanmelden"><div class="w">
+  <div><h2>Nog een vraag?</h2><p>App of bel gerust. Je krijgt mij, Bradley, zelf aan de lijn.</p></div>
+  <div class="knoppen"><a class="btn p" href="{e(vraag)}" target="_blank" rel="noopener">App Bradley</a><a class="btn ol" href="/solliciteren/#aanmelden">Je kind aanmelden</a></div>
+</div></div>'''))
 
     # Fleks (planning) en Staffable (payroll): twee aparte pagina's
     def stapkaarten(items, soort):
@@ -649,14 +697,14 @@ def paginas():
     <div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
       <p style="margin:0">Ben je 17? Dan kun je ook gewoon achter de bar.</p></div>
     <div class="lijst">
-      <div class="kaart" id="elke-week"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>De uren die je deze week werkt, krijg je ook per week uitbetaald. Niet een maand wachten.</p></div></div>
+      <div class="kaart" id="elke-week"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>Je hoeft geen maand te wachten op je loon.</p></div></div>
       <div class="kaart" id="cao"><span class="ic" aria-hidden="true"></span><div><h3>Het wettelijk minimumloon</h3><p>Je loon hoort bij je leeftijd. Stijgt het minimumloon, dan stijgt jouw loon mee.</p></div></div>
       <div class="kaart" id="all-in"><span class="ic" aria-hidden="true"></span><div><h3>Vakantiegeld en vakantie-uren erbij</h3><p>Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom staat in de tabel het all-in bedrag.</p></div></div>
     </div>
   </div>
   <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet.</p>
 </div></section>'''
-    P.append(landing("loon/", "Loon", LOONPAGINA, cr, "Loon", eby=True, voor=loontab))
+    P.append(landing("loon/", "Loon", LOONPAGINA, cr, "Loon", eby=True, voor=loontab + rekenaar()))
 
     # groeien
     cr = [H, ("Groeien", "/groeien/")]
@@ -678,7 +726,7 @@ def paginas():
       <h3>Een crew die voor elkaar gaat</h3>
     </div>
     <div>
-      <p class="lead">Mensen leveren is niet zo moeilijk. Een team neerzetten dat echt klopt, dat is het vak. Daar gaan we voor.</p>
+      <p class="lead">We willen een team neerzetten dat echt klopt. Daar gaan we voor.</p>
       <p>Je kent het misschien: je komt op een klus, je kent niemand, niemand weet wat jij kunt en iedereen doet maar wat. Dan wordt het een lange avond. Voor jou, voor je collega's en ook voor de gast.</p>
       <p>Bij TribeCrew willen we dat anders doen. We werken met een vaste groep mensen die we zelf kennen. Voor elke dienst weet je met wie je staat, wat er van je verwacht wordt en bij wie je terechtkunt. Staat de bar vol, dan springt er iemand bij. Gaat er iets mis, dan lossen we het samen op. Zonder gezeur, zonder wijzen.</p>
       <p>En we willen kwaliteit leveren. Een koud biertje dat goed getapt is, een gast die zich welkom voelt, een bar die er na sluiting netjes bij staat. Dat lukt alleen als je trots bent op wat je doet en als je weet dat je team achter je staat. Dat is de crew die we bouwen.</p>
@@ -687,13 +735,13 @@ def paginas():
 </div></section>'''
     over_extra = (blok("Hoi, ik ben Bradley", "Wie er achter zit", [
         "Ik werk sinds 2019 in de horeca en op evenementen. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
-        "Wat ik daar heb geleerd? Met de juiste mensen naast je is de drukste avond ook de leukste. Je hebt aan een half woord genoeg, je springt voor elkaar in en je gaat met een goed gevoel naar huis.",
-        "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "")
+        "Met een vast team heb je aan een half woord genoeg. Je springt voor elkaar in en gaat met een goed gevoel naar huis.",
+        "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "", links='<p class="uitspraak">Met de juiste mensen naast je is de drukste avond ook de leukste.</p>')
         + f'<section class="na"><div class="w"><div class="kop"><div><span class="eb y">Mijn weg naar TribeCrew</span><h2>Begonnen op de vloer</h2></div></div>{tijdlijn()}</div></section>'
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
-    <div class="kaart"><h3>Kwaliteit leveren</h3><p>We doen het goed of we doen het niet. Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij ook.</p></div>
-    <div class="kaart"><h3>Eerlijk en duidelijk</h3><p>Een vast uurloon per leeftijd, elke week uitbetaald, en één aanspreekpunt via WhatsApp. Geen kleine lettertjes, gewoon afspraken die kloppen.</p></div>
+    <div class="kaart"><h3>Kwaliteit leveren</h3><p>Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij ook.</p></div>
+    <div class="kaart"><h3>Eerlijk en duidelijk</h3><p>Een vast uurloon per leeftijd, elke week uitbetaald, en één aanspreekpunt via WhatsApp.</p></div>
   </div>
   <div class="afspraak">
     <div class="kaart"><span class="eb y">Wat jij van ons mag verwachten</span>
@@ -723,7 +771,7 @@ def paginas():
 
     # het team
     cr = [H, ("Het team", "/team/")]
-    P.append(landing("team/", "Over ons", TEAMPAGINA, cr, "Het team", eby=True,
+    P.append(landing("team/", "Over ons", TEAMPAGINA, cr, "Het team", eby=True, beeld=teambeeld(),
                      voor=sectie("Dit zijn we", team_blok(), eb="Maak kennis", id_="team", na=False,
                                  kop_p="Nu nog met een paar, en jij kunt erbij."),
                      knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="#team">Bekijk de crew</a></div>'))
@@ -754,7 +802,7 @@ def paginas():
 
     # privacy
     cr = [H, ("Privacy", "/privacy/")]
-    pc = f'WhatsApp {GEG["whatsapp"]} of <a href="mailto:{GEG["email"]}">{GEG["email"]}</a>'
+    pc = f'WhatsApp <a class="tel" href="{e(wa())}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a> of <a href="mailto:{GEG["email"]}">{GEG["email"]}</a>'
     P.append(dict(pad="privacy/", nav="", title="Privacy voor sollicitanten | TribeCrew",
                   desc="Wat TribeCrew doet met je gegevens als je reageert op een vacature: welke gegevens, waarvoor, hoe lang we ze bewaren en wat je rechten zijn.",
                   ld=[kruimel_ld(cr)],
@@ -825,6 +873,7 @@ def bouw_home():
     f = ROOT / "index.html"
     doc = f.read_text(encoding="utf-8")
     doc = vervang(doc, "kop", home_kop())
+    doc = vervang(doc, "stickers", stickers())
     doc = vervang(doc, "band", band_html())
     doc = vervang(doc, "meld", meldblok())
     doc = vervang(doc, "vacatures", f'<div class="vacs" id="lijst">{"".join(vac_kaart(v) for v in VAC)}</div>')
@@ -834,7 +883,9 @@ def bouw_home():
     doc = re.sub(r'(?<=")(/css/pagina\.css|/js/site\.js|/anim\.css|/anim\.js|/licht\.css|/thema\.js)(?:\?v=\w+)?(?=\")', lambda m: f"{m.group(1)}?v={v}", doc)
     schrijf(f, doc)
     # basis.css = de stijl van de homepage, met paden vanaf de root
-    stijl = re.search(r"<style>\n?(.*?)</style>", doc, re.S).group(1)
+    stijl = max(re.findall(r"<style>\n?(.*?)</style>", doc, re.S), key=len)  # niet het kleine noscript-blokje
+    if len(stijl) < 8000:
+        raise SystemExit("basis.css wordt te klein: klopt de <style> in index.html nog?")
     schrijf(ROOT / "css" / "basis.css", "/* Gemaakt door tools/bouw.py uit de <style> van index.html. Niet met de hand aanpassen. */\n" + stijl.replace("url(img/", "url(/img/"))
 
 
