@@ -11,7 +11,6 @@ import json
 import os
 import re
 import sys
-from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -21,8 +20,12 @@ from urllib.request import Request, urlopen
 BESTAND = Path(__file__).resolve().parent.parent / "data" / "diensten.json"
 API = "https://api.external.fleks.works/api/v2/jobs/"
 PLAATSEN = ("Veghel", "Gemert", "Tilburg", "Zoelen", "Oss")
-FUNCTIES = (("Keukenhulp", r"keuken|afwas|spoel"), ("Partycatering", r"cater|runner|opbouw|afbouw"),
-            ("Barkeeper", r"\bbar|tapp?er|barista"), ("Bediening", r"bedien|gastvrouw|gastheer|serve"))
+# TribeCrew zet ook andere services uit. Alleen horeca mag op de site, dus bij twijfel niet tonen.
+FUNCTIES = (("Keukenhulp", r"keukenhulp|keukenmedewerker|\bkeuken\b|afwas|spoelkeuken|spoelhulp"),
+            ("Partycatering", r"catering|\brunner"),
+            ("Barkeeper", r"\bbar\b|barkeeper|barmedewerker|barpersoneel|barhulp|bartender|barista|\btapper"),
+            ("Bediening", r"\bbediening|\bserveer"))
+GEEN_HORECA = r"beveilig|security|toezicht|portier|bewak|surveill|verkeer|brandwacht|receptie|schoonma|parkeer|garderobe|steward|crowd"
 MAX = 60
 
 
@@ -47,15 +50,6 @@ def klok(job, los, samen):
     return tijd(job.get(los)) or (m.strftime("%H:%M") if m else "")
 
 
-def vorm(waarde):
-    """Laat alleen de vorm zien, nooit de waarde: 2027-01-15T10:00 -> 9999-99-99A99:99."""
-    if isinstance(waarde, dict):
-        return "{" + ", ".join(sorted(waarde)) + "}"
-    if isinstance(waarde, str):
-        return re.sub(r"[A-Za-z]", "A", re.sub(r"\d", "9", waarde))[:30]
-    return type(waarde).__name__
-
-
 def tellen(alles, vandaag):
     """Voor de proef: waarop vallen diensten af? Alleen aantallen."""
     def dag(j):
@@ -66,22 +60,8 @@ def tellen(alles, vandaag):
     dagen = [dag(j) for j in alles]
     print("Vanaf vandaag:", sum(1 for d in dagen if d and d >= vandaag), "| voorbij:", sum(1 for d in dagen if d and d < vandaag),
           "| geen datum:", dagen.count(None))
-    for k in ("isFull", "isArchived", "isTemplate"):
-        print(f"{k}:", sum(1 for j in alles if j.get(k)))
-    print("Plaats bekend:", sum(1 for j in alles if str(j.get("city") or "").strip().lower() in [p.lower() for p in PLAATSEN]),
-          "| functie herkend:", sum(1 for j in alles if functie(j)))
-    straks = [j for j, d in zip(alles, dagen) if d and d >= vandaag]
-    print("Straks: vol", sum(1 for j in straks if j.get("isFull")), "| archief", sum(1 for j in straks if j.get("isArchived")),
-          "| open", sum(1 for j in straks if not j.get("isFull") and not j.get("isArchived")),
-          "| daarvan plaats en functie bekend", len(omzetten(straks, vandaag)[0]))
-    for naam, groep in (("alles", alles), ("straks", straks)):
-        for veld in ("startDate", "endDate"):
-            print(f"Uren {veld} {naam}, zoals Fleks ze geeft:", dict(sorted(Counter(str(j.get(veld))[11:13] for j in groep).items())))
-    for j in alles:
-        if isinstance(j.get("jobCategory"), list) and j["jobCategory"]:
-            print("Vorm functie:", vorm(j["jobCategory"][0]))
-            break
-    print("Vormen: startDate", vorm(alles[0].get("startDate")), "| endDate", vorm(alles[0].get("endDate")), "| jobCategory", vorm(alles[0].get("jobCategory")))
+    print("Horeca:", sum(1 for j in alles if functie(j)), "| geen categorie:", sum(1 for j in alles if not categorieen(j)),
+          "| afgevallen op andere service:", sum(1 for j in alles if re.search(GEEN_HORECA, " ".join([*categorieen(j), str(j.get("title") or "")]), re.I)))
 
 
 def tijd(waarde):
@@ -89,16 +69,20 @@ def tijd(waarde):
     return m.group(0) if m else ""
 
 
+def categorieen(job):
+    cat = job.get("jobCategory") or []
+    namen = [c.get("name") if isinstance(c, dict) else c for c in (cat if isinstance(cat, list) else [cat])]
+    return [str(n) for n in namen if n]
+
+
 def functie(job):
-    """Zoekt onze eigen functienaam; andere tekst uit Fleks komt nooit op de site."""
-    cat = job.get("jobCategory") or job.get("category") or []
-    cats = [c.get("name") if isinstance(c, dict) else c for c in (cat if isinstance(cat, list) else [cat])]
-    namen = [*cats, job.get("functionName"), job.get("functionDescription"), job.get("title")]
-    for naam in namen:
-        for f, patroon in FUNCTIES:
-            if naam and re.search(patroon, str(naam), re.I):
-                return f
-    return ""
+    """Onze functienaam, of leeg als het geen horeca is. Alleen de categorie in Fleks telt, niet de titel:
+    een beveiliger bij een bar is geen barkeeper. Elke categorie van de dienst moet horeca zijn."""
+    cats = categorieen(job)
+    if not cats or re.search(GEEN_HORECA, " ".join([*cats, str(job.get("title") or "")]), re.I):
+        return ""
+    gevonden = [next((f for f, patroon in FUNCTIES if re.search(patroon, c, re.I)), "") for c in cats]
+    return gevonden[0] if all(gevonden) else ""
 
 
 def lijst(antwoord):
@@ -161,15 +145,15 @@ def main():
     print(f"{len(jobs)} diensten uit Fleks, {len(diensten)} voor op de site, {over} overgeslagen.")
     if jobs and not diensten:
         print("Velden in het antwoord:", ", ".join(sorted(jobs[0])))
+    if not jobs and os.environ.get("GITHUB_EVENT_NAME") != "schedule":  # alleen bij een proef met de hand
+        try:
+            alles = lijst(ophalen(sleutel))
+            print(f"Zonder filter: {len(alles)} diensten in Fleks.")
+            if alles:
+                tellen(alles, nu.date())
+        except (HTTPError, URLError, TimeoutError, ValueError) as ex:
+            print(f"Tellen zonder filter lukte niet ({type(ex).__name__}).")
     if os.environ.get("FLEKS_LIVE", "").strip().lower() != "ja":
-        if not jobs and os.environ.get("GITHUB_EVENT_NAME") != "schedule":  # alleen bij een proef met de hand
-            try:
-                alles = lijst(ophalen(sleutel))
-                print(f"Zonder filter: {len(alles)} diensten in Fleks.")
-                if alles:
-                    tellen(alles, nu.date())
-            except (HTTPError, URLError, TimeoutError, ValueError) as ex:
-                print(f"Tellen zonder filter lukte niet ({type(ex).__name__}).")
         print("Proef: FLEKS_LIVE staat niet op ja, dus er is niks gepubliceerd.")
         return 0
     oud = json.loads(BESTAND.read_text(encoding="utf-8"))
