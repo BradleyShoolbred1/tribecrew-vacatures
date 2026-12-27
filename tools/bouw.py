@@ -75,7 +75,7 @@ INFOFOTO = {
     "vacatures/": "captain", "vacatures/bediening/": "terras", "vacatures/bar/": "level-crew", "vacatures/partycatering/": "core-crew",
     "vacatures/keukenhulp/": "core-crew", "bijbaan/": "captain", "tussenjaar/": "terras", "horecaliefhebbers/": "captain",
     "werken-op-festivals/": "captain", "bijbaan-17-jaar/": "terras", "vakantiewerk/": "tussenjaar", "horeca-zonder-ervaring/": "captain",
-    "loon/": "terras", "groeien/": "tussenjaar", "solliciteren/": "core-crew", "over-tribecrew/": "level-crew", "team/": "home", "werkgebied/": "captain",
+    "loon/": "terras", "groeien/": "tussenjaar", "solliciteren/": "core-crew", "over-tribecrew/": "level-crew", "team/": "home", "werkgebied/": "captain", "voor-ouders/": "bediening",
 }
 
 
@@ -456,6 +456,10 @@ def pagina(p, v):
 
 # ------------------------------------------------------------------ landingspagina's: vaste opbouw
 def info_grid(items, naam=""):
+    """Kaarten met uitleg. Een item met een derde waarde krijgt het antwoord groot in beeld (pagina voor ouders)."""
+    if any(len(i) > 2 for i in items):
+        k = [f'<div class="kaart"><h3>{e(t)}</h3>{f'<b>{e(g[0])}</b>' if g else ""}<p>{e(x)}</p></div>' for t, x, *g in items]
+        return f'<div class="feiten">{k[0]}{tegel(naam)}{"".join(k[1:])}</div>'
     k = "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in items)
     g = f'<div class="grid2 info">{k}</div>'
     return f'<div class="metfoto">{tegel(naam)}{g}</div>' if naam else g

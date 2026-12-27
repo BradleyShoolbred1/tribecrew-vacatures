@@ -524,12 +524,12 @@ OUDERS = {
     "lead": "Goed dat je even meekijkt. Hier lees je met wie je te maken hebt, wat iemand van 17 mag doen en hoe we het contract en het loon regelen.",
     "info_h2": "Wat je wilt weten",
     "info": [
-        ("Wie zijn wij?", "TribeCrew is een nieuwe horecacrew uit Oss. Ik ben Bradley Shoolbred. Ik werk sinds 2019 in de horeca en op evenementen, en ik werk zelf mee. We zijn net begonnen, dus je belt of appt gewoon met mij."),
-        ("Hoe laat stopt de dienst?", "Onder de 18 mag je niet werken tussen 23.00 en 6.00 uur. De dienst stopt dus voor 23.00 uur, ook als het feest doorgaat. Daarna is er minstens 12 uur rust."),
-        ("En school?", "School gaat voor. Je kind geeft zelf door op welke dagen het kan. Wettelijk is het maximum met 17 jaar 9 uur per dag, en over vier weken gemiddeld 40 uur per week."),
-        ("Mag dat, achter de bar?", "Ja. Alcohol schenken mag in de horeca vanaf 16 jaar. Zelf drinken mag niet onder de 18. We leren iedereen hoe je om een legitimatie vraagt."),
-        ("Wie let er op?", "Wie weinig ervaring heeft, krijgt bij de eerste dienst een buddy. Daarna werk je samen met mensen die het vak kennen. Gevaarlijk werk mag niet met 17."),
-        ("Wat verdient mijn kind?", "Met 17 jaar €9,00 per uur, inclusief vakantiegeld en vakantie-uren. Met 18 jaar is dat €11,24. Het loon komt elke week, met €0,23 per kilometer reiskosten."),
+        ("Wie zijn wij?", "TribeCrew is een nieuwe horecacrew uit Oss. Ik werk sinds 2019 in de horeca en op evenementen, en ik werk zelf mee. We zijn net begonnen, dus je belt of appt gewoon met mij.", "Hoi, ik ben Bradley"),
+        ("Hoe laat stopt de dienst?", "Onder de 18 mag je niet werken tussen 23.00 en 6.00 uur. De dienst stopt dus voor 23.00 uur, ook als het feest doorgaat. Daarna is er minstens 12 uur rust.", "Voor 23.00"),
+        ("En school?", "Je kind geeft zelf door op welke dagen het kan. Wettelijk is het maximum met 17 jaar 9 uur per dag, en over vier weken gemiddeld 40 uur per week.", "Gaat voor"),
+        ("Mag dat, achter de bar?", "Alcohol schenken mag in de horeca vanaf 16 jaar. Zelf drinken mag niet onder de 18. We leren iedereen hoe je om een legitimatie vraagt.", "Ja, dat mag"),
+        ("Wie let er op?", "Wie weinig ervaring heeft, krijgt bij de eerste dienst een buddy. Daarna werk je samen met mensen die het vak kennen. Gevaarlijk werk mag niet met 17.", "Een buddy"),
+        ("Wat verdient mijn kind?", "Per uur met 17 jaar, inclusief vakantiegeld en vakantie-uren. Met 18 jaar is dat €11,24. Het loon komt elke week, met €0,23 per kilometer reiskosten.", "€9,00"),
     ],
     "vraag": ("Hoe zit het met het contract?", [
         "Je kind krijgt een gewone arbeidsovereenkomst via Staffable, onze payroller. Staffable regelt ook de loonstrook en de belasting. Op de vloer werkt je kind met TribeCrew.",

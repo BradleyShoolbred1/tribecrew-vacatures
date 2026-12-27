@@ -476,7 +476,7 @@ body.bijform .naarboven{opacity:0;visibility:hidden}
 .rekenaar .klein{grid-column:1/-1;margin:0;max-width:none;color:#b4a8a4}
 @media(max-width:900px){.rekenaar{grid-template-columns:minmax(0,1fr);padding:24px 18px}.chips.vijf{gap:6px}}
 /* ---- wat kleur in de tekstkaarten */
-main .info>.kaart:first-child,main .twijfel{background:#fbc40c!important;border-color:transparent;color:#141012;--ink:#141012;--txt:#141012}main .info>.kaart:first-child :is(h3,p),main .twijfel :is(h3,h3 a,p,.meer){color:#141012}
+main .twijfel{background:#fbc40c!important;border-color:transparent;color:#141012;--ink:#141012;--txt:#141012}main .twijfel :is(h3,h3 a,p,.meer){color:#141012}
 main .rel .kaart.twijfel{display:flex;padding:24px;justify-content:center}main .rel .kaart.twijfel>:nth-child(n){padding-top:0;margin-top:0}main .twijfel h3{font:900 34px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0 0 6px}
 .uitspraak{margin:28px 0 0;padding-left:22px;border-left:5px solid var(--p);font:900 clamp(28px,2.9vw,40px)/1.15 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);max-width:13em;text-wrap:balance}
 @media(max-width:760px){.knoppen{gap:10px}.knoppen .btn{padding-left:16px;padding-right:16px;font-size:16px}.embleem{width:270px;margin:8px auto 0}.uitspraak{margin:6px 0 4px}}
@@ -516,3 +516,22 @@ html .pad .lvl:nth-child(3) .dot{background:#f2543d;color:#141012}html .pad .lvl
 @media(max-width:760px){.stickers{gap:10px;margin-top:22px}.stickers a{font-size:17.5px;padding:6px 12px 7px}.waband.ouders .w{grid-template-columns:minmax(0,1fr)}footer .fplaatsen{display:none}}
 @media(max-width:560px){.plekgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.plekgrid .kaart{padding:16px}}
 @media(max-width:480px){.phero .knoppen{flex-direction:column;align-items:stretch}.phero .knoppen .btn{justify-content:center}}
+/* ---- uitlegkaarten: elke kaart een eigen warme tint in plaats van een gele en de rest zwart */
+main :is(.info,.feiten)>.kaart{--k:250,168,0;background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.24),rgba(var(--k),.05) 62%),#120e0d;border-color:rgba(var(--k),.26)}
+main .info>.kaart:nth-child(4n+2){--k:232,40,104}main .info>.kaart:nth-child(4n+3){--k:242,125,8}main .info>.kaart:nth-child(4n){--k:229,48,12}
+.feiten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+main .feiten>.kaart{padding:26px 28px 28px;position:relative;overflow:hidden;isolation:isolate}
+.feiten h3{font-size:17px;font-weight:600;color:var(--mut);margin:0 0 8px}
+.feiten b{display:block;font:900 clamp(40px,4vw,54px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:rgb(var(--k));margin-bottom:12px}
+.feiten p{margin:0}
+main .feiten>.kaart:nth-child(1){--k:242,125,8;grid-column:span 2;display:flex;flex-direction:column;justify-content:center}.feiten>.kaart:nth-child(1) b{font-size:clamp(44px,5.4vw,76px);color:var(--ink)}.feiten>.kaart:nth-child(1) p{font-size:18px;max-width:52ch}
+.feiten>.kaart:nth-child(1)::after{content:"";position:absolute;right:-60px;bottom:-14px;width:340px;aspect-ratio:112/58;background:url(/img/zon.svg) 50%/contain no-repeat;opacity:.16;z-index:-1}
+.feiten .tegel{grid-column:3;grid-row:1/span 2;min-height:0}.feiten .tegel img{object-position:36% 8%}
+main .feiten>.kaart:nth-child(3){background:linear-gradient(140deg,#fcd21a,#f9a708);border-color:transparent;color:#141012}main .feiten>.kaart:nth-child(3) :is(h3,b,p){color:#141012}
+main .feiten>.kaart:nth-child(5){--k:255,92,142}main .feiten>.kaart:nth-child(6){--k:250,168,0}
+main .feiten>.kaart:nth-child(7){background:linear-gradient(140deg,#c91a58,#96103f);border-color:transparent}main .feiten>.kaart:nth-child(7) :is(h3,b,p){color:#fff}
+@media(max-width:1080px){.feiten{grid-template-columns:repeat(2,minmax(0,1fr))}.feiten .tegel{grid-column:1/-1;grid-row:auto;aspect-ratio:2/1}main .feiten>.kaart:nth-child(7){grid-column:1/-1}}
+@media(max-width:760px){.feiten{grid-template-columns:minmax(0,1fr);gap:12px}.feiten>.kaart:nth-child(1)::after{display:none}main .feiten>.kaart:nth-child(1){grid-column:auto}main .feiten>.kaart{padding:22px 22px 24px}.feiten b{font-size:42px;margin-bottom:8px}.feiten .tegel{aspect-ratio:16/10}.feiten>.kaart:nth-child(1) p{font-size:17px}}
+html[data-thema=licht] main :is(.info,.feiten)>.kaart{background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.26),rgba(var(--k),.07) 65%),#fff}
+html[data-thema=licht] .feiten>.kaart:nth-child(4) b{color:#a34700}html[data-thema=licht] .feiten>.kaart:nth-child(5) b{color:#b8124e}html[data-thema=licht] .feiten>.kaart:nth-child(6) b{color:#8a5a00}
+html[data-thema=licht] main .feiten>.kaart:nth-child(3){background:linear-gradient(140deg,#fcd21a,#f9a708)}html[data-thema=licht] main .feiten>.kaart:nth-child(7){background:linear-gradient(140deg,#c91a58,#96103f)}
