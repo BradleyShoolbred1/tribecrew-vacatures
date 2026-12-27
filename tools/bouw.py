@@ -149,8 +149,8 @@ def header(aan):
                     else f'<a href="{p}"{" class=\"on\"" if n == aan else ""}>{n}</a>' for n, p, _ in NAV)
     return f'''<header><nav class="nav" aria-label="Hoofdmenu">
   <a class="brand" href="/" aria-label="TribeCrew, naar de homepage"><img src="/img/logo-donker.svg" alt="TribeCrew" width="46" height="51"><small>event and hospitality crew</small></a>
-  <div class="links" id="menu">{links}<a class="crewlink" href="/crew/">Crew login</a></div>
-  <div class="rechts"><a class="crewknop" href="/crew/"><span>Crew </span>login</a><a class="btn y cta" href="#aanmelden">Meld je aan</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
+  <div class="links" id="menu">{links}</div>
+  <div class="rechts"><a class="btn y cta" href="#aanmelden">Meld je aan</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
 </nav></header>'''
 
 
@@ -175,7 +175,7 @@ def footer():
   <div class="fg">
     <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
-    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/voor-ouders/">Voor ouders</a></li><li><a href="/crew/">Crew login</a></li></ul></div>
+    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/voor-ouders/">Voor ouders</a></li></ul></div>
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
@@ -673,10 +673,11 @@ def paginas():
                       body=phero(cr, eb, e(p["h1"]), e(p["lead"]), knoppen(tweede=tweede), (p["img"], p["alt"])) + body
                       + faq(eigen_vragen(p, "loon/"))))
 
+    # Staat bewust nergens in menu of footer: medewerkers krijgen het adres tribecrew.nl/login van ons.
     # Crew login: ons eigen welkomstscherm, daarna het echte inlogscherm voor medewerkers bij Fleks.
     # Hier nooit velden voor gebruikersnaam of wachtwoord zetten: die horen alleen bij Fleks zelf.
     # Op deze pagina noemen we Fleks bewust niet; uitleg staat op /fleks/ en in de privacyverklaring.
-    p, cr = CREWPAGINA, [H, ("Crew login", "/crew/")]
+    p, cr = CREWPAGINA, [H, ("Crew login", "/login/")]
     appje = lambda t: e(f'https://wa.me/{GEG["wa"]}?text=' + quote(t))
     ic = lambda d: f'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
     uit = ' target="_blank" rel="noopener"'
@@ -688,7 +689,7 @@ def paginas():
         ("Uren kloppen niet", "Stuur de datum en de juiste tijden.", appje("Hoi Bradley, mijn uren kloppen niet. Het gaat om de dienst van "), uit, '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
         ("Hulp bij inloggen", "Nog geen uitnodiging of kom je er niet in?", appje("Hoi Bradley, het inloggen lukt niet. Mijn naam is "), uit, '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/>'),
     ])
-    P.append(dict(pad="crew/", nav="", noindex=True, title=p["title"], desc=p["desc"], ld=[kruimel_ld(cr)],
+    P.append(dict(pad="login/", nav="", noindex=True, title=p["title"], desc=p["desc"], ld=[kruimel_ld(cr)],
                   body=phero(cr, "Voor de crew", p["h1"], p["lead"], beeld=f'''<div class="inlog">
       <img src="/img/logo-donker.svg" alt="" width="66" height="73">
       <h2>Welkom terug</h2>
