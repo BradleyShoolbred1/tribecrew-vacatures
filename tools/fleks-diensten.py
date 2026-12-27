@@ -25,13 +25,53 @@ FUNCTIES = (("Keukenhulp", r"keuken|afwas|spoel"), ("Partycatering", r"cater|run
 MAX = 60
 
 
-def lokaal(waarde):
-    """'2027-01-15' of een tijdstip met tijdzone -> datum in Nederland."""
+def moment(waarde):
+    """Tijdstip met tijdzone -> Nederlandse tijd. Anders None."""
     s = str(waarde or "")
     if "T" in s and re.search(r"(Z|[+-]\d\d:?\d\d)$", s):
         from zoneinfo import ZoneInfo
-        return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Amsterdam")).date()
-    return date.fromisoformat(s[:10])
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Amsterdam"))
+    return None
+
+
+def lokaal(waarde):
+    """'2027-01-15' of een tijdstip met tijdzone -> datum in Nederland."""
+    m = moment(waarde)
+    return m.date() if m else date.fromisoformat(str(waarde or "")[:10])
+
+
+def klok(job, los, samen):
+    """Fleks zet de tijd in startDate/endDate; een los tijdveld gaat voor als het er is."""
+    m = moment(job.get(samen))
+    return tijd(job.get(los)) or (m.strftime("%H:%M") if m else "")
+
+
+def vorm(waarde):
+    """Laat alleen de vorm zien, nooit de waarde: 2027-01-15T10:00 -> 9999-99-99A99:99."""
+    if isinstance(waarde, dict):
+        return "{" + ", ".join(sorted(waarde)) + "}"
+    if isinstance(waarde, str):
+        return re.sub(r"[A-Za-z]", "A", re.sub(r"\d", "9", waarde))[:30]
+    return type(waarde).__name__
+
+
+def tellen(alles, vandaag):
+    """Voor de proef: waarop vallen diensten af? Alleen aantallen."""
+    def dag(j):
+        try:
+            return lokaal(j.get("startDate"))
+        except ValueError:
+            return None
+    dagen = [dag(j) for j in alles]
+    print("Vanaf vandaag:", sum(1 for d in dagen if d and d >= vandaag), "| voorbij:", sum(1 for d in dagen if d and d < vandaag),
+          "| geen datum:", dagen.count(None))
+    for k in ("isFull", "isArchived", "isTemplate"):
+        print(f"{k}:", sum(1 for j in alles if j.get(k)))
+    print("Plaats bekend:", sum(1 for j in alles if str(j.get("city") or "").strip().lower() in [p.lower() for p in PLAATSEN]),
+          "| functie herkend:", sum(1 for j in alles if functie(j)))
+    uren = sorted(klok(j, "startTime", "startDate")[:2] for j in alles)
+    print("Middelste beginuur:", uren[len(uren) // 2])
+    print("Vormen: startDate", vorm(alles[0].get("startDate")), "| endDate", vorm(alles[0].get("endDate")), "| jobCategory", vorm(alles[0].get("jobCategory")))
 
 
 def tijd(waarde):
@@ -69,13 +109,13 @@ def omzetten(jobs, vandaag):
         except ValueError:
             over += 1
             continue
-        f, begin = functie(j), tijd(j.get("startTime"))
+        f, begin = functie(j), klok(j, "startTime", "startDate")
         plaats = next((p for p in PLAATSEN if p.lower() == str(j.get("city") or "").strip().lower()), "")
         dicht = j.get("isFull") or j.get("isTemplate") or j.get("isArchived") or j.get("archivedAt")
         if not (f and plaats and begin) or dag < vandaag or dicht:
             over += 1
             continue
-        rij = {"datum": dag.isoformat(), "begin": begin, "eind": tijd(j.get("endTime")), "functie": f, "plaats": plaats}
+        rij = {"datum": dag.isoformat(), "begin": begin, "eind": klok(j, "endTime", "endDate"), "functie": f, "plaats": plaats}
         if rij not in uit:
             uit.append(rij)
     uit.sort(key=lambda r: (r["datum"], r["begin"], r["functie"]))
@@ -116,7 +156,7 @@ def main():
                 alles = lijst(ophalen(sleutel))
                 print(f"Zonder filter: {len(alles)} diensten in Fleks.")
                 if alles:
-                    print("Velden:", ", ".join(sorted(alles[0])))
+                    tellen(alles, nu.date())
             except (HTTPError, URLError, TimeoutError, ValueError) as ex:
                 print(f"Tellen zonder filter lukte niet ({type(ex).__name__}).")
         print("Proef: FLEKS_LIVE staat niet op ja, dus er is niks gepubliceerd.")
