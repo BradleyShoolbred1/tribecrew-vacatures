@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inhoud import (Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
+from inhoud import (Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,13 +125,22 @@ def faq_ld(items):
 
 
 # ------------------------------------------------------------------ bouwstenen
+APPSTORE = "https://apps.apple.com/nl/app/fleks/id1390468228"
+PLAYSTORE = "https://play.google.com/store/apps/details?id=com.fleksworks.general&hl=nl"
+# zelfde blok staat in index.html; js/site.js vult het uit data/diensten.json
+DIENSTEN = '''<section id="diensten" class="na" hidden><div class="w">
+  <div class="kop"><div><span class="eb y">Nu open</span><h2>Open diensten</h2></div>
+    <p>Deze lijst komt rechtstreeks uit onze planning.</p></div>
+  <ul class="diensten"></ul>
+</div></section>'''
+
 NAV = [("Home", "/", "#top"), ("Vacatures", "/vacatures/", "#vacatures"), ("Loon", "/loon/", "#loon"),
        ("Voor wie", "/#voor-wie", "#voor-wie"), ("Over ons", "", ""),
        ("Contact", "#contact", "#contact")]
 
 
 # uitklapmenu; op de homepage staat dezelfde regel in index.html
-SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
+SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/vacatures/">Vacatures bij TribeCrew</a><a href="/crew/">Crew inloggen</a></div></div>'''
 
 
 def header(aan):
@@ -165,7 +174,7 @@ def footer():
   <div class="fg">
     <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
-    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/voor-ouders/">Voor ouders</a></li></ul></div>
+    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/voor-ouders/">Voor ouders</a></li><li><a href="/crew/">Crew inloggen</a></li></ul></div>
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
@@ -575,7 +584,7 @@ def paginas():
     soorten = [(d["kaarttitel"], d["kaarttekst"], d["slug"]) for d in [*DOELGROEPEN, *ZOEKPAGINAS]]
     P.append(landing("vacatures/", "Vacatures", VACATURES, cr, "Vacatures", knop=knoppen(), onder=cijfers(STD_CIJFERS),
                      voor=sectie("Alle vacatures", f'<div class="vacs">{"".join(vac_kaart(v) for v in VAC)}</div>', na=False,
-                                 kop_p="Tik bij je favoriete functie op Meld je aan. Die staat dan al aangevinkt in het formulier."),
+                                 kop_p="Tik bij je favoriete functie op Meld je aan. Die staat dan al aangevinkt in het formulier.") + DIENSTEN,
                      na_vraag=sectie("Wat past bij jouw situatie?", rel([("", t, e(x), f"/{u}/", "Lees meer") for t, x, u in soorten], vier=True)[:-6]
                                      + '<article class="kaart klik twijfel"><h3><a href="#aanmelden" data-functie="Weet ik nog niet">Weet je het nog niet?</a></h3><p>Meld je gewoon aan. Dan kijken we samen wat bij je past.</p><span class="meer">Meld je aan</span></article></div>', eb="Voor wie", vlak=True)))
 
@@ -663,6 +672,26 @@ def paginas():
                       body=phero(cr, eb, e(p["h1"]), e(p["lead"]), knoppen(tweede=tweede), (p["img"], p["alt"])) + body
                       + faq(eigen_vragen(p, "loon/"))))
 
+    # voor wie al bij ons werkt: naar de Fleks-app (de webinlog van Fleks is alleen voor werkgevers)
+    p, cr = CREWPAGINA, [H, ("Crew inloggen", "/crew/")]
+    appje = lambda t: e(f'https://wa.me/{GEG["wa"]}?text=' + quote(t))
+    kaart = lambda h, x, link: f'<div class="kaart"><h3>{h}</h3><p>{x}</p>{link}</div>'
+    app = lambda tekst, t: f'<a class="meer" href="{appje(t)}" target="_blank" rel="noopener">{tekst}</a>'
+    P.append(dict(pad="crew/", nav="", noindex=True, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}', ld=[kruimel_ld(cr)],
+                  body=phero(cr, "Voor de crew", p["h1"], p["lead"],
+                             f'<a class="btn p" data-app="ios" href="{APPSTORE}" target="_blank" rel="noopener">Open Fleks op iPhone</a><a class="btn p" data-app="android" href="{e(PLAYSTORE)}" target="_blank" rel="noopener">Open Fleks op Android</a>',
+                             (p["img"], p["alt"]), eby=True)
+                  + sectie("Snel regelen", '<div class="grid2 info">'
+                           + kaart("Ziek of kun je niet?", "Tot 48 uur voor je dienst meld je je af in Fleks. Is het later of ben je ziek? App of bel dan meteen.", app("App Bradley", "Hoi Bradley, ik kan niet werken op "))
+                           + kaart("Klopt er iets niet aan je uren?", "Stuur de datum en de juiste tijden. Dan kijken we het na en passen we het aan.", app("Geef je uren door", "Hoi Bradley, mijn uren kloppen niet. Het gaat om de dienst van "))
+                           + kaart("Vraag over je loon of contract?", "Je contract, loonstrook en uitbetaling lopen via Staffable. Je loon krijg je elke week.", '<a class="meer" href="/staffable/">Zo werkt Staffable</a>')
+                           + kaart("Lukt het inloggen niet?", "Nog geen uitnodiging gehad, of kom je er niet in? Stuur een appje, dan kijken we mee.", app("Vraag om hulp", "Hoi Bradley, het inloggen in Fleks lukt niet. Mijn naam is "))
+                           + "</div>", na=False),
+                  wa='''<div class="waband ouders" id="aanmelden"><div class="w">
+  <div><h2>Werk je nog niet bij ons?</h2><p>Dan heb je de app nog niet nodig. Meld je eerst aan, dat duurt een minuut.</p></div>
+  <div class="knoppen"><a class="btn p" href="/solliciteren/#aanmelden">Meld je aan</a><a class="btn ol" href="/fleks/">Zo werkt Fleks</a></div>
+</div></div>'''))
+
     p = FLEKSPAGINA
     zoinfo("fleks/", "Fleks", "Onze planningsapp", p, ("#stappen", "Zo werkt het"),
            sectie("Alles in één app", app_blok(), eb="De app", na=False, id_="app",
@@ -671,7 +700,7 @@ def paginas():
                     kop_p="Je hebt je aangemeld voor een dienst. En dan?")
            + sectie("Zo begin je", '''<div class="grid2 metteg">
     ''' + tegel("tussenjaar") + '''
-    <div class="kaart"><h3>De app installeren</h3><ul class="zonlijst"><li>Ben je aangenomen, dan krijg je een uitnodiging voor Fleks.</li><li>Zoek op Fleks in de <a href="https://apps.apple.com/nl/app/fleks/id1390468228" target="_blank" rel="noopener">App Store</a> of in Google Play en download de app.</li><li>Maak je account aan en controleer je gegevens.</li><li>Geef door wanneer je kunt werken.</li></ul></div>
+    <div class="kaart"><h3>De app installeren</h3><ul class="zonlijst"><li>Ben je aangenomen, dan krijg je een uitnodiging voor Fleks.</li><li>Zoek op Fleks in de <a href="https://apps.apple.com/nl/app/fleks/id1390468228" target="_blank" rel="noopener">App Store</a> of in <a href="https://play.google.com/store/apps/details?id=com.fleksworks.general&amp;hl=nl" target="_blank" rel="noopener">Google Play</a> en download de app.</li><li>Maak je account aan en controleer je gegevens.</li><li>Geef door wanneer je kunt werken.</li></ul></div>
     <div class="kaart"><h3>Handig om te doen</h3><ul class="zonlijst"><li>Zet meldingen aan, dan mis je geen nieuwe diensten.</li><li>Houd bij wanneer je kunt. Dan vragen we je niet voor dagen dat je les hebt.</li><li>Kijk de dag ervoor nog even naar de tijd en het adres.</li><li>Kun je toch niet? Meld je af, uiterlijk 48 uur voor je dienst.</li></ul></div>
   </div>''', eb="Aan de slag", id_="beginnen", vlak=True))
 

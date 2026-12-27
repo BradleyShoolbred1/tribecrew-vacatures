@@ -63,3 +63,5 @@ Wat er gecontroleerd wordt, per pagina: `lang="nl"`, titel (aanwezig, 30–65 te
 - **Bing** (en via Bing ook DuckDuckGo en Ecosia): sitemap indienen in Bing Webmaster Tools. Na wijzigingen `python tools/indexnow.py`.
 
 Lokaal bekijken: start in deze map `python -m http.server` en ga naar http://localhost:8000 (direct openen van `index.html` werkt niet goed, omdat de paden vanaf de root lopen).
+
+Diensten uit Fleks: `tools/fleks-diensten.py` draait elk uur via GitHub Actions en vult `data/diensten.json`. Zie de uitleg bovenin dat script.

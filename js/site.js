@@ -90,10 +90,29 @@ document.querySelectorAll('.meldform').forEach(f=>{
   mail.addEventListener('click',()=>meet('mail_geopend'));
   f.addEventListener('change',()=>meet('aanmelden_begonnen'),{once:true});
   /* Knop bij een vacature: die functie staat alvast aangevinkt */
-  document.querySelectorAll('[data-functie]').forEach(a=>a.addEventListener('click',()=>{
-    functies.forEach(c=>{if(c.value===a.dataset.functie){c.checked=true;kies(c)}});f.dataset.stap=1;kop.firstElementChild.textContent='Stap 1 van 2';zet()}));
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-functie]');if(!a)return;
+    functies.forEach(c=>{if(c.value===a.dataset.functie){c.checked=true;kies(c)}});f.dataset.stap=1;kop.firstElementChild.textContent='Stap 1 van 2';zet()});
   addEventListener('pageshow',zet);zet();
 });
+
+/* Open diensten uit Fleks (data/diensten.json, elk uur ververst). Leeg, voorbij of te oud: het blok blijft weg */
+const open_=document.getElementById('diensten');
+if(open_)fetch('/data/diensten.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  const nu=new Date(),vandaag=nu.toLocaleDateString('sv-SE',{timeZone:'Europe/Amsterdam'});
+  if(!d.bijgewerkt||nu-new Date(d.bijgewerkt)>2*864e5)return;
+  const rij=d.diensten.filter(x=>x.datum>vandaag).slice(0,6);if(!rij.length)return;
+  const maak=(t,k,x)=>{const n=document.createElement(t);if(k)n.className=k;n.textContent=x||'';return n};
+  const ul=open_.querySelector('ul');
+  rij.forEach(x=>{const dag=new Date(x.datum+'T12:00:00'),deel=o=>dag.toLocaleDateString('nl-NL',o).replace('.','');
+    const li=maak('li','kaart'),tm=maak('time','');tm.dateTime=x.datum;tm.append(maak('small','',deel({weekday:'short'})),maak('b','',String(dag.getDate())),maak('small','',deel({month:'short'})));
+    const m=maak('div','');m.append(maak('h3','',x.functie),maak('p','',x.plaats+', '+(x.eind?x.begin+' tot '+x.eind:'vanaf '+x.begin)));
+    const a=maak('a','btn ol','Meld je aan');a.href='#aanmelden';a.dataset.functie=x.functie;a.setAttribute('aria-label','Meld je aan voor '+x.functie+' in '+x.plaats);
+    li.append(tm,m,a);ul.append(li)});
+  open_.hidden=false}).catch(()=>{});
+
+/* Crew inloggen: op een telefoon alleen de knop van je eigen appwinkel */
+const soort=/android/i.test(navigator.userAgent)?'android':/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':'';
+if(soort)document.querySelectorAll('[data-app]').forEach(a=>{if(a.dataset.app!==soort)a.remove();else a.textContent='Open Fleks'});
 
 /* Loon per week uitrekenen (/loon/) */
 const rek=document.querySelector('.rekenaar');

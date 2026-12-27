@@ -307,6 +307,14 @@ LOONPAGINA = {
     ] + q("allin", "week", "reis", "leeftijd"),
 }
 
+CREWPAGINA = {
+    "img": "home.webp", "alt": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
+    "title": "Crew inloggen: je diensten in Fleks | TribeCrew",
+    "desc": "Werk je bij TribeCrew? Open Fleks om je diensten te bekijken, je beschikbaarheid door te geven en in te checken.",
+    "h1": "Naar je diensten",
+    "lead": "Werk je bij ons? In de Fleks-app staan je diensten, tijden en adressen. Je logt in met het account dat je na onze uitnodiging hebt gemaakt.",
+}
+
 FLEKSPAGINA = {
     "img": "runner.webp", "alt": "Drie crewleden aan het werk achter een drukke festivalbar",
     "title": "Fleks: de planningsapp van TribeCrew | Zo werkt het",
@@ -413,7 +421,7 @@ TEAM = [
     {"naam": "Bradley Shoolbred", "rol": "Oprichter", "img": "bradley.webp",
      "tekst": "Een goed team en een volle tent, daar doe ik het voor. Je komt me gewoon tegen op de vloer."},
     # "tekst" is iets persoonlijks van die persoon zelf, nooit een functieomschrijving; zonder tekst staan er alleen naam en level
-    {"naam": "Kevin Kruchten", "rol": "Chief"},
+    {"naam": "Kevin van Krugten", "rol": "Chief"},
     {"naam": "Gideon", "rol": "Core Crew"},
     {"naam": "Robert", "rol": "Core Crew"},
 ]

@@ -1,0 +1,31 @@
+name: Diensten uit Fleks
+on:
+  schedule:
+    - cron: "17 5-21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: fleks
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diensten ophalen
+        env:
+          FLEKS_API_KEY: ${{ secrets.FLEKS_API_KEY }}
+          FLEKS_LIVE: ${{ vars.FLEKS_LIVE }}
+        run: python3 tools/fleks-diensten.py
+      - name: Opslaan en site bijwerken
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- data/diensten.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/diensten.json
+          git commit -qm "Diensten uit Fleks bijgewerkt"
+          git pull -q --rebase && git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

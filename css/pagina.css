@@ -566,3 +566,12 @@ main .phero:has(+#verhaal){position:relative;z-index:1}#verhaal{margin-top:-30px
 main :is(.metteg>.kaart,.afspraken>.kaart){--k:250,168,0;background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.24),rgba(var(--k),.05) 62%),#120e0d;border-color:rgba(var(--k),.26)}
 main :is(.metteg>.kaart+.kaart,.afspraken>.kaart:nth-child(3n+2)){--k:240,84,30}main .afspraken>.kaart.kaart:nth-child(3n){--k:232,40,104}
 html[data-thema=licht] main :is(.metteg>.kaart,.afspraken>.kaart){background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.26),rgba(var(--k),.07) 65%),#fff}
+/* ---- open diensten uit Fleks */
+.diensten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+main .diensten>.kaart{background:radial-gradient(120% 130% at 100% 0,rgba(250,168,0,.2),rgba(250,168,0,.05) 62%),#120e0d;border-color:rgba(250,168,0,.26);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 20px 16px 16px}
+.diensten time{display:grid;justify-items:center;width:72px;padding:10px 0;border-radius:16px;background:linear-gradient(140deg,#fcd21a,#f9a708);color:#141012;line-height:1.1}
+.diensten time b{font:900 32px/1 "Barlow Condensed",Impact,sans-serif}.diensten time small{font-size:14px;font-weight:600}
+.diensten h3{margin:0}.diensten p{margin:2px 0 0}
+@media(max-width:1080px){.diensten{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){main .diensten>.kaart{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}.diensten .btn{grid-column:1/-1;justify-content:center}}
+html[data-thema=licht] main .diensten>.kaart{background:#fff;border-color:rgba(20,16,18,.1)}
