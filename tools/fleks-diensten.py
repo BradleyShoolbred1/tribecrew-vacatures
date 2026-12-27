@@ -82,8 +82,12 @@ def omzetten(jobs, vandaag):
     return uit[:MAX], over
 
 
-def ophalen(sleutel, vandaag):
-    q = urlencode({"startDateMin": vandaag.isoformat(), "isFull": "false", "isTemplate": "false", "isArchived": "false", "limit": 500})
+def ophalen(sleutel, vandaag=None):
+    """Zonder datum: alles wat Fleks geeft, alleen om te tellen in een proef."""
+    q = {"limit": 500}
+    if vandaag:
+        q.update(startDateMin=vandaag.isoformat(), isFull="false", isTemplate="false", isArchived="false")
+    q = urlencode(q)
     with urlopen(Request(f"{API}?{q}", headers={"x-api-key": sleutel, "Accept": "application/json"}), timeout=30) as r:
         return json.load(r)
 
@@ -107,6 +111,14 @@ def main():
     if jobs and not diensten:
         print("Velden in het antwoord:", ", ".join(sorted(jobs[0])))
     if os.environ.get("FLEKS_LIVE", "").strip().lower() != "ja":
+        if not jobs:
+            try:
+                alles = lijst(ophalen(sleutel))
+                print(f"Zonder filter: {len(alles)} diensten in Fleks.")
+                if alles:
+                    print("Velden:", ", ".join(sorted(alles[0])))
+            except (HTTPError, URLError, TimeoutError, ValueError) as ex:
+                print(f"Tellen zonder filter lukte niet ({type(ex).__name__}).")
         print("Proef: FLEKS_LIVE staat niet op ja, dus er is niks gepubliceerd.")
         return 0
     oud = json.loads(BESTAND.read_text(encoding="utf-8"))
