@@ -126,6 +126,7 @@ def faq_ld(items):
 
 # ------------------------------------------------------------------ bouwstenen
 APPSTORE = "https://apps.apple.com/nl/app/fleks/id1390468228"
+CREWWEB = "https://mobile.app.fleks.works/"  # webversie voor medewerkers
 PLAYSTORE = "https://play.google.com/store/apps/details?id=com.fleksworks.general&hl=nl"
 # zelfde blok staat in index.html; js/site.js vult het uit data/diensten.json
 DIENSTEN = '''<section id="diensten" class="na" hidden><div class="w">
@@ -672,27 +673,33 @@ def paginas():
                       body=phero(cr, eb, e(p["h1"]), e(p["lead"]), knoppen(tweede=tweede), (p["img"], p["alt"])) + body
                       + faq(eigen_vragen(p, "loon/"))))
 
-    # Crew login: de webinlog van Fleks is alleen voor werkgevers, dus crew gaat via de app.
+    # Crew login: ons eigen welkomstscherm, daarna het echte inlogscherm voor medewerkers bij Fleks.
+    # Hier nooit velden voor gebruikersnaam of wachtwoord zetten: die horen alleen bij Fleks zelf.
     # Op deze pagina noemen we Fleks bewust niet; uitleg staat op /fleks/ en in de privacyverklaring.
     p, cr = CREWPAGINA, [H, ("Crew login", "/crew/")]
     appje = lambda t: e(f'https://wa.me/{GEG["wa"]}?text=' + quote(t))
     ic = lambda d: f'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
     uit = ' target="_blank" rel="noopener"'
     tegels = "".join(f'<div class="kaart klik"><span class="ic">{ic(d)}</span><h3><a href="{u}"{x}>{h}</a></h3><p>{tx}</p></div>' for h, tx, u, x, d in [
-        ("Mijn diensten", "Bekijk waar en hoe laat je werkt.", "#app", " data-crewapp", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
-        ("Beschikbaarheid", "Geef door wanneer je kunt werken.", "#app", " data-crewapp", '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
+        ("Mijn diensten", "Bekijk waar en hoe laat je werkt.", CREWWEB, "", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+        ("Beschikbaarheid", "Geef door wanneer je kunt werken.", CREWWEB, "", '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
         ("Loon en contract", "Lees waar je loonstrook en contract staan.", "/staffable/", "", '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'),
-        ("Ziek of kun je niet?", "Kan het niet meer in de app? App of bel meteen.", appje("Hoi Bradley, ik kan niet werken op "), uit, '<path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/>'),
+        ("Ziek of kun je niet?", "Kun je je niet meer afmelden? App of bel meteen.", appje("Hoi Bradley, ik kan niet werken op "), uit, '<path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/>'),
         ("Uren kloppen niet", "Stuur de datum en de juiste tijden.", appje("Hoi Bradley, mijn uren kloppen niet. Het gaat om de dienst van "), uit, '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
         ("Hulp bij inloggen", "Nog geen uitnodiging of kom je er niet in?", appje("Hoi Bradley, het inloggen lukt niet. Mijn naam is "), uit, '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/>'),
     ])
-    P.append(dict(pad="crew/", nav="", noindex=True, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}', ld=[kruimel_ld(cr)],
-                  body=phero(cr, "Crew login", p["h1"], p["lead"],
-                             f'<a class="btn p" id="app" data-app="ios" href="{APPSTORE}" target="_blank" rel="noopener">Open op iPhone</a><a class="btn p" data-app="android" href="{e(PLAYSTORE)}" target="_blank" rel="noopener">Open op Android</a>',
-                             (p["img"], p["alt"]), eby=True)
+    P.append(dict(pad="crew/", nav="", noindex=True, title=p["title"], desc=p["desc"], ld=[kruimel_ld(cr)],
+                  body=phero(cr, "Voor de crew", p["h1"], p["lead"], beeld=f'''<div class="inlog">
+      <img src="/img/logo-donker.svg" alt="" width="66" height="73">
+      <h2>Welkom terug</h2>
+      <p>Log in met de gebruikersnaam en het wachtwoord van je crewaccount.</p>
+      <a class="btn p" href="{CREWWEB}">Inloggen</a>
+      <p class="klein">Je gaat naar het beveiligde inlogscherm van onze planning. Dat scherm is paars, dat hoort zo.</p>
+      <div class="apps"><span>Liever de app?</span><a data-app="ios" href="{APPSTORE}" target="_blank" rel="noopener">iPhone</a><a data-app="android" href="{e(PLAYSTORE)}" target="_blank" rel="noopener">Android</a></div>
+    </div>''', eby=True)
                   + sectie("Wat wil je doen?", f'<div class="grid3 info crewtegels">{tegels}</div><p class="planners">Maak je de planning? <a href="https://app.fleks.works/" target="_blank" rel="noopener">Log in als planner</a></p>', na=False),
                   wa='''<div class="waband ouders" id="aanmelden"><div class="w">
-  <div><h2>Werk je nog niet bij ons?</h2><p>Meld je eerst aan, dat duurt een minuut. Daarna krijg je een uitnodiging voor de app.</p></div>
+  <div><h2>Werk je nog niet bij ons?</h2><p>Meld je eerst aan, dat duurt een minuut. Word je aangenomen, dan krijg je van ons een uitnodiging.</p></div>
   <div class="knoppen"><a class="btn p" href="/solliciteren/#aanmelden">Meld je aan</a></div>
 </div></div>'''))
 

@@ -310,9 +310,9 @@ LOONPAGINA = {
 CREWPAGINA = {
     "img": "home.webp", "alt": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
     "title": "Crew login: naar je diensten | TribeCrew",
-    "desc": "Werk je bij TribeCrew? Open de crew-app en bekijk je diensten, geef je beschikbaarheid door of regel iets met ons.",
+    "desc": "Werk je bij TribeCrew? Log in en bekijk je diensten, geef je beschikbaarheid door of regel iets met ons.",
     "h1": "Naar je diensten",
-    "lead": "Werk je bij ons? In de crew-app staan je diensten, tijden en adressen. Je logt in met het account dat je na onze uitnodiging hebt gemaakt.",
+    "lead": "Bekijk waar en hoe laat je werkt en geef door wanneer je kunt.",
 }
 
 FLEKSPAGINA = {
