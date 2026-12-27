@@ -535,3 +535,34 @@ main .feiten>.kaart:nth-child(7){background:linear-gradient(140deg,#c91a58,#9610
 html[data-thema=licht] main :is(.info,.feiten)>.kaart{background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.26),rgba(var(--k),.07) 65%),#fff}
 html[data-thema=licht] .feiten>.kaart:nth-child(4) b{color:#a34700}html[data-thema=licht] .feiten>.kaart:nth-child(5) b{color:#b8124e}html[data-thema=licht] .feiten>.kaart:nth-child(6) b{color:#8a5a00}
 html[data-thema=licht] main .feiten>.kaart:nth-child(3){background:linear-gradient(140deg,#fcd21a,#f9a708)}html[data-thema=licht] main .feiten>.kaart:nth-child(7){background:linear-gradient(140deg,#c91a58,#96103f)}
+/* ---- Over ons: foto bij het verhaal, een kleurvlak voor Bradley, tijdlijn van geel naar roze en gekleurde kaarten */
+#verhaal .verhaal{border-top:0;padding:0;align-items:stretch;gap:28px 56px}#verhaal .verhaal>div:first-child{display:flex;flex-direction:column}
+#verhaal .tegel{flex:1;margin-top:26px;min-height:260px}#verhaal .tegel img{object-position:66% 20%}#verhaal h3{font-size:clamp(38px,min(4.6vw,8vh),62px)}
+main .wieblok{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;align-items:stretch;background:#231415;border:1px solid rgba(255,255,255,.1)}
+main .wieblok>div:first-child{position:relative;top:auto;padding:clamp(28px,3.6vw,48px);background:linear-gradient(140deg,#d01e5c,#8f0f3d);overflow:hidden;isolation:isolate}
+.wieblok>div:first-child::after{content:"";position:absolute;right:-70px;bottom:-16px;width:380px;aspect-ratio:112/58;background:url(/img/zon.svg) 50%/contain no-repeat;opacity:.28;z-index:-1}
+.wieblok>div:first-child :is(.eb,h2,.uitspraak){color:#fff}.wieblok .uitspraak{border-left-color:#fcd21a}
+main .wieblok .tekst{padding:clamp(28px,3.6vw,48px);display:flex;flex-direction:column;justify-content:center}.wieblok .tekst p:last-child{margin-bottom:0}
+.tijdlijn li:nth-child(n) b,.tijdlijn li:nth-child(n)>div{background:var(--t);color:#141012}.tijdlijn li:nth-child(1){--t:#fccb17}.tijdlijn li:nth-child(2){--t:#fba00f}.tijdlijn li:nth-child(3){--t:#f8703a}
+.tijdlijn li:nth-child(4){--t:#c91a58}.tijdlijn li:nth-child(4) b,.tijdlijn li:nth-child(4)>div{color:#fff}
+main .waarden>.kaart{--k:250,168,0;border:1px solid rgba(var(--k),.28);background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.26),rgba(var(--k),.06) 62%),#120e0d}main .waarden>.kaart:nth-child(2){--k:240,84,30}main .waarden>.kaart:nth-child(3){--k:232,40,104}
+.waarden h3{font:900 32px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
+main .afspraak>.kaart{border-color:transparent;background:linear-gradient(140deg,#fcd21a,#f9a708);color:#141012}main .afspraak>.kaart+.kaart{background:linear-gradient(140deg,#c91a58,#96103f);color:#fff}
+main .afspraak .eb{font:900 30px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:0;color:inherit}main .afspraak .eb::before{display:none}main .afspraak li{color:inherit}
+main .afspraak .kaart li::before{width:20px;height:11px;margin-top:9px;border-radius:0;box-shadow:none;background:url(/img/zon.svg) 50%/contain no-repeat;filter:brightness(0)}main .afspraak .kaart+.kaart li::before{background:url(/img/zon.svg) 50%/contain no-repeat;box-shadow:none;filter:brightness(0) invert(1)}
+main .gegkaart{background:radial-gradient(90% 160% at 100% 0,rgba(250,168,0,.2),rgba(250,168,0,.04) 65%),#120e0d;border-color:rgba(250,168,0,.26)}
+.gegkaart .gegevens{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}.gegkaart dt{font-size:15px;margin-bottom:2px}.gegkaart dd{font-weight:600;overflow-wrap:anywhere}
+html[data-thema=licht] main .wieblok{background:#fff;border-color:rgba(20,16,18,.1)}html[data-thema=licht] main .waarden>.kaart{border-left-width:1px;background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.28),rgba(var(--k),.08) 65%),#fff}
+html[data-thema=licht] main .gegkaart{background:radial-gradient(90% 160% at 100% 0,rgba(250,168,0,.24),rgba(250,168,0,.06) 65%),#fff}
+html[data-thema=licht] main .afspraak>.kaart{background:linear-gradient(140deg,#fcd21a,#f9a708)}html[data-thema=licht] main .afspraak>.kaart+.kaart{background:linear-gradient(140deg,#c91a58,#96103f)}
+@media(max-width:1080px){main .wieblok{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#verhaal .tegel{flex:none;min-height:0;margin-top:18px}#verhaal .verhaal{gap:20px}.wieblok>div:first-child::after{width:260px}.gegkaart .gegevens{grid-template-columns:minmax(0,1fr);gap:6px}}
+main .afspraak .kaart li:nth-child(n)::before{background:url(/img/zon.svg) 50%/contain no-repeat!important;box-shadow:none!important}
+html[data-thema=licht] main .waarden>.kaart{border:1px solid rgba(var(--k),.3)!important}
+.wieblok>div:first-child::after{width:250px;right:-44px;opacity:.22}
+main .phero:has(+#verhaal){position:relative;z-index:1}#verhaal{margin-top:-30px;padding-top:calc(clamp(60px,11vh,110px) + 30px)}
+@media(max-width:760px){.wieblok>div:first-child::after{width:150px;right:-26px}main .wieblok>div:first-child{padding-bottom:64px}}
+/* vacatures: taken en 'goed om te weten' ook in warme tinten */
+main :is(.metteg>.kaart,.afspraken>.kaart){--k:250,168,0;background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.24),rgba(var(--k),.05) 62%),#120e0d;border-color:rgba(var(--k),.26)}
+main :is(.metteg>.kaart+.kaart,.afspraken>.kaart:nth-child(3n+2)){--k:240,84,30}main .afspraken>.kaart.kaart:nth-child(3n){--k:232,40,104}
+html[data-thema=licht] main :is(.metteg>.kaart,.afspraken>.kaart){background:radial-gradient(120% 130% at 100% 0,rgba(var(--k),.26),rgba(var(--k),.07) 65%),#fff}

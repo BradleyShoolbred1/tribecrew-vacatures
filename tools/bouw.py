@@ -723,11 +723,12 @@ def paginas():
 
     # over
     cr = [H, ("Over TribeCrew", "/over-tribecrew/")]
-    verhaal = '''<section id="verhaal"><div class="w">
+    verhaal = '''<section id="verhaal" class="vlak"><div class="w">
   <div class="verhaal">
     <div>
       <span class="eb y">Ons verhaal</span>
       <h3>Een crew die voor elkaar gaat</h3>
+      ''' + tegel("bar") + '''
     </div>
     <div>
       <p class="lead">We willen een team neerzetten dat echt klopt. Daar gaan we voor.</p>
@@ -740,8 +741,8 @@ def paginas():
     over_extra = (blok("Hoi, ik ben Bradley", "Wie er achter zit", [
         "Ik werk sinds 2019 in de horeca en op evenementen. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
         "Met een vast team heb je aan een half woord genoeg. Je springt voor elkaar in en gaat met een goed gevoel naar huis.",
-        "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "", links='<p class="uitspraak">Met de juiste mensen naast je is de drukste avond ook de leukste.</p>')
-        + f'<section class="na"><div class="w"><div class="kop"><div><span class="eb y">Mijn weg naar TribeCrew</span><h2>Begonnen op de vloer</h2></div></div>{tijdlijn()}</div></section>'
+        "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "", links='<p class="uitspraak">Met de juiste mensen naast je is de drukste avond ook de leukste.</p>').replace('class="blok"', 'class="blok wieblok"')
+        + f'<section class="vlak"><div class="w"><div class="kop"><div><span class="eb y">Mijn weg naar TribeCrew</span><h2>Begonnen op de vloer</h2></div></div>{tijdlijn()}</div></section>'
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
     <div class="kaart"><h3>Kwaliteit leveren</h3><p>Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij ook.</p></div>
@@ -762,10 +763,10 @@ def paginas():
     </ul>
   </div></div></section>'''
 )
-    gegevens = sectie("Bedrijfsgegevens", f'''<div class="kaart" style="max-width:720px"><dl class="gegevens">
-    <dt>Naam</dt><dd>{e(GEG["handelsnaam"])}</dd><dt>KvK-nummer</dt><dd>{GEG["kvk"]}</dd>
-    <dt>Adres</dt><dd>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</dd>
-    <dt>WhatsApp</dt><dd><a href="{e(wa())}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></dd><dt>E-mail</dt><dd><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></dd>
+    gegevens = sectie("Bedrijfsgegevens", f'''<div class="kaart gegkaart"><dl class="gegevens">
+    <div><dt>Naam</dt><dd>{e(GEG["handelsnaam"])}</dd></div><div><dt>KvK-nummer</dt><dd>{GEG["kvk"]}</dd></div>
+    <div><dt>Adres</dt><dd>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}</dd></div>
+    <div><dt>WhatsApp</dt><dd><a href="{e(wa())}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></dd></div><div><dt>E-mail</dt><dd><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></dd></div>
   </dl></div>''', eb="Contact")
     P.append(landing("over-tribecrew/", "Over ons", OVERPAGINA, cr, "Over ons", eby=True, voor=verhaal,
                      knop='<div class="knoppen"><a class="btn p" href="#aanmelden">Meld je aan</a><a class="btn ol" href="/team/">Ontmoet het team</a></div>', ld_extra=[dict(ORG)],
