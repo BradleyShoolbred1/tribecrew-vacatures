@@ -576,13 +576,14 @@ main .diensten>.kaart{background:radial-gradient(120% 130% at 100% 0,rgba(250,16
 @media(max-width:480px){main .diensten>.kaart{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}.diensten .btn{grid-column:1/-1;justify-content:center}}
 html[data-thema=licht] main .diensten>.kaart{background:#fff;border-color:rgba(20,16,18,.1)}
 /* ---- crew login */
-.crewknop{display:inline-flex;align-items:center;gap:8px;align-self:center;min-height:46px;padding:0 16px;border-radius:14px;background:rgba(0,0,0,.07);color:#141012;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none;flex:none}
-.crewknop:hover{background:rgba(0,0,0,.13)}
+.crewknop{position:relative;display:inline-flex;align-items:center;align-self:center;white-space:pre;height:34px;padding:0 12px;border:1px solid rgba(20,16,18,.28);border-radius:99px;color:#141012;font-size:14px;font-weight:600;text-decoration:none;flex:none}
+.crewknop::before{content:"";position:absolute;inset:-6px 0}
+.crewknop:hover{background:#141012;border-color:#141012;color:#fff}
 .crewlink{display:none!important}
 @media(min-width:1081px){.nav .links>a:first-child,.nav .brand small{display:none}}
 @media(max-width:1080px){.links .crewlink{display:block!important}}
-@media(max-width:600px){.crewknop{padding:0;width:46px;justify-content:center}.crewknop span{display:none}}
-@media(max-width:379px){.crewknop{display:none}}
+@media(max-width:600px){.crewknop{padding:0 10px;text-transform:capitalize}.crewknop span{display:none}}
+@media(max-width:369px){.crewknop{display:none}}
 .crewtegels .ic{display:grid;place-items:center;width:52px;height:52px;margin-bottom:16px;border-radius:16px;background:linear-gradient(140deg,#fcd21a,#f9a708);color:#141012}
 .planners{margin:28px 0 0;font-size:16px}.planners a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:419px){.nav .rechts{gap:5px}.nav .rechts .cta{padding:8px 12px;font-size:15px;flex:none;margin:0}}
+@media(max-width:419px){.nav{gap:0}.nav .brand{padding-right:0;padding-left:14px}.nav .rechts{gap:5px;margin-right:8px}.nav .rechts .cta{padding:8px 12px;font-size:15px;flex:none;margin:0}}
