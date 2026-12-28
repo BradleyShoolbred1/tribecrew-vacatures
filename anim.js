@@ -3,7 +3,27 @@
 (()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const muis=matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.documentElement.classList.add('anim');
+
+  /* magnetische knoppen */
+  if(muis)$$('.btn:not(.vac .btn),.wabtn').forEach(b=>{
+    b.classList.add('mag');
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+      b.classList.add('hov');
+      b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`;});
+    b.addEventListener('pointerleave',()=>{b.classList.remove('hov');b.style.transform='';});
+  });
+
+  /* kaarten kantelen licht */
+  if(muis)$$('.vac,.wie').forEach(k=>{
+    k.classList.add('tilt');
+    k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      k.classList.add('hov');
+      k.style.setProperty('--mx',x*100+'%');k.style.setProperty('--my',y*100+'%');
+      k.style.transform=`perspective(900px) rotateX(${(.5-y)*5}deg) rotateY(${(x-.5)*6}deg) translateY(-4px)`;});
+    k.addEventListener('pointerleave',()=>{k.classList.remove('hov');k.style.transform='';});
+  });
 
   /* ---- uit het prototype: verschijnen bij het scrollen. Wat bij het openen al in beeld staat, blijft gewoon staan. */
   const later=el=>el.getBoundingClientRect().top>innerHeight*.92;
@@ -53,7 +73,7 @@
       if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;
       document.querySelectorAll('.zoombron').forEach(x=>x.classList.remove('zoombron'));
       document.querySelectorAll('[data-zoom]').forEach(x=>x.style.viewTransitionName='none');
-      (a.closest('.kaart,.plek,.vac,.lvl,.stap,.cijfers>div')||a).classList.add('zoombron');
+      (a.closest('.kaart,.vac,.lvl,.stap,.cijfers>div')||a).classList.add('zoombron');
     });
     addEventListener('pageshow',()=>{document.querySelectorAll('.zoombron').forEach(x=>x.classList.remove('zoombron'));document.querySelectorAll('[data-zoom]').forEach(x=>x.style.viewTransitionName='');});
   }

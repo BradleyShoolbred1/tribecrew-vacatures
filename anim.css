@@ -5,13 +5,21 @@
 html.anim .btn{position:relative;overflow:hidden;isolation:isolate}
 html.anim .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 html.anim .btn:hover::before{transform:translateX(120%)}
+html.anim .btn::after{transition:transform .45s cubic-bezier(.34,1.6,.5,1)}
+html.anim .btn:hover::after{transform:translateX(4px) rotate(-45deg)}
 html.anim .btn:active{transform:scale(.96)!important}
 
 /* WhatsApp-knop: ring die uitdijt */
 html.anim .wabtn{position:relative}
 html.anim .wabtn svg{transition:transform .45s cubic-bezier(.34,1.6,.5,1)}
 html.anim .wabtn:hover svg{transform:rotate(-12deg) scale(1.08)}
+html.anim .wabtn::after{content:"";position:absolute;left:18px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:2px solid #25d366;opacity:0;pointer-events:none}
+html.anim .wabtn:hover::after{animation:ring 1.2s ease-out infinite}
 @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+
+/* magnetische knoppen (alleen met muis) */
+.mag{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.mag.hov{transition:transform .12s linear}
 
 /* ---------- groeipad: levels ---------- */
 html.anim .pad::before{transform:scaleX(0);transform-origin:left center;opacity:1;transition:transform 1.2s linear}
@@ -22,10 +30,20 @@ html.anim .lvl.aan .dot{transform:none;background:var(--y);color:#141012}
 html.anim .lvl:nth-child(4).aan .dot{background:var(--p);color:#fff}
 html.anim .lvl .kaart{transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}
 html.anim .lvl small{transition:color .3s}
-html.anim .lvl:hover .kaart{transform:translateY(-4px);border-color:rgba(228,169,64,.5);background:linear-gradient(180deg,rgba(228,169,64,.09),rgba(255,255,255,.015))}
-html.anim .lvl:hover .dot{box-shadow:0 0 0 6px var(--bg),0 0 0 9px rgba(228,169,64,.35)}
+html.anim .lvl:hover .kaart{transform:translateY(-4px);border-color:rgba(251,211,19,.5);background:linear-gradient(180deg,rgba(251,211,19,.09),rgba(255,255,255,.015))}
+html.anim .lvl:hover .dot{box-shadow:0 0 0 6px var(--bg),0 0 0 9px rgba(251,211,19,.35)}
 html.anim .lvl:hover small{color:var(--y)}
 @media(max-width:1080px){html.anim .pad::before{display:none}}
+
+/* ---------- kaarten kantelen licht onder de muis ---------- */
+.tilt{position:relative;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
+.tilt.hov{transition:transform .1s linear,box-shadow .45s,border-color .3s;box-shadow:0 26px 60px rgba(0,0,0,.5);border-color:rgba(251,211,19,.35)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(251,211,19,.1),transparent 45%);opacity:0;transition:opacity .3s}
+.tilt.hov::after{opacity:1}
+.wie img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.wie.hov img{transform:scale(1.06)}
+
+
 
 /* ---------- inzoomen naar een landingspagina (één geheel) ----------
    Werkt in Chrome/Edge (en nieuwere Safari); andere browsers openen de pagina gewoon. */
@@ -45,13 +63,13 @@ html.anim .lvl:hover small{color:var(--y)}
 html.anim .btn::before{background:#fffdf8;transform:translateY(102%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
 html.anim .btn:hover::before{transform:none}
 html.anim .btn.ol{transition:color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}html.anim .btn.ol:hover{color:#141012}
-html.anim[data-thema=licht] .btn::before{background:#141012}html.anim[data-thema=licht] .btn{transition:color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}html.anim[data-thema=licht] .btn:hover{color:#fffdf8}
+html.anim[data-thema=licht] .btn::before{background:#141012}html.anim[data-thema=licht] .btn{transition:color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}html.anim[data-thema=licht] .btn:hover{color:#fffdf8}html.anim[data-thema=licht] .btn:hover::after{background:#fbd313;color:#141012}
 }
 /* menu: zonnestreep onder de link, op telefoon gaat het open als een cirkel vanuit de knop */
 @media(hover:hover) and (min-width:1081px){
 html.anim .links a:not(.submenu a){position:relative}
-html.anim .links a:not(.submenu a):hover{background:none}html.anim .links a.on:not(.submenu a):hover{background:var(--geel)}
-html.anim .links a:not(.submenu a)::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#141012;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+html.anim .links a:not(.submenu a):hover{background:none}html.anim .links a.on:not(.submenu a):hover{background:linear-gradient(180deg,var(--y2),var(--o))}
+html.anim .links a:not(.submenu a)::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#fcc500,#f27d08 60%,#e5300c);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1)}
 html.anim .links a:not(.submenu a):hover::before{transform:none;transform-origin:left}
 }
 @media(max-width:1080px){
@@ -71,10 +89,12 @@ html.anim .links.open>:nth-child(2){animation-delay:.05s}html.anim .links.open>:
 .rijtje.zien .stukje{opacity:1;transform:none}
 .rijtje.tijdlijn svg{clip-path:inset(-10px 100% -10px 0);transition:clip-path 1.5s cubic-bezier(.45,0,.2,1)}.rijtje.tijdlijn.zien svg{clip-path:inset(-10px 0 -10px 0)}
 .rijtje.chat .stukje{transform:translateY(12px) scale(.94);transition-delay:calc(var(--i)*420ms)}.rijtje.chat .stukje.ik{transform-origin:100% 100%}.rijtje.chat .stukje.wij{transform-origin:0 100%}.rijtje.chat.zien .stukje{transform:none}
+/* kaarten kantelen een tikje */
+@media(hover:hover){html.anim .rel .kaart.klik,html.anim .krijg .kaart.klik,html.anim .muur .mens.klik{transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .2s}html.anim .rel .kaart.klik:hover,html.anim .krijg .kaart.klik:hover,html.anim .muur .mens.klik:hover{transform:translateY(-7px) rotate(-.9deg)}html.anim .rel .kaart.klik:nth-child(even):hover,html.anim .krijg .kaart.klik:nth-child(even):hover{transform:translateY(-7px) rotate(.9deg)}}
 /* rekenaar: bedrag veert mee */
 html.anim .uitkomst b.tik{animation:tik .3s cubic-bezier(.34,1.6,.5,1)}@keyframes tik{from{transform:scale(.965)}}.uitkomst b{transform-origin:0 60%}
 /* voortgang bovenin, puur css */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
-body::before{content:"";position:fixed;z-index:60;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#e7b846,#d57f33 60%,#c9692b);transform:scaleX(0);transform-origin:0 0;animation:vol linear both;animation-timeline:scroll();pointer-events:none}
+body::before{content:"";position:fixed;z-index:60;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#fcc500,#f27d08 60%,#e5300c);transform:scaleX(0);transform-origin:0 0;animation:vol linear both;animation-timeline:scroll();pointer-events:none}
 }}
 @keyframes vol{to{transform:none}}
