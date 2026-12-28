@@ -66,7 +66,7 @@ FOTO_ALT = {
     "tussenjaar": "Medewerker zet een drankje neer bij gasten op een terras",
     "opbouw": "Drie crewleden dragen lachend een lange tafel over een festivalterrein", "pauze": "Vier crewleden zitten lachend op pallets met een puntzak friet",
     "vrienden": "Twee vrienden lachen samen achter de bar", "naafloop": "Vijf crewleden met de armen om elkaar heen na een dienst",
-    "schort": "Crewlid krijgt hulp bij het strikken van een schort", "buddy": "Ervaren crewlid leert een nieuwe collega bier tappen",
+    "schort": "Crewlid helpt een lachende collega met zijn schort", "buddy": "Ervaren crewlid leert een nieuwe collega bier tappen",
     "spoelen": "Twee keukenhulpen lachen bij de spoelbak",
 }
 KAARTFOTO = {
