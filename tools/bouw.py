@@ -64,6 +64,10 @@ FOTO_ALT = {
     "regiomanager": "Leidinggevende met klembord op een festivalterrein", "runner": "Drie crewleden aan het werk achter een drukke festivalbar",
     "team": "Lachende crewleden in TribeCrew-shirts", "terras": "Medewerker met een dienblad vol drankjes op een festivalterras",
     "tussenjaar": "Medewerker zet een drankje neer bij gasten op een terras",
+    "opbouw": "Drie crewleden dragen lachend een lange tafel over een festivalterrein", "pauze": "Vier crewleden zitten lachend op kratten met een puntzak friet",
+    "vrienden": "Twee vrienden lachen samen achter de bar", "naafloop": "Vijf crewleden met de armen om elkaar heen na een dienst",
+    "schort": "Crewlid krijgt hulp bij het strikken van een schort", "buddy": "Ervaren crewlid leert een nieuwe collega bier tappen",
+    "spoelen": "Twee keukenhulpen lachen bij de spoelbak",
 }
 KAARTFOTO = {
     "/vacatures/bediening/": "bediening", "/vacatures/bar/": "bar", "/vacatures/partycatering/": "runner", "/vacatures/keukenhulp/": "keuken",
@@ -72,10 +76,10 @@ KAARTFOTO = {
 }
 # grote foto naast "Zo zit het"; steeds een andere dan bovenaan en in de kaarten eronder
 INFOFOTO = {
-    "vacatures/": "captain", "vacatures/bediening/": "terras", "vacatures/bar/": "level-crew", "vacatures/partycatering/": "core-crew",
-    "vacatures/keukenhulp/": "core-crew", "bijbaan/": "captain", "tussenjaar/": "terras", "horecaliefhebbers/": "captain",
-    "werken-op-festivals/": "captain", "bijbaan-17-jaar/": "terras", "vakantiewerk/": "tussenjaar", "horeca-zonder-ervaring/": "captain",
-    "loon/": "terras", "groeien/": "tussenjaar", "solliciteren/": "core-crew", "over-tribecrew/": "level-crew", "team/": "home", "werkgebied/": "captain", "voor-ouders/": "bediening",
+    "vacatures/": "naafloop", "vacatures/bediening/": "schort", "vacatures/bar/": "buddy", "vacatures/partycatering/": "opbouw",
+    "vacatures/keukenhulp/": "spoelen", "bijbaan/": "pauze", "tussenjaar/": "opbouw", "horecaliefhebbers/": "naafloop",
+    "werken-op-festivals/": "opbouw", "bijbaan-17-jaar/": "vrienden", "vakantiewerk/": "pauze", "horeca-zonder-ervaring/": "buddy",
+    "loon/": "vrienden", "groeien/": "buddy", "solliciteren/": "schort", "over-tribecrew/": "opbouw", "team/": "home", "werkgebied/": "pauze", "voor-ouders/": "vrienden",
 }
 
 
@@ -130,7 +134,7 @@ CREWWEB = "https://mobile.app.fleks.works/"  # webversie voor medewerkers
 PLAYSTORE = "https://play.google.com/store/apps/details?id=com.fleksworks.general&hl=nl"
 # zelfde blok staat in index.html; js/site.js vult het uit data/diensten.json
 DIENSTEN = '''<section id="diensten" class="na" hidden><div class="w">
-  <div class="kop"><div><span class="eb y">Nu open</span><h2>Open diensten</h2></div>
+  <div class="kop"><div><h2>Open diensten</h2></div>
     <p>Deze lijst komt rechtstreeks uit onze planning.</p></div>
   <ul class="diensten"></ul>
 </div></section>'''
@@ -245,9 +249,9 @@ def team_blok():
 
 def meldblok():
     return f'''<section id="aanmelden" class="meld"><div class="w">
-  <div class="meldtekst"><span class="eb y">Aanmelden</span><h2>Meld je aan in één minuut</h2>
+  <div class="meldtekst"><h2>Meld je aan in één minuut</h2>
     <p class="lead">Tik aan wat je leuk vindt en stuur je appje. Binnen 2 werkdagen hoor je van ons.</p>
-    <ul class="zonlijst"><li>Ervaring is niet nodig</li><li>Je kunt beginnen vanaf 17 jaar</li><li>Een cv hoeft niet, maar geeft je wel meer kans</li><li>Je loon elke week op je rekening</li></ul>{BRADLEYKAART}</div>
+    <ul class="zonlijst"><li>Ervaring is niet nodig</li><li>Je kunt beginnen vanaf 17 jaar</li><li>Een cv hoeft niet, maar geeft je wel meer kans</li><li>Kom gerust samen met een vriend of vriendin</li></ul>{BRADLEYKAART}</div>
   {meldform()}
 </div></section>'''
 
@@ -271,7 +275,7 @@ def waband(f="", h2="Zin om erbij te komen?", p="Tik aan wat je leuk vindt en st
             ("Je gaat aan de slag", "Past het? Dan kies je de diensten die jou uitkomen.")), 1))
         ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
         return f'''<div class="waband kies"><div class="w">
-  <div><span class="eb y">Aanmelden en contact</span><h2>Zin om erbij te komen? <em>App Bradley gewoon</em></h2><p>Vertel wie je bent en wat je leuk lijkt. Binnen 2 werkdagen hoor je van ons.</p>
+  <div><h2>Zin om erbij te komen? <em>App Bradley gewoon</em></h2><p>Vertel wie je bent en wat je leuk lijkt. Binnen 2 werkdagen hoor je van ons.</p>
     <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{e(wa(f))}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail ons</small><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></div></li>
     <li>{ic}<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Hier werken we</small><a href="/werkgebied/">{PLEK}</a></div></li></ul></div>
@@ -317,6 +321,13 @@ def vac_kaart(v):
   <div class="sp"></div><span class="meer">Lees de hele vacature</span><a class="btn p" href="#aanmelden" data-functie="{e(v["f"])}" aria-label="Meld je aan voor {e(v["f"])}">Meld je aan</a></div></article>'''
 
 
+def vac_foto(v):
+    """Homepage: de foto is de kaart. Wat je precies doet, staat op de vacaturepagina."""
+    return f'''<article class="plek klik f-{v["slug"]}">{img(v["img"], v["alt"])}<div>
+  <h3><a href="/vacatures/{v["slug"]}/">{e(v["f"])}</a></h3><p>{e(v["kort"])}</p>
+  <a class="btn p" href="#aanmelden" data-functie="{e(v["f"])}" aria-label="Meld je aan voor {e(v["f"])}">Meld je aan</a></div></article>'''
+
+
 def rel(items, vier=False):
     """items: (eyebrow, titel, tekst, href, linktekst)"""
     k = "".join(f'<article class="kaart klik f-{KAARTFOTO[h]}">{foto(KAARTFOTO[h])}{f'<span class="eb y">{e(eb)}</span>' if eb else ""}<h3><a href="{h}">{e(t)}</a></h3><p>{p}</p><span class="meer">{e(m)}</span></article>'
@@ -339,10 +350,10 @@ def faq(items, titel="Vaak gevraagd"):
 
 def sectie(h2, inhoud, eb="", id_="", na=True, kop_p="", vlak=False):
     idattr = f' id="{id_}"' if id_ else ""
-    ebh = f'<span class="eb y">{e(eb)}</span>' if eb else ""
+    # eb staat bewust niet in beeld: een klein kopje boven elke grote kop las als een sjabloon
     kp = f"\n    <p>{kop_p}</p>" if kop_p else ""
     return f'''<section{" class=\"vlak\"" if vlak else " class=\"na\"" if na else ""}{idattr}><div class="w">
-  <div class="kop"><div>{ebh}<h2>{h2}</h2></div>{kp}</div>
+  <div class="kop"><div><h2>{h2}</h2></div>{kp}</div>
   {inhoud}
 </div></section>'''
 
@@ -351,7 +362,7 @@ def blok(eb, h2, paras, rechts, id_="", na=True, links=""):
     p = "".join(f"<p>{x}</p>" for x in paras)
     idattr = f' id="{id_}"' if id_ else ""
     return f'''<section{" class=\"na\"" if na else ""}{idattr}><div class="w"><div class="blok">
-  <div><span class="eb y">{e(eb)}</span><h2>{h2}</h2>{links}</div>
+  <div><h2>{h2}</h2>{links}</div>
   <div class="tekst">{p}{rechts}</div>
 </div></div></section>'''
 
@@ -737,7 +748,7 @@ def paginas():
     # loon
     cr = [H, ("Loon", "/loon/")]
     loontab = f'''<section><div class="w">
-  <div class="kop"><div><span class="eb y">Loontabel</span><h2>Per uur, per leeftijd</h2></div>
+  <div class="kop"><div><h2>Per uur, per leeftijd</h2></div>
     <p>Bruto bedragen vanaf 1 januari 2027, voor werk zonder vakdiploma.</p></div>
   <div class="loon">
     <div class="kaart groot"><div><span class="eb y">Bruto per uur vanaf 1 januari 2027</span>{loontabel()}</div>
@@ -768,7 +779,7 @@ def paginas():
     verhaal = '''<section id="verhaal" class="vlak"><div class="w">
   <div class="verhaal">
     <div>
-      <span class="eb y">Ons verhaal</span>
+      
       <h3>Een crew die voor elkaar gaat</h3>
       ''' + tegel("bar") + '''
     </div>
@@ -784,7 +795,7 @@ def paginas():
         "Ik werk sinds 2019 in de horeca en op evenementen. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
         "Met een vast team heb je aan een half woord genoeg. Je springt voor elkaar in en gaat met een goed gevoel naar huis.",
         "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "", links='<p class="uitspraak">Met de juiste mensen naast je is de drukste avond ook de leukste.</p>').replace('class="blok"', 'class="blok wieblok"')
-        + f'<section class="vlak"><div class="w"><div class="kop"><div><span class="eb y">Mijn weg naar TribeCrew</span><h2>Begonnen op de vloer</h2></div></div>{tijdlijn()}</div></section>'
+        + f'<section class="vlak"><div class="w"><div class="kop"><div><h2>Begonnen op de vloer</h2></div></div>{tijdlijn()}</div></section>'
         + sectie("Waar we voor staan", '''<div class="grid3 waarden">
     <div class="kaart"><h3>Er voor elkaar staan</h3><p>Niemand staat er alleen voor. Is het druk, dan help je elkaar. Heb je een vraag of loop je vast, dan zeg je het en lossen we het samen op.</p></div>
     <div class="kaart"><h3>Kwaliteit leveren</h3><p>Op tijd, netjes in je kleding, gastvrij en scherp. Daar mogen klanten ons op aanspreken, en jij ook.</p></div>
@@ -923,7 +934,7 @@ def bouw_home():
     doc = vervang(doc, "stickers", stickers())
     doc = vervang(doc, "band", band_html())
     doc = vervang(doc, "meld", meldblok())
-    doc = vervang(doc, "vacatures", f'<div class="vacs" id="lijst">{"".join(vac_kaart(v) for v in VAC)}</div>')
+    doc = vervang(doc, "vacatures", f'<div class="plekken" id="lijst">{"".join(vac_foto(v) for v in VAC)}</div>')
     doc = vervang(doc, "wa", waband(bouw=True))
     doc = vervang(doc, "voet", footer())
     v = css_versie()

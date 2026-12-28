@@ -122,5 +122,61 @@
  "bradley-app.webp": [
   168,
   168
+ ],
+ "pauze.webp": [
+  1536,
+  1024
+ ],
+ "pauze-m.webp": [
+  860,
+  573
+ ],
+ "naafloop.webp": [
+  1536,
+  1024
+ ],
+ "naafloop-m.webp": [
+  860,
+  573
+ ],
+ "buddy.webp": [
+  1536,
+  1024
+ ],
+ "buddy-m.webp": [
+  860,
+  573
+ ],
+ "spoelen.webp": [
+  1536,
+  1024
+ ],
+ "spoelen-m.webp": [
+  860,
+  573
+ ],
+ "schort.webp": [
+  1122,
+  1402
+ ],
+ "schort-m.webp": [
+  860,
+  1075
+ ],
+ "opbouw.webp": [
+  1536,
+  1024
+ ],
+ "opbouw-m.webp": [
+  860,
+  573
+ ],
+ "vrienden.webp": [
+  1122,
+  1402
+ ],
+ "vrienden-m.webp": [
+  860,
+  1075
  ]
 }
