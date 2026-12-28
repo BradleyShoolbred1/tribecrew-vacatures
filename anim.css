@@ -22,8 +22,8 @@ html.anim .lvl.aan .dot{transform:none;background:var(--y);color:#141012}
 html.anim .lvl:nth-child(4).aan .dot{background:var(--p);color:#fff}
 html.anim .lvl .kaart{transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}
 html.anim .lvl small{transition:color .3s}
-html.anim .lvl:hover .kaart{transform:translateY(-4px);border-color:rgba(251,211,19,.5);background:linear-gradient(180deg,rgba(251,211,19,.09),rgba(255,255,255,.015))}
-html.anim .lvl:hover .dot{box-shadow:0 0 0 6px var(--bg),0 0 0 9px rgba(251,211,19,.35)}
+html.anim .lvl:hover .kaart{transform:translateY(-4px);border-color:rgba(228,169,64,.5);background:linear-gradient(180deg,rgba(228,169,64,.09),rgba(255,255,255,.015))}
+html.anim .lvl:hover .dot{box-shadow:0 0 0 6px var(--bg),0 0 0 9px rgba(228,169,64,.35)}
 html.anim .lvl:hover small{color:var(--y)}
 @media(max-width:1080px){html.anim .pad::before{display:none}}
 
@@ -75,6 +75,6 @@ html.anim .links.open>:nth-child(2){animation-delay:.05s}html.anim .links.open>:
 html.anim .uitkomst b.tik{animation:tik .3s cubic-bezier(.34,1.6,.5,1)}@keyframes tik{from{transform:scale(.965)}}.uitkomst b{transform-origin:0 60%}
 /* voortgang bovenin, puur css */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
-body::before{content:"";position:fixed;z-index:60;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#fcc500,#f27d08 60%,#e5300c);transform:scaleX(0);transform-origin:0 0;animation:vol linear both;animation-timeline:scroll();pointer-events:none}
+body::before{content:"";position:fixed;z-index:60;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#e7b846,#d57f33 60%,#c9692b);transform:scaleX(0);transform-origin:0 0;animation:vol linear both;animation-timeline:scroll();pointer-events:none}
 }}
 @keyframes vol{to{transform:none}}

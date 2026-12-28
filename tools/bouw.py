@@ -420,9 +420,9 @@ def kop(p):
 <meta name="description" content="{e(p["desc"])}">
 {can}<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="TribeCrew">

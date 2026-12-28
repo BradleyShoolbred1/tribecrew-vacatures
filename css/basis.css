@@ -1,5 +1,5 @@
 /* Gemaakt door tools/bouw.py uit de <style> van index.html. Niet met de hand aanpassen. */
-:root{color-scheme:dark;--geel:#fbd313;--bg:#000000;--bg2:#131012;--line:rgba(255,255,255,.09);--ink:#efede9;--txt:#ddd4d1;--mut:#a99d99;--y:#fbd313;--y2:#f59a08;--o:#e5300c;--p:#fe2e7c;--p2:#d8336f}
+:root{color-scheme:dark;--geel:#e4a940;--bg:#000000;--bg2:#131012;--line:rgba(255,255,255,.09);--ink:#efede9;--txt:#ddd4d1;--mut:#a99d99;--y:#e4a940;--y2:#d98a37;--o:#c9692b;--p:#d98a37;--p2:#d98a37}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 /* laptop en computer: alles iets kleiner, zodat er meer lucht omheen zit */
@@ -79,7 +79,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 .wie div{padding:24px 26px 28px}
 .wie .nr{font:900 15px "Barlow Condensed";letter-spacing:.12em;color:var(--y);text-transform:uppercase}
 .wie h3{font-size:24px;margin-top:6px}
-.ervaring{margin-top:22px;display:flex;gap:18px;align-items:center;border-radius:16px;padding:22px 28px;background:linear-gradient(90deg,rgba(254,46,124,.16),rgba(242,125,8,.1));border:1px solid rgba(254,46,124,.3)}
+.ervaring{margin-top:22px;display:flex;gap:18px;align-items:center;border-radius:16px;padding:22px 28px;background:linear-gradient(90deg,rgba(217,138,55,.16),rgba(213,127,51,.1));border:1px solid rgba(217,138,55,.3)}
 .ervaring b{flex:none;font:900 28px/1 "Barlow Condensed";text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .ervaring p{margin:0}
 /* over */
@@ -96,7 +96,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 .cijfers b{display:block;font:900 clamp(32px,min(3.8vw,6vh),50px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
 .cijfers span{color:var(--mut);font-size:15.5px}
 .start{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px 40px;align-items:center;border-radius:16px;padding:36px;
- background:radial-gradient(70% 140% at 0% 0%,rgba(251,211,19,.25),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(251,211,19,.35)}
+ background:radial-gradient(70% 140% at 0% 0%,rgba(228,169,64,.25),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(228,169,64,.35)}
 .start h3{font:900 clamp(36px,min(4vw,7vh),52px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0 0}
 .start ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .start li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
@@ -128,7 +128,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 @media(prefers-reduced-motion:no-preference){.vac:hover{transform:translateY(-4px)}}
 /* loon */
 .loon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
-.loon .groot{background:radial-gradient(90% 120% at 100% 0%,rgba(251,211,19,.22),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-color:rgba(251,211,19,.35);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.loon .groot{background:radial-gradient(90% 120% at 100% 0%,rgba(228,169,64,.22),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-color:rgba(228,169,64,.35);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .bedrag{font:900 clamp(60px,min(7vw,12vh),96px)/.9 "Barlow Condensed",Impact,sans-serif;color:var(--y)}
 .bedrag small{display:block;font:600 16px "Bricolage Grotesque";color:var(--txt);margin-top:10px}
 .tabel{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -140,7 +140,7 @@ section{padding:clamp(72px,11vh,110px) 0}
 .tabel tr.top td.inc{font-size:38px}
 .lijst{display:grid;gap:12px}
 .lijst .kaart{padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
-.lijst .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(254,46,124,.15);color:var(--p);font:900 20px "Barlow Condensed"}
+.lijst .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(217,138,55,.15);color:var(--p);font:900 20px "Barlow Condensed"}
 .lijst h3{margin-bottom:2px;font-size:19px}
 .lijst p{margin:0;font-size:16px}
 .klein{font-size:14px;color:var(--mut);margin-top:14px}
