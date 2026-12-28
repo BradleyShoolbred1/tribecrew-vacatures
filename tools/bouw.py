@@ -58,13 +58,13 @@ def img(naam, alt, lazy=True, extra=""):
 # foto's voor kaarten en naast tekst (kleinere versie: naam-m.webp)
 FOTO_ALT = {
     "bar": "Barkeeper geeft lachend een biertje aan op een festival", "bediening": "Medewerker bediening met een dienblad wijn",
-    "captain": "Crewlid met portofoon legt iets uit aan een collega", "core-crew": "Lachend crewlid achter de bar op een festival",
+    "captain": "Captain met portofoon geeft uitleg aan de crew", "core-crew": "Lachend crewlid maakt de toog schoon op een festival",
     "crew": "Medewerker met een dienblad vol glazen", "home": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
-    "keuken": "Twee keukenhulpen beleggen broodjes", "level-crew": "Jong crewlid achter de tap op een festival",
-    "regiomanager": "Leidinggevende met klembord op een festivalterrein", "runner": "Drie crewleden aan het werk achter een drukke festivalbar",
+    "keuken": "Twee keukenhulpen snijden komkommer en beleggen broodjes", "level-crew": "Jong crewlid met een stapel dienbladen op een foodfestival",
+    "regiomanager": "Leidinggevende met klembord op een festivalterrein", "runner": "Twee crewleden zetten bitterballen en borden klaar op een buffet in een feesttent",
     "team": "Lachende crewleden in TribeCrew-shirts", "terras": "Medewerker met een dienblad vol drankjes op een festivalterras",
     "tussenjaar": "Medewerker zet een drankje neer bij gasten op een terras",
-    "opbouw": "Drie crewleden dragen lachend een lange tafel over een festivalterrein", "pauze": "Vier crewleden zitten lachend op kratten met een puntzak friet",
+    "opbouw": "Drie crewleden dragen lachend een lange tafel over een festivalterrein", "pauze": "Vier crewleden zitten lachend op pallets met een puntzak friet",
     "vrienden": "Twee vrienden lachen samen achter de bar", "naafloop": "Vijf crewleden met de armen om elkaar heen na een dienst",
     "schort": "Crewlid krijgt hulp bij het strikken van een schort", "buddy": "Ervaren crewlid leert een nieuwe collega bier tappen",
     "spoelen": "Twee keukenhulpen lachen bij de spoelbak",
@@ -258,9 +258,9 @@ def meldblok():
 
 def groeipad(naar=""):
     """Vier levels met foto. Homepage (naar="/groeien/"): kort en klikbaar. Groeipagina: met de hele uitleg."""
-    foto = {"crew": ("level-crew.webp", "Lachend crewlid achter de bar op een festival"),
-            "core-crew": ("core-crew.webp", "Vaste kracht achter de bar op een festival"),
-            "captain": ("captain.webp", "Captain legt een collega uit wat er moet gebeuren"),
+    foto = {"crew": ("level-crew.webp", "Jong crewlid met een stapel dienbladen op een foodfestival"),
+            "core-crew": ("core-crew.webp", "Lachend crewlid maakt de toog schoon op een festival"),
+            "captain": ("captain.webp", "Captain met portofoon geeft uitleg aan de crew"),
             "chief": ("regiomanager.webp", "Regiomanager met een oortje en een klembord op een festivalterrein")}
     if not naar:
         return "".join(f'<div class="lvl" id="{s}"><span class="dot">{i + 1}</span><div class="kaart"><figure class="f-{s}">{img(*foto[s])}</figure><div><small>Level {i + 1}</small><h3>{n}</h3><p>{k}</p><p>{l}</p></div></div></div>' for i, (s, n, k, l) in enumerate(LEVELS))

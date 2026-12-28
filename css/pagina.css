@@ -214,7 +214,7 @@ html body .kruimel li a[href]{color:#ddd4d1!important}
 .lvl figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .lvl .f-crew img{object-position:45% 50%}.lvl .f-core-crew img{object-position:53% 50%}.lvl .f-captain img{object-position:39% 50%}.lvl .f-chief img{object-position:40% 50%}
 .lvl .kaart>div{padding:22px 24px 26px}.lvl .kaart p{margin-bottom:0}
-html.anim .lvl:nth-child(2).aan .dot{background:#d98a37}html.anim .lvl:nth-child(3).aan .dot{background:#c9692b}html.anim .lvl:nth-child(4).aan .dot{background:#d98a37;color:#141012}
+html.anim .lvl:nth-child(2).aan .dot{background:#d98a37}html.anim .lvl:nth-child(3).aan .dot{background:#c9692b}html.anim .lvl:nth-child(4).aan .dot{background:#9c4a18;color:#fff}
 @media(prefers-reduced-motion:no-preference){.lvl figure img{transition:transform .5s}.lvl:hover figure img{transform:scale(1.04)}}
 @media(max-width:760px){.lvl figure{aspect-ratio:4/3}}
 /* laptop en computer: de site staat daar op 84%, kleine letters blijven leesbaar */
@@ -374,14 +374,14 @@ main .vlak+.na{padding-top:clamp(60px,11vh,110px)}
 .rel .kaart .meer{padding-bottom:16px}
 main:has(#verhaal) .metfoto .tegel{display:none}
 }
-html[data-thema=licht] .vlak{background:#f6e7cf}
+html[data-thema=licht] .vlak{background:#f4eae0}
 html[data-thema=licht] .vlak .kaart{background:#fff;border-color:rgba(20,16,18,.1)}
 .rel.vier .eb,.rel:has(>:nth-child(4)) .eb{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--mut)}
 .rel.vier .eb::before{display:none}
 @media(max-width:760px){.rel .f-home>img{object-position:36% 0}.rel .f-bar>img{object-position:62% 20%}.rel .f-runner>img{object-position:80% 20%}.rel .f-keuken>img{object-position:72% 0}.rel .f-tussenjaar>img{object-position:52% 0}.rel .f-bediening>img{object-position:40% 0}.rel .f-terras>img{object-position:66% 0}.vac img[src*="runner"]{object-position:3% 40%}.vac img[src*="bediening"]{object-position:40% 40%}}
 html[data-thema=licht] .lvl .kaart small{color:#6b5f5c}
 /* homepage: warme vlakken om en om */
-.vlak .lvl .dot{box-shadow:0 0 0 6px #17100f}html[data-thema=licht] .vlak .lvl .dot{box-shadow:0 0 0 6px #f6e7cf}
+.vlak .lvl .dot{box-shadow:0 0 0 6px #17100f}html[data-thema=licht] .vlak .lvl .dot{box-shadow:0 0 0 6px #f4eae0}
 /* vragen: kop links, vragen rechts, geen leeg gat meer */
 .faq{max-width:none}
 @media(min-width:1081px){#vragen .w{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr);gap:18px;align-items:start}#vragen .kop{position:sticky;top:32px;display:block}}
@@ -485,7 +485,7 @@ main .rel .kaart.twijfel{display:flex;padding:24px;justify-content:center}main .
 h1,h2,h3{text-wrap:balance}
 .w>p.klein,.rekenaar p.klein,.cookiepagina>p,.uitleg dd,.ervaring p,#privacy p,.stappen1 p{max-width:66ch}
 .eb,html .hero h1 .eb,html .fslogan,html footer h3,html .fplaatsen h3,html .tabel th,html .lvl small{font-size:14.4px}
-html .pad .lvl:nth-child(3) .dot{background:#c9692b;color:#141012}html .pad .lvl:nth-child(4) .dot{background:#efede9;color:#141012}
+html .pad .lvl:nth-child(3) .dot{background:#c9692b;color:#141012}html .pad .lvl:nth-child(4) .dot{background:#9c4a18;color:#fff}
 .meldform .tip{margin:0;color:#e4a940;font-size:16px;line-height:1.4}.meldform .tip:empty{display:none}
 .meldform .gelukt{line-height:1.45}
 .phero figure img[src*="bradley"]{object-position:50% 12%}
@@ -518,7 +518,7 @@ html .pad .lvl:nth-child(3) .dot{background:#c9692b;color:#141012}html .pad .lvl
 @media(max-width:480px){.phero .knoppen{flex-direction:column;align-items:stretch}.phero .knoppen .btn{justify-content:center}}
 /* ---- uitlegkaarten: elke kaart een eigen warme tint in plaats van een gele en de rest zwart */
 main :is(.info,.feiten)>.kaart{--k:217,138,55;background:linear-gradient(rgba(var(--k),.1),rgba(var(--k),.1)),#120e0d;border-color:rgba(var(--k),.26)}
-main .info>.kaart:nth-child(4n+2){--k:232,40,104}main .info>.kaart:nth-child(4n+3){--k:213,127,51}main .info>.kaart:nth-child(4n){--k:229,48,12}
+main .info>.kaart:nth-child(4n+2){--k:201,105,43}main .info>.kaart:nth-child(4n+3){--k:213,127,51}main .info>.kaart:nth-child(4n){--k:184,90,22}
 .feiten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 main .feiten>.kaart{padding:26px 28px 28px;position:relative;overflow:hidden;isolation:isolate}
 .feiten h3{font-size:17px;font-weight:600;color:var(--mut);margin:0 0 8px}
@@ -528,12 +528,12 @@ main .feiten>.kaart:nth-child(1){--k:213,127,51;grid-column:span 2;display:flex;
 .feiten>.kaart:nth-child(1)::after{content:"";position:absolute;right:-60px;bottom:-14px;width:340px;aspect-ratio:112/58;background:url(/img/zon.svg) 50%/contain no-repeat;opacity:.16;z-index:-1}
 .feiten .tegel{grid-column:3;grid-row:1/span 2;min-height:0}.feiten .tegel img{object-position:36% 8%}
 main .feiten>.kaart:nth-child(3){background:var(--geel);border-color:transparent;color:#141012}main .feiten>.kaart:nth-child(3) :is(h3,b,p){color:#141012}
-main .feiten>.kaart:nth-child(5){--k:255,92,142}main .feiten>.kaart:nth-child(6){--k:217,138,55}
+main .feiten>.kaart:nth-child(5){--k:201,105,43}main .feiten>.kaart:nth-child(6){--k:217,138,55}
 main .feiten>.kaart:nth-child(7){background:#9c4a18;border-color:transparent}main .feiten>.kaart:nth-child(7) :is(h3,b,p){color:#fff}
 @media(max-width:1080px){.feiten{grid-template-columns:repeat(2,minmax(0,1fr))}.feiten .tegel{grid-column:1/-1;grid-row:auto;aspect-ratio:2/1}main .feiten>.kaart:nth-child(7){grid-column:1/-1}}
 @media(max-width:760px){.feiten{grid-template-columns:minmax(0,1fr);gap:12px}.feiten>.kaart:nth-child(1)::after{display:none}main .feiten>.kaart:nth-child(1){grid-column:auto}main .feiten>.kaart{padding:22px 22px 24px}.feiten b{font-size:42px;margin-bottom:8px}.feiten .tegel{aspect-ratio:16/10}.feiten>.kaart:nth-child(1) p{font-size:17px}}
 html[data-thema=licht] main :is(.info,.feiten)>.kaart{background:linear-gradient(rgba(var(--k),.1),rgba(var(--k),.1)),#fff}
-html[data-thema=licht] .feiten>.kaart:nth-child(4) b{color:#a34700}html[data-thema=licht] .feiten>.kaart:nth-child(5) b{color:#9c4a18}html[data-thema=licht] .feiten>.kaart:nth-child(6) b{color:#8a5a00}
+html[data-thema=licht] .feiten>.kaart:nth-child(4) b{color:#a34700}html[data-thema=licht] .feiten>.kaart:nth-child(5) b{color:#9c4a18}html[data-thema=licht] .feiten>.kaart:nth-child(6) b{color:#9c4a18}
 html[data-thema=licht] main .feiten>.kaart:nth-child(3){background:var(--geel)}html[data-thema=licht] main .feiten>.kaart:nth-child(7){background:#9c4a18}
 /* ---- Over ons: foto bij het verhaal, een kleurvlak voor Bradley, tijdlijn van geel naar roze en gekleurde kaarten */
 #verhaal .verhaal{border-top:0;padding:0;align-items:stretch;gap:28px 56px}#verhaal .verhaal>div:first-child{display:flex;flex-direction:column}
@@ -545,7 +545,7 @@ main .wieblok>div:first-child{position:relative;top:auto;padding:clamp(28px,3.6v
 main .wieblok .tekst{padding:clamp(28px,3.6vw,48px);display:flex;flex-direction:column;justify-content:center}.wieblok .tekst p:last-child{margin-bottom:0}
 .tijdlijn li:nth-child(n) b,.tijdlijn li:nth-child(n)>div{background:var(--t);color:#141012}.tijdlijn li:nth-child(1){--t:#e7b846}.tijdlijn li:nth-child(2){--t:#de9b3c}.tijdlijn li:nth-child(3){--t:#d57f33}
 .tijdlijn li:nth-child(4){--t:#9c4a18}.tijdlijn li:nth-child(4) b,.tijdlijn li:nth-child(4)>div{color:#fff}
-main .waarden>.kaart{--k:217,138,55;border:1px solid rgba(var(--k),.28);background:linear-gradient(rgba(var(--k),.1),rgba(var(--k),.1)),#120e0d}main .waarden>.kaart:nth-child(2){--k:240,84,30}main .waarden>.kaart:nth-child(3){--k:232,40,104}
+main .waarden>.kaart{--k:217,138,55;border:1px solid rgba(var(--k),.28);background:linear-gradient(rgba(var(--k),.1),rgba(var(--k),.1)),#120e0d}main .waarden>.kaart:nth-child(2){--k:217,138,55}main .waarden>.kaart:nth-child(3){--k:201,105,43}
 .waarden h3{font:900 32px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
 main .afspraak>.kaart{border-color:transparent;background:var(--geel);color:#141012}main .afspraak>.kaart+.kaart{background:#9c4a18;color:#fff}
 main .afspraak .eb{font:900 30px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:0;color:inherit}main .afspraak .eb::before{display:none}main .afspraak li{color:inherit}
@@ -564,7 +564,7 @@ main .phero:has(+#verhaal){position:relative;z-index:1}#verhaal{margin-top:-30px
 @media(max-width:760px){.wieblok>div:first-child::after{width:150px;right:-26px}main .wieblok>div:first-child{padding-bottom:64px}}
 /* vacatures: taken en 'goed om te weten' ook in warme tinten */
 main :is(.metteg>.kaart,.afspraken>.kaart){--k:217,138,55;background:linear-gradient(rgba(var(--k),.1),rgba(var(--k),.1)),#120e0d;border-color:rgba(var(--k),.26)}
-main :is(.metteg>.kaart+.kaart,.afspraken>.kaart:nth-child(3n+2)){--k:240,84,30}main .afspraken>.kaart.kaart:nth-child(3n){--k:232,40,104}
+main :is(.metteg>.kaart+.kaart,.afspraken>.kaart:nth-child(3n+2)){--k:217,138,55}main .afspraken>.kaart.kaart:nth-child(3n){--k:201,105,43}
 html[data-thema=licht] main :is(.metteg>.kaart,.afspraken>.kaart){background:linear-gradient(rgba(var(--k),.1),rgba(var(--k),.1)),#fff}
 /* ---- open diensten uit Fleks */
 .diensten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -644,3 +644,10 @@ html:not([data-thema=licht]) main :is(.info,.feiten,.metteg)>.kaart{background:#
 /* kleuren van het logo: zwart, gebroken wit en de zon van amber naar oranje */
 html[data-thema=licht] #samen{background:#141012}html[data-thema=licht] #samen :is(h2,p,.lead){color:#efede9}
 html[data-thema=licht] #samen .btn.zw{background:var(--geel);color:#141012}
+/* uitsnedes nieuwe foto's 28-12 */
+.vac img[src*="runner"],.vac img[src*="bar."]{object-position:50% 10%}.rel .f-runner>img,.rel .f-bar>img{object-position:40% 5%}
+.lvl .f-crew img{object-position:51% 20%}.lvl .f-core-crew img{object-position:48% 20%}.lvl .f-captain img{object-position:42% 20%}
+.tegel.f-captain img{object-position:42% 10%}.tegel.f-core-crew img{object-position:48% 10%}.dienst img[src*="bar."]{object-position:36% 15%}.plek.f-bar>img{object-position:30% 20%}
+@media(max-width:760px){.vac img[src*="bar."],.rel .f-bar>img{object-position:22% 20%}.vac img[src*="runner"],.rel .f-runner>img{object-position:35% 20%}.vac img[src*="keuken"],.rel .f-keuken>img{object-position:12% 0}.rel .f-tussenjaar>img,#voor-wie .wie img[src*="tussenjaar"]{object-position:47% 0}}
+.tegel.f-opbouw img{object-position:3% 30%}.tegel.f-pauze img{object-position:4% 30%}
+.tegel.f-schort img{object-position:50% 0}

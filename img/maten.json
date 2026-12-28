@@ -1,7 +1,7 @@
 {
  "bar.webp": [
-  900,
-  675
+  1536,
+  1024
  ],
  "bediening.webp": [
   1448,
@@ -12,12 +12,12 @@
   1402
  ],
  "captain.webp": [
-  1448,
-  1086
+  1536,
+  1024
  ],
  "core-crew.webp": [
-  1448,
-  1086
+  1536,
+  1024
  ],
  "crew.webp": [
   1400,
@@ -32,12 +32,12 @@
   991
  ],
  "keuken.webp": [
-  1448,
-  1086
+  1536,
+  1024
  ],
  "level-crew.webp": [
-  1448,
-  1086
+  1536,
+  1024
  ],
  "regiomanager.webp": [
   1448,
@@ -56,8 +56,8 @@
   1024
  ],
  "tussenjaar.webp": [
-  1586,
-  992
+  1536,
+  1024
  ],
  "apple-touch-icon.png": [
   180,
@@ -69,7 +69,7 @@
  ],
  "bar-m.webp": [
   860,
-  645
+  573
  ],
  "bediening-m.webp": [
   860,
@@ -77,11 +77,11 @@
  ],
  "captain-m.webp": [
   860,
-  645
+  573
  ],
  "core-crew-m.webp": [
   860,
-  645
+  573
  ],
  "crew-m.webp": [
   860,
@@ -93,11 +93,11 @@
  ],
  "keuken-m.webp": [
   860,
-  645
+  573
  ],
  "level-crew-m.webp": [
   860,
-  645
+  573
  ],
  "regiomanager-m.webp": [
   860,
@@ -117,7 +117,7 @@
  ],
  "tussenjaar-m.webp": [
   860,
-  538
+  573
  ],
  "bradley-app.webp": [
   168,
