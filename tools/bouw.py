@@ -1018,7 +1018,18 @@ def omleiding(naar):
 '''
 
 
+def foto_versies(doc):
+    """Zet een code achter elke foto die verandert zodra de foto verandert, zodat browsers nooit een oude laten zien.
+    home.webp blijft zonder code: die staat ook in de css en moet hetzelfde adres houden."""
+    def v(m):
+        f = ROOT / "img" / m.group(2)
+        return f'{m.group(1)}/img/{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"' if f.exists() else m.group(0)
+    return re.sub(r'((?:src|href)=")/img/((?!home\.webp)[\w-]+\.webp)(?:\?v=\w+)?"', v, doc)
+
+
 def schrijf(pad, inhoud):
+    if pad.suffix == ".html":
+        inhoud = foto_versies(inhoud)
     pad.parent.mkdir(parents=True, exist_ok=True)
     oud = pad.read_text(encoding="utf-8") if pad.exists() else None
     if oud != inhoud:
