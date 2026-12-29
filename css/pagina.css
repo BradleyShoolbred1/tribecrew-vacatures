@@ -619,3 +619,6 @@ html[data-thema=licht] main .diensten>.kaart{background:#fff;border-color:rgba(2
 @media(max-width:560px){.verhaalkaart{grid-template-columns:minmax(0,1fr)}.verhaalkaart>img{min-height:0;height:300px}.verhaalkaart>div{padding:22px 20px 24px}}
 /* ---- voor klanten */
 [data-p=klant] .rel .kaart{position:relative}.fklant{margin:18px 0 0;font-size:16px;color:var(--mut)}.fklant a{display:inline-block;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* zeven items in de bovenbalk: alles op één regel */
+@media(min-width:1081px){.links>a,.links .sub>a{white-space:nowrap;padding-left:10px;padding-right:10px;letter-spacing:.03em}.links .sub>a{padding-right:2px}}
+@media(min-width:1081px) and (max-width:1180px){.brand small{display:none}}

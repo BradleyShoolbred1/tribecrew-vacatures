@@ -142,12 +142,12 @@ DIENSTEN = '''<section id="diensten" class="na" hidden><div class="w">
 </div></section>'''
 
 NAV = [("Home", "/", "#top"), ("Vacatures", "/vacatures/", "#vacatures"), ("Loon", "/loon/", "#loon"),
-       ("Voor wie", "/#voor-wie", "#voor-wie"), ("Over ons", "", ""),
+       ("Voor wie", "/#voor-wie", "#voor-wie"), ("Over ons", "", ""), ("Personeel nodig", "/personeel-nodig/", "/personeel-nodig/"),
        ("Contact", "#contact", "#contact")]
 
 
 # uitklapmenu; op de homepage staat dezelfde regel in index.html
-SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/blog/">Blog en verhalen</a><a href="/vacatures/">Vacatures bij TribeCrew</a><a href="/personeel-nodig/">Personeel nodig?</a></div></div>'''
+SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/blog/">Blog en verhalen</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
 
 
 def header(aan):
@@ -879,7 +879,7 @@ def paginas():
     ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     functies = "".join(f'<article class="kaart f-{n}">{foto(n)}<h3>{e(t)}</h3><p>{e(x)}</p></article>' for n, t, x in k["functies"])
     stappen = "".join(f'<li><i>{n}</i><div><h3>{e(t)}</h3><p>{e(x)}</p></div></li>' for n, (t, x) in enumerate(k["stappen"], 1))
-    P.append(dict(pad="personeel-nodig/", key="klant", nav="Over ons", title=k["title"], desc=k["desc"], preload=f'/img/{k["img"]}',
+    P.append(dict(pad="personeel-nodig/", key="klant", nav="Personeel nodig", title=k["title"], desc=k["desc"], preload=f'/img/{k["img"]}',
                   ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Horecapersoneel voor evenementen en horeca", "serviceType": "Horecapersoneel",
                        "description": k["desc"], "url": SITE + "/personeel-nodig/", "areaServed": ORG["areaServed"], "provider": {"@id": ORG_ID, "@type": "EmploymentAgency", "name": "TribeCrew"}},
                       kruimel_ld(cr), faq_ld(k["faq"])],
