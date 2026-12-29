@@ -421,7 +421,7 @@ TEAM = [
     {"naam": "Bradley Shoolbred", "rol": "Oprichter", "img": "bradley.webp",
      "tekst": "Een goed team en een volle tent, daar doe ik het voor. Je komt me gewoon tegen op de vloer."},
     # "tekst" is iets persoonlijks van die persoon zelf, nooit een functieomschrijving; zonder tekst staan er alleen naam en level
-    {"naam": "Kevin van Krugten", "rol": "Chief"},
+    {"naam": "Kevin van Krugten", "rol": "Chief", "img": "kevin.webp"},
     {"naam": "Gideon", "rol": "Core Crew"},
     {"naam": "Robert", "rol": "Core Crew"},
 ]
