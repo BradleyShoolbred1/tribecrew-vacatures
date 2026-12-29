@@ -21,6 +21,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from blog import ARTIKELEN, BLOGPAGINA, VERHAALVRAGEN, VERHALEN  # noqa: E402
 from inhoud import (Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
 
@@ -73,6 +74,7 @@ KAARTFOTO = {
     "/vacatures/bediening/": "bediening", "/vacatures/bar/": "bar", "/vacatures/partycatering/": "runner", "/vacatures/keukenhulp/": "keuken",
     "/bijbaan/": "terras", "/tussenjaar/": "tussenjaar", "/horecaliefhebbers/": "regiomanager",
     "/werken-op-festivals/": "captain", "/bijbaan-17-jaar/": "level-crew", "/vakantiewerk/": "home", "/horeca-zonder-ervaring/": "core-crew",
+    **{f"/blog/{a['slug']}/": a["foto"] for a in ARTIKELEN},
 }
 # grote foto naast "Zo zit het"; steeds een andere dan bovenaan en in de kaarten eronder
 INFOFOTO = {
@@ -145,7 +147,7 @@ NAV = [("Home", "/", "#top"), ("Vacatures", "/vacatures/", "#vacatures"), ("Loon
 
 
 # uitklapmenu; op de homepage staat dezelfde regel in index.html
-SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
+SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/blog/">Blog en verhalen</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
 
 
 def header(aan):
@@ -179,7 +181,7 @@ def footer():
   <div class="fg">
     <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
-    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/voor-ouders/">Voor ouders</a></li></ul></div>
+    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/blog/">Blog en verhalen</a></li><li><a href="/voor-ouders/">Voor ouders</a></li></ul></div>
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
@@ -584,6 +586,43 @@ def app_blok():
 
 
 # ------------------------------------------------------------------ alle pagina's
+def datum_nl(d):
+    j, m, dag = d.split("-")
+    return f"{int(dag)} {'januari februari maart april mei juni juli augustus september oktober november december'.split()[int(m) - 1]} {j}"
+
+
+def blog_ld(a, beeld):
+    url = f'{SITE}/blog/{a["slug"]}/'
+    return {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["h1"], "description": a["desc"], "image": SITE + "/img/" + beeld,
+            "datePublished": a["datum"], "dateModified": a.get("bijgewerkt", a["datum"]), "inLanguage": "nl-NL", "mainEntityOfPage": url,
+            "author": {"@type": "Organization", "name": "TribeCrew", "url": SITE + "/"}, "publisher": {"@id": ORG_ID, "@type": "Organization", "name": "TribeCrew"}}
+
+
+def artikel(a):
+    """Lopende tekst: kopjes met alinea's of lijsten."""
+    def stuk(x):
+        return x if x.startswith("<") and x[1:3] in ("ol", "ul") else f"<p>{x}</p>"
+    quote = f'<p class="uitspraak">{e(a["quote"])}</p>' if a.get("quote") else ""
+    delen = "".join(f"<h2>{e(h)}</h2>{''.join(map(stuk, ps))}" for h, ps in a["tekst"])
+    bron = f'<p class="klein">{a["bron"]}</p>' if a.get("bron") else ""
+    naast = quote or tegel(a["foto2"])  # verhalen krijgen een uitspraak, nooit een foto van iemand anders
+    return f'<section><div class="w leesblok"><article class="artikel">{delen}{bron}<p class="klein">TribeCrew, {datum_nl(a["datum"])}</p></article><aside>{naast}</aside></div></section>'
+
+
+def blogkaarten(behalve=None):
+    k = [(a["eb"], a["h1"], e(a["kort"]), f'/blog/{a["slug"]}/', "Lees verder") for a in ARTIKELEN if a["slug"] != behalve]
+    if behalve:
+        k = k[:2] + [("Meedoen", "Horeca zonder ervaring", "Nog nooit gewerkt in de horeca? Zo begin je bij ons.", "/horeca-zonder-ervaring/", "Lees verder")]
+    return rel(k)
+
+
+def verhalen_blok():
+    v = "".join(f'<article class="kaart klik verhaalkaart">{img(x["img"], x["alt"])}<div><span class="eb y">{e(x["rol"])}</span><h3><a href="/blog/{x["slug"]}/">{e(x["h1"])}</a></h3><q>{e(x["quote"])}</q><span class="meer">Lees het verhaal van {e(x["naam"])}</span></div></article>' for x in VERHALEN)
+    bericht = "Hoi Bradley, ik wil mijn verhaal vertellen voor de site.\n\n" + "\n\n".join(f"{i}. {x}" for i, x in enumerate(VERHAALVRAGEN, 1))
+    link = f'https://wa.me/{GEG["wa"]}?text={quote(bericht)}'
+    return f'''<div class="verhalen">{v}<div class="kaart vertel"><h3>Werk je bij ons? Vertel hoe het is</h3><p>Hier komen alleen verhalen van mensen die echt bij ons werken, in hun eigen woorden. We zijn net begonnen, dus het worden er vanzelf meer.</p><p>Tik op de knop, dan staan er vijf vragen klaar in WhatsApp. Je leest je verhaal zelf na voordat het online komt.</p><a class="btn ol" href="{e(link)}" target="_blank" rel="noopener">Vertel jouw verhaal</a></div></div>'''
+
+
 def paginas():
     P = []
     H = ("Home", "/")
@@ -831,6 +870,26 @@ def paginas():
     cr = [H, ("Waar we werken", "/werkgebied/")]
     P.append(landing("werkgebied/", "", {**WERKGEBIED, "info": None}, cr, "Waar we werken", eby=True,
                      voor=sectie(e(WERKGEBIED["info_h2"]), kaart_plekken() + '<div class="grid4 plekgrid">' + "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in WERKGEBIED["info"]) + "</div>", na=False)))
+
+    # blog en verhalen
+    B = ("Blog", "/blog/")
+    P.append(dict(pad="blog/", nav="Over ons", title=BLOGPAGINA["title"], desc=BLOGPAGINA["desc"], preload="/img/pauze.webp",
+                  ld=[kruimel_ld([H, B])],
+                  body=phero([H, B], "Blog", BLOGPAGINA["h1"], BLOGPAGINA["lead"], '<a class="btn p" href="#verhalen">Lees de verhalen</a><a class="btn ol" href="#tips">Bekijk de tips</a>', foto=("pauze.webp", FOTO_ALT["pauze"]), eby=True)
+                  + sectie("Verhalen van de crew", verhalen_blok(), id_="verhalen", na=False)
+                  + sectie("Tips voor op de vloer", blogkaarten(), id_="tips")))
+    for a in ARTIKELEN:
+        cr = [H, B, (a["h1"], f'/blog/{a["slug"]}/')]
+        P.append(dict(pad=f'blog/{a["slug"]}/', nav="Over ons", title=a["title"], desc=a["desc"], preload=f'/img/{a["foto"]}.webp',
+                      ld=[blog_ld(a, a["foto"] + ".webp"), kruimel_ld(cr)],
+                      body=phero(cr, a["eb"], e(a["h1"]), e(a["lead"]), foto=(a["foto"] + ".webp", FOTO_ALT[a["foto"]]), eby=True)
+                      + artikel(a) + sectie("Lees ook", blogkaarten(a["slug"]))))
+    for a in VERHALEN:
+        cr = [H, B, (a["h1"], f'/blog/{a["slug"]}/')]
+        P.append(dict(pad=f'blog/{a["slug"]}/', nav="Over ons", title=a["title"], desc=a["desc"], preload=f'/img/{a["img"]}',
+                      ld=[blog_ld(a, a["img"]), kruimel_ld(cr)],
+                      body=phero(cr, f'Verhaal van {a["naam"]}', e(a["h1"]), e(a["lead"]), foto=(a["img"], a["alt"]), eby=True)
+                      + artikel(a) + sectie("Tips voor op de vloer", blogkaarten())))
 
     # cookies
     cr = [H, ("Cookies", "/cookies/")]

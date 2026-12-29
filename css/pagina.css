@@ -603,3 +603,17 @@ html[data-thema=licht] main .diensten>.kaart{background:#fff;border-color:rgba(2
 @media(max-width:1080px){.fotorij figure{height:280px}.fotorij figure:first-child{height:380px}}
 @media(max-width:760px){.krijg>.metbeeld{display:grid;grid-template-columns:118px minmax(0,1fr)}.metbeeld>img{height:100%;aspect-ratio:auto}.metbeeld>div{padding:16px 16px 18px}.metbeeld.f-opbouw>img{object-position:3% 30%}.metbeeld.f-pauze>img{object-position:33% 30%}.metbeeld.f-buddy>img{object-position:10% 30%}
 .fotorij{grid-template-columns:1fr 1.6fr;gap:10px}.fotorij figure{height:150px;border-radius:18px}.fotorij figure:first-child{height:auto;aspect-ratio:3/2}}
+/* ---- blog en verhalen */
+.artikel{max-width:760px}.leesblok{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 64px;align-items:start}.leesblok aside{position:sticky;top:120px}.leesblok .uitspraak{margin:0}
+.artikel h2{font-size:clamp(30px,3.4vw,40px);margin:44px 0 12px}.artikel>h2:first-child{margin-top:0}
+.artikel p{margin:0 0 14px}
+.artikel :is(ol,ul){margin:0 0 14px;padding-left:1.3em}.artikel li{margin:0 0 10px;padding-left:4px}
+.artikel p a,.artikel li a{text-decoration:underline;text-underline-offset:3px}
+.artikel .klein{margin-top:28px}
+.verhalen{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.verhaalkaart{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.verhaalkaart>img{width:100%;height:100%;min-height:380px;object-fit:cover;object-position:50% 15%;display:block}
+.verhaalkaart>div{padding:30px 28px;display:flex;flex-direction:column;gap:12px}.verhaalkaart h3{margin:0}.verhaalkaart .meer{margin-top:auto}
+.vertel{display:flex;flex-direction:column;align-items:flex-start}.vertel .btn{margin-top:auto}
+@media(max-width:1080px){.leesblok{grid-template-columns:minmax(0,1fr)}.leesblok aside{position:static}.leesblok aside:has(.uitspraak){order:-1}.verhalen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.verhaalkaart{grid-template-columns:minmax(0,1fr)}.verhaalkaart>img{min-height:0;height:300px}.verhaalkaart>div{padding:22px 20px 24px}}
