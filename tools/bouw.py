@@ -22,7 +22,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blog import ARTIKELEN, BLOGPAGINA, VERHAALVRAGEN, VERHALEN  # noqa: E402
-from inhoud import (Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
+from inhoud import (KLANTEN, Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -147,7 +147,7 @@ NAV = [("Home", "/", "#top"), ("Vacatures", "/vacatures/", "#vacatures"), ("Loon
 
 
 # uitklapmenu; op de homepage staat dezelfde regel in index.html
-SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/blog/">Blog en verhalen</a><a href="/vacatures/">Vacatures bij TribeCrew</a></div></div>'''
+SUBMENU = '''<div class="sub"><a href="/over-tribecrew/"{aan}>Over ons</a><button class="subknop" type="button" aria-expanded="false" aria-controls="submenu" aria-label="Meer over ons"></button><div class="submenu" id="submenu"><a href="/over-tribecrew/#verhaal">Ons verhaal</a><a href="/team/">Het team</a><a href="/groeien/">Doorgroeien</a><a href="/blog/">Blog en verhalen</a><a href="/vacatures/">Vacatures bij TribeCrew</a><a href="/personeel-nodig/">Personeel nodig?</a></div></div>'''
 
 
 def header(aan):
@@ -182,7 +182,7 @@ def footer():
     <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
     <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
     <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/blog/">Blog en verhalen</a></li><li><a href="/voor-ouders/">Voor ouders</a></li></ul></div>
-    <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a></div>
+    <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a><p class="fklant">Zoek je mensen? <a href="/personeel-nodig/">Voor opdrachtgevers</a></p></div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy voor sollicitanten</a> · <a href="/cookies/">Cookies</a></span></div>
@@ -871,6 +871,31 @@ def paginas():
     P.append(landing("werkgebied/", "", {**WERKGEBIED, "info": None}, cr, "Waar we werken", eby=True,
                      voor=sectie(e(WERKGEBIED["info_h2"]), kaart_plekken() + '<div class="grid4 plekgrid">' + "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in WERKGEBIED["info"]) + "</div>", na=False)))
 
+    # voor klanten die mensen zoeken; hier staat bewust geen aanmeldformulier voor crew
+    k, cr = KLANTEN, [H, ("Personeel nodig", "/personeel-nodig/")]
+    vraag = "Hoi Bradley, ik zoek mensen voor mijn evenement of zaak.\n\nDatum: \nPlaats: \nTijden: \nHoeveel mensen en waarvoor: \nMijn naam: "
+    kwa = e(f'https://wa.me/{GEG["wa"]}?text={quote(vraag)}')
+    kmail = e(f'mailto:{GEG["email"]}?subject={quote("Personeel nodig")}&body={quote(vraag.replace(chr(10), chr(13) + chr(10)))}')
+    ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    functies = "".join(f'<article class="kaart f-{n}">{foto(n)}<h3>{e(t)}</h3><p>{e(x)}</p></article>' for n, t, x in k["functies"])
+    stappen = "".join(f'<li><i>{n}</i><div><h3>{e(t)}</h3><p>{e(x)}</p></div></li>' for n, (t, x) in enumerate(k["stappen"], 1))
+    P.append(dict(pad="personeel-nodig/", key="klant", nav="Over ons", title=k["title"], desc=k["desc"], preload=f'/img/{k["img"]}',
+                  ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Horecapersoneel voor evenementen en horeca", "serviceType": "Horecapersoneel",
+                       "description": k["desc"], "url": SITE + "/personeel-nodig/", "areaServed": ORG["areaServed"], "provider": {"@id": ORG_ID, "@type": "EmploymentAgency", "name": "TribeCrew"}},
+                      kruimel_ld(cr), faq_ld(k["faq"])],
+                  body=phero(cr, "Voor opdrachtgevers", e(k["h1"]), e(k["lead"]), f'<a class="btn p" href="{kwa}" target="_blank" rel="noopener">App Bradley</a><a class="btn ol" href="#aanvraag">Zo werkt het</a>', foto=(k["img"], k["alt"]), eby=True)
+                  + sectie("Hier helpen we mee", f'<div class="rel vier">{functies}</div>', na=False)
+                  + sectie("Wat je van ons krijgt", info_grid(k["info"], "opbouw"))
+                  + faq(k["faq"]),
+                  wa=f'''<div class="waband kies" id="aanvraag"><div class="w">
+  <div><span class="eb y">Aanvraag</span><h2>Vertel wat je nodig hebt <em>dan kijken we of het past</em></h2>
+    <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{kwa}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
+    <li>{ic}<path d="M6 3h3.5l1.7 4.6-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L21 14.5V18a3 3 0 0 1-3.2 3A16 16 0 0 1 3 6.2 3 3 0 0 1 6 3Z"/></svg><div><small>Bellen</small><a href="tel:{GEG["tel"]}">{GEG["whatsapp"]}</a></div></li>
+    <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail</small><a href="{kmail}">{GEG["email"]}</a></div></li></ul></div>
+  <div class="stapkaart"><small>Zo werkt het</small><ol>{stappen}</ol>
+    <a class="wabtn" href="{kwa}" target="_blank" rel="noopener"><span>Stuur je aanvraag</span></a><p class="klein">Er staat al een berichtje klaar, je vult het alleen aan</p></div>
+</div></div>'''))
+
     # blog en verhalen
     B = ("Blog", "/blog/")
     P.append(dict(pad="blog/", nav="Over ons", title=BLOGPAGINA["title"], desc=BLOGPAGINA["desc"], preload="/img/pauze.webp",
@@ -1057,7 +1082,10 @@ def main():
     urls = [(SITE + "/", "index.html")]
     for p in paginas():
         doel = ROOT / p["pad"] if p["pad"].endswith(".html") else ROOT / p["pad"] / "index.html"
-        schrijf(doel, pagina(p, v))
+        doc = pagina(p, v)
+        if 'id="aanmelden"' not in doc:  # geen formulier op deze pagina: de knop gaat naar dat op de homepage
+            doc = doc.replace('href="#aanmelden"', 'href="/#aanmelden"')
+        schrijf(doel, doc)
         if not p.get("noindex"):
             urls.append((SITE + "/" + p["pad"], doel.relative_to(ROOT).as_posix()))
     for oud, nieuw in OMLEIDINGEN.items():

@@ -668,3 +668,36 @@ ZOEKPAGINAS = [
         ] + q("buddy", "uitleg", "leeftijd", "week", "sol"),
     },
 ]
+
+# Voor klanten die mensen zoeken. Geen prijzen, klantnamen of beloftes over aantallen; niets over Wtta of keurmerken.
+KLANTEN = {
+    "img": "naafloop.webp", "alt": "Vijf crewleden met de armen om elkaar heen na een dienst",
+    "title": "Horecapersoneel voor je evenement of zaak | TribeCrew",
+    "desc": "Mensen nodig voor de bar, bediening, catering of keuken? TribeCrew werkt in Veghel, Gemert, Tilburg en Zoelen. App Bradley en hij zegt eerlijk wat er kan.",
+    "h1": "Zoek je mensen voor je evenement?",
+    "lead": "Voor achter de bar, in de bediening, bij de catering of in de keuken. Vertel wat je nodig hebt, dan hoor je eerlijk of wij het kunnen doen.",
+    "functies": [
+        ("bar", "Achter de bar", "Tappen, inschenken en afrekenen. De koeling blijft gevuld en bij twijfel vragen we om een ID."),
+        ("bediening", "Bediening", "Gasten ontvangen, drankjes en eten uitserveren en de zaal netjes houden."),
+        ("runner", "Partycatering", "Opbouwen, tafels dekken, aanvullen en na afloop weer opruimen."),
+        ("keuken", "Keukenhulp", "Helpen met voorbereiden en uitgeven, en zorgen dat de afwas blijft lopen."),
+    ],
+    "info": [
+        ("Eén aanspreekpunt", "Je belt of appt met Bradley. Hij werkt sinds 2019 op de vloer en weet wat er op een drukke avond bij komt kijken."),
+        ("Een vaste ploeg", "We bouwen aan een groep mensen die elkaar kent. Nieuwe mensen krijgen bij hun eerste dienst een buddy."),
+        ("Planning en loon geregeld", "Wij maken de planning in Fleks. Het contract en het loon van onze mensen lopen via Staffable, onze payroller."),
+        ("Eerlijk over wat kan", "We zijn net begonnen en nog klein. Lukt het niet op jouw datum, dan zeggen we dat meteen."),
+    ],
+    "stappen": [
+        ("Vertel wat je nodig hebt", "De datum, de plek, de tijden en hoeveel mensen je zoekt. Weet je dat nog niet precies? Dan denken we mee."),
+        ("We bellen even", "We nemen door wat er moet gebeuren en of we er de juiste mensen voor hebben."),
+        ("Je krijgt een voorstel", "Met de functies, de tijden en de prijs. Pas als jij akkoord bent, plannen we de crew in."),
+    ],
+    "faq": [
+        ("Wat kost het?", "Dat hangt af van de functies, de tijden en het aantal mensen. Je krijgt de prijs voordat je akkoord geeft."),
+        ("Waar werken jullie?", "Nu in <a href=\"/werkgebied/\">Veghel, Gemert, Tilburg en Zoelen</a>. Is jouw evenement ergens anders? Vraag het gerust, dan kijken we of het past."),
+        ("Hoeveel mensen kunnen jullie sturen?", "Dat hangt af van de datum en de functies. We zijn net begonnen, dus we beloven liever minder dan te veel."),
+        ("Hebben jullie mensen ervaring?", "Dat verschilt per persoon. Vertel wat je zoekt, dan zeggen we vooraf wie er ervaring heeft en wie nog leert."),
+        ("Werken er ook mensen onder de 18?", "Dat kan, we nemen mensen aan vanaf 17 jaar. Zij stoppen voor 23.00 uur. Daar houden we rekening mee in de planning."),
+    ],
+}

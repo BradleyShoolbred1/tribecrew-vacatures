@@ -617,3 +617,5 @@ html[data-thema=licht] main .diensten>.kaart{background:#fff;border-color:rgba(2
 .vertel{display:flex;flex-direction:column;align-items:flex-start}.vertel .btn{margin-top:auto}
 @media(max-width:1080px){.leesblok{grid-template-columns:minmax(0,1fr)}.leesblok aside{position:static}.leesblok aside:has(.uitspraak){order:-1}.verhalen{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.verhaalkaart{grid-template-columns:minmax(0,1fr)}.verhaalkaart>img{min-height:0;height:300px}.verhaalkaart>div{padding:22px 20px 24px}}
+/* ---- voor klanten */
+[data-p=klant] .rel .kaart{position:relative}.fklant{margin:18px 0 0;font-size:16px;color:var(--mut)}.fklant a{display:inline-block;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
