@@ -647,7 +647,7 @@ def paginas():
         beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + [re.sub(r"^Ja\. ", "", z) for z in v["vraag"][1]])
                         + f"<p><strong>Wat ga je doen</strong></p><ul>{taken}</ul><p><strong>Wie ben jij</strong></p><ul>{jij}</ul>"
                         + "<p>Loon per leeftijd, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
-                          "Met 17 jaar is dat €9,00 per uur, vanaf 21 jaar €17,98.</p>"
+                          "Met 17 jaar is dat €10,05 per uur, vanaf 21 jaar €18,27.</p>"
                           "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft, minimaal één dag per week (alleen vakantiewerk kan in overleg). Ervaring en diploma's zijn niet nodig. Je krijgt €0,23 per kilometer reiskosten.</p>"
                           f"<p>We werken nu in {PLEK}. TribeCrew is net begonnen, de thuisbasis is Oss. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
         job = {
@@ -787,11 +787,11 @@ def paginas():
       <p style="margin:0">Ben je 17? Dan kun je ook gewoon achter de bar.</p></div>
     <div class="lijst">
       <div class="kaart" id="elke-week"><span class="ic" aria-hidden="true"></span><div><h3>Elke week uitbetaald</h3><p>Je hoeft geen maand te wachten op je loon.</p></div></div>
-      <div class="kaart" id="cao"><span class="ic" aria-hidden="true"></span><div><h3>Het wettelijk minimumloon</h3><p>Je loon hoort bij je leeftijd. Stijgt het minimumloon, dan stijgt jouw loon mee.</p></div></div>
+      <div class="kaart" id="cao"><span class="ic" aria-hidden="true"></span><div><h3>Minstens het minimumloon</h3><p>Je loon hoort bij je leeftijd. Met 17 en 18 jaar krijg je meer dan het wettelijk minimumloon.</p></div></div>
       <div class="kaart" id="all-in"><span class="ic" aria-hidden="true"></span><div><h3>Vakantiegeld en vakantie-uren erbij</h3><p>Je 8% vakantiegeld en je vakantie-uren krijg je elke week meteen mee uitbetaald. Daarom staat in de tabel het all-in bedrag.</p></div></div>
     </div>
   </div>
-  <p class="klein">All-in is inclusief 8% vakantiegeld en 9,61% vakantie-uren. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet.</p>
+  <p class="klein">All-in is je uurloon plus 8% vakantiegeld, en over dat bedrag 10,64% voor je vakantie-uren. Voor 2027 is er nog geen nieuwe Horeca-cao. Komt die er, dan passen we het loon aan waar dat moet.</p>
 </div></section>'''
     P.append(landing("loon/", "Loon", LOONPAGINA, cr, "Loon", eby=True, voor=loontab + rekenaar()))
 

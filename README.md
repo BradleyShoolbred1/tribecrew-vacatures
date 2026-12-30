@@ -43,7 +43,7 @@ Elke landingspagina heeft dezelfde opbouw: kop met foto, h1 en korte lead → in
 4. Commit en push naar `main`. Na een paar minuten staat het live.
 5. Optioneel: `python tools/indexnow.py` om Bing direct te laten weten dat er iets is veranderd.
 
-Lonen gelden vanaf 1 januari 2027; all-in = uurloon × 1,1761 (8% vakantiegeld + 9,61% vakantie-uren). Pas ze aan in `LOON` in `tools/inhoud.py` én in de sectie `id="loon"` van `index.html`.
+Lonen gelden vanaf 1 januari 2027; all-in = uurloon × 1,08 × 1,1064 (8% vakantiegeld, daarover 10,64% vakantie-uren). Pas ze aan in `LOON` in `tools/inhoud.py` én in de sectie `id="loon"` van `index.html`.
 
 Nieuwe foto: zet de `.jpg` in `img/`, draai `python tools/afbeeldingen.py` en dan `python tools/bouw.py`.
 

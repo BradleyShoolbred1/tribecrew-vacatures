@@ -36,21 +36,21 @@ PLEK = "Veghel, Gemert, Tilburg en Zoelen"
 # Ligging voor de kaart op /werkgebied/ (breedte, lengte, naam rechts, links of onder de stip). Oss is het beginpunt.
 LIGGING = {"Oss": (51.765, 5.518, "r"), "Veghel": (51.617, 5.548, "l"), "Gemert": (51.556, 5.690, "r"), "Tilburg": (51.560, 5.091, "o"), "Zoelen": (51.910, 5.410, "l")}
 
-# Leeftijd, uurloon, all-in (bruto per uur vanaf 1 januari 2027, zonder vakdiploma)
+# Leeftijd, uurloon, all-in (bruto per uur vanaf 1 januari 2027, zonder vakdiploma). Bron: opgave Staffable, 30-12-2026; all-in = uurloon x 1,08 x 1,1064
 LOON = [
-    ("21 jaar en ouder", "15,29", "17,98"),
-    ("20 jaar", "13,38", "15,74"),
-    ("19 jaar", "11,47", "13,49"),
-    ("18 jaar", "9,56", "11,24"),
-    ("17 jaar", "7,65", "9,00"),
+    ("21 jaar en ouder", "15,29", "18,27"),
+    ("20 jaar", "13,38", "15,99"),
+    ("19 jaar", "11,47", "13,71"),
+    ("18 jaar", "9,94", "11,88"),
+    ("17 jaar", "8,41", "10,05"),
 ]
-LOON_MIN, LOON_MAX = 9.00, 17.98  # all-in, voor JobPosting
+LOON_MIN, LOON_MAX = 10.05, 18.27  # all-in, voor JobPosting
 
 # ---------------------------------------------------------------- vaste antwoorden (feiten van de site)
 Q = {
-    "loon": ("Wat verdien ik?", "Dat hangt van je leeftijd af. Met 21 jaar of ouder krijg je €17,98 per uur all-in, met 20 jaar €15,74, met 19 jaar €13,49, met 18 jaar €11,24 en met 17 jaar €9,00. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
+    "loon": ("Wat verdien ik?", "Dat hangt van je leeftijd af. Met 21 jaar of ouder krijg je €18,27 per uur all-in, met 20 jaar €15,99, met 19 jaar €13,71, met 18 jaar €11,88 en met 17 jaar €10,05. Alle bedragen staan op de pagina <a href=\"/loon/\">loon</a>."),
     "week": ("Wanneer krijg ik mijn loon?", "Elke week. Je hoeft dus geen maand te wachten. <a href=\"/staffable/\">Staffable</a>, onze payroller, maakt het over."),
-    "allin": ("Wat betekent all-in?", "Je uurloon plus 8% vakantiegeld plus 9,61% voor je vakantie-uren. Dat sparen we niet voor je op, het komt elke week meteen mee met je loon."),
+    "allin": ("Wat betekent all-in?", "Je uurloon plus 8% vakantiegeld, en over dat bedrag nog 10,64% voor je vakantie-uren. Dat sparen we niet voor je op, het komt elke week meteen mee met je loon."),
     "erv": ("Heb ik ervaring nodig?", "Nee. We leren het je op de vloer, samen met mensen die het vak kennen. Heb je al ervaring, dan is dat mooi meegenomen."),
     "tijd": ("Wanneer werk ik?", "Vooral op avonden en in het weekend. Jij geeft in onze <a href=\"/fleks/\">planningsapp</a> door wanneer je kunt, wij plannen daaromheen."),
     "start": ("Wanneer kan ik beginnen?", "We zijn begonnen, dus je kunt nu instappen. Vanaf januari 2027 bouwen we het aantal diensten rustig op. Stuur een appje, dan kijken we samen wanneer jij kunt beginnen."),
@@ -58,7 +58,7 @@ Q = {
     "groei": ("Kan ik doorgroeien?", "Ja. Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Lees meer bij <a href=\"/groeien/\">groeien</a>."),
     "waar": ("Waar werk ik?", "In Veghel, Gemert, Tilburg en Zoelen, op evenementen, feesten en in de horeca. Onze thuisbasis is Oss. Bij elke dienst staat vooraf waar je moet zijn. Meer lees je bij <a href=\"/werkgebied/\">waar we werken</a>."),
     "leeftijd": ("Vanaf welke leeftijd kan ik bij jullie werken?", "Onze loontabel begint bij 17 jaar. Ben je jonger en wil je toch iets bij ons doen? App ons even, dan kijken we wat kan."),
-    "cao": ("Volgt mijn loon de cao?", "Voor 2027 is er nog geen nieuwe Horeca-cao. Tot die er is, verdien je het wettelijk minimumloon dat bij je leeftijd hoort. Komt er een nieuwe cao, dan passen we het loon aan waar dat moet."),
+    "cao": ("Volgt mijn loon de cao?", "Voor 2027 is er nog geen nieuwe Horeca-cao. Tot die er is, verdien je minstens het wettelijk minimumloon dat bij je leeftijd hoort. Met 17 en 18 jaar krijg je meer. Komt er een nieuwe cao, dan passen we het loon aan waar dat moet."),
     "id": ("Wanneer vragen jullie om mijn ID of BSN?", "Pas als je echt aan de slag gaat, niet tijdens het solliciteren. Je gegevens zijn dan nodig voor je contract bij <a href=\"/staffable/\">Staffable</a>, onze payroller."),
     "cv": ("Heb ik een cv nodig?", "Het hoeft niet. Je kunt reageren met alleen een appje. Stuur je wel een cv mee, dan maak je meer kans. We gaan voor kwaliteit, en met een cv zien we sneller wat je al gedaan hebt en waar je goed past. Heb je nog niet gewerkt? Zet er dan je opleiding op en wat je naast school doet, zoals sport of vrijwilligerswerk."),
     "jong": ("Ik ben jonger dan 18. Waar moet ik op letten?", "Voor jongeren onder de 18 gelden wettelijke regels over hoe laat en hoe lang je mag werken en wat voor werk je mag doen. Daar houden we rekening mee als we je inplannen. Ben je 17? Dan kun je ook gewoon achter de bar."),
@@ -82,7 +82,7 @@ def q(*keys):
 AFSPRAKEN = [
     ("Vier plekken", "Je werkt in Veghel, Gemert, Tilburg of Zoelen. Vooraf weet je waar."),
     ("Minimaal 1 dag per week", "Jij geeft door wanneer je kunt. Alleen vakantiewerk? Dat spreken we apart af."),
-    ("€9,00 tot €17,98 per uur", "Met 17 jaar €9,00, vanaf 21 jaar €17,98, alles inbegrepen. Elke week betaald, plus €0,23 per kilometer reiskosten."),
+    ("€10,05 tot €18,27 per uur", "Met 17 jaar €10,05, vanaf 21 jaar €18,27, alles inbegrepen. Elke week betaald, plus €0,23 per kilometer reiskosten."),
     ("Zwarte broek, zwart T-shirt", "Zo kom je naar elke dienst."),
     ("Een buddy om te beginnen", "Heb je nog weinig ervaring, dan loopt er bij je eerste dienst iemand met je mee."),
     ("Afmelden tot 48 uur vooraf", "Ben je ziek, dan laat je het ons meteen weten."),
@@ -118,7 +118,7 @@ VAC = [
         "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad wijn bij een diner", "tag": "Horeca en evenementen",
         "kort": "Gasten ontvangen, serveren en de zaal op orde houden.",
         "title": "Vacature medewerker bediening in Veghel en Tilburg | TribeCrew",
-        "desc": "Bijbaan in de bediening op evenementen en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Geen ervaring nodig, tot €17,98 per uur all-in, elke week betaald.",
+        "desc": "Bijbaan in de bediening op evenementen en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Geen ervaring nodig, tot €18,27 per uur all-in, elke week betaald.",
         "h1": "Medewerker bediening",
         "lead": "Je ontvangt gasten, brengt drankjes en eten rond en houdt de zaal op orde. Op een feest, bij een diner of gewoon in een drukke zaak.",
         "taken": ["Gasten ontvangen en een plek geven", "Drankjes en gerechten serveren", "Tafels afruimen en de zaal netjes houden", "Afrekenen met pin of kassa"],
@@ -138,7 +138,7 @@ VAC = [
         "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl haar collega tapt", "tag": "Festivals en horeca",
         "kort": "Tappen, drankjes maken en snel afrekenen.",
         "title": "Vacature barkeeper in Veghel, Gemert en Tilburg | TribeCrew",
-        "desc": "Achter de bar op feesten en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Vanaf 17 jaar, geen ervaring nodig. Tot €17,98 per uur all-in, elke week betaald.",
+        "desc": "Achter de bar op feesten en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Vanaf 17 jaar, geen ervaring nodig. Tot €18,27 per uur all-in, elke week betaald.",
         "h1": "Barkeeper",
         "lead": "Tappen, drankjes maken en afrekenen, zo snel en vriendelijk dat de rij blijft doorlopen. Op festivals, feesten en in de horeca.",
         "taken": ["Bier tappen en drankjes maken", "Snel en vriendelijk afrekenen", "Bar en koeling op peil houden", "Leeftijd checken bij twijfel (NIX18)"],
@@ -181,7 +181,7 @@ VAC = [
         "img": "keuken.webp", "alt": "Twee keukenhulpen snijden komkommer en beleggen broodjes in een cateringkeuken", "tag": "Catering en evenementen",
         "kort": "Voorbereiden, afwas en helpen bij de uitgifte.",
         "title": "Vacature keukenhulp in Veghel, Gemert en Tilburg | TribeCrew",
-        "desc": "Keukenhulp in Veghel, Gemert, Tilburg en Zoelen: voorbereiden, afwas en uitgifte. Geen ervaring nodig, tot €17,98 per uur all-in, wekelijks betaald.",
+        "desc": "Keukenhulp in Veghel, Gemert, Tilburg en Zoelen: voorbereiden, afwas en uitgifte. Geen ervaring nodig, tot €18,27 per uur all-in, wekelijks betaald.",
         "h1": "Keukenhulp",
         "lead": "Achter de schermen zorg jij dat de keuken blijft draaien. Je helpt met voorbereiden, houdt de afwas bij en helpt bij de uitgifte.",
         "taken": ["Helpen met eenvoudige voorbereiding", "Afwas en spoelkeuken draaiend houden", "Keuken en werkplek schoonhouden", "Helpen bij de uitgifte"],
@@ -229,7 +229,7 @@ DOELGROEPEN = [
         "info": [
             ("Wat is het?", "Een bijbaan in de horeca en op evenementen, naast school of je studie. Je werkt in Veghel, Gemert, Tilburg of Zoelen."),
             ("Wat doe je?", "Je kiest wat je leuk lijkt: bediening, bar, partycatering of keukenhulp. Ben je 17? Dan kun je ook gewoon achter de bar."),
-            ("Wat krijg je?", "Een uurloon dat van je leeftijd afhangt: €9,00 per uur all-in met 17 jaar, €11,24 met 18 en €13,49 met 19. Elke week op je rekening."),
+            ("Wat krijg je?", "Een uurloon dat van je leeftijd afhangt: €10,05 per uur all-in met 17 jaar, €11,88 met 18 en €13,71 met 19. Elke week op je rekening."),
             ("Hoe gaat het?", "Jij geeft door wanneer je kunt, wij plannen daaromheen. Heb je een toetsweek of een drukke periode op school? Dan geef je dat gewoon door."),
         ],
         "vraag": ("Kun je als scholier zonder ervaring een bijbaan in de horeca krijgen?", [
@@ -253,7 +253,7 @@ DOELGROEPEN = [
         "info": [
             ("Wat is het?", "Werken op feesten, evenementen en in de horeca, met een vaste crew. Je meldt je aan voor de diensten die er zijn en die bij je passen."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je kiest wat je leuk vindt en je leert het vak op de vloer."),
-            ("Wat krijg je?", "Met 18 jaar €11,24 per uur all-in, met 19 jaar €13,49, met 20 jaar €15,74 en vanaf 21 jaar €17,98. Je vakantiegeld en vakantie-uren krijg je elke week meteen mee, dus je ziet precies wat je hebt verdiend."),
+            ("Wat krijg je?", "Met 18 jaar €11,88 per uur all-in, met 19 jaar €13,71, met 20 jaar €15,99 en vanaf 21 jaar €18,27. Je vakantiegeld en vakantie-uren krijg je elke week meteen mee, dus je ziet precies wat je hebt verdiend."),
             ("Hoe gaat het?", "Je appt ons, we bellen terug en maken kennis. Je geeft door wanneer je kunt, wij plannen daaromheen."),
         ],
         "vraag": ("Kun je in je tussenjaar fulltime bij TribeCrew werken?", [
@@ -294,12 +294,12 @@ DOELGROEPEN = [
 LOONPAGINA = {
     "img": "tussenjaar.webp", "alt": "Medewerker zet een drankje neer bij gasten op een terras",
     "title": "Horeca loon 2027 per leeftijd: wat verdien je? | TribeCrew",
-    "desc": "Wat verdien je bij TribeCrew? Bekijk het uurloon per leeftijd, tot €17,98 all-in per uur en elke week uitbetaald.",
+    "desc": "Wat verdien je bij TribeCrew? Bekijk het uurloon per leeftijd, tot €18,27 all-in per uur en elke week uitbetaald.",
     "h1": "Wat verdien je in de horeca?",
     "lead": "Hier zie je per leeftijd wat je per uur krijgt. Vakantiegeld en vakantie-uren krijg je meteen mee, en je krijgt alles elke week uitbetaald.",
     "vraag": ("Hoeveel verdien je per uur bij TribeCrew?", [
-        "Met 21 jaar of ouder verdien je €15,29 per uur. Daar komt 8% vakantiegeld bij en 9,61% voor je vakantie-uren. Samen is dat €17,98 per uur all-in.",
-        "Ben je jonger, dan hangt het af van je leeftijd: €15,74 met 20 jaar, €13,49 met 19, €11,24 met 18 en €9,00 met 17, steeds all-in. Bij de meeste werkgevers spaar je vakantiegeld op en krijg je het één keer per jaar. Bij ons zit het gewoon elke week in je loon.",
+        "Met 21 jaar of ouder verdien je €15,29 per uur. Daar komt 8% vakantiegeld bij, en over dat bedrag nog 10,64% voor je vakantie-uren. Samen is dat €18,27 per uur all-in.",
+        "Ben je jonger, dan hangt het af van je leeftijd: €15,99 met 20 jaar, €13,71 met 19, €11,88 met 18 en €10,05 met 17, steeds all-in. Bij de meeste werkgevers spaar je vakantiegeld op en krijg je het één keer per jaar. Bij ons zit het gewoon elke week in je loon.",
     ]),
     "faq": [
         ("Waarom hangt mijn loon van mijn leeftijd af?", "Zo werkt het wettelijk minimumloon in Nederland: tot je 21e loopt het per jaar op."),
@@ -537,7 +537,7 @@ OUDERS = {
         ("En school?", "Je kind geeft zelf door op welke dagen het kan. Wettelijk is het maximum met 17 jaar 9 uur per dag, en over vier weken gemiddeld 40 uur per week.", "Gaat voor"),
         ("Mag dat, achter de bar?", "Alcohol schenken mag in de horeca vanaf 16 jaar. Zelf drinken mag niet onder de 18. We leren iedereen hoe je om een legitimatie vraagt.", "Ja, dat mag"),
         ("Wie let er op?", "Wie weinig ervaring heeft, krijgt bij de eerste dienst een buddy. Daarna werk je samen met mensen die het vak kennen. Gevaarlijk werk mag niet met 17.", "Een buddy"),
-        ("Wat verdient mijn kind?", "Per uur met 17 jaar, inclusief vakantiegeld en vakantie-uren. Met 18 jaar is dat €11,24. Het loon komt elke week, met €0,23 per kilometer reiskosten.", "€9,00"),
+        ("Wat verdient mijn kind?", "Per uur met 17 jaar, inclusief vakantiegeld en vakantie-uren. Met 18 jaar is dat €11,88. Het loon komt elke week, met €0,23 per kilometer reiskosten.", "€10,05"),
     ],
     "vraag": ("Hoe zit het met het contract?", [
         "Je kind krijgt een gewone arbeidsovereenkomst via Staffable, onze payroller. Staffable regelt ook de loonstrook en de belasting. Op de vloer werkt je kind met TribeCrew.",
@@ -579,7 +579,7 @@ ZOEKPAGINAS = [
         "info": [
             ("Wat kun je doen?", "Achter de bar tappen en afrekenen, in de partycatering zorgen dat alles aangevuld blijft (op festivals heet dat vaak runner), in de bediening of in de keuken helpen. Je kiest wat je leuk lijkt."),
             ("Hoe loopt een dienst?", "Je weet vooraf waar je moet zijn, hoe laat en bij wie je je meldt. Je krijgt uitleg, je werkt met je crew de drukte door en je ruimt samen op."),
-            ("Wat krijg je?", "Een uurloon per leeftijd: van €9,00 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
+            ("Wat krijg je?", "Een uurloon per leeftijd: van €10,05 per uur all-in met 17 jaar tot €18,27 vanaf 21 jaar. Elke week op je rekening."),
             ("Wanneer melden?", "Nu al. De meeste festivals zijn van het voorjaar tot het einde van de zomer. Meld je op tijd, dan kun je kennismaken voordat de drukte begint."),
         ],
         "vraag": ("Hoe kom je aan werk op een festival?", [
@@ -605,7 +605,7 @@ ZOEKPAGINAS = [
             ("Wat mag je doen?", "Bijna al het werk in de horeca. Achter de bar alcohol schenken mag ook, want daarvoor moet je minstens 16 zijn. Zelf drinken mag niet onder de 18. Gevaarlijk werk mag je niet doen."),
             ("Tot hoe laat?", "Je mag niet werken tussen 23.00 en 6.00 uur en je hebt minstens 12 uur rust per dag. Jouw dienst stopt dus op tijd, ook als het feest doorgaat."),
             ("Hoeveel uur?", "Maximaal 9 uur per dag en 45 uur per week, en over vier weken gemiddeld niet meer dan 40 uur per week. School gaat altijd voor."),
-            ("Wat verdien je?", "Met 17 jaar €7,65 per uur. Met 8% vakantiegeld en je vakantie-uren erbij is dat €9,00 all-in, elke week uitbetaald. Word je 18, dan gaat dat naar €11,24."),
+            ("Wat verdien je?", "Met 17 jaar €8,41 per uur. Met 8% vakantiegeld en je vakantie-uren erbij is dat €10,05 all-in, elke week uitbetaald. Word je 18, dan gaat dat naar €11,88."),
         ],
         "vraag": ("Mag je met 17 jaar achter de bar werken?", [
             "Ja. Vanaf 16 jaar mag je in de horeca alcohol schenken. Bij TribeCrew kun je vanaf 17 jaar achter de bar staan. Je werkt samen met mensen die ervaring hebben en je krijgt eerst uitleg.",
@@ -629,7 +629,7 @@ ZOEKPAGINAS = [
         "info": [
             ("Wanneer?", "In de zomer, met kerst, rond carnaval of in een andere vakantie. Ga je zelf nog weg? Geef die weken door, dan plannen we je dan niet in."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je krijgt uitleg voor je begint, dus ervaring is niet nodig."),
-            ("Wat verdien je?", "Een uurloon per leeftijd: €9,00 per uur all-in met 17 jaar, €11,24 met 18, €13,49 met 19, €15,74 met 20 en €17,98 vanaf 21."),
+            ("Wat verdien je?", "Een uurloon per leeftijd: €10,05 per uur all-in met 17 jaar, €11,88 met 18, €13,71 met 19, €15,99 met 20 en €18,27 vanaf 21."),
             ("En daarna?", "Bevalt het, dan blijf je gewoon in de crew. Je draait dan mee op avonden en in het weekend, naast school of je studie."),
         ],
         "vraag": ("Wanneer moet je je aanmelden voor vakantiewerk?", [
@@ -654,7 +654,7 @@ ZOEKPAGINAS = [
             ("Wat moet je kunnen?", "Op tijd komen, vriendelijk zijn en aanpakken. De rest leer je op de vloer, van mensen die het vak kennen."),
             ("Wat leer je eerst?", "Hoe je een dienblad draagt, een biertje tapt, een tafel afruimt en gasten groet. Kleine dingen, die je na een paar diensten vanzelf doet."),
             ("Wie helpt je?", "Bij je eerste dienst loopt er een buddy met je mee. Die laat je zien hoe het werkt. Weet je iets niet, dan vraag je het. Dat is heel normaal."),
-            ("Wat verdien je?", "Hetzelfde als ieder ander van jouw leeftijd zonder vakdiploma: €9,00 per uur all-in met 17 jaar tot €17,98 vanaf 21 jaar. Elke week op je rekening."),
+            ("Wat verdien je?", "Hetzelfde als ieder ander van jouw leeftijd zonder vakdiploma: €10,05 per uur all-in met 17 jaar tot €18,27 vanaf 21 jaar. Elke week op je rekening."),
         ],
         "vraag": ("Welke horecafunctie is het makkelijkst om mee te beginnen?", [
             "Partycatering en keukenhulp zijn fijn om mee te starten. Bij partycatering breng, haal en vul je aan, en zie je meteen hoe een bar of zaal werkt. In de keuken help je met voorbereiden, uitgifte en de afwas.",
