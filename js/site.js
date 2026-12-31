@@ -14,7 +14,7 @@ addEventListener('click',e=>{if(menu.classList.contains('open')&&!e.target.close
 
 /* Op de homepage volgt het menu de sectie uit de adresbalk */
 if(document.body.dataset.p==='home'){
-  const zet=()=>{const h=location.hash||'#top';navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h))};
+  const zet=()=>{const h=location.hash||'#top',l=navs.find(a=>a.getAttribute('href')===h),hoofd=l&&(l.closest('.sub')?.querySelector('a')||l);navs.forEach(a=>a.classList.toggle('on',a===hoofd))};
   addEventListener('hashchange',zet);zet();
 }
 
@@ -22,14 +22,18 @@ if(document.body.dataset.p==='home'){
 addEventListener('load',()=>{const h=location.hash.slice(1),d=h&&document.getElementById(h);
   if(d&&scrollY<10)d.scrollIntoView({behavior:'instant'})});
 
-/* Uitklapmenu Over ons */
-const sub=document.querySelector('.sub'),sk=sub.querySelector('.subknop');
-const klap=o=>{sub.classList.toggle('open',o);sk.setAttribute('aria-expanded',String(o))};
-sk.addEventListener('click',()=>klap(!sub.classList.contains('open')));
-addEventListener('click',e=>{if(!e.target.closest('.sub'))klap(false)});
-sub.addEventListener('focusout',e=>{if(e.relatedTarget&&!sub.contains(e.relatedTarget))klap(false)});
-sub.addEventListener('keydown',e=>{if(e.key==='Escape'){klap(false);sk.focus()}});
-sub.querySelectorAll('.submenu a').forEach(a=>a.addEventListener('click',()=>klap(false)));
+/* Uitklapmenu's. In de balk staat er steeds één open; op de telefoon blijven ze open staan, anders verspringt de lijst onder je duim */
+const telmenu=matchMedia('(max-width:1080px)');
+const subs=[...document.querySelectorAll('.sub')];
+const klap=(sub,o)=>{sub.classList.toggle('open',o);sub.querySelector('.subknop').setAttribute('aria-expanded',String(o))};
+subs.forEach(sub=>{
+  const sk=sub.querySelector('.subknop');
+  sk.addEventListener('click',()=>{const o=!sub.classList.contains('open');telmenu.matches?klap(sub,o):subs.forEach(x=>klap(x,x===sub&&o))});
+  sub.addEventListener('focusout',e=>{if(!telmenu.matches&&e.relatedTarget&&!sub.contains(e.relatedTarget))klap(sub,false)});
+  sub.addEventListener('keydown',e=>{if(e.key==='Escape'&&sub.classList.contains('open')){e.stopPropagation();klap(sub,false);sk.focus()}});
+  sub.querySelectorAll('.submenu a').forEach(a=>a.addEventListener('click',()=>klap(sub,false)));
+});
+addEventListener('click',e=>{if(!e.target.closest('.sub'))subs.forEach(x=>klap(x,false))});
 
 const nb=document.querySelector('.naarboven');
 const kijk=()=>nb.classList.toggle('zie',scrollY>500);

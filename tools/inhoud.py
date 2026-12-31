@@ -553,6 +553,11 @@ OUDERS = {
 OMLEIDINGEN = {
     "vacatures/allround-runner/": "/vacatures/partycatering/",
     "app-en-payroll/": "/fleks/",
+    "blog/": "/crew-stories/",
+    "blog/bier-tappen/": "/crew-stories/bier-tappen/",
+    "blog/achter-de-festivalbar/": "/crew-stories/achter-de-festivalbar/",
+    "blog/eerste-festivaldienst/": "/crew-stories/eerste-festivaldienst/",
+    "blog/bradley/": "/crew-stories/bradley/",
     "werkgebied/oss/": "/werkgebied/",
     "werkgebied/uden/": "/werkgebied/",
     "werkgebied/veghel/": "/werkgebied/",

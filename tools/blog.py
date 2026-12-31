@@ -6,10 +6,10 @@ de foto's met tools/afbeeldingen.py klaarmaken. Zolang iemand niets heeft vertel
 """
 
 BLOGPAGINA = {
-    "title": "Blog van TribeCrew: verhalen en tips uit de horeca",
+    "title": "Crew stories: verhalen en tips uit de horeca | TribeCrew",
     "desc": "Verhalen van de crew en tips voor je dienst. Lees hoe je bier tapt, wie wat doet achter een festivalbar en wat je meeneemt naar je eerste dienst.",
-    "h1": "Verhalen en tips van de vloer",
-    "lead": "Hier lees je wie er bij ons werken en hoe het werk echt gaat. Handig als je nog nooit achter een bar hebt gestaan.",
+    "h1": "Het leven <em>op de vloer</em>",
+    "lead": "Verhalen van de mensen die bij ons werken, en tips voor je eigen dienst.",
 }
 
 # Vragen die klaarstaan in WhatsApp als een crewlid zijn verhaal wil vertellen
@@ -64,7 +64,7 @@ ARTIKELEN = [
         "kort": "Uitgifte, tappen, runner en barhoofd. Dit doe je op elke plek.",
         "tekst": [
             ("De uitgifte", ["Hier sta je bij de gasten. Je neemt de bestelling op, rekent af en geeft de drankjes aan. Je hoeft nog niet te kunnen tappen, dus dit is vaak een goede plek om te beginnen. Goed luisteren en vriendelijk blijven is hier het belangrijkst."]),
-            ("De tap", ["Achter de uitgifte wordt getapt en ingeschonken. Jij zorgt dat er steeds drankjes klaarstaan, zodat je collega's niet hoeven te wachten. Hoe je een goed biertje tapt, lees je in <a href=\"/blog/bier-tappen/\">zes stappen</a>."]),
+            ("De tap", ["Achter de uitgifte wordt getapt en ingeschonken. Jij zorgt dat er steeds drankjes klaarstaan, zodat je collega's niet hoeven te wachten. Hoe je een goed biertje tapt, lees je in <a href=\"/crew-stories/bier-tappen/\">zes stappen</a>."]),
             ("De runner", ["Een runner vult aan: drank in de koeling, bekers, ijs. Je bent veel onderweg en tilt af en toe iets zwaars. Zonder runner staat de bar zo stil."]),
             ("Het barhoofd", ["Het barhoofd verdeelt de plekken, houdt het overzicht en springt bij waar het vastloopt. Is er iets? Dan ga je naar hem of haar toe. Bij ons stuurt een <a href=\"/groeien/#captain\">Captain</a> het team op de vloer aan."]),
             ("Op een kleine bar doe je alles", ["Op een feest of in een café is de bar kleiner. Dan neem je de bestelling op, tap je zelf en ruim je ook op. Zo leer je snel. Per evenement kan het weer anders zijn, dus luister goed naar de uitleg voordat je begint."]),
