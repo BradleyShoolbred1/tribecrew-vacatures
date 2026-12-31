@@ -56,7 +56,7 @@ ARTIKELEN = [
         "bron": 'Meer lezen? Koninklijke Horeca Nederland schreef over <a href="https://khn.nl/nieuws/de-kunst-van-het-tappen" target="_blank" rel="noopener">de kunst van het tappen</a> en over <a href="https://khn.nl/kennis/leeftijdsgrens-alcohol-18-jaar" target="_blank" rel="noopener">alcohol en leeftijd</a>.',
     },
     {
-        "slug": "achter-de-festivalbar", "foto": "bar", "foto2": "vrienden", "datum": "2026-12-29", "eb": "Festivals",
+        "slug": "achter-de-festivalbar", "foto": "bar", "foto2": "terras", "datum": "2026-12-29", "eb": "Festivals",
         "title": "Werken achter een festivalbar: wie doet wat? | TribeCrew",
         "desc": "Uitgifte, tappen, runner of barhoofd: op een grote festivalbar heeft iedereen een eigen plek. Lees wat je op elke plek doet en waar je begint.",
         "h1": "Wie doet wat achter een festivalbar?",
@@ -72,7 +72,7 @@ ARTIKELEN = [
         "bron": "",
     },
     {
-        "slug": "eerste-festivaldienst", "foto": "schort", "foto2": "naafloop", "datum": "2026-12-29", "eb": "Je eerste dienst",
+        "slug": "eerste-festivaldienst", "foto": "schort", "foto2": "pauze", "datum": "2026-12-29", "eb": "Je eerste dienst",
         "title": "Je eerste dienst op een festival: wat neem je mee?",
         "desc": "Wat trek je aan, wat neem je mee en wat kun je verwachten? Een korte lijst voor je eerste dienst op een festival, met tips om de avond goed door te komen.",
         "h1": "Je eerste festivaldienst, dit neem je mee",

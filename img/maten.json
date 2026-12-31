@@ -1,13 +1,17 @@
 {
  "bar.webp": [
-  1536,
-  1024
+  948,
+  632
  ],
  "bediening.webp": [
   1448,
   1086
  ],
- "kevin.webp": [960, 960], "bradley.webp": [
+ "kevin.webp": [
+  960,
+  960
+ ],
+ "bradley.webp": [
   1122,
   1402
  ],
@@ -131,14 +135,6 @@
   860,
   573
  ],
- "naafloop.webp": [
-  1536,
-  1024
- ],
- "naafloop-m.webp": [
-  860,
-  573
- ],
  "buddy.webp": [
   1536,
   1024
@@ -163,19 +159,19 @@
   860,
   1075
  ],
- "opbouw.webp": [
-  1536,
-  1024
+ "samen.webp": [
+  1389,
+  777
  ],
- "opbouw-m.webp": [
+ "samen-m.webp": [
   860,
-  573
+  481
  ],
- "vrienden.webp": [
+ "cocktail.webp": [
   1122,
   1402
  ],
- "vrienden-m.webp": [
+ "cocktail-m.webp": [
   860,
   1075
  ]

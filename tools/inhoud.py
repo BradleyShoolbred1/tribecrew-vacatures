@@ -135,7 +135,7 @@ VAC = [
     },
     {
         "slug": "bar", "wa_h2": "Zin om achter de bar te staan?", "f": "Barkeeper", "functie": "Barkeeper",
-        "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl haar collega tapt", "tag": "Festivals en horeca",
+        "img": "bar.webp", "alt": "Lachende barkeeper tapt een biertje op een festival, met het podium op de achtergrond", "tag": "Festivals en horeca",
         "kort": "Tappen, drankjes maken en snel afrekenen.",
         "title": "Vacature barkeeper in Veghel, Gemert en Tilburg | TribeCrew",
         "desc": "Achter de bar op feesten en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Vanaf 17 jaar, geen ervaring nodig. Tot €18,27 per uur all-in, elke week betaald.",
@@ -158,21 +158,20 @@ VAC = [
     {
         "slug": "partycatering", "wa_h2": "Zin in partycatering?", "f": "Partycatering", "functie": "Medewerker partycatering",
         "img": "runner.webp", "alt": "Twee crewleden zetten bitterballen en borden klaar op een buffet in een feesttent", "tag": "Feesten en festivals",
-        "kort": "Opbouwen, aanvullen en zorgen dat alles klaarstaat.",
+        "kort": "Tafels dekken, aanvullen en zorgen dat alles klaarstaat.",
         "title": "Vacature partycatering in Veghel, Gemert en Tilburg | TribeCrew",
-        "desc": "Opbouwen, aanvullen en afruimen op feesten en evenementen in Veghel, Gemert, Tilburg en Zoelen. Ervaring niet nodig, loon elke week uitbetaald.",
+        "desc": "Tafels dekken, aanvullen en afruimen op feesten en evenementen in Veghel, Gemert, Tilburg en Zoelen. Ervaring niet nodig, loon elke week uitbetaald.",
         "h1": "Medewerker partycatering",
-        "lead": "Jij zet het feest klaar en houdt het draaiend. Je bouwt mee op, vult de bar en de buffetten aan en ruimt na afloop weer af.",
-        "taken": ["Helpen bij opbouw en afbouw", "Tafels dekken en de bar inrichten", "Glazen, drank en eten aanvullen", "Afruimen en schoonhouden"],
+        "lead": "Jij zet het feest klaar en houdt het draaiend. Je dekt de tafels, vult de bar en de buffetten aan en ruimt na afloop weer af.",
+        "taken": ["Tafels dekken en de bar inrichten", "Buffet, borden en glazen klaarzetten", "Glazen, drank en eten aanvullen", "Afruimen en schoonhouden"],
         "jij": ["Je steekt de handen uit de mouwen, ook bij tillen en sjouwen", "Je ziet zelf wat er moet gebeuren"],
         "vraag": ("Wat doet een medewerker partycatering?", [
-            "Je bent er van de opbouw tot het opruimen. Raken de glazen op bij de bar, moet er voorraad uit de opslag of is het buffet bijna leeg? Dan ben jij er al. Op festivals noemen ze dat vaak een runner.",
+            "Je bent er van het klaarzetten tot het opruimen. Raken de glazen op bij de bar, moet er voorraad uit de opslag of is het buffet bijna leeg? Dan ben jij er al. Op festivals noemen ze dat vaak een runner.",
             "Er wordt flink gelopen, getild en gesjouwd, dus fijn als je daar zin in hebt. Ervaring heb je niet nodig. Na een paar diensten weet je precies waar alles ligt.",
         ]),
         "faq": [
             ("Is dit hetzelfde als runner?", "Ja, op festivals heet dit werk vaak runner. Je loopt met glazen, drank en eten tussen de opslag, de keuken en de bar. De officiële naam is medewerker partycatering."),
             ("Wat is het verschil met de bediening?", "In de bediening ben je vooral bij de gasten: bestellingen opnemen, serveren en afrekenen. In de partycatering zorg je dat alles klaarstaat en aangevuld blijft."),
-            ("Help ik ook bij opbouw en afbouw?", "Ja. Je helpt bij de opbouw voordat de gasten er zijn en na afloop bij afbouwen en opruimen."),
         ] + q("erv", "loon", "waar", "week", "tijd", "cv", "groei"),
         "extra": None,
     },
@@ -267,7 +266,7 @@ DOELGROEPEN = [
     {
         "slug": "horecaliefhebbers", "nr": "Je bent gek op horeca", "kaarttitel": "Doorgroeien in het vak",
         "kaarttekst": "Hou je van de sfeer, de drukte en het team? Dan kun je bij ons doorgroeien van Crew naar Captain of zelfs Chief.",
-        "img": "bar.webp", "alt": "Lachende barkeeper geeft een biertje aan op een festival, terwijl haar collega tapt",
+        "img": "bar.webp", "alt": "Lachende barkeeper tapt een biertje op een festival, met het podium op de achtergrond",
         "title": "Werken in de horeca en doorgroeien | TribeCrew",
         "desc": "Gek op horeca? Bij TribeCrew werk je in een vaste crew op festivals, evenementen en in de horeca, en kun je doorgroeien van Crew tot Chief.",
         "eb": "Voor horecaliefhebbers", "h1": "Horeca is je ding",
@@ -384,7 +383,7 @@ STAFFABLEPAGINA = {
 }
 
 GROEIPAGINA = {
-    "img": "bar.webp", "alt": "Barkeeper geeft een biertje aan op een festival, terwijl haar collega tapt",
+    "img": "bar.webp", "alt": "Lachende barkeeper tapt een biertje op een festival, met het podium op de achtergrond",
     "title": "Doorgroeien van Crew tot Chief | TribeCrew",
     "desc": "Bij TribeCrew begin je als Crew en groei je door naar Core Crew, Captain en Chief. Zo werkt het groeipad, stap voor stap en in je eigen tempo.",
     "h1": "Van Crew tot Chief",
@@ -475,7 +474,7 @@ STICKERS = [("Vanaf 17", "/bijbaan-17-jaar/"), ("Kom met vrienden", "#aanmelden"
 DIENST = {
     "bediening": ("Je zet de tafels klaar en hoort wat er vandaag op de kaart staat.", "Je brengt drankjes en eten rond, ruimt tafels af en houdt je gasten in de gaten.", "Je maakt de zaal weer netjes. Daarna check je uit en staan je uren erin."),
     "bar": ("Je vult de koeling, zet glazen klaar en kijkt waar alles staat.", "Tappen, inschenken en afrekenen. Raakt er iets op, dan vult een collega aan.", "Bar schoon, koeling bijgevuld. Daarna check je uit en staan je uren erin."),
-    "partycatering": ("Je helpt met opbouwen, dekt de tafels en richt de bar in.", "Glazen, drank en eten aanvullen, zodat de rest door kan.", "Je ruimt op en breekt mee af. Daarna check je uit en staan je uren erin."),
+    "partycatering": ("Je dekt de tafels, richt de bar in en zet het buffet klaar.", "Glazen, drank en eten aanvullen, zodat de rest door kan.", "Je ruimt af en maakt alles weer schoon. Daarna check je uit en staan je uren erin."),
     "keukenhulp": ("Je zet spullen klaar en helpt met de eenvoudige voorbereiding.", "Je helpt bij de uitgifte en houdt de afwas en spoelkeuken draaiend.", "Je maakt de keuken en je werkplek schoon. Daarna check je uit en staan je uren erin."),
 }
 
@@ -671,7 +670,7 @@ ZOEKPAGINAS = [
 
 # Voor klanten die mensen zoeken. Geen prijzen, klantnamen of beloftes over aantallen; niets over Wtta of keurmerken.
 KLANTEN = {
-    "img": "naafloop.webp", "alt": "Vijf crewleden met de armen om elkaar heen na een dienst",
+    "img": "samen.webp", "alt": "Vier collega's in schort met de armen om elkaar heen achter de bar",
     "title": "Horecapersoneel voor je evenement of zaak | TribeCrew",
     "desc": "Mensen nodig voor de bar, bediening, catering of keuken? TribeCrew werkt in Veghel, Gemert, Tilburg en Zoelen. App Bradley en hij zegt eerlijk wat er kan.",
     "h1": "Zoek je mensen voor je evenement?",
@@ -679,8 +678,25 @@ KLANTEN = {
     "functies": [
         ("bar", "Achter de bar", "Tappen, inschenken en afrekenen. De koeling blijft gevuld en bij twijfel vragen we om een ID."),
         ("bediening", "Bediening", "Gasten ontvangen, drankjes en eten uitserveren en de zaal netjes houden."),
-        ("runner", "Partycatering", "Opbouwen, tafels dekken, aanvullen en na afloop weer opruimen."),
+        ("runner", "Partycatering", "Tafels dekken, de bar inrichten, aanvullen en na afloop weer opruimen."),
         ("keuken", "Keukenhulp", "Helpen met voorbereiden en uitgeven, en zorgen dat de afwas blijft lopen."),
+    ],
+    # zonder foto, onder de vier kaarten
+    "meer": [
+        ("Runner", "Loopt met glazen, drank en eten tussen de opslag, de keuken en de bar."),
+        ("Gastheer of gastvrouw", "Ontvangt je gasten en helpt ze op weg."),
+        ("Garderobe", "Neemt de jassen aan en geeft ze na afloop weer terug."),
+        ("Afwas", "Houdt de spoelkeuken draaiend, zodat er schone glazen en borden zijn."),
+        ("Captain", "Stuurt de crew aan op de vloer en verdeelt het werk."),
+        ("Specialist", "Zoek je bijvoorbeeld een cocktailbartender? Dat kan in overleg."),
+    ],
+    # keuzes in het aanvraagformulier
+    "kies": ["Bediening", "Bar", "Partycatering", "Keukenhulp", "Runner", "Gastheer of gastvrouw", "Garderobe", "Afwas", "Captain", "Specialist in overleg"],
+    "afspraken": [
+        ("Minimaal 3 uur", "Korter plannen we iemand niet in. Dat geldt per persoon en per dienst."),
+        ("Liefst 7 dagen vooraf", "Dan hebben we tijd om de juiste mensen te vinden. Heb je haast? Bel even."),
+        ("Gratis annuleren", "Dat kan tot 4 dagen vooraf."),
+        ("Later annuleren", "Binnen 4 dagen betaal je 50%, binnen 48 uur 100%."),
     ],
     "info": [
         ("Eén aanspreekpunt", "Je belt of appt met Bradley. Hij werkt sinds 2019 op de vloer en weet wat er op een drukke avond bij komt kijken."),

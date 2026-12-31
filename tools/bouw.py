@@ -58,15 +58,15 @@ def img(naam, alt, lazy=True, extra=""):
 
 # foto's voor kaarten en naast tekst (kleinere versie: naam-m.webp)
 FOTO_ALT = {
-    "bar": "Barkeeper geeft lachend een biertje aan op een festival", "bediening": "Medewerker bediening met een dienblad wijn",
+    "bar": "Barkeeper tapt lachend een biertje op een festival", "bediening": "Medewerker bediening met een dienblad wijn",
     "captain": "Captain met portofoon geeft uitleg aan de crew", "core-crew": "Lachend crewlid maakt de toog schoon op een festival",
     "crew": "Medewerker met een dienblad vol glazen", "home": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
     "keuken": "Twee keukenhulpen snijden komkommer en beleggen broodjes", "level-crew": "Jong crewlid met een stapel dienbladen op een foodfestival",
     "regiomanager": "Leidinggevende met klembord op een festivalterrein", "runner": "Twee crewleden zetten bitterballen en borden klaar op een buffet in een feesttent",
     "team": "Lachende crewleden in TribeCrew-shirts", "terras": "Medewerker met een dienblad vol drankjes op een festivalterras",
     "tussenjaar": "Medewerker zet een drankje neer bij gasten op een terras",
-    "opbouw": "Drie crewleden dragen lachend een lange tafel over een festivalterrein", "pauze": "Vier crewleden zitten lachend op pallets met een puntzak friet",
-    "vrienden": "Twee vrienden lachen samen achter de bar", "naafloop": "Vijf crewleden met de armen om elkaar heen na een dienst",
+    "pauze": "Vier crewleden zitten lachend op pallets met een puntzak friet",
+    "cocktail": "Twee barkeepers in zwart maken samen een cocktail", "samen": "Vier collega's in schort met de armen om elkaar heen achter de bar",
     "schort": "Crewlid helpt een lachende collega met zijn schort", "buddy": "Ervaren crewlid leert een nieuwe collega bier tappen",
     "spoelen": "Twee keukenhulpen lachen bij de spoelbak",
 }
@@ -78,10 +78,10 @@ KAARTFOTO = {
 }
 # grote foto naast "Zo zit het"; steeds een andere dan bovenaan en in de kaarten eronder
 INFOFOTO = {
-    "vacatures/": "naafloop", "vacatures/bediening/": "schort", "vacatures/bar/": "buddy", "vacatures/partycatering/": "opbouw",
-    "vacatures/keukenhulp/": "spoelen", "bijbaan/": "pauze", "tussenjaar/": "opbouw", "horecaliefhebbers/": "naafloop",
-    "werken-op-festivals/": "opbouw", "bijbaan-17-jaar/": "vrienden", "vakantiewerk/": "pauze", "horeca-zonder-ervaring/": "buddy",
-    "loon/": "vrienden", "groeien/": "buddy", "solliciteren/": "schort", "over-tribecrew/": "opbouw", "team/": "home", "werkgebied/": "pauze", "voor-ouders/": "vrienden",
+    "vacatures/": "samen", "vacatures/bediening/": "schort", "vacatures/bar/": "buddy", "vacatures/partycatering/": "terras",
+    "vacatures/keukenhulp/": "spoelen", "bijbaan/": "pauze", "tussenjaar/": "samen", "horecaliefhebbers/": "samen",
+    "werken-op-festivals/": "core-crew", "bijbaan-17-jaar/": "spoelen", "vakantiewerk/": "pauze", "horeca-zonder-ervaring/": "buddy",
+    "loon/": "spoelen", "groeien/": "buddy", "solliciteren/": "schort", "over-tribecrew/": "samen", "team/": "home", "werkgebied/": "pauze", "voor-ouders/": "spoelen",
 }
 
 
@@ -237,6 +237,39 @@ def meldform(f=""):
     <p class="meldnoot">Je verstuurt het appje zelf in WhatsApp. Liever mailen? <a class="meldmail ph-no-capture" href="mailto:{GEG["email"]}?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
     </div>
   </form>'''
+
+
+def aanvraagform(kwa, kmail):
+    """Aanvraag van een klant samenstellen; het bericht gaat via WhatsApp (js/site.js) en de site bewaart niks.
+    Zonder javascript blijven de velden weg en werkt de knop met het standaardbericht."""
+    rijen = [f'''<div class="aantal"><label for="fn{i}">{e(x)}</label><span><button type="button" data-d="-1" aria-label="Eén minder: {e(x)}">−</button><input id="fn{i}" type="text" inputmode="numeric" maxlength="2" value="0" data-rol="{e(x)}" autocomplete="off"><button type="button" data-d="1" aria-label="Eén meer: {e(x)}">+</button></span></div>''' for i, x in enumerate(KLANTEN["kies"])]
+    rij, meer = "".join(rijen[:4]), "".join(rijen[4:])
+    return f'''<form class="meldform aanvraag" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" method="dialog" novalidate>
+    <div class="invul" hidden>
+    <fieldset><legend>1. Wie heb je nodig?</legend><div class="aantallen">{rij}</div>
+    <details class="meerfn"><summary>Meer functies<small>Zoals runner, garderobe en afwas</small></summary><div class="aantallen">{meer}</div></details></fieldset>
+    <fieldset><legend>2. Wanneer en waar?</legend><div class="velden vier"><label>Datum<input type="date" name="datum"></label><label>Plaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label><label>Van<input type="time" name="van"></label><label>Tot<input type="time" name="tot"></label></div>
+    <p class="tip" role="status"></p></fieldset>
+    <fieldset><legend>3. Dit wordt je appje</legend><div class="voorbeeld ph-no-capture"><p></p></div></fieldset>
+    <p class="fout" role="alert"></p>
+    </div>
+    <a class="wabtn wa ph-no-capture" href="{kwa}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Open je appje in WhatsApp</span></a>
+    <p class="gelukt" role="status"></p>
+    <p class="meldnoot">Er is nog niks verstuurd. Dat doe je zelf in WhatsApp. Deze site bewaart niks van je aanvraag. Liever mailen? <a class="meldmail ph-no-capture" href="{kmail}">Stuur een mail</a>.</p>
+  </form>'''
+
+
+# bewegende huisstijlvormen: alleen in koppen waar rechts niets staat, hooguit drie per pagina
+VORMEN = ("ruit", "zon", "haak")
+
+
+def met_vormen(html):
+    n = iter(VORMEN)
+
+    def zet(m):
+        v = next(n, None)
+        return f'{m.group(1)}<i class="vorm v-{v}" aria-hidden="true"></i></div>' if v else m.group(0)
+    return re.sub(r'(<div class="kop"><div>(?:<span class="eb[^>]*>[^<]*</span>)?<h2>(?:(?!</h2>).)*</h2></div>)\s*</div>', zet, html)
 
 
 def team_blok():
@@ -459,7 +492,7 @@ def pagina(p, v):
 {header(p.get("nav", ""))}
 
 <main id="top">
-{p["body"]}
+{met_vormen(p["body"])}
 {p["wa"] if isinstance(p.get("wa"), str) else waband(**p.get("wa", {}))}
 </main>
 
@@ -877,18 +910,25 @@ def paginas():
     kwa = e(f'https://wa.me/{GEG["wa"]}?text={quote(vraag)}')
     kmail = e(f'mailto:{GEG["email"]}?subject={quote("Personeel nodig")}&body={quote(vraag.replace(chr(10), chr(13) + chr(10)))}')
     ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    kaartjes = lambda l: "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in l)
     functies = "".join(f'<article class="kaart f-{n}">{foto(n)}<h3>{e(t)}</h3><p>{e(x)}</p></article>' for n, t, x in k["functies"])
     stappen = "".join(f'<li><i>{n}</i><div><h3>{e(t)}</h3><p>{e(x)}</p></div></li>' for n, (t, x) in enumerate(k["stappen"], 1))
     P.append(dict(pad="personeel-nodig/", key="klant", nav="Crew nodig?", title=k["title"], desc=k["desc"], preload=f'/img/{k["img"]}',
                   ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Horecapersoneel voor evenementen en horeca", "serviceType": "Horecapersoneel",
                        "description": k["desc"], "url": SITE + "/personeel-nodig/", "areaServed": ORG["areaServed"], "provider": {"@id": ORG_ID, "@type": "EmploymentAgency", "name": "TribeCrew"}},
                       kruimel_ld(cr), faq_ld(k["faq"])],
-                  body=phero(cr, "Voor opdrachtgevers", e(k["h1"]), e(k["lead"]), f'<a class="btn p" href="{kwa}" target="_blank" rel="noopener">App Bradley</a><a class="btn ol" href="#aanvraag">Zo werkt het</a>', foto=(k["img"], k["alt"]), eby=True)
-                  + sectie("Hier helpen we mee", f'<div class="rel vier">{functies}</div>', na=False)
-                  + sectie("Wat je van ons krijgt", info_grid(k["info"], "opbouw"))
+                  body=phero(cr, "Voor opdrachtgevers", e(k["h1"]), e(k["lead"]), f'<a class="btn p" href="#aanvraag">Stel je aanvraag samen</a><a class="btn ol" href="{kwa}" target="_blank" rel="noopener">App Bradley</a>', foto=(k["img"], k["alt"]), eby=True)
+                  + sectie("Hier helpen we mee", f'<div class="rel vier">{functies}</div><div class="grid3 meerf">{kaartjes(k["meer"])}</div>', na=False)
+                  + f'''<section id="aanvraag" class="meld"><div class="w">
+  <div class="meldtekst"><span class="eb y">Aanvraag</span><h2>Stel je aanvraag samen</h2>
+    <p class="lead">Vul in wie je nodig hebt en wanneer. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp. Daarna laat Bradley je weten of het kan.</p></div>
+  {aanvraagform(kwa, kmail)}
+</div></section>'''
+                  + sectie("Dit spreken we af", f'<div class="grid4 afspr">{kaartjes(k["afspraken"])}</div>')
+                  + sectie("Wat je van ons krijgt", info_grid(k["info"], "captain"))
                   + faq(k["faq"]),
-                  wa=f'''<div class="waband kies" id="aanvraag"><div class="w">
-  <div><span class="eb y">Aanvraag</span><h2>Vertel wat je nodig hebt <em>dan kijken we of het past</em></h2>
+                  wa=f'''<div class="waband kies" id="contact"><div class="w">
+  <div><span class="eb y">Contact</span><h2>Vertel wat je nodig hebt <em>dan kijken we of het past</em></h2>
     <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{kwa}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<path d="M6 3h3.5l1.7 4.6-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L21 14.5V18a3 3 0 0 1-3.2 3A16 16 0 0 1 3 6.2 3 3 0 0 1 6 3Z"/></svg><div><small>Bellen</small><a href="tel:{GEG["tel"]}">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail</small><a href="{kmail}">{GEG["email"]}</a></div></li></ul></div>

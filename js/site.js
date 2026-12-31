@@ -41,7 +41,7 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 }));
 
 /* Aanmelden: keuzes en naam in het WhatsApp-bericht zetten. Er gaat niks naar deze site. */
-document.querySelectorAll('.meldform').forEach(f=>{
+document.querySelectorAll('.meldform:not(.aanvraag)').forEach(f=>{
   const knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail'),vb=f.querySelector('.voorbeeld'),ok=f.querySelector('.gelukt'),tip=f.querySelector('.tip');
   /* Alleen met toestemming (js/cookies.js). Nooit de naam, leeftijd of woonplaats zelf, alleen of het veld is ingevuld. */
   const meet=n=>{const d=new FormData(f);window.posthog?.capture?.(n,{functies:d.getAll('functie'),zoekt:d.get('zoek')||null,samen:!!d.get('samen'),
@@ -93,6 +93,62 @@ document.querySelectorAll('.meldform').forEach(f=>{
   document.addEventListener('click',e=>{const a=e.target.closest('[data-functie]');if(!a)return;
     functies.forEach(c=>{if(c.value===a.dataset.functie){c.checked=true;kies(c)}});f.dataset.stap=1;kop.firstElementChild.textContent='Stap 1 van 2';zet()});
   addEventListener('pageshow',zet);zet();
+});
+
+/* Aanvraag van een klant (/personeel-nodig/): aantallen, datum en tijden in het bericht zetten. Er gaat niks naar deze site. */
+document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
+  const q=x=>f.querySelector(x),knop=q('.wabtn'),mail=q('.meldmail'),vb=q('.voorbeeld'),ok=q('.gelukt'),tip=q('.tip'),fout=q('.fout'),el=f.elements;
+  const meer=q('.meerfn small'),meerstd=meer.textContent,velden=[...f.querySelectorAll('[data-rol]')],aantal=i=>Math.min(99,+i.value.replace(/\D/g,'')||0);
+  const dag=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const min=t=>{const[a,b]=t.split(':');return a*60+ +b};
+  /* Eindigt de dienst eerder dan hij begint, dan loopt hij door na middernacht */
+  const minuten=()=>el.van.value&&el.tot.value?(min(el.tot.value)-min(el.van.value)+1440)%1440:null;
+  const duur=m=>{const u=Math.floor(m/60),r=m%60;return(u?u+' uur':'')+(u&&r?' en ':'')+(r?r+' minuten':'')};
+  /* Het eerste wat nog niet klopt: [melding, veld] */
+  const mis=()=>{
+    if(!velden.some(aantal))return['Kies eerst wie je nodig hebt.',velden[0].nextElementSibling];
+    if(el.datum.validity.badInput)return['Deze datum klopt niet. Kijk hem nog even na.',el.datum];
+    if(!el.datum.value)return['Kies nog een datum.',el.datum];
+    if(el.datum.value<dag())return['Deze datum is al geweest. Kies een nieuwe datum.',el.datum];
+    if(el.datum.value>'2099')return['Kijk het jaartal nog even na.',el.datum];
+    if(el.van.validity.badInput||!el.van.value&&el.tot.value)return['Vul ook in hoe laat het begint.',el.van];
+    if(el.tot.validity.badInput||el.van.value&&!el.tot.value)return['Vul ook in tot hoe laat het duurt.',el.tot];
+    const m=minuten();
+    if(m===0)return['De begintijd en eindtijd zijn hetzelfde. Kijk ze nog even na.',el.tot];
+    if(m!==null&&m<180)return['Een dienst duurt minimaal 3 uur. Dit is '+duur(m)+'.',el.tot];
+  };
+  const zet=()=>{
+    const m=minuten(),pl=el.plaats.value.trim(),crew=velden.filter(aantal),nacht=m&&min(el.tot.value)<min(el.van.value)&&min(el.tot.value)>0;
+    velden.forEach(i=>i.closest('.aantal').classList.toggle('op',aantal(i)>0));
+    const d=el.datum.value&&new Date(el.datum.value+'T12:00:00');
+    const t=['Hoi Bradley, ik zoek mensen voor mijn evenement of zaak.','',...crew.map(i=>aantal(i)+'x '+i.dataset.rol),'',
+      'Datum: '+(d?d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''),'Plaats: '+(pl||'weet ik nog niet'),
+      'Tijden: '+(m?el.van.value+' tot '+el.tot.value+(nacht?' de volgende dag':'')+' ('+duur(m)+')':'weet ik nog niet'),'','Mijn naam is '];
+    const mens=crew.reduce((n,i)=>n+aantal(i),0);
+    const over=d?Math.round((d-new Date(dag()+'T12:00:00'))/864e5):99,regels=[];
+    if(m>=180)regels.push((mens?mens+(mens===1?' persoon':' mensen')+', ':'Dat is ')+duur(m)+(mens===1?'':' per persoon')+(nacht?', tot de volgende dag.':'.'));
+    if(over>=0&&over<7)regels.push('Dit is binnen 7 dagen. Stuur je aanvraag gerust, dan kijken we of het nog lukt.');
+    if(tip.textContent!==regels.join(' '))tip.textContent=regels.join(' ');
+    /* Het voorbeeld groeit mee: alleen wat al is ingevuld */
+    const los=crew.length||d||pl||m;
+    vb.classList.toggle('leeg',!los);
+    vb.lastElementChild.textContent=los?t.filter(r=>!/^(Datum: |Mijn naam is )$|weet ik nog niet$/.test(r)).join('\n').replace(/\n{3,}/g,'\n\n').trim():'Kies wie je nodig hebt. Je appje groeit hier vanzelf mee.';
+    const extra=velden.slice(4).reduce((n,i)=>n+aantal(i),0);meer.textContent=extra?extra+' gekozen':meerstd;
+    const b=encodeURIComponent(t.join('\n'));
+    knop.href='https://wa.me/'+f.dataset.wa+'?text='+b;
+    mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Personeel nodig')+'&body='+encodeURIComponent(t.join('\r\n'));
+    if(fout.textContent)fout.textContent=(mis()||[''])[0];
+    ok.textContent='';
+  };
+  const mag=e=>{zet();const x=mis();if(!x)return true;e.preventDefault();fout.textContent=x[0];x[1].focus();return false};
+  f.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=b.parentElement.querySelector('input');i.value=Math.max(0,Math.min(99,aantal(i)+ +b.dataset.d));zet()});
+  f.addEventListener('input',zet);f.addEventListener('change',zet);
+  velden.forEach(i=>{i.addEventListener('focus',()=>i.select());i.addEventListener('blur',()=>{i.value=aantal(i);zet()})});
+  knop.addEventListener('click',e=>{if(mag(e))ok.textContent='WhatsApp gaat open. Zet je naam erbij en druk op versturen, dan hebben wij je aanvraag. Gebeurt er niks? Stuur dan een mail via de link hieronder.'});
+  mail.addEventListener('click',mag);
+  f.addEventListener('submit',e=>{e.preventDefault();knop.click()});
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();knop.click()}});
+  el.datum.min=dag();q('.invul').hidden=false;addEventListener('pageshow',zet);zet();
 });
 
 /* Open diensten uit Fleks (data/diensten.json, elk uur ververst). Leeg, voorbij of te oud: het blok blijft weg */
