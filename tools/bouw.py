@@ -260,7 +260,7 @@ def aanvraagform(kwa, kmail):
 
 
 # bewegende huisstijlvormen: los in de sectie, in de lege rand naast de inhoud (hooguit drie per pagina)
-VORMEN = ("haak", "licht links", "ruit")
+VORMEN = ("haak", "ruit links", "haak")
 
 
 def met_vormen(html):

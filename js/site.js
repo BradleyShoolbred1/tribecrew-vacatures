@@ -194,6 +194,6 @@ if(doel){
 /* 3D-vormen draaien mee met het scrollen. De draaibeelden laden pas als een vorm bijna in beeld is, en alleen op een groot scherm */
 if(CSS.supports('animation-timeline:view()')&&matchMedia('(min-width:1260px) and (prefers-reduced-motion:no-preference)').matches&&!navigator.connection?.saveData){
   const io=new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-    const v=e.target,n=['ruit','haak','licht'].find(x=>v.classList.contains('v-'+x)),b=new Image();b.src='/img/3d-'+n+'-draai.webp';b.decode().then(()=>v.classList.add('draait')).catch(()=>{})}),{rootMargin:'700px 0px'});
+    const v=e.target,n=['ruit','haak'].find(x=>v.classList.contains('v-'+x)),b=new Image();b.src='/img/3d-'+n+'-draai.webp';b.decode().then(()=>v.classList.add('draait')).catch(()=>{})}),{rootMargin:'700px 0px'});
   document.querySelectorAll('.vorm').forEach(v=>io.observe(v));
 }
