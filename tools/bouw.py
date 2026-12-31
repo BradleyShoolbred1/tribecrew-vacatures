@@ -66,7 +66,7 @@ FOTO_ALT = {
     "team": "Lachende crewleden in TribeCrew-shirts", "terras": "Medewerker met een dienblad vol drankjes op een festivalterras",
     "tussenjaar": "Medewerker zet een drankje neer bij gasten op een terras",
     "pauze": "Vier crewleden zitten lachend op pallets met een puntzak friet",
-    "cocktail": "Twee barkeepers in zwart maken samen een cocktail", "samen": "Vier collega's in schort met de armen om elkaar heen achter de bar",
+    "cocktail": "Twee barkeepers in zwart maken samen een cocktail", "inschenken": "Barkeeper in het zwart schenkt een cocktail in voor een groep lachende gasten onder lampjes",
     "schort": "Crewlid helpt een lachende collega met zijn schort", "buddy": "Ervaren crewlid leert een nieuwe collega bier tappen",
     "spoelen": "Twee keukenhulpen lachen bij de spoelbak",
 }
@@ -78,10 +78,10 @@ KAARTFOTO = {
 }
 # grote foto naast "Zo zit het"; steeds een andere dan bovenaan en in de kaarten eronder
 INFOFOTO = {
-    "vacatures/": "samen", "vacatures/bediening/": "schort", "vacatures/bar/": "buddy", "vacatures/partycatering/": "terras",
-    "vacatures/keukenhulp/": "spoelen", "bijbaan/": "pauze", "tussenjaar/": "samen", "horecaliefhebbers/": "samen",
+    "vacatures/": "inschenken", "vacatures/bediening/": "schort", "vacatures/bar/": "buddy", "vacatures/partycatering/": "terras",
+    "vacatures/keukenhulp/": "spoelen", "bijbaan/": "pauze", "tussenjaar/": "inschenken", "horecaliefhebbers/": "inschenken",
     "werken-op-festivals/": "core-crew", "bijbaan-17-jaar/": "spoelen", "vakantiewerk/": "pauze", "horeca-zonder-ervaring/": "buddy",
-    "loon/": "spoelen", "groeien/": "buddy", "solliciteren/": "schort", "over-tribecrew/": "samen", "team/": "home", "werkgebied/": "pauze", "voor-ouders/": "spoelen",
+    "loon/": "spoelen", "groeien/": "buddy", "solliciteren/": "schort", "over-tribecrew/": "inschenken", "team/": "home", "werkgebied/": "pauze", "voor-ouders/": "spoelen",
 }
 
 

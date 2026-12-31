@@ -8,7 +8,7 @@ Stockfoto's met de Unsplash- of Pexels-licentie (gratis commercieel te gebruiken
 | `img/hero.jpg` (uitsnede) | https://unsplash.com/photos/a-man-is-making-a-drink-at-a-bar-PWhQFg_MEUs | Foo Visuals |
 | `img/runner.jpg` | https://www.pexels.com/photo/catering-staff-preparing-glassware-outdoors-37485594/ | Mozzapics |
 | `img/crew.jpg` | https://www.pexels.com/photo/a-person-in-black-long-sleeves-holding-a-tray-with-glasses-of-champagne-13375022/ | Boys in Bristol Photography |
-| `img/samen.jpg` (uitsnede, iets lichter) | https://www.pexels.com/photo/9409745/ | – |
+| `img/inschenken.jpg` | https://www.pexels.com/photo/bartender-preparing-cocktails-for-young-adults-29783623/ | – |
 | `img/cocktail.jpg` (uitsnede) | https://www.pexels.com/photo/15814326/ | – |
 | `img/keuken.jpg` | Bron niet vastgelegd (was `bediening-team.jpg`), nog nagaan | – |
 

@@ -672,7 +672,7 @@ ZOEKPAGINAS = [
 
 # Voor klanten die mensen zoeken. Geen prijzen, klantnamen of beloftes over aantallen; niets over Wtta of keurmerken.
 KLANTEN = {
-    "img": "samen.webp", "alt": "Vier collega's in schort met de armen om elkaar heen achter de bar",
+    "img": "inschenken.webp", "alt": "Barkeeper in het zwart schenkt een cocktail in voor een groep lachende gasten onder lampjes",
     "title": "Horecapersoneel voor je evenement of zaak | TribeCrew",
     "desc": "Mensen nodig voor de bar, bediening, catering of keuken? TribeCrew werkt in Veghel, Gemert, Tilburg en Zoelen. App Bradley en hij zegt eerlijk wat er kan.",
     "h1": "Zoek je mensen voor je evenement?",
