@@ -676,7 +676,7 @@ KLANTEN = {
     "title": "Horecapersoneel voor je evenement of zaak | TribeCrew",
     "desc": "Mensen nodig voor de bar, bediening, catering of keuken? TribeCrew werkt in Veghel, Gemert, Tilburg en Zoelen. App Bradley en hij zegt eerlijk wat er kan.",
     "h1": "Zoek je mensen voor je evenement?",
-    "lead": "Voor achter de bar, in de bediening, bij de catering of in de keuken. Vertel wat je nodig hebt, dan hoor je van Bradley of het kan.",
+    "lead": "Voor achter de bar, in de bediening, bij de catering of in de keuken. Vertel wat je nodig hebt, dan hoor je binnen 24 uur van Bradley of het kan.",
     "functies": [
         ("bar", "Achter de bar", "Tappen, inschenken en afrekenen. De koeling blijft gevuld en bij twijfel vragen we om een ID."),
         ("bediening", "Bediening", "Gasten ontvangen, drankjes en eten uitserveren en de zaal netjes houden."),
@@ -708,10 +708,11 @@ KLANTEN = {
     ],
     "stappen": [
         ("Vertel wat je nodig hebt", "De datum, de plek, de tijden en hoeveel mensen je zoekt. Weet je dat nog niet precies? Dan denken we mee."),
-        ("We bellen even", "We nemen door wat er moet gebeuren en of we er de juiste mensen voor hebben."),
+        ("We bellen even", "Binnen 24 uur. We nemen door wat er moet gebeuren en of we er de juiste mensen voor hebben."),
         ("Je krijgt een voorstel", "Met de functies, de tijden en de prijs. Pas als jij akkoord bent, plannen we de crew in."),
     ],
     "faq": [
+        ("Wanneer hoor ik iets?", "Binnen 24 uur nadat je je aanvraag hebt gestuurd. Heb je haast? Bel dan even."),
         ("Wat kost het?", "Dat hangt af van de functies, de tijden en het aantal mensen. Je krijgt de prijs voordat je akkoord geeft."),
         ("Waar werken jullie?", "Nu in <a href=\"/werkgebied/\">Veghel, Gemert, Tilburg en Zoelen</a>. Is jouw evenement ergens anders? Vraag het gerust, dan kijken we of het past."),
         ("Hoeveel mensen kunnen jullie sturen?", "Dat hangt af van de datum en de functies. We zijn net begonnen, dus we beloven liever minder dan te veel."),

@@ -149,7 +149,7 @@ document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
   f.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=b.parentElement.querySelector('input');i.value=Math.max(0,Math.min(99,aantal(i)+ +b.dataset.d));zet()});
   f.addEventListener('input',zet);f.addEventListener('change',zet);
   velden.forEach(i=>{i.addEventListener('focus',()=>i.select());i.addEventListener('blur',()=>{i.value=aantal(i);zet()})});
-  knop.addEventListener('click',e=>{if(mag(e))ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je aanvraag. Gebeurt er niks? Stuur dan een mail via de link hieronder.'});
+  knop.addEventListener('click',e=>{if(mag(e))ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je aanvraag en hoor je binnen 24 uur van ons. Gebeurt er niks? Stuur dan een mail via de link hieronder.'});
   mail.addEventListener('click',mag);
   f.addEventListener('submit',e=>{e.preventDefault();knop.click()});
   f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();knop.click()}});

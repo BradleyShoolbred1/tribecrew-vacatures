@@ -27,7 +27,7 @@ VERHALEN = [
         "quote": "Met de juiste mensen naast je is de drukste avond ook de leukste.",
         "tekst": [
             ("Eerst zelf op de vloer", [
-                "In 2019 begon ik voor mezelf, achter de bar en in de bediening. Ik werkte jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
+                "In 2019 begon ik voor mezelf, achter de bar en in de bediening. Ik werkte jarenlang in Veghel, en op festivals en feesten.",
                 "Daarna ging ik de bar draaiend houden. Mensen uitleggen wat er moet gebeuren en zorgen dat het blijft lopen als het vol staat."]),
             ("Het team erbij", [
                 "Als supervisor werd ik verantwoordelijk voor het team op de vloer. Ook was ik het aanspreekpunt voor de organisatie van het evenement.",

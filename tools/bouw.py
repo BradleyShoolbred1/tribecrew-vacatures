@@ -196,7 +196,7 @@ def footer(klant=False):
     <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul>{fknop}</div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
-  <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy voor sollicitanten</a> · <a href="/cookies/">Cookies</a></span></div>
+  <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a></span></div>
   <p class="sfeer">De foto's van Bradley en het team zijn van onszelf. De rest is sfeerbeeld.</p>
 </div></footer>'''
 
@@ -267,7 +267,7 @@ def aanvraagform(kwa, kmail):
     </div>
     <a class="wabtn wa ph-no-capture" href="{kwa}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Open je appje in WhatsApp</span></a>
     <p class="gelukt" role="status"></p>
-    <p class="meldnoot">Er is nog niks verstuurd. Dat doe je zelf in WhatsApp. Deze site bewaart niks van je aanvraag. Liever mailen? <a class="meldmail ph-no-capture" href="{kmail}">Stuur een mail</a>.</p>
+    <p class="meldnoot">Er is nog niks verstuurd. Dat doe je zelf in WhatsApp. Deze site bewaart niks van je aanvraag. Liever mailen? <a class="meldmail ph-no-capture" href="{kmail}">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/#klanten">je gegevens</a> omgaan.</p>
   </form>'''
 
 
@@ -947,7 +947,7 @@ def paginas():
   </div>
 </div></section>'''
     over_extra = (blok("Hoi, ik ben Bradley", "Wie er achter zit", [
-        "Ik werk sinds 2019 in de horeca en op evenementen. Jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
+        "Ik werk sinds 2019 in de horeca en op evenementen. Jarenlang in Veghel, en op festivals en feesten.",
         "Met een vast team heb je aan een half woord genoeg. Je springt voor elkaar in en gaat met een goed gevoel naar huis.",
         "Dat gun ik jou ook. Daarom bouw ik met TribeCrew een vaste ploeg waar je je thuis voelt, ook als dit je allereerste baantje is. Tot snel op de vloer!"], "", links='<p class="uitspraak">Met de juiste mensen naast je is de drukste avond ook de leukste.</p>').replace('class="blok"', 'class="blok wieblok"')
         + f'<section class="vlak"><div class="w"><div class="kop"><div><span class="eb y">Mijn weg naar TribeCrew</span><h2>Begonnen op de vloer</h2></div></div>{tijdlijn()}</div></section>'
@@ -1011,14 +1011,14 @@ def paginas():
                   + sectie("Hier helpen we mee", f'<div class="rel vier">{functies}</div><div class="grid3 meerf">{kaartjes(k["meer"])}</div>', na=False)
                   + f'''<section id="aanvraag" class="meld"><div class="w">
   <div class="meldtekst"><span class="eb y">Aanvraag</span><h2>Stel je aanvraag samen</h2>
-    <p class="lead">Vul in wie je nodig hebt en wanneer. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp. Daarna laat Bradley je weten of het kan.</p></div>
+    <p class="lead">Vul in wie je nodig hebt en wanneer. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp. Binnen 24 uur laat Bradley je weten of het kan.</p></div>
   {aanvraagform(kwa, kmail)}
 </div></section>'''
                   + sectie("Wat je van ons krijgt", info_grid(k["info"], "captain").replace(tegel("captain"), f'<figure class="tegel f-bradley">{img("bradley.webp", OVERPAGINA["alt"])}</figure>'))
                   + sectie("Dit spreken we af", f'<div class="grid4 afspr">{kaartjes(k["afspraken"])}</div>', vlak=True)
                   + faq(k["faq"]),
                   wa=f'''<div class="waband kies" id="contact"><div class="w">
-  <div><span class="eb y">Contact</span><h2>Vertel wat je nodig hebt <em>Bradley neemt contact op</em></h2>
+  <div><span class="eb y">Contact</span><h2>Vertel wat je nodig hebt <em>je hoort binnen 24 uur van ons</em></h2>
     <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{kwa}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<path d="M6 3h3.5l1.7 4.6-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L21 14.5V18a3 3 0 0 1-3.2 3A16 16 0 0 1 3 6.2 3 3 0 0 1 6 3Z"/></svg><div><small>Bellen</small><a href="tel:{GEG["tel"]}">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail</small><a href="{kmail}">{GEG["email"]}</a></div></li></ul></div>
@@ -1076,14 +1076,15 @@ def paginas():
     # privacy
     cr = [H, ("Privacy", "/privacy/")]
     pc = f'WhatsApp <a class="tel" href="{e(wa())}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a> of <a href="mailto:{GEG["email"]}">{GEG["email"]}</a>'
-    P.append(dict(pad="privacy/", nav="", title="Privacy voor sollicitanten | TribeCrew",
-                  desc="Wat TribeCrew doet met je gegevens als je reageert op een vacature: welke gegevens, waarvoor, hoe lang we ze bewaren en wat je rechten zijn.",
+    P.append(dict(pad="privacy/", nav="", title="Privacy voor sollicitanten en klanten | TribeCrew",
+                  desc="Wat TribeCrew doet met je gegevens als je solliciteert of mensen aanvraagt: welke gegevens, waarvoor, hoe lang we ze bewaren en wat je rechten zijn.",
                   ld=[kruimel_ld(cr)],
-                  body=phero(cr, "Privacy", "Privacy voor sollicitanten", "Als je op een vacature van TribeCrew reageert, krijgen we gegevens van je. Hier lees je wat we daarmee doen. Kort en zonder kleine lettertjes.", eby=True)
+                  body=phero(cr, "Privacy", "Zo gaan we om met je gegevens", "Als je op een vacature reageert of mensen bij ons aanvraagt, krijgen we gegevens van je. Hier lees je wat we daarmee doen. Kort en zonder kleine lettertjes.", eby=True)
                   + f'''<section><div class="w" id="privacy">
   <p style="color:var(--mut)">Versie december 2026</p>
   <h2>Wie zijn wij</h2>
   <p>{e(GEG["handelsnaam"])}<br>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}<br>KvK-nummer: {GEG["kvk"]}<br>Vragen over je gegevens: {pc}</p>
+  <p>Hieronder lees je eerst hoe het werkt als je solliciteert. Vraag je mensen aan voor je evenement of zaak? Ga dan naar <a href="#klanten">het stuk voor klanten</a>.</p>
   <h2>Welke gegevens</h2>
   <p>Alleen wat we nodig hebben om te kijken of je bij ons past: je naam, telefoonnummer en e-mailadres, je woonplaats, je leeftijd, wanneer je kunt werken, je ervaring, je cv als je die meestuurt, en wat je ons zelf vertelt in berichten of in het gesprek. Om een kopie van je ID of je BSN vragen we pas als je echt aan de slag gaat, niet tijdens het solliciteren.</p>
   <h2>Waarvoor</h2>
@@ -1097,8 +1098,12 @@ def paginas():
   <h2>Wie kan erbij</h2>
   <p>Alleen de mensen van TribeCrew die met werving bezig zijn. We gebruiken WhatsApp, e-mail en een eigen systeem om sollicitaties bij te houden. De bedrijven achter die diensten slaan je gegevens voor ons op, maar gebruiken ze niet voor zichzelf. Aan een opdrachtgever geven we je gegevens pas door als je daar zelf mee akkoord bent.</p>
   <p>Ga je bij ons aan de slag, dan werken we met twee bedrijven. <strong>Fleks</strong> is onze planningsapp: daarin staan je naam, contactgegevens, beschikbaarheid, diensten en uren. <strong>Staffable</strong> is onze payroller en op papier je werkgever: zij krijgen de gegevens die nodig zijn voor je contract en je loon. Hoe Staffable met je gegevens omgaat, staat in <a href="https://www.staffable.eu/privacyvoorwaarden/" target="_blank" rel="noopener">hun privacyvoorwaarden</a>.</p>
+  <h2 id="klanten">Vraag je mensen bij ons aan?</h2>
+  <p>Dan krijgen we je naam, je telefoonnummer of e-mailadres, je bedrijf als je dat invult, en wat je over je evenement vertelt: de datum, de plaats, de tijden en wie je nodig hebt. Die gegevens komen pas bij ons binnen als je het appje of de mail zelf verstuurt.</p>
+  <p>We gebruiken ze om je te antwoorden, een voorstel te maken en de diensten te regelen. Niet voor reclame, en we verkopen ze aan niemand. Alleen de mensen van TribeCrew die je aanvraag regelen kunnen erbij. De crew die bij jou werkt, krijgt te zien wat nodig is voor de dienst, zoals de plek en bij wie ze zich melden.</p>
+  <p>We bewaren je aanvraag niet langer dan nodig is. Werken we voor je, dan moeten we de facturen van de Belastingdienst zeven jaar bewaren.</p>
   <h2>Jouw rechten</h2>
-  <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten aanpassen of ze laten verwijderen. Ook kun je je toestemming voor de talentpool intrekken. Stuur een berichtje naar {pc}. Je krijgt binnen een maand antwoord, en meestal veel sneller.</p>
+  <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten aanpassen of ze laten verwijderen. Solliciteer je, dan kun je ook je toestemming voor de talentpool intrekken. Stuur een berichtje naar {pc}. Je krijgt binnen een maand antwoord, en meestal veel sneller.</p>
   <p>Ben je het niet eens met hoe we met je gegevens omgaan? Laat het ons eerst weten, dan lossen we het samen op. Lukt dat niet, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens: <a href="https://www.autoriteitpersoonsgegevens.nl">autoriteitpersoonsgegevens.nl</a>.</p>
 </div></section>'''))
 

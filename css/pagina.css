@@ -794,3 +794,9 @@ html[data-thema=licht] .twijfels q{background:#e6dfda;color:#141012}
 @media(max-width:760px){.functielijst span{font-size:16.5px}.functielijst a{padding-right:6px;gap:8px}.functielijst img{width:44px}}
 @media(max-width:400px){[data-p=klant] .nav .cta{padding-inline:11px;font-size:14.5px}}
 @media(max-width:350px){[data-p=klant] .nav .brand{padding-inline:12px 4px}[data-p=klant] .nav .cta{padding-inline:9px;font-size:13.5px}[data-p=klant] .nav .rechts{gap:4px;margin-right:6px}.functielijst{grid-template-columns:minmax(0,1fr)}}
+/* lichte weergave: namen op de trap, plusjes onderin, lijst met functies, hulptekst in het formulier */
+html[data-thema=licht] .trap h3 a:any-link{color:#141012!important}
+html[data-thema=licht] .fuit summary::after{color:#a34700}
+#privacy a.tel{display:inline;position:static;width:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;white-space:nowrap}
+html[data-thema=licht] .aanvraag .meer small,html[data-thema=licht] .aanvraag summary small{color:#b9afab}
+@media(max-width:760px){html[data-thema=licht] main .meerf .kaart{border-width:0 0 1px;border-color:rgba(20,16,18,.18);box-shadow:none!important}}
