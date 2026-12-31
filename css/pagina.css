@@ -643,26 +643,25 @@ html[data-thema=licht] main .diensten>.kaart{background:#fff;border-color:rgba(2
 .meldform .fout{margin:0;max-width:none;padding:12px 16px;border-radius:14px;background:#fbd313;color:#141012;font-weight:600;font-size:16px;line-height:1.4}.meldform .fout:empty{display:none}
 @media(max-width:560px){.aantallen{grid-template-columns:minmax(0,1fr)}.aantal{padding:4px 0}.meerf{gap:10px}.meerf .kaart,.afspr .kaart{padding:18px 20px}}
 /* ---- 3D-merkvormen: het logo als echte objecten, met dikte, licht en schaduw. Beelden: img/3d-*.webp
-   Klein scherm: op de rand tussen twee blokken. Vanaf 1260px: groot in de lege rand naast de inhoud (558px is de halve
-   inhoudsbreedte), afgesneden door het scherm. Zo kan een vorm nooit over tekst vallen, hoe die ook afbreekt. */
-.vorm,.herozon,.phero .beeld::before,.phero .beeld::after,footer::before{pointer-events:none}
-section:has(>.vorm){position:relative;overflow-x:clip}section:has(>.vorm)>.w{position:relative;z-index:1}
+Klein scherm: in de lege ruimte boven een blok. Vanaf 1260px: groot, 88px achter de foto's en kaarten vandaan
+   (470px = halve inhoud min 88) en afgesneden door het scherm. Foto's en kaarten zijn dicht, dus tekst blijft vrij. */
+.vorm,.herozon,.phero .beeld::before,.phero .beeld::after{pointer-events:none}
+section:has(.vorm){position:relative;overflow-x:clip}.vorm~*{position:relative;z-index:1}
 .vorm{position:absolute;z-index:0;top:10px;right:-20px;width:116px;aspect-ratio:400/396}
 .vorm.v-haak{aspect-ratio:400/390}.vorm.v-licht{aspect-ratio:400/230;top:22px;width:150px}
-@media(max-width:1259px){section:has(>.vorm:not(.achter)){padding-top:132px!important}}
+@media(max-width:1259px){section:not(#fotos):has(.vorm){padding-top:132px!important}}
 .vorm.links{right:auto;left:-20px}
 .vorm::before{content:"";position:absolute;inset:-60%;background:radial-gradient(closest-side,rgba(251,150,19,.26),transparent)}.v-ruit::before{background:radial-gradient(closest-side,rgba(254,46,124,.28),transparent)}
 .vorm::after{content:"";position:absolute;inset:0;background:50% 0/100% auto no-repeat;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
 .v-ruit::after{background-image:url(/img/3d-ruit.webp)}.v-haak::after{background-image:url(/img/3d-haak.webp)}.v-licht::after{background-image:url(/img/3d-licht.webp)}
-@media(min-width:761px) and (max-width:1259px){section:has(>.vorm:not(.achter)){padding-top:160px!important}}
+@media(min-width:761px) and (max-width:1259px){section:not(#fotos):has(.vorm){padding-top:160px!important}}
 @media(min-width:761px){.vorm{width:140px;top:12px;right:-24px}.vorm.v-licht{top:22px;width:190px}.vorm.links{left:-24px}}
-@media(min-width:1260px){.vorm,.vorm.v-licht{--br:min(440px,calc((50% - 610px)*1.5));width:var(--br);top:56px;right:calc(var(--br)*-.33)}#vragen>.vorm{margin-top:-30px}.vorm.v-licht{--br:min(460px,calc((50% - 610px)*1.36));right:calc(var(--br)*-.24);top:70px}
-.vorm.links{right:auto;left:calc(var(--br)*-.33)}.vorm.v-licht.links{left:calc(var(--br)*-.24)}
-.vorm.achter{--br:min(520px,calc((50% - 470px)*1.5));top:90px}
+@media(min-width:1260px){.vorm,.vorm.v-licht{--br:min(540px,calc((50% - 470px)*1.5));--zij:calc(50% - 470px - var(--br));width:var(--br);top:auto;margin-top:64px;right:var(--zij)}
+.vorm.links,.vorm.v-licht.links{right:auto;left:var(--zij)}#fotos>.vorm{top:90px;margin:0}.vorm:has(+.metteg){--br:min(280px,calc((50% - 470px)*1.5));margin-top:24px}.vorm.v-licht:has(+.afspr){--br:min(260px,calc((50% - 470px)*1.5));margin-top:46px}.vorm.los{--br:min(440px,calc((50% - 610px)*1.5));--zij:calc(50% - 610px - var(--br))}
 @supports(animation-timeline:view()){.vorm{animation:zweef linear both;animation-timeline:view()}
 .vorm.draait::after{background-size:100% 2000%;animation:draai3d steps(20,jump-none) both;animation-timeline:view()}
 .v-ruit.draait::after{background-image:url(/img/3d-ruit-draai.webp)}.v-haak.draait::after{background-image:url(/img/3d-haak-draai.webp)}.v-licht.draait::after{background-image:url(/img/3d-licht-draai.webp)}}}
-@keyframes zweef{from{transform:translateY(56px)}to{transform:translateY(-56px)}}
+@keyframes zweef{from{transform:translateY(40px)}to{transform:translateY(-40px)}}
 @keyframes draai3d{from{background-position:50% 0}to{background-position:50% 100%}}
 /* de zon uit het logo komt op achter de foto bovenaan, met de ruit ervoor */
 .phero .beeld:has(>figure){position:relative;isolation:isolate;margin-top:clamp(96px,30vw,206px)}
@@ -676,16 +675,13 @@ section:has(>.vorm){position:relative;overflow-x:clip}section:has(>.vorm)>.w{pos
 @media(min-width:1000px){.herozon{display:block;position:relative;z-index:2;max-width:1228px;height:0;margin:0 auto}
 .herozon::after{content:"";position:absolute;right:0;bottom:-16px;width:300px;aspect-ratio:1100/688;background:url(/img/3d-zon.webp) 50%/contain no-repeat;filter:drop-shadow(0 26px 24px rgba(0,0,0,.65))}}
 @media(min-width:1260px){.herozon::after{right:-128px;width:430px}}
-/* onderaan elke pagina komt de zon op */
-footer{padding-bottom:min(430px,58vw)}footer::before{left:50%;right:auto;bottom:0;width:min(780px,108vw);aspect-ratio:1100/688;margin-left:max(-390px,-54vw);background:url(/img/3d-zon.webp) 50%/contain no-repeat;opacity:1;transform:translateY(20%);filter:drop-shadow(0 0 90px rgba(251,120,19,.45))}
-@media(prefers-reduced-motion:no-preference){.phero .beeld:has(>figure)::before{animation:zonop 1.1s .15s cubic-bezier(.16,1,.3,1) backwards}.phero .beeld:has(>figure)::after{animation:ruitin .8s .55s cubic-bezier(.16,1,.3,1) backwards}.herozon::after{animation:heroin 1.1s .2s cubic-bezier(.16,1,.3,1) backwards}
-@supports(animation-timeline:view()){footer::before{animation:onderop linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
-@keyframes zonop{from{transform:translateY(0)}}@keyframes ruitin{from{opacity:0;transform:translateY(30px) rotate(-40deg)}}@keyframes heroin{from{opacity:0;transform:translateY(70px)}}@keyframes onderop{from{transform:translateY(85%)}to{transform:translateY(20%)}}
+@media(prefers-reduced-motion:no-preference){.phero .beeld:has(>figure)::before{animation:zonop 1.1s .15s cubic-bezier(.16,1,.3,1) backwards}.phero .beeld:has(>figure)::after{animation:ruitin .8s .55s cubic-bezier(.16,1,.3,1) backwards}.herozon::after{animation:heroin 1.1s .2s cubic-bezier(.16,1,.3,1) backwards}}
+@keyframes zonop{from{transform:translateY(0)}}@keyframes ruitin{from{opacity:0;transform:translateY(30px) rotate(-40deg)}}@keyframes heroin{from{opacity:0;transform:translateY(70px)}}
 @media(prefers-reduced-motion:reduce){.vorm,.vorm::after{animation:none!important}}
 /* teamkaarten zonder foto: dezelfde 3D-zon */
 .mens:has(>b):not(.jij)::after{background-image:url(/img/3d-zon.webp);aspect-ratio:1100/688;width:64%;right:-12%;top:7%;opacity:1;filter:drop-shadow(0 14px 14px rgba(0,0,0,.6))}
 /* ---- diepte op platte vlakken: lichtrand boven, schaduw onder */
-html:not([data-thema=licht]) main .kaart:not(.vlak .kaart){background-color:#120e10}
+html:not([data-thema=licht]) main :is(.kaart:not(.vlak .kaart),.faq details){background-color:#120e10}
 main .kaart,main .faq details,main .meldform{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 3px rgba(0,0,0,.4),0 26px 44px -22px rgba(0,0,0,.95)}
 html[data-thema=licht] main .kaart,html[data-thema=licht] main .faq details{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,16,18,.08),0 10px 18px -8px rgba(20,16,18,.14),0 34px 54px -28px rgba(20,16,18,.32)}
 .uitkomst{background:linear-gradient(165deg,#ffd53a,#fbc40c 45%,#f59a08);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -5px 0 rgba(150,70,0,.28),0 26px 44px -18px rgba(245,154,8,.5)}

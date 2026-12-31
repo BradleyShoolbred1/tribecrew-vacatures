@@ -270,7 +270,15 @@ def met_vormen(html):
         if not re.search(r'<div class="kop"><div>(?:<span class="eb[^>]*>[^<]*</span>)?<h2>(?:(?!</h2>).)*</h2></div>\s*</div>', m.group(2)):
             return m.group(0)
         v = next(n, None)
-        return f'{m.group(1)}<i class="vorm v-{v}" aria-hidden="true"></i>{m.group(2)}' if v else m.group(0)
+        if not v:
+            return m.group(0)
+        if 'class="faq' in m.group(2):  # naast vragen staat links de titel, dus altijd rechts
+            v = v.replace(" links", "")
+        if re.search(r'class="(?:tijdlijn|solrij)', m.group(2)):  # losse tekst zonder kaart: naast de inhoud blijven
+            v += " los"
+        # direct na de titel: zo begint de vorm op de hoogte van de foto's of kaarten waar hij achter zit
+        i = re.search(r'<div class="kop"><div>.*?</h2></div>\s*</div>', m.group(2), flags=re.S).end()
+        return f'{m.group(1)}{m.group(2)[:i]}<i class="vorm v-{v}" aria-hidden="true"></i>{m.group(2)[i:]}'
     return re.sub(r'(<section[^>]*>)(.*?</section>)', zet, html, flags=re.S)
 
 
