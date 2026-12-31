@@ -776,8 +776,8 @@ html[data-thema=licht] .twijfels q{background:#e6dfda;color:#141012}
 .twijfels{grid-template-columns:minmax(0,1fr);gap:20px}.twijfels q,.twijfels p{font-size:17px;padding:12px 17px}
 }
 /* ---- klantpagina: Bradley in beeld, extra functies als rustige lijst op de telefoon */
-.tegel.f-bradley img{object-position:50% 14%}.velden label small{font-weight:400;color:var(--mut);font-size:14.5px}
-@media(max-width:760px){.tegel.f-bradley{aspect-ratio:1}main .meerf{gap:0}main .meerf .kaart{background:none!important;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 0}main .meerf .kaart h3{font-size:18px;margin:0 0 2px}main .meerf .kaart p{margin:0}}
+.velden label small{font-weight:400;color:var(--mut);font-size:14.5px}
+@media(max-width:760px){main .meerf{gap:0}main .meerf .kaart{background:none!important;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 0}main .meerf .kaart h3{font-size:18px;margin:0 0 2px}main .meerf .kaart p{margin:0}}
 /* ---- onderin: lijsten dicht op de telefoon */
 .fuit summary{list-style:none;cursor:default;pointer-events:none}.fuit summary::-webkit-details-marker{display:none}
 @media(max-width:760px){.fuit{grid-column:1/-1;border-bottom:1px solid rgba(255,255,255,.16)}.fuit+.fuit{margin-top:-36px}.fuit summary{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:56px}footer .fuit h3{margin:0}.fuit summary::after{content:"+";font-size:26px;line-height:1;color:var(--y)}.fuit[open] summary::after{content:"\2212"}.fuit ul{padding-bottom:18px}.fuit summary:focus-visible{outline:3px solid #fbd313;outline-offset:3px}}
@@ -802,3 +802,29 @@ html[data-thema=licht] .aanvraag .meer small,html[data-thema=licht] .aanvraag su
 @media(max-width:760px){html[data-thema=licht] main .meerf .kaart{border-width:0 0 1px;border-color:rgba(20,16,18,.18);box-shadow:none!important}}
 /* foto van de barkeeper met gasten: gezichten en glazen in beeld, in een smalle uitsnede de barkeeper zelf */
 #fotos img[src*="inschenken"]{object-position:50% 42%}img[src*="inschenken-m"]{object-position:14% 50%}
+/* ---- aanvraag over de volle breedte: links invullen, rechts Bradley met het appje dat meegroeit */
+.meldform.aanvraag{padding:0;gap:0;overflow:hidden;border-color:rgba(251,211,19,.4)}
+.aanvraag .invul{padding:clamp(22px,3vw,40px);align-content:space-between}
+.aanvraag legend{display:flex;align-items:center;gap:12px;font-size:20px}
+.aanvraag legend i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fbd313;color:#141012;font:900 21px/1 "Barlow Condensed",Impact,sans-serif}
+.chatkant{display:flex;flex-direction:column;min-width:0;background:#241a1c}
+.chatkop{position:relative;margin:0}.chatkop img{display:block;object-fit:cover}
+.chatkop figcaption{color:#efede9;font-size:16.5px;line-height:1.4}.chatkop b{display:block;font:900 clamp(30px,2.6vw,38px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin-bottom:4px}
+.chatvak{display:grid;gap:14px;padding:22px clamp(22px,2.6vw,34px) clamp(22px,2.6vw,34px)}
+.chatvak h3{margin:0;font-size:17px;color:#efede9}.chatvak>p{margin:0}.chatvak .gelukt:empty{display:none}
+.meldform.aanvraag .voorbeeld{border-radius:18px 18px 4px 18px;background:#1f4a35}.meldform.aanvraag .voorbeeld.leeg p{color:#cfe0d5}
+.invul[hidden]+.chatkant :is(.voorbeeld,h3){display:none}
+@media(min-width:981px){
+.meldform.aanvraag:has(.invul:not([hidden])){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.chatkop{flex:1;min-height:270px;overflow:hidden}.chatkop img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 9%}
+.chatkop::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#241a1c)}
+.chatkop figcaption{position:absolute;z-index:1;left:clamp(22px,2.6vw,34px);right:20px;bottom:0}
+}
+@media(max-width:980px){.chatkop{display:flex;align-items:center;gap:16px;padding:20px clamp(18px,3vw,34px) 0}.chatkop img{flex:none;width:68px;height:68px;border-radius:50%;object-position:50% 6%}.chatkop b{font-size:26px}.chatkop figcaption{font-size:15.5px}}
+@media(max-width:760px){.aanvraag .invul{padding:20px 18px 24px}.chatvak{padding:16px 18px 20px}.aanvraag legend{font-size:18.5px}}
+.aanvraag .chatkop{background:none;border-radius:0}
+@media(min-width:981px){.chatkop img{object-position:50% 3%}.chatkop::after{background:linear-gradient(transparent,rgba(36,26,28,.9) 62%,#241a1c)}}
+/* patroon van het shirt aan beide kanten, zodat een breed scherm niet leeg oogt */
+#aanvraag{position:relative}#aanvraag>.w{position:relative;z-index:1}
+#aanvraag::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:url(/img/patroon.svg) 50% 50%/190px auto repeat;opacity:.16;-webkit-mask:linear-gradient(90deg,#000,transparent 34%,transparent 66%,#000);mask:linear-gradient(90deg,#000,transparent 34%,transparent 66%,#000)}
+@media(max-width:980px){#aanvraag::after{display:none}}

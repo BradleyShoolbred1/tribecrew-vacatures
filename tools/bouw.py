@@ -257,17 +257,20 @@ def aanvraagform(kwa, kmail):
     rij, meer = "".join(rijen[:4]), "".join(rijen[4:])
     return f'''<form class="meldform aanvraag" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" method="dialog" novalidate>
     <div class="invul" hidden>
-    <fieldset><legend>1. Wie heb je nodig?</legend><div class="aantallen">{rij}</div>
+    <fieldset><legend><i>1</i>Wie heb je nodig?</legend><div class="aantallen">{rij}</div>
     <details class="meerfn"><summary>Meer functies<small>Zoals runner, garderobe en afwas</small></summary><div class="aantallen">{meer}</div></details></fieldset>
-    <fieldset><legend>2. Wanneer en waar?</legend><div class="velden vier"><label>Datum<input type="date" name="datum"></label><label>Plaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label><label>Van<input type="time" name="van"></label><label>Tot<input type="time" name="tot"></label></div>
+    <fieldset><legend><i>2</i>Wanneer en waar?</legend><div class="velden vier"><label>Datum<input type="date" name="datum"></label><label>Plaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label><label>Van<input type="time" name="van"></label><label>Tot<input type="time" name="tot"></label></div>
     <p class="tip" role="status"></p></fieldset>
-    <fieldset><legend>3. Wie vraagt het aan?</legend><div class="velden vier"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Bedrijf (mag leeg)<input type="text" name="bedrijf" autocomplete="organization" maxlength="80"></label></div></fieldset>
-    <fieldset><legend>4. Dit wordt je appje</legend><div class="voorbeeld ph-no-capture"><p></p></div></fieldset>
-    <p class="fout" role="alert"></p>
+    <fieldset><legend><i>3</i>Wie vraagt het aan?</legend><div class="velden vier"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Bedrijf (mag leeg)<input type="text" name="bedrijf" autocomplete="organization" maxlength="80"></label></div></fieldset>
     </div>
+    <div class="chatkant">
+    <figure class="chatkop">{img("bradley.webp", OVERPAGINA["alt"])}<figcaption><b>Je appt met Bradley</b>Je hoort binnen 24 uur of het kan</figcaption></figure>
+    <div class="chatvak"><h3>Dit wordt je appje</h3><div class="voorbeeld ph-no-capture"><p></p></div>
+    <p class="fout" role="alert"></p>
     <a class="wabtn wa ph-no-capture" href="{kwa}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Open je appje in WhatsApp</span></a>
     <p class="gelukt" role="status"></p>
-    <p class="meldnoot">Er is nog niks verstuurd. Dat doe je zelf in WhatsApp. Deze site bewaart niks van je aanvraag. Liever mailen? <a class="meldmail ph-no-capture" href="{kmail}">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/#klanten">je gegevens</a> omgaan.</p>
+    <p class="meldnoot">Er is nog niks verstuurd. Dat doe je zelf in WhatsApp. Deze site bewaart niks van je aanvraag. Liever mailen? <a class="meldmail ph-no-capture" href="{kmail}">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/#klanten">je gegevens</a> omgaan.</p></div>
+    </div>
   </form>'''
 
 
@@ -1009,12 +1012,12 @@ def paginas():
                       kruimel_ld(cr), faq_ld(k["faq"])],
                   body=phero(cr, "Voor opdrachtgevers", e(k["h1"]), e(k["lead"]), f'<a class="btn p" href="#aanvraag">Stel je aanvraag samen</a><a class="btn ol" href="{kwa}" target="_blank" rel="noopener">App Bradley</a>', foto=(k["img"], k["alt"]), eby=True)
                   + sectie("Hier helpen we mee", f'<div class="rel vier">{functies}</div><div class="grid3 meerf">{kaartjes(k["meer"])}</div>', na=False)
-                  + f'''<section id="aanvraag" class="meld"><div class="w">
-  <div class="meldtekst"><span class="eb y">Aanvraag</span><h2>Stel je aanvraag samen</h2>
-    <p class="lead">Vul in wie je nodig hebt en wanneer. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp. Binnen 24 uur laat Bradley je weten of het kan.</p></div>
+                  + f'''<section id="aanvraag" class="vlak"><div class="w">
+  <div class="kop"><div><span class="eb y">Aanvraag</span><h2>Stel je aanvraag samen</h2></div>
+    <p class="lead">Vul in wie je nodig hebt en wanneer. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp.</p></div>
   {aanvraagform(kwa, kmail)}
 </div></section>'''
-                  + sectie("Wat je van ons krijgt", info_grid(k["info"], "captain").replace(tegel("captain"), f'<figure class="tegel f-bradley">{img("bradley.webp", OVERPAGINA["alt"])}</figure>'))
+                  + sectie("Wat je van ons krijgt", info_grid(k["info"], "captain"))
                   + sectie("Dit spreken we af", f'<div class="grid4 afspr">{kaartjes(k["afspraken"])}</div>', vlak=True)
                   + faq(k["faq"]),
                   wa=f'''<div class="waband kies" id="contact"><div class="w">
