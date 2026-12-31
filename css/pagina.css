@@ -672,6 +672,11 @@ section:has(.vorm){position:relative;overflow-x:clip}.vorm~*{position:relative;z
 @media(prefers-reduced-motion:no-preference){.phero .beeld:has(>figure)::after{animation:ruitin .8s .55s cubic-bezier(.16,1,.3,1) backwards}}
 @keyframes ruitin{from{opacity:0;transform:translateY(30px) rotate(-40deg)}}
 @media(prefers-reduced-motion:reduce){.vorm,.vorm::after{animation:none!important}}
+/* ---- patroon van het shirt, heel licht: alleen achter de foto bovenaan en achter het laatste blok. Vervaagt richting de tekst */
+.phero,.waband:not(.ouders){position:relative}:is(.phero,.waband:not(.ouders))>.w{position:relative;z-index:1}
+.phero::before,.waband:not(.ouders)::after{content:"";position:absolute;z-index:0;inset:0 0 0 auto;width:58%;pointer-events:none;background:url(/img/patroon.svg) 100% 50%/190px auto repeat;opacity:.13;-webkit-mask:linear-gradient(90deg,transparent,#000 75%);mask:linear-gradient(90deg,transparent,#000 75%)}
+html[data-thema=licht] .waband:not(.ouders)::after{opacity:.2}
+@media(max-width:1080px){.phero::before,.waband:not(.ouders)::after{inset:auto 0 0;width:auto;height:min(460px,55%);background-size:150px auto;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}}
 /* ---- diepte op platte vlakken: lichtrand boven, schaduw onder */
 html:not([data-thema=licht]) main :is(.kaart:not(.vlak .kaart),.faq details){background-color:#120e10}
 main .kaart,main .faq details,main .meldform{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 3px rgba(0,0,0,.4),0 26px 44px -22px rgba(0,0,0,.95)}
