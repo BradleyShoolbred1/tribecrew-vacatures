@@ -1192,6 +1192,8 @@ def foto_versies(doc):
     def v(m):
         f = ROOT / "img" / m.group(2)
         return f'{m.group(1)}/img/{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"' if f.exists() else m.group(0)
+    # ook de adressen in srcset
+    doc = re.sub(r'()/img/([\w-]+\.webp)(?:\?v=\w+)?(?= \d+w)', lambda m: v(m)[:-1], doc)
     return re.sub(r'((?:src|href)=")/img/((?!home\.webp)[\w-]+\.webp)(?:\?v=\w+)?"', v, doc)
 
 
