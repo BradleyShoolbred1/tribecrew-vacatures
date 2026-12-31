@@ -259,7 +259,7 @@ def aanvraagform(kwa, kmail):
   </form>'''
 
 
-# bewegende huisstijlvormen: alleen in koppen waar rechts niets staat, hooguit drie per pagina
+# bewegende huisstijlvormen: los in de sectie, in de lege rand naast de inhoud (hooguit drie per pagina)
 VORMEN = ("ruit", "zon", "haak")
 
 
@@ -267,9 +267,11 @@ def met_vormen(html):
     n = iter(VORMEN)
 
     def zet(m):
+        if not re.search(r'<div class="kop"><div>(?:<span class="eb[^>]*>[^<]*</span>)?<h2>(?:(?!</h2>).)*</h2></div>\s*</div>', m.group(2)):
+            return m.group(0)
         v = next(n, None)
-        return f'{m.group(1)}<i class="vorm v-{v}" aria-hidden="true"></i></div>' if v else m.group(0)
-    return re.sub(r'(<div class="kop"><div>(?:<span class="eb[^>]*>[^<]*</span>)?<h2>(?:(?!</h2>).)*</h2></div>)\s*</div>', zet, html)
+        return f'{m.group(1)}<i class="vorm v-{v}" aria-hidden="true"></i>{m.group(2)}' if v else m.group(0)
+    return re.sub(r'(<section[^>]*>)(.*?</section>)', zet, html, flags=re.S)
 
 
 def team_blok():
