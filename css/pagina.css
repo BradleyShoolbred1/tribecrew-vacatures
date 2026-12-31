@@ -719,3 +719,78 @@ html[data-thema=licht] .vorm::after{filter:drop-shadow(0 26px 22px rgba(60,20,0,
 .meldform.aanvraag .voorbeeld.leeg p{color:#b9cdbf}
 .meldform.aanvraag .tip{margin:12px 0 0}.meldform.aanvraag .tip:empty{display:none}
 .metbeeld.f-cocktail>img{object-position:50% 12%}
+
+/* ---- vormen op telefoon en tablet: klein in de bovenrand van een blok, zonder extra lege ruimte */
+@media(max-width:1259px){section:not(#fotos):has(.vorm){padding-top:clamp(64px,11vh,110px)!important}.vorm,.vorm.links{top:-30px;width:84px}.vorm{right:-14px}.vorm.links{left:-14px}}
+/* zigzag in plaats van ruit op de hoek van de foto bovenaan */
+.phero .beeld.haak:has(>figure)::after{background-image:url(/img/3d-haak.webp);right:auto;left:-3%;width:23%}
+@media(min-width:1081px){.phero .beeld.haak:has(>figure)::after{right:auto;left:-10%;width:27%}}
+/* ---- eigen blok per pagina voor een doelgroep */
+.functielijst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.functielijst a{display:flex;align-items:center;gap:16px;min-height:92px;padding:10px 20px 10px 10px;border-radius:22px;background:#120e10;border:1px solid rgba(255,255,255,.12);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .3s cubic-bezier(.16,1,.3,1)}
+.functielijst img{flex:none;width:86px;height:74px;border-radius:15px;object-fit:cover;object-position:50% 20%}.functielijst img[src*="runner"]{object-position:35% 20%}.functielijst img[src*="keuken"]{object-position:14% 0}
+.functielijst span{font:900 26px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}.functielijst a::after{content:"\2192";margin-left:auto;font-size:19px;color:var(--y)}
+.functielijst a:focus-visible{outline:3px solid #fbd313;outline-offset:3px}
+@media(hover:hover){.functielijst a:hover{border-color:#fbd313;transform:translateY(-3px)}}
+html[data-thema=licht] .functielijst a{background:#fff;border-color:rgba(20,16,18,.14)}html[data-thema=licht] .functielijst a::after{color:#a34700}
+.cijfers.drie{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* bijbaan: een week */
+.week{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.week li{display:flex;flex-direction:column;gap:6px;min-height:190px;box-sizing:border-box;padding:18px 16px;border-radius:20px;background:#1a1416;color:#cfc6c2}
+.week small{font-size:16px;font-weight:600}.week b{margin-top:auto;font:900 clamp(24px,2.5vw,32px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.week .werkdag{background:linear-gradient(165deg,#ffd53a,#fbc40c 45%,#f59a08);color:#141012;box-shadow:0 26px 40px -18px rgba(245,154,8,.6);transform:translateY(-14px)}.week .werkdag b{font-size:clamp(28px,3.2vw,40px)}.week .vrij{background:none;border:2px dashed rgba(255,255,255,.28)}
+html[data-thema=licht] .week li:not(.werkdag){background:#ece5e0;color:#3b3236}html[data-thema=licht] .week .vrij{background:none!important;border-color:rgba(20,16,18,.35)}
+/* 17 jaar: een dag */
+.dagbalk{display:grid;grid-template-columns:6fr 17fr 1fr;gap:5px;height:clamp(84px,11vw,130px)}
+.dagbalk i{border-radius:12px;background:repeating-linear-gradient(135deg,rgba(255,92,142,.6) 0 6px,rgba(255,92,142,.16) 6px 14px)}
+.dagbalk b{display:flex;align-items:center;padding:0 clamp(14px,3vw,34px);border-radius:16px;background:linear-gradient(100deg,#fcd21a,#f59a08 70%,#f0660a);color:#141012;font:900 clamp(27px,4.4vw,56px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.klokblok .uren{position:relative;height:44px;margin:10px 0 26px;font-weight:700;font-size:18px;color:var(--ink)}.klokblok .uren span{position:absolute;top:0}.klokblok .uren span:nth-child(2){left:25%}.klokblok .uren span:nth-child(3){right:0;font:900 30px/1 "Barlow Condensed",Impact,sans-serif;color:var(--y)}
+.klokblok ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px}.klokblok li{border-top:1px solid var(--line);padding-top:14px}.klokblok li b{display:block;font:900 clamp(30px,3vw,42px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+html[data-thema=licht] .klokblok .uren span:nth-child(3){color:#a34700}
+/* vakantiewerk: drie seizoenen */
+.seizoen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.15fr 1.5fr 1fr;gap:16px}
+.seizoen li{padding:28px;border-radius:26px;color:#141012;background:linear-gradient(150deg,#ff5c98,#fe2e7c 85%);display:flex;flex-direction:column}.seizoen li:nth-child(2){background:linear-gradient(150deg,#ffd53a,#fbc40c 45%,#f59a08)}.seizoen li:nth-child(3){background:#efede9}
+.seizoen h3{order:-1;font:900 clamp(36px,4vw,56px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#141012;margin:0 0 34px}.seizoen small{font-weight:700;font-size:18px}.seizoen p{margin:6px 0 0;color:#141012;max-width:32ch}
+html[data-thema=licht] .seizoen li:nth-child(3){background:#dcd3cd}
+/* horecaliefhebbers: een trap */
+.trap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.trap li{box-sizing:border-box;padding:22px 22px 24px;border-radius:20px 20px 6px 6px;color:#141012;background:#fcd21a;min-height:190px}.trap li:nth-child(2){background:#fbb30d;min-height:250px}.trap li:nth-child(3){background:#f58a1c;min-height:310px}.trap li:nth-child(4){background:#ff5c98;min-height:370px}
+.trap small{font-weight:700;font-size:16px}.trap h3{font:900 clamp(32px,3.6vw,50px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:4px 0 10px}html .trap h3 a:any-link{color:#141012;text-decoration:none}html .trap h3 a:hover{text-decoration:underline}.trap p{margin:0;color:#141012}
+/* festivals: de bar */
+.toog{list-style:none;counter-reset:t;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding-top:74px}
+.toog::before{content:"";position:absolute;left:0;right:0;top:44px;height:22px;border-radius:8px;background:linear-gradient(90deg,#fcd21a,#f27d08 60%,#fe2e7c);box-shadow:0 22px 30px -8px rgba(242,125,8,.45)}
+.toog li{counter-increment:t;position:relative;padding:26px 26px 0 0}.toog li::before{content:counter(t);position:absolute;top:-74px;left:0;width:66px;height:66px;box-sizing:border-box;border-radius:50%;border:5px solid #000;background:#efede9;color:#141012;display:grid;place-items:center;font:900 34px/1 "Barlow Condensed",Impact,sans-serif}
+.toog h3{font:900 clamp(30px,3.2vw,42px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}.toog p{margin:0}html[data-thema=licht] .toog li::before{background:#141012;color:#fff;border-color:#f4f0ed}
+/* zonder ervaring: gedachte en antwoord */
+.twijfels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px}
+.twijfels q{display:block;quotes:none;width:fit-content;max-width:88%;box-sizing:border-box;padding:16px 22px;border-radius:24px 24px 24px 6px;background:#241c1e;color:#efede9;font-size:19px;line-height:1.35}.twijfels p{width:fit-content;max-width:88%;box-sizing:border-box;margin:10px 0 0 auto;padding:16px 22px;border-radius:24px 24px 6px 24px;background:linear-gradient(150deg,#ffd53a,#fbc40c 45%,#f9a708);color:#141012;font-weight:600;font-size:19px;line-height:1.35}
+html[data-thema=licht] .twijfels q{background:#e6dfda;color:#141012}
+@media(max-width:760px){
+.functielijst{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.functielijst li:last-child:nth-child(odd){grid-column:1/-1}.functielijst a{min-height:64px;padding:6px 10px 6px 6px;gap:10px;border-radius:18px}.functielijst img{width:48px;height:52px;border-radius:13px}.functielijst span{font-size:18.5px}.functielijst a::after{display:none}
+.cijfers.drie{grid-template-columns:minmax(0,1fr);gap:14px}.cijfers.drie div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:baseline}.cijfers.drie b{font-size:25px;margin:0}
+.week{grid-template-columns:minmax(0,1fr);gap:6px}.week li{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:9px 18px;border-radius:14px}.week small{width:28px}.week b{margin:0;font-size:22px}.week .werkdag{transform:none;padding:18px}.week .werkdag b{font-size:34px}.week .werkdag span{margin-left:auto;font-weight:600}
+.klokblok ul{grid-template-columns:minmax(0,1fr);gap:10px}.klokblok li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:baseline;padding-top:10px}
+.seizoen{grid-template-columns:minmax(0,1fr);gap:10px}.seizoen li{padding:20px 22px;border-radius:22px}.seizoen h3{margin-bottom:8px;font-size:40px}
+.trap{grid-template-columns:minmax(0,1fr);gap:6px}.trap li:nth-child(n){min-height:0;border-radius:16px;padding:14px 18px 16px}.trap li:nth-child(1){order:4;margin-right:27%}.trap li:nth-child(2){order:3;margin-right:18%}.trap li:nth-child(3){order:2;margin-right:9%}.trap li:nth-child(4){order:1}.trap h3{font-size:29px;margin:0 0 4px}
+.toog{grid-template-columns:minmax(0,1fr);padding:0 0 0 74px;gap:26px}.toog::before{top:0;bottom:0;left:21px;right:auto;width:16px;height:auto;background:linear-gradient(#fcd21a,#f27d08 60%,#fe2e7c)}.toog li{padding:4px 0 0}.toog li::before{top:0;left:-74px;width:58px;height:58px;font-size:29px}
+.twijfels{grid-template-columns:minmax(0,1fr);gap:20px}.twijfels q,.twijfels p{font-size:17px;padding:12px 17px}
+}
+/* ---- klantpagina: Bradley in beeld, extra functies als rustige lijst op de telefoon */
+.tegel.f-bradley img{object-position:50% 14%}.velden label small{font-weight:400;color:var(--mut);font-size:14.5px}
+@media(max-width:760px){.tegel.f-bradley{aspect-ratio:1}main .meerf{gap:0}main .meerf .kaart{background:none!important;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 0}main .meerf .kaart h3{font-size:18px;margin:0 0 2px}main .meerf .kaart p{margin:0}}
+/* ---- onderin: lijsten dicht op de telefoon */
+.fuit summary{list-style:none;cursor:default;pointer-events:none}.fuit summary::-webkit-details-marker{display:none}
+@media(max-width:760px){.fuit{grid-column:1/-1;border-bottom:1px solid rgba(255,255,255,.16)}.fuit+.fuit{margin-top:-36px}.fuit summary{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:56px}footer .fuit h3{margin:0}.fuit summary::after{content:"+";font-size:26px;line-height:1;color:var(--y)}.fuit[open] summary::after{content:"\2212"}.fuit ul{padding-bottom:18px}.fuit summary:focus-visible{outline:3px solid #fbd313;outline-offset:3px}}
+@media(min-width:761px){.fuit summary{outline:0}}
+/* ---- homepage op de telefoon: vier foto's in plaats van vier lange kaarten, en het tweede contactblok staat al in de voet */
+@media(max-width:760px){
+[data-p=home] #vacatures .vac .btn,[data-p=home] #voor-wie .wie p,[data-p=home] .waband.kies{display:none}
+[data-p=home] .krijg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}[data-p=home] .krijg>.metbeeld{display:flex;flex-direction:column}
+[data-p=home] .krijg .metbeeld>img{height:auto;aspect-ratio:4/3}[data-p=home] .krijg .metbeeld>div{padding:12px 14px 16px}[data-p=home] .krijg .metbeeld p{display:none}[data-p=home] .krijg .metbeeld h3{margin:0}
+}
+/* passend: vorm op de foto telt niet mee in de breedte, lange namen en de klantknop passen op een kleine telefoon */
+@media(max-width:1259px){.phero{overflow-x:clip}}
+.functielijst span{min-width:0;font-size:22px}
+@media(max-width:760px){.functielijst span{font-size:16.5px}.functielijst a{padding-right:6px;gap:8px}.functielijst img{width:44px}}
+@media(max-width:400px){[data-p=klant] .nav .cta{padding-inline:11px;font-size:14.5px}}
+@media(max-width:350px){[data-p=klant] .nav .brand{padding-inline:12px 4px}[data-p=klant] .nav .cta{padding-inline:9px;font-size:13.5px}[data-p=klant] .nav .rechts{gap:4px;margin-right:6px}.functielijst{grid-template-columns:minmax(0,1fr)}}

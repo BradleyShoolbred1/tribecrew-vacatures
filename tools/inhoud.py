@@ -53,7 +53,7 @@ Q = {
     "allin": ("Wat betekent all-in?", "Je uurloon plus 8% vakantiegeld, en over dat bedrag nog 10,64% voor je vakantie-uren. Dat sparen we niet voor je op, het komt elke week meteen mee met je loon."),
     "erv": ("Heb ik ervaring nodig?", "Nee. We leren het je op de vloer, samen met mensen die het vak kennen. Heb je al ervaring, dan is dat mooi meegenomen."),
     "tijd": ("Wanneer werk ik?", "Vooral op avonden en in het weekend. Jij geeft in onze <a href=\"/fleks/\">planningsapp</a> door wanneer je kunt, wij plannen daaromheen."),
-    "start": ("Wanneer kan ik beginnen?", "We zijn begonnen, dus je kunt nu instappen. Vanaf januari 2027 bouwen we het aantal diensten rustig op. Stuur een appje, dan kijken we samen wanneer jij kunt beginnen."),
+    "start": ("Wanneer kan ik beginnen?", "Je kunt nu instappen. Vanaf januari 2027 bouwen we het aantal diensten rustig op. Stuur een appje, dan kijken we samen wanneer jij kunt beginnen."),
     "sol": ("Hoe meld ik me aan?", "Stuur een appje met je naam en de functie die je leuk lijkt. Binnen 2 werkdagen bellen of appen we je voor een kort gesprek. Een cv hoeft niet, maar stuur je er een mee, dan maak je meer kans. Hoe het verder gaat, lees je op <a href=\"/solliciteren/\">solliciteren</a>."),
     "groei": ("Kan ik doorgroeien?", "Ja. Je begint als Crew en kunt doorgroeien naar Core Crew, Captain en Chief. Laat je zien dat je het kunt en wilt, dan groei je door, in je eigen tempo. Lees meer bij <a href=\"/groeien/\">groeien</a>."),
     "waar": ("Waar werk ik?", "In Veghel, Gemert, Tilburg en Zoelen, op evenementen, feesten en in de horeca. Onze thuisbasis is Oss. Bij elke dienst staat vooraf waar je moet zijn. Meer lees je bij <a href=\"/werkgebied/\">waar we werken</a>."),
@@ -390,7 +390,7 @@ GROEIPAGINA = {
     "lead": "Je begint als Crew. Laat je zien dat je het kunt en wilt, dan groei je bij ons door. Stap voor stap, in je eigen tempo.",
     "vraag": ("Hoe groei je door van Crew naar Chief?", [
         "Door te laten zien dat je het kunt en wilt. Als Crew leer je hoe een bar, een zaal of een festivalterrein draait. Als Core Crew pak je zelf dingen op en help je nieuwe mensen op weg. Als Captain stuur je een klein team aan, en als Chief ben je regiomanager en verantwoordelijk voor een hele regio.",
-        "TribeCrew is net begonnen en we bouwen nu onze eerste crew op. Wie nu instapt, groeit mee: met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.",
+        "We bouwen nu onze eerste crew op. Wie nu instapt, groeit mee: met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.",
     ]),
     "faq": [
         ("Staat een Chief zelf nog op de vloer?", "Ja, dat vinden we belangrijk. Een Chief draait minimaal één à twee keer per week zelf mee en is er zeker bij als er een groot evenement is. Zo blijf je weten hoe het werk echt gaat."),
@@ -457,7 +457,7 @@ OVERPAGINA = {
     "lead": "TribeCrew is een nieuwe crew voor festivals, evenementen en horeca. Opgericht door Bradley Shoolbred, die zelf ook gewoon meewerkt.",
     "vraag": ("Wat voor bedrijf is TribeCrew?", [
         "We zorgen voor mensen achter de bar, in de bediening, in de keuken en bij de catering. Daarvoor bouwen we aan een vaste ploeg die elkaar kent en op elkaar kan rekenen.",
-        "We zijn net begonnen: vanaf januari 2027 bouwen we het rustig op. Wie nu instapt, is er vanaf het begin bij.",
+        "Vanaf januari 2027 bouwen we het rustig op. Wie nu instapt, is er vanaf het begin bij.",
     ]),
     "faq": [
         ("Waar zit TribeCrew?", "Onze thuisbasis is Oss. We werken nu <a href=\"/werkgebied/\">in Veghel, Gemert, Tilburg en Zoelen</a>."),
@@ -504,7 +504,7 @@ WERKGEBIED = {
     "title": "Horecawerk in Veghel, Gemert, Tilburg en Zoelen | TribeCrew",
     "desc": "TribeCrew werkt nu in Veghel, Gemert, Tilburg en Zoelen, met Oss als thuisbasis. Lees ook wat het betekent als je verder weg woont.",
     "h1": "Hier werken we nu",
-    "lead": "In Veghel, Gemert, Tilburg en Zoelen. We zijn net begonnen, dus je ziet hier alleen de plekken waar nu echt werk is.",
+    "lead": "In Veghel, Gemert, Tilburg en Zoelen. Je ziet hier alleen de plekken waar nu echt werk is.",
     "info_h2": "Waar het werk is",
     "info": [
         ("Veghel", "Hier staan we nu het vaakst, op evenementen en in de horeca."),
@@ -531,7 +531,7 @@ OUDERS = {
     "lead": "Goed dat je even meekijkt. Hier lees je met wie je te maken hebt, wat iemand van 17 mag doen en hoe we het contract en het loon regelen.",
     "info_h2": "Wat je wilt weten",
     "info": [
-        ("Wie zijn wij?", "TribeCrew is een nieuwe horecacrew uit Oss. Ik werk sinds 2019 in de horeca en op evenementen, en ik werk zelf mee. We zijn net begonnen, dus je belt of appt gewoon met mij.", "Hoi, ik ben Bradley"),
+        ("Wie zijn wij?", "TribeCrew is een nieuwe horecacrew uit Oss. Ik werk sinds 2019 in de horeca en op evenementen, en ik werk zelf mee. Heb je een vraag, dan bel of app je gewoon met mij.", "Hoi, ik ben Bradley"),
         ("Hoe laat stopt de dienst?", "Onder de 18 mag je niet werken tussen 23.00 en 6.00 uur. De dienst stopt dus voor 23.00 uur, ook als het feest doorgaat. Daarna is er minstens 12 uur rust.", "Voor 23.00"),
         ("En school?", "Je kind geeft zelf door op welke dagen het kan. Wettelijk is het maximum met 17 jaar 9 uur per dag, en over vier weken gemiddeld 40 uur per week.", "Gaat voor"),
         ("Mag dat, achter de bar?", "Alcohol schenken mag in de horeca vanaf 16 jaar. Zelf drinken mag niet onder de 18. We leren iedereen hoe je om een legitimatie vraagt.", "Ja, dat mag"),
@@ -588,13 +588,13 @@ ZOEKPAGINAS = [
         ],
         "vraag": ("Hoe kom je aan werk op een festival?", [
             "Stuur ons een appje met je naam en wat je leuk lijkt. We bellen of appen je terug, maken kennis en regelen je contract. Daarna geef je in de Fleks-app door wanneer je kunt werken en kies je je diensten.",
-            "Ervaring heb je niet nodig. Rustig starten kan ook: begin in de partycatering of in de bediening bij een kleiner feest en pak later een drukke festivalbar mee. TribeCrew is net begonnen, dus je bent er vanaf het begin bij.",
+            "Ervaring heb je niet nodig. Rustig starten kan ook: begin in de partycatering of in de bediening bij een kleiner feest en pak later een drukke festivalbar mee. Wie nu instapt, is er vanaf het begin bij.",
         ]),
         "faq": [
             ("Welke functie past bij mij op een festival?", "Hou je van tempo en contact met gasten, dan is <a href=\"/vacatures/bar/\">de bar</a> iets voor jou. Loop je liever rond en wil je van alles doen, kijk dan bij <a href=\"/vacatures/partycatering/\">partycatering</a>. Sta je liever achter de schermen, dan is <a href=\"/vacatures/keukenhulp/\">keukenhulp</a> een goede plek."),
             ("Wat neem je mee naar een festivaldienst?", "Je zwarte broek en zwarte T-shirt, dichte schoenen waar je lang op kunt staan, je ID en genoeg water. Is er meer nodig, dan hoor je dat vooraf."),
             ("Kan ik samen met vrienden werken?", "Meld je allebei aan en tik in het formulier aan dat je samen komt. Als het past in de planning, kijken we of jullie samen ingedeeld kunnen worden. Beloven kunnen we dat niet."),
-            ("Weten jullie al op welke festivals ik sta?", "Nog niet. We zijn net begonnen en bouwen het werk nu op. Zodra diensten bekend zijn, zie je ze in <a href=\"/fleks/\">Fleks</a>."),
+            ("Weten jullie al op welke festivals ik sta?", "Nog niet. Zodra diensten bekend zijn, zie je ze in <a href=\"/fleks/\">Fleks</a>."),
         ] + q("leeftijd", "week", "erv", "sol"),
     },
     {
@@ -604,11 +604,9 @@ ZOEKPAGINAS = [
         "desc": "Ben je 17 en zoek je een bijbaan in de horeca? Lees wat je mag doen, tot hoe laat je mag werken en wat je verdient. Ook achter de bar.",
         "eb": "Vanaf 17 jaar", "h1": "Bijbaan in de horeca als je 17 bent",
         "lead": "Bij TribeCrew kun je met 17 in de bediening, in de partycatering, in de keuken en ook gewoon achter de bar aan de slag.",
-        "info_h2": "De regels op een rij",
+        "info_h2": "Dit mag en dit verdien je",
         "info": [
             ("Wat mag je doen?", "Bijna al het werk in de horeca. Achter de bar alcohol schenken mag ook, want daarvoor moet je minstens 16 zijn. Zelf drinken mag niet onder de 18. Gevaarlijk werk mag je niet doen."),
-            ("Tot hoe laat?", "Je mag niet werken tussen 23.00 en 6.00 uur en je hebt minstens 12 uur rust per dag. Jouw dienst stopt dus op tijd, ook als het feest doorgaat."),
-            ("Hoeveel uur?", "Maximaal 9 uur per dag en 45 uur per week, en over vier weken gemiddeld niet meer dan 40 uur per week. School gaat altijd voor."),
             ("Wat verdien je?", "Met 17 jaar €8,41 per uur. Met 8% vakantiegeld en je vakantie-uren erbij is dat €10,05 all-in, elke week uitbetaald. Word je 18, dan gaat dat naar €11,88."),
         ],
         "vraag": ("Mag je met 17 jaar achter de bar werken?", [
@@ -631,14 +629,14 @@ ZOEKPAGINAS = [
         "lead": "Vrij van school en zin om te verdienen? Werk in je vakantie in de horeca en op evenementen. Jij geeft door wanneer je kunt.",
         "info_h2": "Werken in je vakantie",
         "info": [
-            ("Wanneer?", "In de zomer, met kerst, rond carnaval of in een andere vakantie. Ga je zelf nog weg? Geef die weken door, dan plannen we je dan niet in."),
+            ("Ga je zelf nog weg?", "Geef die weken door, dan plannen we je dan niet in."),
             ("Wat doe je?", "Bediening, bar, partycatering of keukenhulp. Je krijgt uitleg voor je begint, dus ervaring is niet nodig."),
             ("Wat verdien je?", "Een uurloon per leeftijd: €10,05 per uur all-in met 17 jaar, €11,88 met 18, €13,71 met 19, €15,99 met 20 en €18,27 vanaf 21."),
             ("En daarna?", "Bevalt het, dan blijf je gewoon in de crew. Je draait dan mee op avonden en in het weekend, naast school of je studie."),
         ],
         "vraag": ("Wanneer moet je je aanmelden voor vakantiewerk?", [
             "Het liefst een paar weken voordat je vakantie begint. Dan is er tijd om kennis te maken, je contract te regelen en je alvast een keer mee te laten draaien als er dan een dienst is.",
-            "Voor de zomer kun je je in het voorjaar al melden. TribeCrew is net begonnen en we bouwen het werk nu op. Hoeveel diensten er in een vakantie zijn, hangt af van wat er te doen is.",
+            "Voor de zomer kun je je in het voorjaar al melden. Hoeveel diensten er in een vakantie zijn, hangt af van wat er te doen is.",
         ]),
         "faq": [
             ("Kan ik alleen in de vakantie werken?", "Ja. Normaal vragen we minimaal één dag per week, maar voor vakantiewerk maken we een uitzondering. Zeg het als je je meldt, dan spreken we af in welke weken je werkt."),
@@ -656,7 +654,7 @@ ZOEKPAGINAS = [
         "info_h2": "Zo begin je",
         "info": [
             ("Wat moet je kunnen?", "Op tijd komen, vriendelijk zijn en aanpakken. De rest leer je op de vloer, van mensen die het vak kennen."),
-            ("Wat leer je eerst?", "Hoe je een dienblad draagt, een biertje tapt, een tafel afruimt en gasten groet. Kleine dingen, die je na een paar diensten vanzelf doet."),
+            ("Wat leer je eerst?", "Een dienblad dragen, een biertje tappen, een tafel afruimen en gasten groeten. Na een paar diensten gaat dat vanzelf."),
             ("Wie helpt je?", "Bij je eerste dienst loopt er een buddy met je mee. Die laat je zien hoe het werkt. Weet je iets niet, dan vraag je het. Dat is heel normaal."),
             ("Wat verdien je?", "Hetzelfde als ieder ander van jouw leeftijd zonder vakdiploma: €10,05 per uur all-in met 17 jaar tot €18,27 vanaf 21 jaar. Elke week op je rekening."),
         ],
@@ -665,7 +663,6 @@ ZOEKPAGINAS = [
             "Wil je liever direct tussen de gasten staan, dan kan dat ook in de bediening of achter de bar. Je krijgt uitleg en begint met de simpele dingen.",
         ]),
         "faq": [
-            ("Wat als ik een fout maak?", "Dat gebeurt iedereen. Er valt een keer een glas en je vergeet een keer een bestelling. Zeg het, dan lossen we het samen op."),
             ("Wat zet ik in mijn cv als ik nog niet gewerkt heb?", "Je opleiding en wat je naast school doet, zoals een sport, vrijwilligerswerk of helpen bij een vereniging. Daar zien we ook aan of je kunt samenwerken."),
             ("Heb ik een diploma nodig?", "Nee, je hebt geen horecadiploma nodig om bij ons te beginnen."),
             ("Kan ik daarna meer gaan doen?", "Ja. Wie het kan en wil, groeit door van Crew naar Core Crew, Captain en Chief. Lees meer over <a href=\"/groeien/\">doorgroeien</a>."),
@@ -679,7 +676,7 @@ KLANTEN = {
     "title": "Horecapersoneel voor je evenement of zaak | TribeCrew",
     "desc": "Mensen nodig voor de bar, bediening, catering of keuken? TribeCrew werkt in Veghel, Gemert, Tilburg en Zoelen. App Bradley en hij zegt eerlijk wat er kan.",
     "h1": "Zoek je mensen voor je evenement?",
-    "lead": "Voor achter de bar, in de bediening, bij de catering of in de keuken. Vertel wat je nodig hebt, dan hoor je eerlijk of wij het kunnen doen.",
+    "lead": "Voor achter de bar, in de bediening, bij de catering of in de keuken. Vertel wat je nodig hebt, dan hoor je van Bradley of het kan.",
     "functies": [
         ("bar", "Achter de bar", "Tappen, inschenken en afrekenen. De koeling blijft gevuld en bij twijfel vragen we om een ID."),
         ("bediening", "Bediening", "Gasten ontvangen, drankjes en eten uitserveren en de zaal netjes houden."),
@@ -707,7 +704,7 @@ KLANTEN = {
         ("Eén aanspreekpunt", "Je belt of appt met Bradley. Hij werkt sinds 2019 op de vloer en weet wat er op een drukke avond bij komt kijken."),
         ("Een vaste ploeg", "We bouwen aan een groep mensen die elkaar kent. Nieuwe mensen krijgen bij hun eerste dienst een buddy."),
         ("Planning en loon geregeld", "Wij maken de planning in Fleks. Het contract en het loon van onze mensen lopen via Staffable, onze payroller."),
-        ("Eerlijk over wat kan", "We zijn net begonnen en nog klein. Lukt het niet op jouw datum, dan zeggen we dat meteen."),
+        ("Eerlijk over wat kan", "Lukt het niet op jouw datum, dan hoor je dat meteen. Dan kun je op tijd verder zoeken."),
     ],
     "stappen": [
         ("Vertel wat je nodig hebt", "De datum, de plek, de tijden en hoeveel mensen je zoekt. Weet je dat nog niet precies? Dan denken we mee."),
@@ -721,4 +718,16 @@ KLANTEN = {
         ("Hebben jullie mensen ervaring?", "Dat verschilt per persoon. Vertel wat je zoekt, dan zeggen we vooraf wie er ervaring heeft en wie nog leert."),
         ("Werken er ook mensen onder de 18?", "Dat kan, we nemen mensen aan vanaf 17 jaar. Zij stoppen voor 23.00 uur. Daar houden we rekening mee in de planning."),
     ],
+}
+
+# Per vacature drie dingen die alleen bij dat werk horen (bovenaan de pagina). Geen bedragen.
+WERKPUNTEN = {
+    "bediening": [("Gasten", "Jij bent vaak de eerste die ze zien en de laatste die gedag zegt."), ("Samen", "Wordt het druk in de zaal, dan neemt een collega een tafel over."),
+                  ("Leren", "Dienblad, bestellen, afrekenen. Dat leer je in je eerste diensten.")],
+    "bar": [("Vanaf 17", "Ook met 17 jaar sta je gewoon achter de bar."), ("Tempo", "De rij blijft lopen omdat iedereen weet waar hij staat."),
+            ("Tappen", "Nog nooit gedaan? Dat leer je bij ons snel.")],
+    "partycatering": [("Opbouwen", "Je begint in een lege tent en maakt er een feest van."), ("Bezig zijn", "Halen, brengen en aanvullen. Stilstaan doe je weinig."),
+                      ("Samen", "Klaarzetten en afruimen doe je met de hele ploeg.")],
+    "keukenhulp": [("Achter", "Je werkt achter de schermen, maar zonder jou gaat er geen bord uit."), ("Ritme", "Voorbereiden, uitgeven, afwassen. Je weet wat er komt."),
+                   ("Samen", "Een keuken draait alleen als je elkaar helpt.")],
 }

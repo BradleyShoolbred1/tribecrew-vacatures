@@ -23,7 +23,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blog import ARTIKELEN, BLOGPAGINA, VERHAALVRAGEN, VERHALEN  # noqa: E402
 from inhoud import (KLANTEN, Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
-                    OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED)
+                    OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED, WERKPUNTEN)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tribecrew.nl"
@@ -159,12 +159,13 @@ def navlink(n, p, sub, aan):
             f'<div class="submenu" id="{i}">{items}</div></div>')
 
 
-def header(aan):
+def header(aan, klant=False):
+    knop = '<a class="btn y cta" href="#aanvraag">Vraag crew aan</a>' if klant else '<a class="btn y cta" href="#aanmelden">Meld je aan</a>'
     links = "".join(navlink(n, p, sub, aan) for n, p, sub in NAV)
     return f'''<header><nav class="nav" aria-label="Hoofdmenu">
   <a class="brand" href="/" aria-label="TribeCrew, naar de homepage"><img src="/img/logo-donker.svg" alt="TribeCrew" width="46" height="51"><small>event and hospitality crew</small></a>
   <div class="links" id="menu">{links}</div>
-  <div class="rechts"><a class="btn y cta" href="#aanmelden">Meld je aan</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
+  <div class="rechts">{knop}<button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
 </nav></header>'''
 
 
@@ -177,7 +178,9 @@ SOCIALS = [
 ]
 
 
-def footer():
+def footer(klant=False):
+    fknop = ("""<a class="btn y fknop" href="#aanvraag">Vraag crew aan</a><p class="fklant">Wil je zelf werken? <a href="/vacatures/">Bekijk de vacatures</a></p>""" if klant else
+             """<a class="btn y fknop" href="#aanmelden">Meld je aan</a><p class="fklant">Zoek je mensen? <a href="/personeel-nodig/">Voor opdrachtgevers</a></p>""")
     soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener" aria-label="TribeCrew op {n}"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">{d}</svg></a></li>' for n, u, d in SOCIALS)
     vac = "".join(f'<li><a href="/vacatures/{v["slug"]}/">{e(v["f"])}</a></li>' for v in VAC)
     zoek = "".join(f'<li><a href="/{z["slug"]}/">{e(z["kaarttitel"])}</a></li>' for z in ZOEKPAGINAS)
@@ -188,9 +191,9 @@ def footer():
     return f'''<footer id="contact"{f' data-ph="{POSTHOG}"' if POSTHOG else ""}><div class="w">
   <div class="fg">
     <div class="fmerk"><img src="/img/logo.svg" alt="TribeCrew, één tribe" width="92" height="102" loading="lazy"><p>Nieuwe festival-, evenementen- en horecacrew uit Oss. Voor scholieren, tussenjaarders en iedereen die horeca gewoon tof vindt.</p><p class="fslogan"><span>Altijd gastvrij</span><span>Altijd paraat</span></p><ul class="fsoc">{soc}</ul></div>
-    <div><h3>Vacatures</h3><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></div>
-    <div><h3>Meer weten</h3><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/crew-stories/">Crew stories</a></li><li><a href="/voor-ouders/">Voor ouders</a></li></ul></div>
-    <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul><a class="btn y fknop" href="#aanmelden">Meld je aan</a><p class="fklant">Zoek je mensen? <a href="/personeel-nodig/">Voor opdrachtgevers</a></p></div>
+    <details class="fuit" open><summary><h3>Vacatures</h3></summary><ul>{vac}<li><a href="/vacatures/">Alle vacatures</a></li>{zoek}</ul></details>
+    <details class="fuit" open><summary><h3>Meer weten</h3></summary><ul><li><a href="/bijbaan/">Bijbaan naast school</a></li><li><a href="/tussenjaar/">Werken in je tussenjaar</a></li><li><a href="/horecaliefhebbers/">Voor horecaliefhebbers</a></li><li><a href="/loon/">Loon</a></li><li><a href="/fleks/">Planning met Fleks</a></li><li><a href="/staffable/">Payroll via Staffable</a></li><li><a href="/groeien/">Groeien</a></li><li><a href="/solliciteren/">Zo werkt solliciteren</a></li><li><a href="/over-tribecrew/">Over TribeCrew</a></li><li><a href="/crew-stories/">Crew stories</a></li><li><a href="/voor-ouders/">Voor ouders</a></li></ul></details>
+    <div><h3>Contact</h3><ul class="fcontact"><li><a href="{e(wa())}" target="_blank" rel="noopener" aria-label="App Bradley op {GEG["whatsapp"]}">{WA_SVG.format(s=20)}<span>{GEG["whatsapp"]}</span></a></li><li><a href="mailto:{GEG["email"]}">{mail}<span>{GEG["email"]}</span></a></li><li><div>{pin}<span>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</span></div></li></ul>{fknop}</div>
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy voor sollicitanten</a> · <a href="/cookies/">Cookies</a></span></div>
@@ -258,7 +261,8 @@ def aanvraagform(kwa, kmail):
     <details class="meerfn"><summary>Meer functies<small>Zoals runner, garderobe en afwas</small></summary><div class="aantallen">{meer}</div></details></fieldset>
     <fieldset><legend>2. Wanneer en waar?</legend><div class="velden vier"><label>Datum<input type="date" name="datum"></label><label>Plaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label><label>Van<input type="time" name="van"></label><label>Tot<input type="time" name="tot"></label></div>
     <p class="tip" role="status"></p></fieldset>
-    <fieldset><legend>3. Dit wordt je appje</legend><div class="voorbeeld ph-no-capture"><p></p></div></fieldset>
+    <fieldset><legend>3. Wie vraagt het aan?</legend><div class="velden vier"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Bedrijf (mag leeg)<input type="text" name="bedrijf" autocomplete="organization" maxlength="80"></label></div></fieldset>
+    <fieldset><legend>4. Dit wordt je appje</legend><div class="voorbeeld ph-no-capture"><p></p></div></fieldset>
     <p class="fout" role="alert"></p>
     </div>
     <a class="wabtn wa ph-no-capture" href="{kwa}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Open je appje in WhatsApp</span></a>
@@ -347,7 +351,9 @@ def kruimel(crumbs):
 
 
 def phero(crumbs, eb, h1, lead, knoppen="", foto=None, onder="", eby=False, beeld=""):
-    fig = beeld or (f'<div class="beeld"><figure>{img(foto[0], foto[1], lazy=False)}</figure></div>' if foto else "")
+    # niet overal dezelfde vorm op de hoek: pagina's voor wie en klanten krijgen de zigzag
+    haak = crumbs[-1][1].strip("/") in {x["slug"] for x in [*DOELGROEPEN, *ZOEKPAGINAS]} | {"personeel-nodig"}
+    fig = beeld or (f'<div class="beeld{" haak" if haak else ""}"><figure>{img(foto[0], foto[1], lazy=False)}</figure></div>' if foto else "")
     return f'''<div class="phero" data-zoom><div class="w">
   {kruimel(crumbs)}
   <div class="grid{"" if fig else " solo"}"><div>
@@ -421,22 +427,73 @@ def loontabel():
       </table>'''
 
 
-def rekenaar():
-    """Loon per week uitrekenen (js/site.js). Zonder javascript blijft hij weg."""
+def rekenaar(sparen=False):
+    """Loon uitrekenen, per week of over een paar maanden (js/site.js). Zonder javascript blijft hij weg."""
     k = "".join(f'<label><input type="radio" name="rl" value="{i_.replace(",", ".")}"{" checked" if a.startswith("18") else ""}><span>{a.replace(" jaar en ouder", "+").replace(" jaar", "")}</span></label>' for a, _, i_ in reversed(LOON))
-    return f'''<section class="na" id="rekenen" hidden><div class="w"><form class="rekenaar">
-    <div><h2>Reken je loon uit</h2>
+    mnd = '<label class="schuif"><span>Hoe lang <output class="mnd">6 maanden</output></span><input type="range" name="mnd" min="1" max="12" step="1" value="6" aria-label="Aantal maanden"></label>' if sparen else ""
+    return f'''<section{"" if sparen else ' class="na"'} id="rekenen" hidden><div class="w"><form class="rekenaar">
+    <div><h2>{"Wat levert je jaar op?" if sparen else "Reken je loon uit"}</h2>
       <fieldset><legend>Hoe oud ben je?</legend><div class="chips vijf">{k}</div></fieldset>
-      <label class="schuif"><span>Uren per week <output class="uren">8 uur</output></span><input type="range" name="uren" min="4" max="40" step="1" value="8" aria-label="Uren per week"></label></div>
-    <div class="uitkomst" aria-live="polite"><small>Dan verdien je per week</small><b></b><p></p></div>
-    <p class="klein">Bruto, inclusief vakantiegeld en vakantie-uren. Wat je netto krijgt, verschilt per persoon. Hoeveel uur je werkt, hangt af van wanneer je kunt en welke diensten er zijn.</p>
+      <label class="schuif"><span>Uren per week <output class="uren">8 uur</output></span><input type="range" name="uren" min="4" max="40" step="1" value="{16 if sparen else 8}" aria-label="Uren per week"></label>{mnd}</div>
+    <div class="uitkomst" aria-live="polite"><small>{"Dan verdien je in die tijd" if sparen else "Dan verdien je per week"}</small><b></b><p></p></div>
+    <p class="klein">Bruto, inclusief vakantiegeld en vakantie-uren. Wat je netto krijgt, verschilt per persoon. {"Het is een rekensom, geen belofte: hoeveel" if sparen else "Hoeveel"} uur je werkt, hangt af van wanneer je kunt en welke diensten er zijn.</p>
   </form></div></section>'''
+
+
+def functielijst(behalve=None):
+    """De vacatures als korte rij links, voor pagina's die over iets anders gaan."""
+    k = "".join(f'<li><a href="/vacatures/{v["slug"]}/">{foto(KAARTFOTO["/vacatures/" + v["slug"] + "/"])}<span>{e(v["f"])}</span></a></li>' for v in VAC if v["slug"] != behalve)
+    return f'<ul class="functielijst">{k}</ul>'
+
+
+def eigen_blok(slug):
+    """Elke pagina voor een doelgroep heeft één blok dat nergens anders staat."""
+    if slug == "bijbaan":
+        dagen = [("Ma", "School", ""), ("Di", "School", ""), ("Wo", "School", ""), ("Do", "School", ""), ("Vr", "School", ""), ("Za", "Dienst", "Avond"), ("Zo", "Vrij", "")]
+        d = "".join(f'<li class="{dict(Dienst="werkdag", Vrij="vrij").get(w, "school")}"><small>{n}</small><b>{w}</b>{f"<span>{x}</span>" if x else ""}</li>' for n, w, x in dagen)
+        return sectie("Zo kan je week eruitzien", f'<ol class="week">{d}</ol><p class="klein">Dit is een voorbeeld. Heb je een toetsweek? Geef het op tijd door.</p>', na=False,
+                      kop_p="Minimaal één dag per week. Welke dag dat is, geef je zelf door.")
+    if slug == "bijbaan-17-jaar":
+        return sectie("Om 23.00 uur ben je klaar", '''<div class="klokblok">
+    <div class="dagbalk" role="img" aria-label="Je mag werken tussen 6.00 en 23.00 uur"><i></i><b>Hier mag je werken</b><i></i></div>
+    <div class="uren" aria-hidden="true"><span>0.00</span><span>6.00</span><span>23.00</span></div>
+    <ul><li><b>9 uur</b>is het meeste op één dag</li><li><b>12 uur</b>rust heb je minstens per dag</li><li><b>45 uur</b>is het meeste in een week, en over vier weken gemiddeld 40</li></ul></div>''', na=False,
+                      kop_p="Ook als het feest doorgaat. Zo zijn de regels als je 17 bent, en zo plannen we je in.")
+    if slug == "vakantiewerk":
+        k = "".join(f'<li><small>{w}</small><h3>{n}</h3><p>{x}</p></li>' for n, w, x in (
+            ("Carnaval", "Meld je in januari", "Volle zalen en feesttenten. Een paar dagen flink aanpakken."),
+            ("Zomer", "Meld je in het voorjaar", "Feesten en evenementen buiten. De langste vakantie, dus tijd om er goed in te komen."),
+            ("Kerst", "Meld je in november", "Diners en feesten, tot en met oud en nieuw.")))
+        return sectie("Wanneer meld je je?", f'<ol class="seizoen">{k}</ol>', na=False, kop_p="Liefst een paar weken eerder. Dan is je contract op tijd geregeld.")
+    if slug == "tussenjaar":
+        return rekenaar(sparen=True)
+    if slug == "horecaliefhebbers":
+        t = "".join(f'<li><small>Level {i}</small><h3><a href="/groeien/#{s}">{n}</a></h3><p>{x}</p></li>' for i, (s, n, x) in enumerate((
+            ("crew", "Crew", "Je leert de plekken en de mensen kennen."), ("core-crew", "Core Crew", "Je bent een vaste kracht en helpt nieuwe mensen."),
+            ("captain", "Captain", "Je stuurt een klein team aan."), ("chief", "Chief", "Een hele regio is van jou.")), 1))
+        return sectie("Vier stappen omhoog", f'<ol class="trap">{t}</ol>', na=False, kop_p="Iedereen begint onderaan, ook met ervaring. Hoe snel je klimt, ligt aan jou.")
+    if slug == "werken-op-festivals":
+        t = "".join(f'<li><h3>{n}</h3><p>{x}</p></li>' for n, x in (
+            ("Uitgifte", "Bestelling opnemen, afrekenen en drankjes aangeven. Een goede plek om te beginnen."),
+            ("Tap", "Tappen en inschenken, zodat er steeds drankjes klaarstaan."),
+            ("Runner", "Drank, bekers en ijs aanvullen. Zonder runner staat de bar zo stil."),
+            ("Barhoofd", "Verdeelt de plekken en springt bij waar het vastloopt.")))
+        return sectie("Vier plekken achter de bar", f'<ol class="toog">{t}</ol>', na=False,
+                      kop_p='Op een grote bar heeft iedereen een vaste plek. <a class="meer" href="/crew-stories/achter-de-festivalbar/">Lees wie wat doet</a>')
+    if slug == "horeca-zonder-ervaring":
+        t = "".join(f"<li><q>{v}</q><p>{a}</p></li>" for v, a in (
+            ("Ik heb nog nooit een dienblad vastgehad.", "Hoeft ook niet. Dat leer je hier."),
+            ("Wat als ik iets laat vallen?", "Dat gebeurt iedereen. Zeg het, dan ruimen we het samen op."),
+            ("Ik ken er nog niemand.", "Bij je eerste dienst loopt er een buddy met je mee."),
+            ("Ik heb niks voor op mijn cv.", "Een appje is genoeg. Heb je wel een cv, dan helpt dat.")))
+        return sectie("Denk je dit ook?", f'<ul class="twijfels">{t}</ul>', na=False)
+    raise SystemExit(f"geen eigen blok voor {slug}")
 
 
 def cijfers(items):
     # cijfers zijn feiten om te lezen, geen links (wens gebruiker); het derde veld wordt genegeerd
     d = "".join(f"<div><b>{b}</b><span>{s}</span></div>" for b, s, _ in items)
-    return f'<div class="cijfers">{d}</div>'
+    return f'<div class="cijfers{" drie" if len(items) == 3 else ""}">{d}</div>'
 
 
 # Bovenaan elke pagina: waarom het leuk is om hier te werken. Loon en reiskosten staan bewust lager (wens Bradley).
@@ -507,7 +564,7 @@ def pagina(p, v):
 <script src="/thema.js?v={v}"></script>
 </head>
 <body data-p="{p.get("key", "sub")}">
-{header(p.get("nav", ""))}
+{header(p.get("nav", ""), p.get("key") == "klant")}
 
 <main id="top">
 {met_vormen(p["body"])}
@@ -516,7 +573,7 @@ def pagina(p, v):
 
 <a href="#top" class="naarboven" aria-label="Terug naar boven">↑</a>
 
-{footer()}
+{footer(p.get("key") == "klant")}
 <script src="/js/site.js?v={v}" defer></script>
 <script src="/js/cookies.js" defer></script>
 <script src="/anim.js?v={v}" defer></script>
@@ -657,7 +714,7 @@ def artikel(a):
     delen = "".join(f"<h2>{e(h)}</h2>{''.join(map(stuk, ps))}" for h, ps in a["tekst"])
     bron = f'<p class="klein">{a["bron"]}</p>' if a.get("bron") else ""
     naast = quote or tegel(a["foto2"])  # verhalen krijgen een uitspraak, nooit een foto van iemand anders
-    return f'<section><div class="w leesblok"><article class="artikel">{delen}{bron}<p class="klein">TribeCrew, {datum_nl(a["datum"])}</p></article><aside>{naast}</aside></div></section>'
+    return f'<section><div class="w leesblok"><article class="artikel">{delen}{bron}<p class="klein">{e(a.get("naam", "TribeCrew"))}, {datum_nl(a["datum"])}</p></article><aside>{naast}</aside></div></section>'
 
 
 def blogkaarten(behalve=None):
@@ -708,9 +765,6 @@ def paginas():
     # per vacature
     for v in VAC:
         cr = [H, ("Vacatures", "/vacatures/"), (v["f"], f'/vacatures/{v["slug"]}/')]
-        cf = list(STD_CIJFERS)
-        if v["extra"]:
-            cf[3] = (v["extra"][0], v["extra"][1], "")
         taken = "".join(f"<li>{e(t)}</li>" for t in v["taken"])
         jij = "".join(f"<li>{e(t)}</li>" for t in v["jij"])
         beschrijving = ("".join(f"<p>{e(x)}</p>" for x in [v["lead"]] + [re.sub(r"^Ja\. ", "", z) for z in v["vraag"][1]])
@@ -718,7 +772,7 @@ def paginas():
                         + "<p>Loon per leeftijd, elke week uitbetaald, all-in inclusief vakantiegeld en vakantie-uren. "
                           "Met 17 jaar is dat €10,05 per uur, vanaf 21 jaar €18,27.</p>"
                           "<p>Je werkt vooral op avonden en in het weekend, op dagen die jij doorgeeft, minimaal één dag per week (alleen vakantiewerk kan in overleg). Ervaring en diploma's zijn niet nodig. Je krijgt €0,23 per kilometer reiskosten.</p>"
-                          f"<p>We werken nu in {PLEK}. TribeCrew is net begonnen, de thuisbasis is Oss. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
+                          f"<p>We werken nu in {PLEK}. De thuisbasis is Oss. Solliciteren: stuur een appje naar {GEG['whatsapp']} of mail naar {GEG['email']}.</p>")
         job = {
             "@context": "https://schema.org", "@type": "JobPosting",
             "title": v["functie"], "description": beschrijving,
@@ -745,23 +799,23 @@ def paginas():
             ("Voor", "Klaarzetten", voor_), ("Druk", "Vol aan de bak", druk), ("Klaar", "Afsluiten", na_)]),
             kop_p="Elke dienst is anders, maar zo gaat het meestal.") + afspraken()
         deel = "https://wa.me/?text=" + quote(f'Is dit iets voor jou? {v["functie"]} bij TribeCrew: {SITE}/vacatures/{v["slug"]}/')
-        P.append(landing(f'vacatures/{v["slug"]}/', "Vacatures", v, cr, f'Vacature · {v["tag"]}', knop=knoppen(v["f"]), onder=cijfers(cf),
+        P.append(landing(f'vacatures/{v["slug"]}/', "Vacatures", v, cr, f'Vacature · {v["tag"]}', knop=knoppen(v["f"]), onder=cijfers([(*x, "") for x in WERKPUNTEN[v["slug"]]]),
                          extra=lijsten, ld_extra=[job],
-                         na_vraag=sectie("Andere vacatures", vac_rel(v["slug"]), vlak=True,
+                         na_vraag=sectie("Andere vacatures", functielijst(v["slug"]), vlak=True,
                                          kop_p=f'Ken je iemand die dit leuk vindt? <a class="meer" href="{e(deel)}" target="_blank" rel="noopener">App deze vacature door</a>'),
                          wa_=dict(f=v["f"], h2=v["wa_h2"], p="Vul in wie je bent, dan staat je appje klaar. Je hoeft het alleen nog te versturen.")))
 
     # doelgroepen
     for d in DOELGROEPEN:
         cr = [H, (d["h1"], f'/{d["slug"]}/')]
-        P.append(landing(f'{d["slug"]}/', "Voor wie", d, cr, d["eb"], onder=cijfers(STD_CIJFERS),
-                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
+        P.append(landing(f'{d["slug"]}/', "Voor wie", d, cr, d["eb"], voor=eigen_blok(d["slug"]),
+                         na_vraag=sectie("Kies je plek", functielijst(), eb="Vacatures", vlak=True)))
 
     # veelgezochte vragen
     for z in ZOEKPAGINAS:
         cr = [H, (z["kaarttitel"], f'/{z["slug"]}/')]
-        P.append(landing(f'{z["slug"]}/', "Voor wie", z, cr, z["eb"], onder=cijfers(STD_CIJFERS),
-                         na_vraag=sectie("Kies je plek", vac_rel(), eb="Vacatures", vlak=True)))
+        P.append(landing(f'{z["slug"]}/', "Voor wie", z, cr, z["eb"], voor=eigen_blok(z["slug"]),
+                         na_vraag=sectie("Kies je plek", functielijst(), eb="Vacatures", vlak=True)))
 
     cr = [H, ("Voor ouders", "/voor-ouders/")]
     vraag = f'https://wa.me/{GEG["wa"]}?text=' + quote("Hoi Bradley, mijn kind wil bij TribeCrew werken en ik heb een vraag.")
@@ -911,7 +965,7 @@ def paginas():
         + '''<section class="na" id="we-beginnen-net"><div class="w"><div class="start">
     <div><span class="eb y">Eerlijk is eerlijk</span><h3>We zijn net begonnen</h3></div>
     <ul>
-      <li><span><b>We zijn begonnen.</b> Vanaf januari 2027 bouwen we het rustig op, samen met onze eerste crew.</span></li>
+      <li><span><b>Rustig opbouwen.</b> Dat doen we vanaf januari 2027, samen met onze eerste crew.</span></li>
       <li><span><b>Je bent er vanaf het begin bij.</b> Je denkt mee over hoe we het doen en kent iedereen die er na jou bij komt.</span></li>
       <li><span><b>Wie nu instapt, groeit mee.</b> Met elke nieuwe plek en elk nieuw evenement komen er kansen bij om door te groeien.</span></li>
     </ul>
@@ -942,7 +996,7 @@ def paginas():
 
     # voor klanten die mensen zoeken; hier staat bewust geen aanmeldformulier voor crew
     k, cr = KLANTEN, [H, ("Crew nodig?", "/personeel-nodig/")]
-    vraag = "Hoi Bradley, ik zoek mensen voor mijn evenement of zaak.\n\nDatum: \nPlaats: \nTijden: \nHoeveel mensen en waarvoor: \nMijn naam: "
+    vraag = "Hoi Bradley, ik zoek mensen voor mijn evenement of zaak.\n\nDatum: \nPlaats: \nTijden: \nHoeveel mensen en waarvoor: \nMijn naam en bedrijf: "
     kwa = e(f'https://wa.me/{GEG["wa"]}?text={quote(vraag)}')
     kmail = e(f'mailto:{GEG["email"]}?subject={quote("Personeel nodig")}&body={quote(vraag.replace(chr(10), chr(13) + chr(10)))}')
     ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -960,11 +1014,11 @@ def paginas():
     <p class="lead">Vul in wie je nodig hebt en wanneer. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp. Daarna laat Bradley je weten of het kan.</p></div>
   {aanvraagform(kwa, kmail)}
 </div></section>'''
-                  + sectie("Dit spreken we af", f'<div class="grid4 afspr">{kaartjes(k["afspraken"])}</div>')
-                  + sectie("Wat je van ons krijgt", info_grid(k["info"], "captain"))
+                  + sectie("Wat je van ons krijgt", info_grid(k["info"], "captain").replace(tegel("captain"), f'<figure class="tegel f-bradley">{img("bradley.webp", OVERPAGINA["alt"])}</figure>'))
+                  + sectie("Dit spreken we af", f'<div class="grid4 afspr">{kaartjes(k["afspraken"])}</div>', vlak=True)
                   + faq(k["faq"]),
                   wa=f'''<div class="waband kies" id="contact"><div class="w">
-  <div><span class="eb y">Contact</span><h2>Vertel wat je nodig hebt <em>dan kijken we of het past</em></h2>
+  <div><span class="eb y">Contact</span><h2>Vertel wat je nodig hebt <em>Bradley neemt contact op</em></h2>
     <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{kwa}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<path d="M6 3h3.5l1.7 4.6-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L21 14.5V18a3 3 0 0 1-3.2 3A16 16 0 0 1 3 6.2 3 3 0 0 1 6 3Z"/></svg><div><small>Bellen</small><a href="tel:{GEG["tel"]}">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail</small><a href="{kmail}">{GEG["email"]}</a></div></li></ul></div>

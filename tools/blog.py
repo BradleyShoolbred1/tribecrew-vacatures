@@ -23,18 +23,18 @@ VERHALEN = [
         "title": "Bradley begon achter de bar en startte TribeCrew",
         "desc": "Bradley staat sinds 2019 in de horeca en op evenementen. Van de bar en de bediening werd hij supervisor. Nu bouwt hij in Oss aan zijn eigen crew.",
         "h1": "Van achter de bar naar een eigen crew",
-        "lead": "Bradley staat sinds 2019 in de horeca en op evenementen. Nu bouwt hij aan TribeCrew, en hij werkt zelf nog gewoon mee.",
+        "lead": "Ik sta sinds 2019 in de horeca en op evenementen. Nu bouw ik aan TribeCrew, en ik werk zelf nog gewoon mee.",
         "quote": "Met de juiste mensen naast je is de drukste avond ook de leukste.",
         "tekst": [
             ("Eerst zelf op de vloer", [
-                "In 2019 begon Bradley voor zichzelf, achter de bar en in de bediening. Hij werkte jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
-                "Daarna ging hij de bar draaiend houden. Mensen uitleggen wat er moet gebeuren en zorgen dat het blijft lopen als het vol staat."]),
+                "In 2019 begon ik voor mezelf, achter de bar en in de bediening. Ik werkte jarenlang op plekken zoals Noordkade in Veghel, en op festivals en feesten.",
+                "Daarna ging ik de bar draaiend houden. Mensen uitleggen wat er moet gebeuren en zorgen dat het blijft lopen als het vol staat."]),
             ("Het team erbij", [
-                "Als supervisor werd hij verantwoordelijk voor het team op de vloer. Ook was hij het aanspreekpunt voor de organisatie van het evenement.",
-                "Daar leerde hij wat een vast team waard is. \"Met een vast team heb je aan een half woord genoeg. Je springt voor elkaar in en gaat met een goed gevoel naar huis.\""]),
+                "Als supervisor werd ik verantwoordelijk voor het team op de vloer. Ook was ik het aanspreekpunt voor de organisatie van het evenement.",
+                "Daar leerde ik wat een vast team waard is. Je hebt aan een half woord genoeg. Je springt voor elkaar in en gaat met een goed gevoel naar huis."]),
             ("Waarom TribeCrew", [
-                "Je kent het misschien: je komt op een klus en je kent niemand. Dan wordt het een lange avond. Daarom werkt TribeCrew met een vaste groep mensen die elkaar leert kennen.",
-                "\"Een goed team en een volle tent, daar doe ik het voor. Je komt me gewoon tegen op de vloer.\""]),
+                "Je kent het misschien: je komt op een klus en je kent niemand. Dan wordt het een lange avond. Daarom werk ik met een vaste groep mensen die elkaar leert kennen.",
+                "Een goed team en een volle tent, daar doe ik het voor. Je komt me gewoon tegen op de vloer."]),
         ],
     },
 ]

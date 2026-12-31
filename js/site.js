@@ -120,6 +120,7 @@ document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
     const m=minuten();
     if(m===0)return['De begintijd en eindtijd zijn hetzelfde. Kijk ze nog even na.',el.tot];
     if(m!==null&&m<180)return['Een dienst duurt minimaal 3 uur. Dit is '+duur(m)+'.',el.tot];
+    if(!el.naam.value.trim())return['Vul je naam nog in, dan weet Bradley wie hij aan de lijn krijgt.',el.naam];
   };
   const zet=()=>{
     const m=minuten(),pl=el.plaats.value.trim(),crew=velden.filter(aantal),nacht=m&&min(el.tot.value)<min(el.van.value)&&min(el.tot.value)>0;
@@ -127,16 +128,16 @@ document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
     const d=el.datum.value&&new Date(el.datum.value+'T12:00:00');
     const t=['Hoi Bradley, ik zoek mensen voor mijn evenement of zaak.','',...crew.map(i=>aantal(i)+'x '+i.dataset.rol),'',
       'Datum: '+(d?d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''),'Plaats: '+(pl||'weet ik nog niet'),
-      'Tijden: '+(m?el.van.value+' tot '+el.tot.value+(nacht?' de volgende dag':'')+' ('+duur(m)+')':'weet ik nog niet'),'','Mijn naam is '];
+      'Tijden: '+(m?el.van.value+' tot '+el.tot.value+(nacht?' de volgende dag':'')+' ('+duur(m)+')':'weet ik nog niet'),'','Mijn naam is '+el.naam.value.trim()+(el.bedrijf.value.trim()?', van '+el.bedrijf.value.trim():'')+(el.naam.value.trim()?'.':'')];
     const mens=crew.reduce((n,i)=>n+aantal(i),0);
     const over=d?Math.round((d-new Date(dag()+'T12:00:00'))/864e5):99,regels=[];
     if(m>=180)regels.push((mens?mens+(mens===1?' persoon':' mensen')+', ':'Dat is ')+duur(m)+(mens===1?'':' per persoon')+(nacht?', tot de volgende dag.':'.'));
     if(over>=0&&over<7)regels.push('Dit is binnen 7 dagen. Stuur je aanvraag gerust, dan kijken we of het nog lukt.');
     if(tip.textContent!==regels.join(' '))tip.textContent=regels.join(' ');
     /* Het voorbeeld groeit mee: alleen wat al is ingevuld */
-    const los=crew.length||d||pl||m;
+    const los=crew.length||d||pl||m||el.naam.value.trim();
     vb.classList.toggle('leeg',!los);
-    vb.lastElementChild.textContent=los?t.filter(r=>!/^(Datum: |Mijn naam is )$|weet ik nog niet$/.test(r)).join('\n').replace(/\n{3,}/g,'\n\n').trim():'Kies wie je nodig hebt. Je appje groeit hier vanzelf mee.';
+    vb.lastElementChild.textContent=los?t.filter(r=>!/^(Datum: |Mijn naam is )$|^Mijn naam is , |weet ik nog niet$/.test(r)).join('\n').replace(/\n{3,}/g,'\n\n').trim():'Kies wie je nodig hebt. Je appje groeit hier vanzelf mee.';
     const extra=velden.slice(4).reduce((n,i)=>n+aantal(i),0);meer.textContent=extra?extra+' gekozen':meerstd;
     const b=encodeURIComponent(t.join('\n'));
     knop.href='https://wa.me/'+f.dataset.wa+'?text='+b;
@@ -148,7 +149,7 @@ document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
   f.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=b.parentElement.querySelector('input');i.value=Math.max(0,Math.min(99,aantal(i)+ +b.dataset.d));zet()});
   f.addEventListener('input',zet);f.addEventListener('change',zet);
   velden.forEach(i=>{i.addEventListener('focus',()=>i.select());i.addEventListener('blur',()=>{i.value=aantal(i);zet()})});
-  knop.addEventListener('click',e=>{if(mag(e))ok.textContent='WhatsApp gaat open. Zet je naam erbij en druk op versturen, dan hebben wij je aanvraag. Gebeurt er niks? Stuur dan een mail via de link hieronder.'});
+  knop.addEventListener('click',e=>{if(mag(e))ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je aanvraag. Gebeurt er niks? Stuur dan een mail via de link hieronder.'});
   mail.addEventListener('click',mag);
   f.addEventListener('submit',e=>{e.preventDefault();knop.click()});
   f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();knop.click()}});
@@ -178,16 +179,19 @@ if(soort)document.querySelectorAll('[data-app]').forEach(a=>{if(a.dataset.app!==
 const rek=document.querySelector('.rekenaar');
 if(rek){
   const uit=rek.querySelector('.uitkomst'),geld=n=>'€'+n.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const reken=()=>{const d=new FormData(rek),u=+d.get('uren'),l=+d.get('rl');rek.querySelector('.uren').textContent=u+' uur';rek.elements.uren.setAttribute('aria-valuetext',u+' uur');
+  const mnd=rek.elements.mnd;
+  const reken=()=>{const d=new FormData(rek),u=+d.get('uren'),l=+d.get('rl'),k=mnd?+mnd.value:0,wk=k?k*52/12:1,tot=Math.round(u*l*wk*(k?1:100))/(k?1:100);
+    if(mnd){rek.querySelector('.mnd').textContent=k+(k===1?' maand':' maanden');mnd.setAttribute('aria-valuetext',k+(k===1?' maand':' maanden'));mnd.style.setProperty('--v',(k-1)/11*100+'%')}
+    rek.querySelector('.uren').textContent=u+' uur';rek.elements.uren.setAttribute('aria-valuetext',u+' uur');
     rek.elements.uren.style.setProperty('--v',(u-4)/36*100+'%');
-    const was=uit.children[1].textContent;uit.children[1].textContent=geld(u*l);if(was&&was!==geld(u*l)){uit.children[1].classList.remove('tik');void uit.offsetWidth;uit.children[1].classList.add('tik')}uit.children[2].textContent=u+' uur × '+geld(l)+' per uur. In vier weken is dat '+geld(u*l*4)+'.'};
+    const nu=k?'€'+tot.toLocaleString('nl-NL'):geld(tot),was=uit.children[1].textContent;uit.children[1].textContent=nu;if(was&&was!==nu){uit.children[1].classList.remove('tik');void uit.offsetWidth;uit.children[1].classList.add('tik')}uit.children[2].textContent=u+' uur × '+geld(l)+' per uur'+(k?', elke week. Per week is dat '+geld(u*l)+'.':'. In vier weken is dat '+geld(u*l*4)+'.')};
   rek.addEventListener('input',reken);rek.addEventListener('submit',e=>e.preventDefault());reken();rek.closest('section').hidden=false;
 }
 
 /* Telefoon: aanmeldknop onderin zodra je voorbij de kop bent, weg als het formulier in beeld is */
-const doel=document.getElementById('aanmelden');
+const doel=document.getElementById('aanmelden')||document.getElementById('aanvraag');
 if(doel){
-  const m=document.createElement('a');m.className='meldvast';m.href='#aanmelden';m.textContent='Meld je aan';document.body.append(m);
+  const m=document.createElement('a');m.className='meldvast';m.href='#'+doel.id;m.textContent=doel.id==='aanvraag'?'Vraag crew aan':'Meld je aan';document.body.append(m);
   let bij=false;const toon=()=>{const z=!bij&&scrollY>500;m.classList.toggle('zie',z);m.tabIndex=z?0:-1};
   const vormen=[doel,document.querySelector('.waband'),document.querySelector('footer')].filter(Boolean),zicht=new Set();
   const io=new IntersectionObserver(l=>{l.forEach(e=>e.isIntersecting?zicht.add(e.target):zicht.delete(e.target));bij=zicht.size>0;document.body.classList.toggle('bijform',zicht.has(doel));toon()});
@@ -201,3 +205,6 @@ if(CSS.supports('animation-timeline:view()')&&matchMedia('(min-width:1260px) and
     const v=e.target,n=['ruit','haak'].find(x=>v.classList.contains('v-'+x)),b=new Image();b.src='/img/3d-'+n+'-draai.webp';b.decode().then(()=>v.classList.add('draait')).catch(()=>{})}),{rootMargin:'700px 0px'});
   document.querySelectorAll('.vorm').forEach(v=>io.observe(v));
 }
+
+/* Telefoon: de lange lijsten onderin dicht, open met een tik */
+if(matchMedia('(max-width:760px)').matches)document.querySelectorAll('.fuit').forEach(d=>{d.open=false});
