@@ -732,7 +732,7 @@ KLANTEN = {
         ("Wat als jullie het niet kunnen?", "Dan hoor je dat meteen. We beloven alleen wat we waar kunnen maken."),
     ],
     # zekerheid voor een opdrachtgever. Staffable noemen we hier bewust niet bij naam.
-    # LET OP: de regel over de overgangsregeling is opgegeven door Bradley op 2 januari 2027, de bevestiging hebben we niet gezien.
+    # Zelf onder de overgangsregeling vallen: pas op de site als de bevestiging er is.
     "zeker_h2": "Dit is al <em>geregeld</em>",
     "zeker_p": "Je haalt mensen in huis die je nog niet kent. Dan wil je weten dat het goed zit, op de vloer en op papier.",
     "zeker": [
@@ -752,7 +752,7 @@ KLANTEN = {
     "gedaan": [
         ("4", "plekken waar we nu werken: Veghel, Gemert, Tilburg en Zoelen"),
         ("2019", "sinds dat jaar staat Bradley zelf op de vloer"),
-        ("Wtta", "we vallen onder de overgangsregeling van de nieuwe wet voor het uitlenen van personeel"),
+        ("Wtta", "we leggen je uit wat de nieuwe wet voor het inhuren van personeel voor jou betekent"),
     ],
     "stappen": [
         ("Jij vertelt wat je zoekt", "Vul hieronder je aanvraag in, of bel gewoon even. Weet je nog niet hoeveel mensen je nodig hebt? Dan denken we mee."),
@@ -789,7 +789,7 @@ KLANTEN = {
     "wtta": [
         ("Nu al", "Schrijf op wie je inhuurt", "Zet in je administratie wie er komt werken en van welk bedrijf. Doe dat uiterlijk op de dag dat het werk begint, en bewaar het minstens 7 jaar.", "Je krijgt de namen van ons voordat de dienst begint."),
         ("Vanaf 1 juli 2027", "Kijk in het register", "Dan gaat naar verwachting een openbaar register open. Daarin zie je welke bedrijven personeel mogen uitlenen.", "Je kunt ons daar dan ook opzoeken. Wij sturen je de link."),
-        ("Vanaf 1 januari 2028", "Huur alleen in bij wie mag uitlenen", "Dat is een bedrijf met een toelating of een ontheffing, of een bedrijf dat onder de overgangsregeling valt. Doe je dat niet, dan kun je een boete krijgen.", "Wij vallen nu onder de overgangsregeling."),
+        ("Vanaf 1 januari 2028", "Huur alleen in bij wie mag uitlenen", "Dat is een bedrijf met een toelating of een ontheffing, of een bedrijf dat onder de overgangsregeling valt. Doe je dat niet, dan kun je een boete krijgen.", "Vraag het ons gerust. We vertellen je hoe het er bij ons voor staat."),
     ],
     # lijn met afzeggen: (wanneer, wat betaal je, uitleg)
     "afzeggen": [
