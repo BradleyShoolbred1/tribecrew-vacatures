@@ -257,16 +257,20 @@ def aanvraagform(kwa, kmail):
     Zonder javascript blijven de velden weg en werkt de knop met het standaardbericht."""
     rijen = [f'''<div class="aantal"><label for="fn{i}">{e(x)}</label><span><button type="button" data-d="-1" aria-label="Eén minder: {e(x)}">−</button><input id="fn{i}" type="text" inputmode="numeric" maxlength="2" value="0" data-rol="{e(x)}" autocomplete="off"><button type="button" data-d="1" aria-label="Eén meer: {e(x)}">+</button></span></div>''' for i, x in enumerate(KLANTEN["kies"])]
     rij, meer = "".join(rijen[:4]), "".join(rijen[4:])
+    soort = "".join(f'<label><input type="radio" name="soort" value="{w}" data-zin="{e(z)}"><span>{e(x)}</span></label>' for w, x, z in KLANTEN["soortkies"])
     return f'''<form class="meldform aanvraag" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" method="dialog" novalidate>
     <div class="invul" hidden>
-    <fieldset><legend><i>1</i>Wie heb je nodig?</legend><div class="aantallen">{rij}</div>
+    <fieldset><legend><i>1</i>Waar is het voor?</legend><div class="chips">{soort}</div></fieldset>
+    <fieldset><legend><i>2</i>Wie heb je nodig?</legend><div class="aantallen">{rij}</div>
     <details class="meerfn"><summary>Meer functies<small>Zoals runner, garderobe en afwas</small></summary><div class="aantallen">{meer}</div></details></fieldset>
-    <fieldset><legend><i>2</i>Wanneer en waar?</legend><div class="velden vier"><label>Datum<input type="date" name="datum"></label><label>Plaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label><label>Van<input type="time" name="van"></label><label>Tot<input type="time" name="tot"></label></div>
+    <fieldset><legend><i>3</i>Wanneer en waar?</legend><div class="velden vier"><label>Datum<input type="date" name="datum"></label><label>Plaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label><label>Van<input type="time" name="van"></label><label>Tot<input type="time" name="tot"></label></div>
+    <label class="extra">Nog iets wat handig is om te weten? <small>Mag leeg blijven</small><textarea name="extra" rows="3" maxlength="400" placeholder="Bijvoorbeeld hoeveel gasten je verwacht en wat je schenkt"></textarea></label>
     <p class="tip" role="status"></p></fieldset>
-    <fieldset><legend><i>3</i>Wie vraagt het aan?</legend><div class="velden vier"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Bedrijf (mag leeg)<input type="text" name="bedrijf" autocomplete="organization" maxlength="80"></label></div></fieldset>
+    <fieldset><legend><i>4</i>Wie vraagt het aan?</legend><div class="velden vier"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Bedrijf (mag leeg)<input type="text" name="bedrijf" autocomplete="organization" maxlength="80"></label></div></fieldset>
     </div>
     <div class="chatkant">
-    <figure class="chatkop">{img("bradley.webp", OVERPAGINA["alt"])}<figcaption><b>Je appt met Bradley</b>Je hoort binnen 24 uur of het kan</figcaption></figure>
+    {tegel("schort")}
+    <figure class="chatkop"><img src="/img/bradley-app.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><figcaption><b>Je appt met Bradley</b>Je hoort binnen 24 uur of het kan</figcaption></figure>
     <div class="chatvak"><h3>Dit wordt je appje</h3><div class="voorbeeld ph-no-capture"><p></p></div>
     <p class="fout" role="alert"></p>
     <a class="wabtn wa ph-no-capture" href="{kwa}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Open je appje in WhatsApp</span></a>
@@ -291,7 +295,7 @@ def met_vormen(html):
             return m.group(0)
         if 'class="faq' in m.group(2):  # naast vragen staat links de titel, dus altijd rechts
             v = v.replace(" links", "")
-        if re.search(r'class="(?:tijdlijn|solrij)', m.group(2)):  # losse tekst zonder kaart: naast de inhoud blijven
+        if re.search(r'class="(?:tijdlijn|solrij|toog vanaf)', m.group(2)):  # losse tekst zonder kaart: naast de inhoud blijven
             v += " los"
         # direct na de titel: zo begint de vorm op de hoogte van de foto's of kaarten waar hij achter zit
         i = re.search(r'<div class="kop"><div>.*?</h2></div>\s*</div>', m.group(2), flags=re.S).end()
@@ -1005,30 +1009,48 @@ def paginas():
     kwa = e(f'https://wa.me/{GEG["wa"]}?text={quote(vraag)}')
     kmail = e(f'mailto:{GEG["email"]}?subject={quote("Personeel nodig")}&body={quote(vraag.replace(chr(10), chr(13) + chr(10)))}')
     ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    kaartjes = lambda l: "".join(f'<div class="kaart"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in l)
-    functies = "".join(f'<article class="kaart f-{n}">{foto(n)}<h3>{e(t)}</h3><p>{e(x)}</p></article>' for n, t, x in k["functies"])
-    stappen = "".join(f'<li><i>{n}</i><div><h3>{e(t)}</h3><p>{e(x)}</p></div></li>' for n, (t, x) in enumerate(k["stappen"], 1))
+    lijst = lambda l: '<ul class="zonlijst">' + "".join(f"<li>{e(x)}</li>" for x in l) + "</ul>"
+    soorten = "".join(f'''<article class="soort klik f-{n}"><figure>{foto(n)}</figure><div><h3><a href="#aanvraag" data-soort="{w}">{e(t)}</a></h3><p>{e(x)}</p><ul aria-label="Denk aan">{"".join(f"<li>{e(d)}</li>" for d in l)}</ul></div></article>''' for n, t, x, l, w in k["soorten"])
+    functies = "".join(f'''<article class="kaart f-{n}">{foto(n)}<h3>{e(t)}</h3><p>{e(x)}</p>{lijst(l)}<a class="erbij" href="#aanvraag" data-erbij="{e(r)}">Zet in mijn aanvraag</a></article>''' for n, t, x, l, r in k["functies"])
+    br = k["bradley"]
+    stappen = "".join(f"<li><h3>{e(t)}</h3><p>{e(x)}</p></li>" for t, x in k["stappen"])
+    fotokop = f'''<div class="phero klantkop"><figure class="groot">{img(k["img"], k["alt"], lazy=False)}</figure><div class="w">
+  {kruimel(cr)}
+  <div class="tekst"><span class="eb y">Crew nodig?</span><h1>{e(k["h1"])}</h1><p class="lead">{e(k["lead"])}</p>
+    <div class="knoppen"><a class="btn p" href="#aanvraag">Stel je aanvraag samen</a><a class="btn ol" href="tel:{GEG["tel"]}">Bel {GEG["whatsapp"]}</a></div></div>
+  <dl class="kort">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["kort"])}</dl>
+</div></div>'''
     P.append(dict(pad="personeel-nodig/", key="klant", nav="Crew nodig?", title=k["title"], desc=k["desc"], preload=f'/img/{k["img"]}',
                   ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Horecapersoneel voor evenementen en horeca", "serviceType": "Horecapersoneel",
                        "description": k["desc"], "url": SITE + "/personeel-nodig/", "areaServed": ORG["areaServed"], "provider": {"@id": ORG_ID, "@type": "EmploymentAgency", "name": "TribeCrew"}},
                       kruimel_ld(cr), faq_ld(k["faq"])],
-                  body=phero(cr, "Voor opdrachtgevers", e(k["h1"]), e(k["lead"]), f'<a class="btn p" href="#aanvraag">Stel je aanvraag samen</a><a class="btn ol" href="{kwa}" target="_blank" rel="noopener">App Bradley</a>', foto=(k["img"], k["alt"]), eby=True)
-                  + sectie("Hier helpen we mee", f'<div class="rel vier">{functies}</div><div class="grid3 meerf">{kaartjes(k["meer"])}</div>', na=False)
-                  + f'''<section id="aanvraag" class="vlak"><div class="w">
+                  body=fotokop
+                  + sectie("Waar kunnen we je mee helpen?", f'<div class="soorten">{soorten}</div>', na=False, kop_p="Tik aan wat bij jou past. Dan staat het alvast in je aanvraag.")
+                  + sectie("Wie heb je nodig?", f'''<div class="rel vier wiekaart">{functies}</div>
+  <h3 class="ookkop">Deze mensen kun je er ook bij vragen</h3><dl class="ook">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["meer"])}</dl>''', vlak=True)
+                  + f'''<section id="bradley"><div class="w"><div class="metbradley">
+  <figure>{img("bradley.webp", OVERPAGINA["alt"])}<figcaption><b>Bradley Shoolbred</b>Oprichter van TribeCrew</figcaption></figure>
+  <div><h2>{e(br["h2"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in br["p"])}
+    <div class="knoppen"><a class="btn p" href="tel:{GEG["tel"]}">Bel Bradley</a><a class="btn ol" href="{kwa}" target="_blank" rel="noopener">App Bradley</a></div>
+    <div class="ookkevin"><span>{img("kevin.webp", "Kevin van Krugten in het zwart achter de bar")}</span><p><b>Kevin van Krugten, Chief</b>{e(br["kevin"])} <a href="/team/">Bekijk het team</a></p></div></div>
+</div></div></section>'''
+                  + sectie("Van eerste appje tot de eerste gast", f'''<ol class="toog vanaf">{stappen}</ol>
+  <div class="wijjij"><div class="wij"><h3>Dit regelen wij</h3>{lijst(k["wij"])}</div><div class="jij"><h3>Dit horen we graag van jou</h3>{lijst(k["jij"])}</div>{tegel("pauze")}</div>''', na=False)
+                  + sectie("Wat kost het?", f'''<div class="prijs"><div><p class="lead">Je krijgt de prijs voordat je ja zegt. Elke avond is anders, dus we maken een voorstel dat bij jouw dienst past. Daar kijken we naar:</p>
+  <dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["prijs"])}</dl></div>
+  <div class="afzeg"><h3>Toch afzeggen?</h3><ol>{"".join(f"<li><small>{e(a)}</small><b>{e(c)}</b><p>{e(x)}</p></li>" for a, c, x in k["afzeggen"])}</ol></div></div>''', vlak=True)
+                  + f'''<section id="aanvraag"><div class="w">
   <div class="kop"><div><span class="eb y">Aanvraag</span><h2>Stel je aanvraag samen</h2></div>
-    <p class="lead">Vul in wie je nodig hebt en wanneer. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp.</p></div>
+    <p class="lead">Vul in wat je al weet. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp.</p></div>
   {aanvraagform(kwa, kmail)}
 </div></section>'''
-                  + sectie("Wat je van ons krijgt", info_grid(k["info"], "captain"))
-                  + sectie("Dit spreken we af", f'<div class="grid4 afspr">{kaartjes(k["afspraken"])}</div>', vlak=True)
                   + faq(k["faq"]),
                   wa=f'''<div class="waband kies" id="contact"><div class="w">
-  <div><span class="eb y">Contact</span><h2>Vertel wat je nodig hebt <em>je hoort binnen 24 uur van ons</em></h2>
-    <ul class="lijntjes"><li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{kwa}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
-    <li>{ic}<path d="M6 3h3.5l1.7 4.6-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L21 14.5V18a3 3 0 0 1-3.2 3A16 16 0 0 1 3 6.2 3 3 0 0 1 6 3Z"/></svg><div><small>Bellen</small><a href="tel:{GEG["tel"]}">{GEG["whatsapp"]}</a></div></li>
+  <div><span class="eb y">Contact</span><h2>Liever even overleggen? <em>Bel of app gerust</em></h2>
+    <ul class="lijntjes"><li>{ic}<path d="M6 3h3.5l1.7 4.6-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L21 14.5V18a3 3 0 0 1-3.2 3A16 16 0 0 1 3 6.2 3 3 0 0 1 6 3Z"/></svg><div><small>Bellen</small><a href="tel:{GEG["tel"]}">{GEG["whatsapp"]}</a></div></li>
+    <li>{WA_SVG.format(s=24)}<div><small>WhatsApp</small><a href="{kwa}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail</small><a href="{kmail}">{GEG["email"]}</a></div></li></ul></div>
-  <div class="stapkaart"><small>Zo werkt het</small><ol>{stappen}</ol>
-    <a class="wabtn" href="{kwa}" target="_blank" rel="noopener"><span>Stuur je aanvraag</span></a><p class="klein">Er staat al een berichtje klaar, je vult het alleen aan</p></div>
+  <figure class="slotfoto">{foto("duo")}</figure>
 </div></div>'''))
 
     # crew stories: opgezet als een tijdschrift, met de mensen eerst en daarna de tips

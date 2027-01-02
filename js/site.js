@@ -102,6 +102,7 @@ document.querySelectorAll('.meldform:not(.aanvraag)').forEach(f=>{
 /* Aanvraag van een klant (/personeel-nodig/): aantallen, datum en tijden in het bericht zetten. Er gaat niks naar deze site. */
 document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
   const q=x=>f.querySelector(x),knop=q('.wabtn'),mail=q('.meldmail'),vb=q('.voorbeeld'),ok=q('.gelukt'),tip=q('.tip'),fout=q('.fout'),el=f.elements;
+  const soort=()=>q('[name=soort]:checked');
   const meer=q('.meerfn small'),meerstd=meer.textContent,velden=[...f.querySelectorAll('[data-rol]')],aantal=i=>Math.min(99,+i.value.replace(/\D/g,'')||0);
   const dag=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const min=t=>{const[a,b]=t.split(':');return a*60+ +b};
@@ -126,16 +127,16 @@ document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
     const m=minuten(),pl=el.plaats.value.trim(),crew=velden.filter(aantal),nacht=m&&min(el.tot.value)<min(el.van.value)&&min(el.tot.value)>0;
     velden.forEach(i=>i.closest('.aantal').classList.toggle('op',aantal(i)>0));
     const d=el.datum.value&&new Date(el.datum.value+'T12:00:00');
-    const t=['Hoi Bradley, ik zoek mensen voor mijn evenement of zaak.','',...crew.map(i=>aantal(i)+'x '+i.dataset.rol),'',
+    const s=soort(),xtra=el.extra.value.trim(),t=['Hoi Bradley, ik zoek mensen'+(s?s.dataset.zin?' voor '+s.dataset.zin:'':' voor mijn evenement of zaak')+'.','',...crew.map(i=>aantal(i)+'x '+i.dataset.rol),'',
       'Datum: '+(d?d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''),'Plaats: '+(pl||'weet ik nog niet'),
-      'Tijden: '+(m?el.van.value+' tot '+el.tot.value+(nacht?' de volgende dag':'')+' ('+duur(m)+')':'weet ik nog niet'),'','Mijn naam is '+el.naam.value.trim()+(el.bedrijf.value.trim()?', van '+el.bedrijf.value.trim():'')+(el.naam.value.trim()?'.':'')];
+      'Tijden: '+(m?el.van.value+' tot '+el.tot.value+(nacht?' de volgende dag':'')+' ('+duur(m)+')':'weet ik nog niet'),...(xtra?['','Goed om te weten: '+xtra]:[]),'','Mijn naam is '+el.naam.value.trim()+(el.bedrijf.value.trim()?', van '+el.bedrijf.value.trim():'')+(el.naam.value.trim()?'.':'')];
     const mens=crew.reduce((n,i)=>n+aantal(i),0);
     const over=d?Math.round((d-new Date(dag()+'T12:00:00'))/864e5):99,regels=[];
     if(m>=180)regels.push((mens?mens+(mens===1?' persoon':' mensen')+', ':'Dat is ')+duur(m)+(mens===1?'':' per persoon')+(nacht?', tot de volgende dag.':'.'));
     if(over>=0&&over<7)regels.push('Dit is binnen 7 dagen. Stuur je aanvraag gerust, dan kijken we of het nog lukt.');
     if(tip.textContent!==regels.join(' '))tip.textContent=regels.join(' ');
     /* Het voorbeeld groeit mee: alleen wat al is ingevuld */
-    const los=crew.length||d||pl||m||el.naam.value.trim();
+    const los=s||xtra||crew.length||d||pl||m||el.naam.value.trim();
     vb.classList.toggle('leeg',!los);
     vb.lastElementChild.textContent=los?t.filter(r=>!/^(Datum: |Mijn naam is )$|^Mijn naam is , |weet ik nog niet$/.test(r)).join('\n').replace(/\n{3,}/g,'\n\n').trim():'Kies wie je nodig hebt. Je appje groeit hier vanzelf mee.';
     const extra=velden.slice(4).reduce((n,i)=>n+aantal(i),0);meer.textContent=extra?extra+' gekozen':meerstd;
@@ -153,6 +154,10 @@ document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
   mail.addEventListener('click',mag);
   f.addEventListener('submit',e=>{e.preventDefault();knop.click()});
   f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();knop.click()}});
+  /* Kaarten hoger op de pagina: soort dienst of functie staat alvast in de aanvraag */
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-soort],[data-erbij]');if(!a)return;
+    if(a.dataset.soort)f.querySelector('[name=soort][value='+a.dataset.soort+']').checked=true;
+    else{const i=velden.find(x=>x.dataset.rol===a.dataset.erbij);if(!aantal(i))i.value=1}zet()});
   el.datum.min=dag();q('.invul').hidden=false;addEventListener('pageshow',zet);zet();
 });
 

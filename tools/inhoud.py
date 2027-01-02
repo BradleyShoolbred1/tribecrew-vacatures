@@ -672,16 +672,30 @@ ZOEKPAGINAS = [
 
 # Voor klanten die mensen zoeken. Geen prijzen, klantnamen of beloftes over aantallen; niets over Wtta of keurmerken.
 KLANTEN = {
-    "img": "inschenken.webp", "alt": "Barkeeper in het zwart schenkt een cocktail in voor een groep lachende gasten onder lampjes",
+    "img": "bediening.webp", "alt": "Twee lachende medewerkers bediening met dienbladen vol drankjes op een feest",
     "title": "Horecapersoneel voor je evenement of zaak | TribeCrew",
     "desc": "Mensen nodig voor de bar, bediening, catering of keuken? TribeCrew werkt in Veghel, Gemert, Tilburg en Zoelen. App Bradley en hij zegt eerlijk wat er kan.",
-    "h1": "Zoek je mensen voor je evenement?",
-    "lead": "Voor achter de bar, in de bediening, bij de catering of in de keuken. Vertel wat je nodig hebt, dan hoor je binnen 24 uur van Bradley of het kan.",
+    "h1": "Horecapersoneel dat er zin in heeft",
+    "lead": "Voor achter de bar, in de bediening, bij de catering en in de keuken. Vertel wat je nodig hebt, dan hoor je binnen 24 uur of het kan.",
+    "kort": [
+        ("Binnen 24 uur", "hoor je of het kan"),
+        ("Vanaf 3 uur", "per persoon, per dienst"),
+        ("Prijs vooraf", "voordat je ja zegt"),
+        ("Eén nummer", "je belt of appt met Bradley"),
+    ],
+    # (foto, titel, tekst, denk aan, keuze in het formulier)
+    "soorten": [
+        ("cocktail", "Feest of bruiloft", "Jij viert het mee met je gasten. Wij zorgen dat de glazen vol zijn en de lege van tafel gaan.", ["Bar", "Bediening", "Garderobe"], "feest"),
+        ("inschenken", "Evenement of festival", "Veel gasten tegelijk en een rij die door moet lopen. Daar zijn genoeg handen voor nodig, voor en achter de bar.", ["Bar", "Runner", "Captain"], "evenement"),
+        ("terras", "Café, restaurant of terras", "Een druk weekend, mooi weer of een gat in je rooster. Onze mensen draaien mee met jouw eigen team.", ["Bediening", "Bar", "Afwas"], "zaak"),
+        ("buffet", "Diner of catering", "Tafels dekken, het buffet aanvullen, uitserveren en na afloop weer netjes achterlaten.", ["Partycatering", "Bediening", "Keukenhulp"], "diner"),
+    ],
+    # (foto, titel, tekst, taken, naam in het formulier)
     "functies": [
-        ("bar", "Achter de bar", "Tappen, inschenken en afrekenen. De koeling blijft gevuld en bij twijfel vragen we om een ID."),
-        ("bediening", "Bediening", "Gasten ontvangen, drankjes en eten uitserveren en de zaal netjes houden."),
-        ("runner", "Partycatering", "Tafels dekken, de bar inrichten, aanvullen en na afloop weer opruimen."),
-        ("keuken", "Keukenhulp", "Helpen met voorbereiden en uitgeven, en zorgen dat de afwas blijft lopen."),
+        ("bar", "Achter de bar", "Houdt de rij in beweging en maakt er een praatje bij.", ["Tappen, inschenken en afrekenen", "Koeling bijvullen", "Bij twijfel om een ID vragen"], "Bar"),
+        ("level-crew", "Bediening", "Vaak de eerste die je gasten zien en de laatste die gedag zegt.", ["Gasten ontvangen", "Drankjes en eten uitserveren", "Tafels en zaal netjes houden"], "Bediening"),
+        ("runner", "Partycatering", "Van een lege zaal naar een gedekte tafel, en weer terug.", ["Tafels dekken en bar inrichten", "Buffet en glazen aanvullen", "Na afloop opruimen"], "Partycatering"),
+        ("keuken", "Keukenhulp", "Zorgt dat de kok kan koken en de borden de deur uit gaan.", ["Helpen met voorbereiden", "Helpen met uitgeven", "De afwas laten doorlopen"], "Keukenhulp"),
     ],
     # zonder foto, onder de vier kaarten
     "meer": [
@@ -689,35 +703,51 @@ KLANTEN = {
         ("Gastheer of gastvrouw", "Ontvangt je gasten en helpt ze op weg."),
         ("Garderobe", "Neemt de jassen aan en geeft ze na afloop weer terug."),
         ("Afwas", "Houdt de spoelkeuken draaiend, zodat er schone glazen en borden zijn."),
-        ("Captain", "Stuurt de crew aan op de vloer en verdeelt het werk."),
+        ("Captain", "Stuurt de crew aan op de vloer en verdeelt het werk. Dan hoef jij dat niet te doen."),
         ("Specialist", "Zoek je bijvoorbeeld een cocktailbartender? Dat kan in overleg."),
     ],
     # keuzes in het aanvraagformulier
     "kies": ["Bediening", "Bar", "Partycatering", "Keukenhulp", "Runner", "Gastheer of gastvrouw", "Garderobe", "Afwas", "Captain", "Specialist in overleg"],
-    "afspraken": [
-        ("Minimaal 3 uur", "Korter plannen we iemand niet in. Dat geldt per persoon en per dienst."),
-        ("Liefst 7 dagen vooraf", "Dan hebben we tijd om de juiste mensen te vinden. Heb je haast? Bel even."),
-        ("Gratis annuleren", "Dat kan tot 4 dagen vooraf."),
-        ("Later annuleren", "Binnen 4 dagen betaal je 50%, binnen 48 uur 100%."),
-    ],
-    "info": [
-        ("Eén aanspreekpunt", "Je belt of appt met Bradley. Hij werkt sinds 2019 op de vloer en weet wat er op een drukke avond bij komt kijken."),
-        ("Een vaste ploeg", "We bouwen aan een groep mensen die elkaar kent. Nieuwe mensen krijgen bij hun eerste dienst een buddy."),
-        ("Planning en loon geregeld", "Wij maken de planning in Fleks. Het contract en het loon van onze mensen lopen via Staffable, onze payroller."),
-        ("Eerlijk over wat kan", "Lukt het niet op jouw datum, dan hoor je dat meteen. Dan kun je op tijd verder zoeken."),
-    ],
+    # (waarde, naam op de knop, in het appje: ik zoek mensen voor ...)
+    "soortkies": [("feest", "Feest of bruiloft", "mijn feest of bruiloft"), ("evenement", "Evenement of festival", "mijn evenement"),
+                  ("zaak", "Café, restaurant of terras", "mijn zaak"), ("diner", "Diner of catering", "een diner of catering"), ("anders", "Iets anders", "")],
+    "bradley": {
+        "h2": "Je belt met iemand die zelf in de horeca staat",
+        "p": ["Bradley werkt sinds 2019 op de vloer. Hij weet hoe het is als de bar vol staat, de glazen opraken en er ook nog een vat leeg is. Daarom vraagt hij eerst hoe jouw avond eruitziet, en dan pas hoeveel mensen je wilt.",
+              "TribeCrew is nieuw. Dat zeggen we er gewoon bij. Je hoort dus eerlijk wat er kan. Lukt het niet op jouw datum, dan weet je dat op tijd en kun je verder zoeken."],
+        "kevin": "Is verantwoordelijk voor de crew en werkt zelf ook mee op de vloer.",
+    },
     "stappen": [
-        ("Vertel wat je nodig hebt", "De datum, de plek, de tijden en hoeveel mensen je zoekt. Weet je dat nog niet precies? Dan denken we mee."),
-        ("We bellen even", "Binnen 24 uur. We nemen door wat er moet gebeuren en of we er de juiste mensen voor hebben."),
+        ("Jij vertelt wat je zoekt", "Vul hieronder je aanvraag in, of bel gewoon even. Weet je nog niet hoeveel mensen je nodig hebt? Dan denken we mee."),
+        ("We bellen binnen 24 uur", "We nemen je avond door: wat er moet gebeuren, hoe laat, en of we er de juiste mensen voor hebben."),
         ("Je krijgt een voorstel", "Met de functies, de tijden en de prijs. Pas als jij akkoord bent, plannen we de crew in."),
+        ("De crew staat er", "In zwarte kleding en met uitleg over jouw plek. Wie bij ons begint, loopt de eerste dienst met een buddy mee."),
+    ],
+    "wij": ["De juiste mensen zoeken bij jouw dienst", "De planning en de tijden, in onze app Fleks", "Het contract en het loon van de crew, via onze payroller Staffable",
+            "Crew in nette, zwarte kleding", "Uitleg vooraf: waar, hoe laat en wat er van ze verwacht wordt", "Een Captain op de vloer, als je die erbij vraagt"],
+    "jij": ["Wat voor avond het is en hoeveel gasten je verwacht", "Het adres en waar de crew zich kan melden", "Wat er geschonken en geserveerd wordt", "Wie er op de dag zelf het aanspreekpunt is",
+            "Of er iets bijzonders is, zoals een allergie of een eigen kassa"],
+    "prijs": [
+        ("De functie", "Bar, bediening, keuken, of ook een Captain erbij."),
+        ("De uren", "Hoe laat het begint en hoe lang het duurt. Minimaal 3 uur per persoon."),
+        ("Het aantal mensen", "We kijken samen wat je echt nodig hebt."),
+    ],
+    # lijn met afzeggen: (wanneer, wat betaal je, uitleg)
+    "afzeggen": [
+        ("Tot 4 dagen vooraf", "Gratis", "Plannen veranderen. Zeg het op tijd en je betaalt niks."),
+        ("Binnen 4 dagen", "50%", "De crew is dan al ingepland voor jouw dienst."),
+        ("Binnen 48 uur", "100%", "Zo kort van tevoren is er voor hen bijna geen andere dienst meer."),
     ],
     "faq": [
         ("Wanneer hoor ik iets?", "Binnen 24 uur nadat je je aanvraag hebt gestuurd. Heb je haast? Bel dan even."),
+        ("Hoe ver van tevoren moet ik aanvragen?", "Liefst 7 dagen vooraf, dan hebben we tijd om de juiste mensen te vinden. Is het korter dag? Bel gerust, dan kijken we wat er nog kan."),
         ("Wat kost het?", "Dat hangt af van de functies, de tijden en het aantal mensen. Je krijgt de prijs voordat je akkoord geeft."),
+        ("Hoeveel mensen heb ik nodig?", "Dat verschilt per avond. Vertel hoeveel gasten je verwacht en wat je schenkt en serveert, dan denken we met je mee."),
         ("Waar werken jullie?", "Nu in <a href=\"/werkgebied/\">Veghel, Gemert, Tilburg en Zoelen</a>. Is jouw evenement ergens anders? Vraag het gerust, dan kijken we of het past."),
         ("Hoeveel mensen kunnen jullie sturen?", "Dat hangt af van de datum en de functies. We zijn net begonnen, dus we beloven liever minder dan te veel."),
         ("Hebben jullie mensen ervaring?", "Dat verschilt per persoon. Vertel wat je zoekt, dan zeggen we vooraf wie er ervaring heeft en wie nog leert."),
         ("Werken er ook mensen onder de 18?", "Dat kan, we nemen mensen aan vanaf 17 jaar. Zij stoppen voor 23.00 uur. Daar houden we rekening mee in de planning."),
+        ("Doen jullie ook op- en afbouw?", "Nee. Een tent opzetten of een podium bouwen doen we niet. Tafels dekken, een bar inrichten en na afloop opruimen wel."),
     ],
 }
 
