@@ -41,7 +41,7 @@ VERHALEN = [
 
 ARTIKELEN = [
     {
-        "slug": "bier-tappen", "foto": "buddy", "foto2": "terras", "datum": "2026-12-29", "eb": "Achter de bar",
+        "slug": "bier-tappen", "foto": "tap", "foto2": "terras", "datum": "2026-12-29", "eb": "Achter de bar",
         "title": "Bier tappen: zo tap je een goed biertje | TribeCrew",
         "desc": "Leer bier tappen in zes stappen. Van een schoon en koud glas tot een nette schuimkraag, met de fouten die bijna iedereen in het begin maakt.",
         "h1": "Zo tap je een goed biertje",

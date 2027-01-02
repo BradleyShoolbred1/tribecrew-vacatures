@@ -58,30 +58,32 @@ def img(naam, alt, lazy=True, extra=""):
 
 # foto's voor kaarten en naast tekst (kleinere versie: naam-m.webp)
 FOTO_ALT = {
-    "bar": "Barkeeper tapt lachend een biertje op een festival", "bediening": "Medewerker bediening met een dienblad wijn",
-    "captain": "Captain met portofoon geeft uitleg aan de crew", "core-crew": "Lachend crewlid maakt de toog schoon op een festival",
-    "crew": "Medewerker met een dienblad vol glazen", "home": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
-    "keuken": "Twee keukenhulpen snijden komkommer en beleggen broodjes", "level-crew": "Jong crewlid met een stapel dienbladen op een foodfestival",
-    "regiomanager": "Leidinggevende met klembord op een festivalterrein", "runner": "Twee crewleden zetten bitterballen en borden klaar op een buffet in een feesttent",
-    "team": "Lachende crewleden in TribeCrew-shirts", "terras": "Medewerker met een dienblad vol drankjes op een festivalterras",
-    "tussenjaar": "Medewerker zet een drankje neer bij gasten op een terras",
-    "pauze": "Vier crewleden zitten lachend op pallets met een puntzak friet",
+    "bar": "Barman in het zwart tapt een biertje", "bediening": "Twee lachende medewerkers bediening met dienbladen vol drankjes op een feest",
+    "captain": "Barman in het zwart kijkt naar zijn collega achter de bar", "core-crew": "Barvrouw in het zwart maakt twee cocktails af",
+    "crew": "Medewerker met een dienblad vol glazen", "duo": "Twee lachende collega's in het zwart achter de bar",
+    "keuken": "Twee koks met zwart schort maken samen hapjes klaar", "level-crew": "Jonge medewerker bediening met een dienblad bij lachende gasten",
+    "regiomanager": "Lachende leidinggevende met gilet en stropdas bij de bar", "runner": "Medewerker dekt een lange tafel met glazen en bloemen voor een diner",
+    "team": "Lachende crewleden in TribeCrew-shirts", "terras": "Medewerker met een dienblad vol cocktails op een zonnig terras met parasols",
+    "tussenjaar": "Ober met zwart schort neemt een bestelling op bij gasten",
+    "pauze": "Drie collega's in witte blouse, grijs schort en zwart pak voor de deur van de zaak",
     "cocktail": "Twee barkeepers in zwart maken samen een cocktail", "inschenken": "Barkeeper in het zwart schenkt een cocktail in voor een groep lachende gasten onder lampjes",
-    "schort": "Crewlid helpt een lachende collega met zijn schort", "buddy": "Ervaren crewlid leert een nieuwe collega bier tappen",
-    "spoelen": "Twee keukenhulpen lachen bij de spoelbak",
+    "schort": "Barman kijkt mee terwijl zijn collega een cocktail maakt", "buddy": "Lachende barman in witte polo met een shaker achter de bar",
+    "spoelen": "Medewerker in zwart shirt met schort ruimt glazen op",
+    "tap": "Barkeeper in het zwart aan het werk achter een bar met biertaps",
+    "buffet": "Cateraar met schort achter een buffet onder lampjes",
 }
 KAARTFOTO = {
     "/vacatures/bediening/": "bediening", "/vacatures/bar/": "bar", "/vacatures/partycatering/": "runner", "/vacatures/keukenhulp/": "keuken",
     "/bijbaan/": "terras", "/tussenjaar/": "tussenjaar", "/horecaliefhebbers/": "regiomanager",
-    "/werken-op-festivals/": "captain", "/bijbaan-17-jaar/": "level-crew", "/vakantiewerk/": "home", "/horeca-zonder-ervaring/": "core-crew",
+    "/werken-op-festivals/": "captain", "/bijbaan-17-jaar/": "level-crew", "/vakantiewerk/": "duo", "/horeca-zonder-ervaring/": "core-crew",
     **{f"/crew-stories/{a['slug']}/": a["foto"] for a in ARTIKELEN},
 }
 # grote foto naast "Zo zit het"; steeds een andere dan bovenaan en in de kaarten eronder
 INFOFOTO = {
     "vacatures/": "inschenken", "vacatures/bediening/": "schort", "vacatures/bar/": "buddy", "vacatures/partycatering/": "terras",
-    "vacatures/keukenhulp/": "spoelen", "bijbaan/": "pauze", "tussenjaar/": "inschenken", "horecaliefhebbers/": "inschenken",
-    "werken-op-festivals/": "core-crew", "bijbaan-17-jaar/": "spoelen", "vakantiewerk/": "pauze", "horeca-zonder-ervaring/": "buddy",
-    "loon/": "spoelen", "groeien/": "buddy", "solliciteren/": "schort", "over-tribecrew/": "inschenken", "team/": "home", "werkgebied/": "pauze", "voor-ouders/": "spoelen",
+    "vacatures/keukenhulp/": "spoelen", "bijbaan/": "schort", "tussenjaar/": "inschenken", "horecaliefhebbers/": "inschenken",
+    "werken-op-festivals/": "buffet", "bijbaan-17-jaar/": "spoelen", "vakantiewerk/": "level-crew", "horeca-zonder-ervaring/": "buddy",
+    "loon/": "spoelen", "groeien/": "buddy", "solliciteren/": "schort", "over-tribecrew/": "inschenken", "team/": "duo", "werkgebied/": "tap", "voor-ouders/": "spoelen",
 }
 
 
@@ -318,10 +320,10 @@ def meldblok():
 
 def groeipad(naar=""):
     """Vier levels met foto. Homepage (naar="/groeien/"): kort en klikbaar. Groeipagina: met de hele uitleg."""
-    foto = {"crew": ("level-crew.webp", "Jong crewlid met een stapel dienbladen op een foodfestival"),
-            "core-crew": ("core-crew.webp", "Lachend crewlid maakt de toog schoon op een festival"),
-            "captain": ("captain.webp", "Captain met portofoon geeft uitleg aan de crew"),
-            "chief": ("regiomanager.webp", "Regiomanager met een oortje en een klembord op een festivalterrein")}
+    foto = {"crew": ("level-crew.webp", "Jonge medewerker bediening met een dienblad bij lachende gasten"),
+            "core-crew": ("core-crew.webp", "Barvrouw in het zwart maakt twee cocktails af"),
+            "captain": ("captain.webp", "Barman in het zwart kijkt naar zijn collega achter de bar"),
+            "chief": ("regiomanager.webp", "Lachende leidinggevende met gilet en stropdas bij de bar")}
     if not naar:
         return "".join(f'<div class="lvl" id="{s}"><span class="dot">{i + 1}</span><div class="kaart"><figure class="f-{s}">{img(*foto[s])}</figure><div><small>Level {i + 1}</small><h3>{n}</h3><p>{k}</p><p>{l}</p></div></div></div>' for i, (s, n, k, l) in enumerate(LEVELS))
     return "".join(f'<div class="lvl klik"><span class="dot">{i + 1}</span><div class="kaart"><figure class="f-{s}">{img(*foto[s])}</figure><div><small>Level {i + 1}</small><h3><a href="{naar}#{s}">{n}</a></h3><p>{k}</p></div></div></div>' for i, (s, n, k, _) in enumerate(LEVELS))

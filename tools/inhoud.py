@@ -115,7 +115,7 @@ STAPPEN = [
 VAC = [
     {
         "slug": "bediening", "wa_h2": "Zin in de bediening?", "f": "Bediening", "functie": "Medewerker bediening",
-        "img": "bediening.webp", "alt": "Lachende medewerker bediening met een dienblad wijn bij een diner", "tag": "Horeca en evenementen",
+        "img": "bediening.webp", "alt": "Twee lachende medewerkers bediening met dienbladen vol drankjes op een feest", "tag": "Horeca en evenementen",
         "kort": "Gasten ontvangen, serveren en de zaal op orde houden.",
         "title": "Vacature medewerker bediening in Veghel en Tilburg | TribeCrew",
         "desc": "Bijbaan in de bediening op evenementen en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Geen ervaring nodig, tot €18,27 per uur all-in, elke week betaald.",
@@ -135,7 +135,7 @@ VAC = [
     },
     {
         "slug": "bar", "wa_h2": "Zin om achter de bar te staan?", "f": "Barkeeper", "functie": "Barkeeper",
-        "img": "bar.webp", "alt": "Lachende barkeeper tapt een biertje op een festival, met het podium op de achtergrond", "tag": "Festivals en horeca",
+        "img": "bar.webp", "alt": "Barman in het zwart tapt een biertje", "tag": "Festivals en horeca",
         "kort": "Tappen, drankjes maken en snel afrekenen.",
         "title": "Vacature barkeeper in Veghel, Gemert en Tilburg | TribeCrew",
         "desc": "Achter de bar op feesten en in de horeca in Veghel, Gemert, Tilburg en Zoelen. Vanaf 17 jaar, geen ervaring nodig. Tot €18,27 per uur all-in, elke week betaald.",
@@ -157,7 +157,7 @@ VAC = [
     },
     {
         "slug": "partycatering", "wa_h2": "Zin in partycatering?", "f": "Partycatering", "functie": "Medewerker partycatering",
-        "img": "runner.webp", "alt": "Twee crewleden zetten bitterballen en borden klaar op een buffet in een feesttent", "tag": "Feesten en festivals",
+        "img": "runner.webp", "alt": "Medewerker dekt een lange tafel met glazen en bloemen voor een diner", "tag": "Feesten en festivals",
         "kort": "Tafels dekken, aanvullen en zorgen dat alles klaarstaat.",
         "title": "Vacature partycatering in Veghel, Gemert en Tilburg | TribeCrew",
         "desc": "Tafels dekken, aanvullen en afruimen op feesten en evenementen in Veghel, Gemert, Tilburg en Zoelen. Ervaring niet nodig, loon elke week uitbetaald.",
@@ -177,7 +177,7 @@ VAC = [
     },
     {
         "slug": "keukenhulp", "wa_h2": "Zin om in de keuken te helpen?", "f": "Keukenhulp", "functie": "Keukenhulp",
-        "img": "keuken.webp", "alt": "Twee keukenhulpen snijden komkommer en beleggen broodjes in een cateringkeuken", "tag": "Catering en evenementen",
+        "img": "keuken.webp", "alt": "Twee koks met zwart schort maken samen hapjes klaar", "tag": "Catering en evenementen",
         "kort": "Voorbereiden, afwas en helpen bij de uitgifte.",
         "title": "Vacature keukenhulp in Veghel, Gemert en Tilburg | TribeCrew",
         "desc": "Keukenhulp in Veghel, Gemert, Tilburg en Zoelen: voorbereiden, afwas en uitgifte. Geen ervaring nodig, tot €18,27 per uur all-in, wekelijks betaald.",
@@ -199,7 +199,7 @@ VAC = [
 ]
 
 VACATURES = {
-    "img": "core-crew.webp", "alt": "Lachend crewlid maakt de toog schoon op een festival",
+    "img": "pauze.webp", "alt": "Drie collega's in witte blouse, grijs schort en zwart pak voor de deur van de zaak",
     "title": "Vacatures horeca en evenementen, Veghel en Tilburg | TribeCrew",
     "desc": "Vacatures in Veghel, Gemert, Tilburg en Zoelen: bediening, bar, partycatering en keukenhulp. Ervaring niet nodig, elke week uitbetaald.",
     "h1": "Vacatures in de horeca",
@@ -219,7 +219,7 @@ DOELGROEPEN = [
     {
         "slug": "bijbaan", "nr": "Je zit op school", "kaarttitel": "Een bijbaan die past",
         "kaarttekst": "Werk op avonden en in het weekend, naast je studie of school. Jij geeft door wanneer je kunt, wij plannen daaromheen.",
-        "img": "terras.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
+        "img": "terras.webp", "alt": "Medewerker met een dienblad vol cocktails op een zonnig terras met parasols",
         "title": "Bijbaan in de horeca voor scholieren | TribeCrew",
         "desc": "Bijbaan naast school of studie? Werk op avonden en in het weekend in Veghel, Gemert, Tilburg of Zoelen. Geen ervaring nodig, elke week je loon.",
         "eb": "Voor scholieren en studenten", "h1": "Horecabijbaan naast school",
@@ -243,7 +243,7 @@ DOELGROEPEN = [
     {
         "slug": "tussenjaar", "nr": "Je hebt een tussenjaar", "kaarttitel": "Een jaar werken en leren",
         "kaarttekst": "Spaar voor je reis of je studie en doe ondertussen ervaring op. Hoeveel diensten er zijn, hangt af van het werk. Daar zijn we eerlijk over.",
-        "img": "tussenjaar.webp", "alt": "Lachende medewerker zet een drankje neer bij gasten op een zonnig terras",
+        "img": "tussenjaar.webp", "alt": "Ober met zwart schort neemt een bestelling op bij gasten",
         "title": "Werken in je tussenjaar: horeca en festivals | TribeCrew",
         "desc": "Werken in je tussenjaar? Lees wat je bij TribeCrew kunt doen, wat je per leeftijd verdient en hoeveel diensten je kunt verwachten. Elke week uitbetaald.",
         "eb": "Voor je tussenjaar", "h1": "Werken in je tussenjaar",
@@ -266,7 +266,7 @@ DOELGROEPEN = [
     {
         "slug": "horecaliefhebbers", "nr": "Je bent gek op horeca", "kaarttitel": "Doorgroeien in het vak",
         "kaarttekst": "Hou je van de sfeer, de drukte en het team? Dan kun je bij ons doorgroeien van Crew naar Captain of zelfs Chief.",
-        "img": "bar.webp", "alt": "Lachende barkeeper tapt een biertje op een festival, met het podium op de achtergrond",
+        "img": "tap.webp", "alt": "Barkeeper in het zwart aan het werk achter een bar met biertaps",
         "title": "Werken in de horeca en doorgroeien | TribeCrew",
         "desc": "Gek op horeca? Bij TribeCrew werk je in een vaste crew op festivals, evenementen en in de horeca, en kun je doorgroeien van Crew tot Chief.",
         "eb": "Voor horecaliefhebbers", "h1": "Horeca is je ding",
@@ -291,7 +291,7 @@ DOELGROEPEN = [
 
 # ---------------------------------------------------------------- losse pagina's
 LOONPAGINA = {
-    "img": "tussenjaar.webp", "alt": "Medewerker zet een drankje neer bij gasten op een terras",
+    "img": "tussenjaar.webp", "alt": "Ober met zwart schort neemt een bestelling op bij gasten",
     "title": "Horeca loon 2027 per leeftijd: wat verdien je? | TribeCrew",
     "desc": "Wat verdien je bij TribeCrew? Bekijk het uurloon per leeftijd, tot €18,27 all-in per uur en elke week uitbetaald.",
     "h1": "Wat verdien je in de horeca?",
@@ -307,7 +307,7 @@ LOONPAGINA = {
 }
 
 CREWPAGINA = {
-    "img": "home.webp", "alt": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
+    "img": "duo.webp", "alt": "Twee lachende collega's in het zwart achter de bar",
     "title": "Crew login: naar je diensten | TribeCrew",
     "desc": "Werk je bij TribeCrew? Log in en bekijk je diensten, geef je beschikbaarheid door of regel iets met ons.",
     "h1": "Naar je diensten",
@@ -315,7 +315,7 @@ CREWPAGINA = {
 }
 
 FLEKSPAGINA = {
-    "img": "runner.webp", "alt": "Twee crewleden zetten bitterballen en borden klaar op een buffet in een feesttent",
+    "img": "runner.webp", "alt": "Medewerker dekt een lange tafel met glazen en bloemen voor een diner",
     "title": "Fleks: de planningsapp van TribeCrew | Zo werkt het",
     "desc": "Bij TribeCrew regel je je diensten in de Fleks-app: beschikbaarheid doorgeven, diensten kiezen, inchecken en je uren bijhouden. Zo werkt het.",
     "h1": "Je planning op zak",
@@ -345,7 +345,7 @@ FLEKSPAGINA = {
 }
 
 STAFFABLEPAGINA = {
-    "img": "level-crew.webp", "alt": "Jong crewlid met een stapel dienbladen op een foodfestival",
+    "img": "level-crew.webp", "alt": "Jonge medewerker bediening met een dienblad bij lachende gasten",
     "title": "Staffable: onze payroller voor contract en loon | TribeCrew",
     "desc": "Werk je bij TribeCrew, dan regelt Staffable je contract, je loon en je loonstrook. Lees wat een payroller doet en wat jij daarvan merkt.",
     "h1": "Je contract en loon goed geregeld",
@@ -383,7 +383,7 @@ STAFFABLEPAGINA = {
 }
 
 GROEIPAGINA = {
-    "img": "bar.webp", "alt": "Lachende barkeeper tapt een biertje op een festival, met het podium op de achtergrond",
+    "img": "bar.webp", "alt": "Barman in het zwart tapt een biertje",
     "title": "Doorgroeien van Crew tot Chief | TribeCrew",
     "desc": "Bij TribeCrew begin je als Crew en groei je door naar Core Crew, Captain en Chief. Zo werkt het groeipad, stap voor stap en in je eigen tempo.",
     "h1": "Van Crew tot Chief",
@@ -399,7 +399,7 @@ GROEIPAGINA = {
 }
 
 SOLPAGINA = {
-    "img": "runner.webp", "alt": "Twee crewleden zetten bitterballen en borden klaar op een buffet in een feesttent",
+    "img": "runner.webp", "alt": "Medewerker dekt een lange tafel met glazen en bloemen voor een diner",
     "title": "Solliciteren bij TribeCrew: van appje tot eerste dienst",
     "desc": "Solliciteren bij TribeCrew gaat via WhatsApp. Stuur je naam en de functie die je leuk vindt, wij bellen terug. Een cv hoeft niet, maar geeft je wel meer kans.",
     "h1": "Van appje tot eerste dienst",
@@ -500,7 +500,7 @@ GESPREK = [
 # ---------------------------------------------------------------- waar we werken
 # Eén pagina, alleen plaatsen waar nu diensten zijn. Losse stadspagina's zijn weg: daar is nog geen vast werk.
 WERKGEBIED = {
-    "img": "home.webp", "alt": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
+    "img": "duo.webp", "alt": "Twee lachende collega's in het zwart achter de bar",
     "title": "Horecawerk in Veghel, Gemert, Tilburg en Zoelen | TribeCrew",
     "desc": "TribeCrew werkt nu in Veghel, Gemert, Tilburg en Zoelen, met Oss als thuisbasis. Lees ook wat het betekent als je verder weg woont.",
     "h1": "Hier werken we nu",
@@ -574,7 +574,7 @@ OMLEIDINGEN = {
 ZOEKPAGINAS = [
     {
         "slug": "werken-op-festivals", "kaarttitel": "Werken op festivals", "kaarttekst": "Welk werk er is, hoe een dienst loopt en wanneer je je het beste kunt melden.",
-        "img": "home.webp", "alt": "Collega wijst iets aan achter de bar terwijl een ander meekijkt",
+        "img": "duo.webp", "alt": "Twee lachende collega's in het zwart achter de bar",
         "title": "Werken op festivals: zo kom je erbij | TribeCrew",
         "desc": "Werken op een festival? Bar, bediening, catering of keuken. Vanaf 17 jaar, ervaring niet nodig en elke week je loon. Lees hoe het werkt.",
         "eb": "Festivalwerk", "h1": "Werken op festivals",
@@ -599,7 +599,7 @@ ZOEKPAGINAS = [
     },
     {
         "slug": "bijbaan-17-jaar", "kaarttitel": "Bijbaan met 17 jaar", "kaarttekst": "Wat je mag doen, hoe laat je mag werken en wat je verdient.",
-        "img": "level-crew.webp", "alt": "Jong crewlid met een stapel dienbladen op een foodfestival",
+        "img": "level-crew.webp", "alt": "Jonge medewerker bediening met een dienblad bij lachende gasten",
         "title": "Bijbaan 17 jaar in de horeca: regels en loon 2027 | TribeCrew",
         "desc": "Ben je 17 en zoek je een bijbaan in de horeca? Lees wat je mag doen, tot hoe laat je mag werken en wat je verdient. Ook achter de bar.",
         "eb": "Vanaf 17 jaar", "h1": "Bijbaan in de horeca als je 17 bent",
@@ -622,7 +622,7 @@ ZOEKPAGINAS = [
     },
     {
         "slug": "vakantiewerk", "kaarttitel": "Vakantiewerk", "kaarttekst": "Werken in de zomer, met kerst of rond carnaval, en daarna doorgaan als je wilt.",
-        "img": "runner.webp", "alt": "Twee crewleden zetten bitterballen en borden klaar op een buffet in een feesttent",
+        "img": "buffet.webp", "alt": "Cateraar met schort achter een buffet onder lampjes",
         "title": "Vakantiewerk in de horeca in Veghel en Tilburg | TribeCrew",
         "desc": "Vakantiewerk in Veghel, Gemert, Tilburg of Zoelen? Werk op evenementen, feesten en in de horeca. Vanaf 17 jaar, zonder ervaring en elke week je loon.",
         "eb": "In je vakantie", "h1": "Vakantiewerk in de horeca",
@@ -646,7 +646,7 @@ ZOEKPAGINAS = [
     },
     {
         "slug": "horeca-zonder-ervaring", "kaarttitel": "Horeca zonder ervaring", "kaarttekst": "Nog nooit in de horeca gewerkt? Zo begin je en dit leer je als eerste.",
-        "img": "terras.webp", "alt": "Lachende medewerker bediening met een dienblad vol drankjes op een festivalterras",
+        "img": "terras.webp", "alt": "Medewerker met een dienblad vol cocktails op een zonnig terras met parasols",
         "title": "Werken in de horeca zonder ervaring | TribeCrew",
         "desc": "Horecawerk zonder ervaring? Bij TribeCrew leer je het op de vloer, samen met mensen die het vak kennen. Lees hoe je eerste diensten gaan.",
         "eb": "Eerste keer horeca", "h1": "Horecawerk zonder ervaring",

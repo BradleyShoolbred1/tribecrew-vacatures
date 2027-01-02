@@ -88,8 +88,8 @@ a.meer:hover,.klik:hover .meer{text-decoration:underline;text-underline-offset:4
 .ververst{text-align:center;color:#5a48a8;font-size:11px;padding:9px 0 10px}
 .dienst{position:relative;margin:0 11px 12px;background:#fff;border-radius:7px;overflow:hidden;padding-bottom:12px;box-shadow:0 1px 5px rgba(40,35,64,.28)}
 .dienst img{display:block;width:100%;height:86px;object-fit:cover}
-.dienst img[src*="bediening"]{object-position:50% 20%}
-.dienst img[src*="bar."]{object-position:50% 32%}
+
+
 .dienst strong{display:block;padding:11px 14px 6px;font-weight:600;font-size:14.5px}.dienst span{display:flex;align-items:center;gap:7px;padding:3px 14px;font-size:11px;color:#4d475c}.dienst span svg{width:12px;height:12px}
 .dienst em{position:absolute;left:6px;top:6px;font-style:normal;font-size:11.5px;background:#4a35b4;color:#fff;border-radius:4px;padding:2px 7px}
 .tabs{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 5px 25px;background:#fcfaff;color:#8d8798;font-size:9px}.tabs i{display:grid;justify-items:center;gap:3px}.tabs svg{width:22px;height:22px;stroke-width:1.7}.tabs .aan{color:#bc2f64}
@@ -212,7 +212,7 @@ html body .kruimel li a[href]{color:#ddd4d1!important}
 .lvl .kaart{padding:0;overflow:hidden}
 .lvl figure{margin:0;aspect-ratio:8/9;position:relative;overflow:hidden}
 .lvl figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-.lvl .f-crew img{object-position:45% 50%}.lvl .f-core-crew img{object-position:53% 50%}.lvl .f-captain img{object-position:39% 50%}.lvl .f-chief img{object-position:40% 50%}
+
 .lvl .kaart>div{padding:22px 24px 26px}.lvl .kaart p{margin-bottom:0}
 html.anim .lvl:nth-child(2).aan .dot{background:#f59a08}html.anim .lvl:nth-child(3).aan .dot{background:#f2543d}html.anim .lvl:nth-child(4).aan .dot{background:#fe2e7c;color:#141012}
 @media(prefers-reduced-motion:no-preference){.lvl figure img{transition:transform .5s}.lvl:hover figure img{transform:scale(1.04)}}
@@ -361,7 +361,7 @@ main .vlak+.na{padding-top:clamp(60px,11vh,110px)}
 /* grote foto naast de tekst */
 .tegel{margin:0;border-radius:24px;overflow:hidden;position:relative;min-height:300px}
 .tegel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.tegel.f-home img{object-position:62% 30%}.tegel.f-captain img{object-position:36% 30%}.tegel.f-core-crew img{object-position:48% 30%}
+
 .metfoto{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:18px}
 .grid2.metteg{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* kort antwoord: warm paneel met het patroon van het shirt */
@@ -378,7 +378,6 @@ html[data-thema=licht] .vlak{background:radial-gradient(70% 90% at 100% 0%,rgba(
 html[data-thema=licht] .vlak .kaart{background:#fff;border-color:rgba(20,16,18,.1)}
 .rel.vier .eb,.rel:has(>:nth-child(4)) .eb{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--mut)}
 .rel.vier .eb::before{display:none}
-@media(max-width:760px){.rel .f-home>img{object-position:36% 0}.rel .f-bar>img{object-position:62% 20%}.rel .f-runner>img{object-position:80% 20%}.rel .f-keuken>img{object-position:72% 0}.rel .f-tussenjaar>img{object-position:52% 0}.rel .f-bediening>img{object-position:40% 0}.rel .f-terras>img{object-position:66% 0}.vac img[src*="runner"]{object-position:3% 40%}.vac img[src*="bediening"]{object-position:40% 40%}}
 html[data-thema=licht] .lvl .kaart small{color:#6b5f5c}
 /* homepage: warme vlakken om en om */
 .vlak .lvl .dot{box-shadow:0 0 0 6px #17100f}html[data-thema=licht] .vlak .lvl .dot{box-shadow:0 0 0 6px #f6e7cf}
@@ -492,15 +491,15 @@ html .pad .lvl:nth-child(3) .dot{background:#f2543d;color:#141012}html .pad .lvl
 @media(max-width:760px){.meld{scroll-margin-top:-14px}.meld .eb,.meld .meldtekst .lead{display:none}.meld .meldtekst h2{margin:0;font-size:clamp(36px,10.4vw,46px)}.fcontact a[href^="tel"],.lijntjes a{display:inline-flex;align-items:center;min-height:44px}}
 @media(max-width:370px){.chips.drie span{font-size:14px;padding:9px 0}.meldform .wabtn{white-space:normal;padding-inline:12px;gap:8px;font-size:15px}.nav .rechts{gap:4px;margin-right:6px}.nav .rechts .btn.y{flex-shrink:0;padding-inline:12px;font-size:14.5px}}
 /* ---- foto's: gezicht van de medewerker altijd in beeld en in het midden */
-.vac img,.wie img{object-position:50% 15%}.vac img[src*="runner"]{object-position:8% 10%}
-.rel .kaart>img{object-position:50% 8%}.rel .f-runner>img{object-position:8% 0}
-.tegel img{object-position:50% 8%}.tegel.f-terras img{object-position:64% 6%}.tegel.f-home img{object-position:36% 6%}.tegel.f-captain img{object-position:36% 6%}.tegel.f-core-crew img{object-position:48% 8%}
-.dienst img[src*="bediening"]{object-position:50% 8%}.dienst img[src*="bar."]{object-position:50% 16%}
+.vac img,.wie img{object-position:50% 15%}
+.rel .kaart>img{object-position:50% 8%}
+.tegel img{object-position:50% 8%}
+
 @media(max-width:760px){
-.vac img[src*="bediening"]{object-position:38% 40%}.vac img[src*="bar."]{object-position:69% 40%}.vac img[src*="keuken"]{object-position:72% 40%}.vac img[src*="runner"]{object-position:3% 40%}
-#voor-wie .wie img[src*="terras"]{object-position:69% 40%}#voor-wie .wie img[src*="tussenjaar"]{object-position:52% 40%}#voor-wie .wie img[src*="regiomanager"]{object-position:43% 40%}
-.rel .f-home>img{object-position:17% 0}.rel .f-bar>img{object-position:69% 20%}.rel .f-runner>img{object-position:78% 20%}.rel .f-regiomanager>img{object-position:44% 0}.rel .f-captain>img{object-position:44% 0}
-.rel .f-bediening>img{object-position:38% 0}.rel .f-keuken>img{object-position:72% 0}.rel .f-terras>img{object-position:69% 0}.rel .f-tussenjaar>img{object-position:52% 0}.rel .f-level-crew>img{object-position:47% 0}.rel .f-core-crew>img{object-position:52% 0}
+
+
+
+
 .pad.vol .lvl .kaart{grid-template-columns:minmax(0,1fr)}.pad.vol .lvl figure{height:auto;aspect-ratio:16/11;position:relative}.pad.vol .lvl figure img{object-position:50% 12%}
 }
 /* ---- labels onder de knoppen: rustig, licht gekanteld */
@@ -588,20 +587,19 @@ html[data-thema=licht] main .diensten>.kaart{background:#fff;border-color:rgba(2
 .inlog .apps a{padding:10px 2px;color:#141012;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:980px){.inlog{justify-self:stretch;max-width:none;padding:32px 24px 20px}}
 /* uitsnedes nieuwe foto's 28-12 */
-.vac img[src*="runner"],.vac img[src*="bar."]{object-position:50% 10%}.rel .f-runner>img,.rel .f-bar>img{object-position:40% 5%}
-.lvl .f-crew img{object-position:51% 20%}.lvl .f-core-crew img{object-position:48% 20%}.lvl .f-captain img{object-position:42% 20%}
-.tegel.f-captain img{object-position:42% 10%}.tegel.f-core-crew img{object-position:48% 10%}.dienst img[src*="bar."]{object-position:36% 15%}
-@media(max-width:760px){.vac img[src*="bar."],.rel .f-bar>img{object-position:9% 20%}.vac img[src*="runner"],.rel .f-runner>img{object-position:35% 20%}.vac img[src*="keuken"],.rel .f-keuken>img{object-position:12% 0}.rel .f-tussenjaar>img,#voor-wie .wie img[src*="tussenjaar"]{object-position:47% 0}}
-.tegel.f-pauze img{object-position:4% 30%}.tegel.f-schort img{object-position:50% 0}
+
+
+
+
 /* actief menu-item: de kleur loopt door over het pijltje */
 .sub:has(>a.on){background:linear-gradient(180deg,var(--y2),var(--o))}.sub>a.on{background:none!important}
 /* homepage: foto's in de kaarten over de crew, en een rij foto's onder het formulier */
 .krijg>.metbeeld{padding:0;overflow:hidden}.metbeeld>img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 20%}.metbeeld>div{padding:20px 22px 24px}
-.metbeeld.f-pauze>img{object-position:30% 30%}
-.fotorij{display:grid;grid-template-columns:1fr 1.7fr;gap:18px}.fotorij figure:first-child{grid-column:1/-1;height:460px}.fotorij figure{margin:0;height:350px;border-radius:24px;overflow:hidden}.fotorij img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}.fotorij .f-schort img{object-position:50% 0}
+
+.fotorij{display:grid;grid-template-columns:1fr 1.7fr;gap:18px}.fotorij figure:first-child{grid-column:1/-1;height:460px}.fotorij figure{margin:0;height:350px;border-radius:24px;overflow:hidden}.fotorij img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 #fotos{padding-top:0}
 @media(max-width:1080px){.fotorij figure{height:280px}.fotorij figure:first-child{height:380px}}
-@media(max-width:760px){.krijg>.metbeeld{display:grid;grid-template-columns:118px minmax(0,1fr)}.metbeeld>img{height:100%;aspect-ratio:auto}.metbeeld>div{padding:16px 16px 18px}.metbeeld.f-pauze>img{object-position:33% 30%}.metbeeld.f-buddy>img{object-position:10% 30%}
+@media(max-width:760px){.krijg>.metbeeld{display:grid;grid-template-columns:118px minmax(0,1fr)}.metbeeld>img{height:100%;aspect-ratio:auto}.metbeeld>div{padding:16px 16px 18px}
 .fotorij{grid-template-columns:1fr 1.6fr;gap:10px}.fotorij figure{height:150px;border-radius:18px}.fotorij figure:first-child{height:auto;aspect-ratio:3/2}}
 /* ---- blog en verhalen */
 .artikel{max-width:760px}.leesblok{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 64px;align-items:start}.leesblok aside{position:sticky;top:120px}.leesblok .uitspraak{margin:0}
@@ -640,7 +638,7 @@ html[data-thema=licht] .blad h1{border-color:rgba(255,255,255,.75)}html[data-the
 @media(min-width:1081px){.links>a,.links .sub>a{white-space:nowrap;padding-left:10px;padding-right:10px;letter-spacing:.03em}.links .sub>a{padding-right:2px}}
 @media(min-width:1081px) and (max-width:1180px){.brand small{display:none}}
 /* Kevin staat rechts in zijn foto */
-.mens>img[src*="kevin"]{object-position:72% 0}
+.mens>img[src*="kevin"]{object-position:90% 0}
 /* aanvraag samenstellen op Crew nodig */
 .meerf{margin-top:18px}.meerf .kaart,.afspr .kaart{padding:24px}
 .invul{display:grid;gap:22px;min-width:0}.invul[hidden]{display:none}
@@ -728,7 +726,7 @@ html[data-thema=licht] .vorm::after{filter:drop-shadow(0 26px 22px rgba(60,20,0,
 /* ---- eigen blok per pagina voor een doelgroep */
 .functielijst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .functielijst a{display:flex;align-items:center;gap:16px;min-height:92px;padding:10px 20px 10px 10px;border-radius:22px;background:#120e10;border:1px solid rgba(255,255,255,.12);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .3s cubic-bezier(.16,1,.3,1)}
-.functielijst img{flex:none;width:86px;height:74px;border-radius:15px;object-fit:cover;object-position:50% 20%}.functielijst img[src*="runner"]{object-position:35% 20%}.functielijst img[src*="keuken"]{object-position:14% 0}
+.functielijst img{flex:none;width:86px;height:74px;border-radius:15px;object-fit:cover;object-position:50% 20%}
 .functielijst span{font:900 26px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}.functielijst a::after{content:"\2192";margin-left:auto;font-size:19px;color:var(--y)}
 .functielijst a:focus-visible{outline:3px solid #fbd313;outline-offset:3px}
 @media(hover:hover){.functielijst a:hover{border-color:#fbd313;transform:translateY(-3px)}}
@@ -801,7 +799,7 @@ html[data-thema=licht] .fuit summary::after{color:#a34700}
 html[data-thema=licht] .aanvraag .meer small,html[data-thema=licht] .aanvraag summary small{color:#b9afab}
 @media(max-width:760px){html[data-thema=licht] main .meerf .kaart{border-width:0 0 1px;border-color:rgba(20,16,18,.18);box-shadow:none!important}}
 /* foto van de barkeeper met gasten: gezichten en glazen in beeld, in een smalle uitsnede de barkeeper zelf */
-#fotos img[src*="inschenken"]{object-position:50% 42%}img[src*="inschenken-m"]{object-position:14% 50%}
+#fotos img[src*="inschenken"]{object-position:50% 42%}img[src*="inschenken-m"]{object-position:3% 50%}
 /* ---- aanvraag over de volle breedte: links invullen, rechts Bradley met het appje dat meegroeit */
 .meldform.aanvraag{padding:0;gap:0;overflow:hidden;border-color:rgba(251,211,19,.4)}
 .aanvraag .invul{padding:clamp(22px,3vw,40px);align-content:space-between}
@@ -828,3 +826,22 @@ html[data-thema=licht] .aanvraag .meer small,html[data-thema=licht] .aanvraag su
 #aanvraag{position:relative}#aanvraag>.w{position:relative;z-index:1}
 #aanvraag::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:url(/img/patroon.svg) 50% 50%/190px auto repeat;opacity:.16;-webkit-mask:linear-gradient(90deg,#000,transparent 34%,transparent 66%,#000);mask:linear-gradient(90deg,#000,transparent 34%,transparent 66%,#000)}
 @media(max-width:980px){#aanvraag::after{display:none}}
+/* waar elke foto om draait, geldt overal waar hij bijgesneden wordt */
+img[src*="/img/bar.webp"],img[src*="/img/bar-m.webp"]{object-position:69% 20%!important}
+img[src*="/img/tap.webp"],img[src*="/img/tap-m.webp"]{object-position:47% 20%!important}
+img[src*="/img/bediening.webp"],img[src*="/img/bediening-m.webp"]{object-position:50% 15%!important}
+img[src*="/img/buddy.webp"],img[src*="/img/buddy-m.webp"]{object-position:50% 20%!important}
+img[src*="/img/captain.webp"],img[src*="/img/captain-m.webp"]{object-position:12% 3%!important}
+img[src*="/img/core-crew.webp"],img[src*="/img/core-crew-m.webp"]{object-position:67% 10%!important}
+img[src*="/img/duo.webp"],img[src*="/img/duo-m.webp"]{object-position:50% 15%!important}
+img[src*="/img/keuken.webp"],img[src*="/img/keuken-m.webp"]{object-position:50% 8%!important}
+img[src*="/img/level-crew.webp"],img[src*="/img/level-crew-m.webp"]{object-position:50% 10%!important}
+img[src*="/img/pauze.webp"],img[src*="/img/pauze-m.webp"]{object-position:50% 35%!important}
+img[src*="/img/regiomanager.webp"],img[src*="/img/regiomanager-m.webp"]{object-position:50% 0!important}
+img[src*="/img/runner.webp"],img[src*="/img/runner-m.webp"]{object-position:50% 45%!important}
+img[src*="/img/schort.webp"],img[src*="/img/schort-m.webp"]{object-position:50% 43%!important}
+img[src*="/img/spoelen.webp"],img[src*="/img/spoelen-m.webp"]{object-position:45% 20%!important}
+img[src*="/img/terras.webp"],img[src*="/img/terras-m.webp"]{object-position:16% 12%!important}
+img[src*="/img/tussenjaar.webp"],img[src*="/img/tussenjaar-m.webp"]{object-position:43% 15%!important}
+img[src*="/img/buffet.webp"],img[src*="/img/buffet-m.webp"]{object-position:50% 20%!important}
+@media(max-width:760px){:is(.rel .kaart,.vac,.wie,.smal) img[src*="/img/bediening"]{object-position:27% 15%!important}:is(.rel .kaart,.vac,.wie,.smal) img[src*="/img/duo"]{object-position:75% 15%!important}:is(.rel .kaart,.vac,.wie,.smal) img[src*="/img/keuken"]{object-position:82% 8%!important}:is(.rel .kaart,.vac,.wie,.smal) img[src*="/img/schort"]{object-position:85% 43%!important}}
