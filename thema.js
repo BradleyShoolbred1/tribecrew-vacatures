@@ -2,6 +2,9 @@
    Staat in de <head> (zonder defer) zodat de pagina meteen in het goede thema verschijnt. */
 (()=>{
   const h=document.documentElement;
+  /* Zet iemand onze site in een venster op zijn eigen site, dan tonen we niks behalve een link naar de echte site */
+  if(self!==top){let eigen=false;try{eigen=top.location.origin===location.origin}catch(e){}
+    if(!eigen){h.style.display='none';document.addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href=location.href;a.target='_top';a.textContent='Open de echte site van TribeCrew';document.body.replaceChildren(a);h.style.display=''});return}}
   let t='donker';try{t=localStorage.getItem('tc-thema')||'donker';}catch(e){}
   if(t==='licht')h.dataset.thema='licht';
 

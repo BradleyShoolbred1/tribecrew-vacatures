@@ -746,7 +746,15 @@ KLANTEN = {
     # vuistregel voor de rekenhulp: (waarde, naam, gasten per medewerker bediening, gasten per medewerker bar, uitleg)
     "regel": [("borrel", "Borrel of feest", 25, 55), ("buffet", "Buffet", 22, 55), ("diner", "Diner aan tafel", 12, 50)],
     "regelstart": {"soort": "borrel", "gasten": 150, "uren": 6},
-    "schatting": (29, 36),  # ruime band voor de schatting, geen tarief
+    # ruime richtprijzen per uur, altijd minstens 5 euro ertussen. Nooit een vast tarief op de site zetten.
+    "richtprijs": {"crew": ("Crew", 30, 36, "Bediening, bar en keukenhulp"), "captain": ("Captain", 34, 40, "Werkt mee en stuurt de ploeg aan"), "chief": ("Chief", 39, 46, "Verantwoordelijk voor de hele crew")},
+    "wtta_h2": "Nieuwe regels <em>voor inhuren</em>",
+    "wtta_p": "Sinds 1 januari 2027 is er een nieuwe wet: de Wtta. Die geldt voor bedrijven die personeel uitlenen, en ook voor jou als je als bedrijf personeel inhuurt. Dit moet je weten.",
+    "wtta": [
+        ("Nu al", "Schrijf op wie je inhuurt", "Zet in je administratie wie er komt werken en van welk bedrijf. Doe dat uiterlijk op de dag dat het werk begint, en bewaar het minstens 7 jaar.", "Je krijgt de namen van ons voordat de dienst begint."),
+        ("Vanaf 1 juli 2027", "Kijk in het register", "Dan gaat naar verwachting een openbaar register open. Daarin zie je welke bedrijven personeel mogen uitlenen.", "Vraag ons gerust hoe het er bij ons voor staat."),
+        ("Vanaf 1 januari 2028", "Huur alleen in bij wie mag uitlenen", "Dat is een bedrijf met een toelating of een ontheffing, of een bedrijf dat onder de overgangsregeling valt. Doe je dat niet, dan kun je een boete krijgen.", "Dit geldt ook voor ons en voor Staffable, waar onze crew in dienst is."),
+    ],
     # lijn met afzeggen: (wanneer, wat betaal je, uitleg)
     "afzeggen": [
         ("Tot 4 dagen vooraf", "Gratis", "Plannen veranderen. Zeg het op tijd en je betaalt niks."),
@@ -754,22 +762,24 @@ KLANTEN = {
         ("Binnen 48 uur", "100%", "Zo kort van tevoren is er voor hen bijna geen andere dienst meer."),
     ],
     "faq": [
-        ("Wanneer hoor ik iets?", "Binnen 24 uur nadat je je aanvraag hebt gestuurd. Heb je haast? Bel dan even."),
-        ("Hoe ver van tevoren moet ik aanvragen?", "Liefst 7 dagen vooraf, dan hebben we tijd om de juiste mensen te vinden. Is het korter dag? Bel gerust, dan kijken we wat er nog kan."),
-        ("Wat kost het?", "Dat hangt af van de functies, de tijden en het aantal mensen. In de <a href=\"#kosten\">rekenhulp</a> krijg je een ruime schatting. De echte prijs staat in je voorstel, en die zie je voordat je akkoord geeft."),
-        ("Hoeveel mensen heb ik nodig?", "Reken bij een borrel ongeveer op één iemand in de bediening per 25 gasten, bij een buffet één per 20 tot 25 en bij een diner aan tafel één per 10 tot 15. Achter de bar is dat ongeveer één per 50 tot 60 gasten. Het blijft een vuistregel, dus we kijken altijd met je mee."),
-        ("Komen er reiskosten bij?", "Ja, voor de rit vanaf Oss, heen en terug. Ze staan apart op je voorstel, zodat je precies ziet waar je voor betaalt."),
-        ("Wat kost het op een feestdag?", "Op een feestdag ligt de prijs hoger. Hoeveel dat is, staat vooraf in je voorstel."),
-        ("Hoe betaal ik?", "Achteraf, binnen 14 dagen na de factuur. Een aanbetaling hoeft niet. Na de dienst teken je eerst de uren af, zodat je weet dat de rekening klopt."),
-        ("Wat als er iemand ziek wordt?", "Dan bellen we je direct en zoeken we vervanging."),
-        ("Wanneer heb ik een Captain of Chief nodig?", "Een Captain raden we aan vanaf ongeveer 8 mensen. Een Chief is handig bij een groot evenement, of als de crew op meer plekken tegelijk staat."),
-        ("Waar werken jullie?", "Nu in <a href=\"/werkgebied/\">Veghel, Gemert, Tilburg en Zoelen</a>. Is jouw evenement ergens anders? Vraag het gerust, dan kijken we of het past."),
-        ("Hoeveel mensen kunnen jullie sturen?", "Dat hangt af van de datum en de functies. We zijn net begonnen, dus we beloven liever minder dan te veel."),
-        ("Hebben jullie mensen ervaring?", "Dat verschilt per persoon. Vertel wat je zoekt, dan zeggen we vooraf wie er ervaring heeft en wie nog leert."),
-        ("Werken er ook mensen onder de 18?", "Dat kan, we nemen mensen aan vanaf 17 jaar. Zij stoppen voor 23.00 uur. Daar houden we rekening mee in de planning."),
-        ("Kan de crew onze eigen kleding dragen?", "Ja, dat kan. Zorg dan dat de kleding er voor de dienst is. Anders komen ze in het zwart, met dichte zwarte schoenen."),
-        ("Kan ik zelf diensten inplannen?", "Ja. Huur je vaker mensen in, dan krijg je toegang tot onze planning. Daar zet je zelf een dienst in. Hij staat vast zodra wij hem bevestigen."),
-        ("Doen jullie ook op- en afbouw?", "Nee. Een tent opzetten of een podium bouwen doen we niet. Tafels dekken, een bar inrichten en na afloop opruimen wel."),
+        ("Wanneer hoor ik iets?", "Binnen 24 uur nadat je je aanvraag hebt gestuurd. Heb je haast? Bel dan even.", "plan"),
+        ("Hoe ver van tevoren moet ik aanvragen?", "Liefst 7 dagen vooraf, dan hebben we tijd om de juiste mensen te vinden. Is het korter dag? Bel gerust, dan kijken we wat er nog kan.", "plan"),
+        ("Wat kost het?", "Dat hangt af van de functies, de tijden en het aantal mensen. Reken voor crew op ongeveer €30 tot €36 per persoon per uur, zonder btw en reiskosten. In de <a href=\"#kosten\">rekenhulp</a> zie je wat dat voor jouw avond betekent. De echte prijs staat in je voorstel, en die zie je voordat je akkoord geeft.", "prijs"),
+        ("Hoeveel mensen heb ik nodig?", "Reken bij een borrel ongeveer op één iemand in de bediening per 25 gasten, bij een buffet één per 20 tot 25 en bij een diner aan tafel één per 10 tot 15. Achter de bar is dat ongeveer één per 50 tot 60 gasten. Het blijft een vuistregel, dus we kijken altijd met je mee.", "plan"),
+        ("Komen er reiskosten bij?", "Ja, voor de rit vanaf Oss, heen en terug. Ze staan apart op je voorstel, zodat je precies ziet waar je voor betaalt.", "prijs"),
+        ("Wat kost het op een feestdag?", "Op een feestdag ligt de prijs hoger. Hoeveel dat is, staat vooraf in je voorstel.", "prijs"),
+        ("Hoe betaal ik?", "Achteraf, binnen 14 dagen na de factuur. Een aanbetaling hoeft niet. Na de dienst teken je eerst de uren af, zodat je weet dat de rekening klopt.", "prijs"),
+        ("Wat als er iemand ziek wordt?", "Dan bellen we je direct en zoeken we vervanging.", "crew"),
+        ("Wanneer heb ik een Captain of Chief nodig?", "Een Captain raden we aan vanaf ongeveer 8 mensen. Een Chief is handig bij een groot evenement, of als de crew op meer plekken tegelijk staat.", "crew"),
+        ("Waar werken jullie?", "Nu in <a href=\"/werkgebied/\">Veghel, Gemert, Tilburg en Zoelen</a>. Is jouw evenement ergens anders? Vraag het gerust, dan kijken we of het past.", "plan"),
+        ("Hoeveel mensen kunnen jullie sturen?", "Dat hangt af van de datum en de functies. We zijn net begonnen, dus we beloven liever minder dan te veel.", "crew"),
+        ("Hebben jullie mensen ervaring?", "Dat verschilt per persoon. Vertel wat je zoekt, dan zeggen we vooraf wie er ervaring heeft en wie nog leert.", "crew"),
+        ("Werken er ook mensen onder de 18?", "Dat kan, we nemen mensen aan vanaf 17 jaar. Zij stoppen voor 23.00 uur. Daar houden we rekening mee in de planning.", "regels"),
+        ("Kan de crew onze eigen kleding dragen?", "Ja, dat kan. Zorg dan dat de kleding er voor de dienst is. Anders komen ze in het zwart, met dichte zwarte schoenen.", "crew"),
+        ("Kan ik zelf diensten inplannen?", "Ja. Huur je vaker mensen in, dan krijg je toegang tot onze planning. Daar zet je zelf een dienst in. Hij staat vast zodra wij hem bevestigen.", "plan"),
+        ("Doen jullie ook op- en afbouw?", "Nee. Een tent opzetten of een podium bouwen doen we niet. Tafels dekken, een bar inrichten en na afloop opruimen wel.", "plan"),
+        ("Wat is de Wtta?", "Een wet voor bedrijven die personeel uitlenen en inhuren. Vanaf 1 januari 2028 mag je alleen nog mensen inhuren bij een bedrijf dat mag uitlenen. Lees <a href=\"/crew-stories/wtta-personeel-inhuren/\">wat dat voor jou betekent</a>.", "regels"),
+        ("Wat moet ik zelf bewaren?", "Wie er bij je kwam werken en van welk bedrijf. Dat bewaar je minstens 7 jaar, gerekend vanaf het einde van het jaar waarin het werk stopt.", "regels"),
     ],
 }
 
@@ -789,17 +799,48 @@ WERKPUNTEN = {
 CONTACT = {
     "title": "Contact met TribeCrew: bel, app of mail Bradley",
     "desc": "Zoek je crew of wil je bij ons werken? Bel, app of mail Bradley van TribeCrew in Oss. Bekijk ook waar we nu werken: Veghel, Gemert, Tilburg en Zoelen.",
-    "lead": "Zoek je crew, of wil je bij ons werken? Kies hieronder wat bij je past. Je mag Bradley ook gewoon bellen of appen.",
+    "lead": "Twijfel je nog, of wil je het gewoon regelen? Eén appje is genoeg om te beginnen. Bradley leest het zelf.",
     "deuren": [
-        ("crew", "Voor opdrachtgevers", "Ik zoek <br>crew", "Je hoort binnen 24 uur of het kan.", "/personeel-nodig/"),
+        ("crew", "Voor opdrachtgevers", "Ik zoek <br>crew", "Binnen 24 uur weet je of het kan. Je zit nergens aan vast.", "#bericht"),
         ("werk", "Vanaf 17 jaar", "Ik wil <br>werken", "Een cv hoeft niet. Je hoort binnen 2 werkdagen van ons.", "/#aanmelden"),
     ],
     "plek_h2": "Hier zijn we <em>actief</em>",
     "plek_p": "Oss is onze thuisbasis. Op deze vier plekken staan we nu met onze crew.",
     "elders": "Is jouw feest of zaak ergens anders? Vraag het gerust. We zeggen eerlijk of het lukt.",
-    "bericht_h2": "Kort <em>is goed</em>",
-    "bericht_p": "Typ wat je wilt weten. Je bericht gaat via WhatsApp of mail, en Bradley leest het zelf.",
-    "over": [("Crew nodig", "crew voor mijn evenement of zaak"), ("Werken bij TribeCrew", "werken bij TribeCrew"), ("Iets anders", "")],
+    "bericht_h2": "Eén appje <em>en het loopt</em>",
+    "bericht_p": "Vul in wat je al weet, de rest komt later. Dit gebeurt er daarna:",
+    # waarde, tekst op de knop, onderwerp in het bericht, wat er daarna gebeurt
+    "over": [
+        ("crew", "Ik zoek crew", "crew voor mijn evenement of zaak", [
+            ("Binnen 24 uur antwoord", "Je hoort eerlijk of we het kunnen. Ook als het niet lukt."),
+            ("Een voorstel met de prijs", "Je ziet wie er komt, hoe laat en wat het kost."),
+            ("Jij beslist", "Pas als je ja zegt, plannen we de crew in."),
+        ]),
+        ("werk", "Ik wil werken", "werken bij TribeCrew", [
+            ("Binnen 2 werkdagen antwoord", "Je hoort van ons of er een plek is die bij je past."),
+            ("We maken kennis", "Je vertelt wat je leuk vindt en wanneer je kunt."),
+            ("Je eerste dienst", "Heb je nog weinig ervaring, dan loopt er iemand met je mee."),
+        ]),
+        ("anders", "Iets anders", "", [
+            ("Bradley leest je bericht", "Je komt niet in een keuzemenu terecht."),
+            ("Je krijgt antwoord", "Via WhatsApp of mail, net wat jij hebt gebruikt."),
+        ]),
+    ],
+    "twijfel_h2": "Twijfel <em>je nog?</em>",
+    "twijfel": [
+        ("crew", "Je zoekt crew", "inschenken", "Zet je aanvraag klaar", "#bericht", [
+            ("Zit ik meteen ergens aan vast?", "Nee. Je krijgt eerst een voorstel met de prijs, en daarna beslis je pas."),
+            ("Wat als mijn feest niet doorgaat?", "Tot 4 dagen vooraf annuleer je gratis."),
+            ("Wat als er iemand ziek wordt?", "Dan bellen we je meteen en zoeken we vervanging."),
+            ("Moet ik vooraf betalen?", "Nee. Je betaalt achteraf, binnen 14 dagen na de factuur."),
+        ]),
+        ("werk", "Je wilt werken", "buddy", "Meld je aan", "/#aanmelden", [
+            ("Ik heb nog nooit in de horeca gewerkt", "Dat is niet erg. Bij je eerste dienst loopt er een buddy met je mee."),
+            ("Ik kan maar één dag per week", "Dat is genoeg. Jij geeft zelf door wanneer je kunt."),
+            ("Heb ik een cv nodig?", "Nee. Heb je er wel een, dan maak je meer kans."),
+            ("Wanneer krijg ik mijn geld?", "Elke week staat je loon op je rekening."),
+        ]),
+    ],
     "faq": [
         ("Hoe snel krijg ik antwoord?", "Zoek je crew, dan hoor je binnen 24 uur of het kan. Heb je gesolliciteerd, dan reageren we binnen 2 werkdagen."),
         ("Kan ik langskomen?", "Ja, maar spreek het eerst even af. We zijn vaak op een klus, en dan sta je voor een dichte deur."),

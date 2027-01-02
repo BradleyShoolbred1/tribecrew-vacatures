@@ -188,14 +188,22 @@ if(soort)document.querySelectorAll('[data-app]').forEach(a=>{if(a.dataset.app!==
 /* Kort bericht aan Bradley (/contact/). Je verstuurt het zelf in WhatsApp of mail, de site bewaart niks */
 document.querySelectorAll('.berichtform').forEach(f=>{
   const el=f.elements,knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail'),fout=f.querySelector('.fout');
-  const zet=()=>{const o=f.querySelector('[name=over]:checked')?.value,n=el.naam.value.trim(),b=el.bericht.value.trim(),
-    t='Hoi Bradley,'+(o?' ik heb een vraag over '+o+'.':'')+(b?'\n\n'+b:'')+(n?'\n\nGroetjes, '+n:'');
+  const snel=f.querySelector('.snel'),vak=[['Wanneer',el.wanneer],['Waar',el.waar],['Gasten',el.gasten]];
+  const regels=()=>snel.hidden?[]:vak.filter(x=>x[1].value.trim()).map(x=>x[0]+': '+x[1].value.trim());
+  const zet=()=>{const k=f.querySelector('[name=over]:checked'),o=k.dataset.zin,n=el.naam.value.trim(),b=el.bericht.value.trim();snel.hidden=k.value!=='crew';
+    document.querySelectorAll('.daarna').forEach(d=>{d.hidden=d.dataset.voor!==k.value;d.firstElementChild.hidden=true});
+    const r=regels(),t='Hoi Bradley,'+(r.length?' ik zoek '+o+'.':o?' ik heb een vraag over '+o+'.':'')+(r.length?'\n\n'+r.join('\n'):'')+(b?'\n\n'+b:'')+(n?'\n\nGroetjes, '+n:'');
     knop.href='https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t);
-    mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Bericht via tribecrew.nl')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));if(b)fout.textContent=''};
-  const mag=e=>{zet();if(el.bericht.value.trim())return;e.preventDefault();fout.textContent='Typ eerst nog even je bericht.';el.bericht.focus()};
+    mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Bericht via tribecrew.nl')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));if(b||r.length)fout.textContent=''};
+  const mag=e=>{zet();if(el.bericht.value.trim()||regels().length)return;e.preventDefault();const crew=!snel.hidden;fout.textContent=crew?'Vul eerst nog even in wanneer of waar het is, of typ een bericht.':'Typ eerst nog even je bericht.';(crew?el.wanneer:el.bericht).focus()};
   knop.addEventListener('click',mag);mail.addEventListener('click',mag);f.addEventListener('input',zet);f.addEventListener('submit',e=>e.preventDefault());
   f.querySelector('.invul').hidden=false;addEventListener('pageshow',zet);zet();
 });
+
+/* Vaak gevraagd: kies een onderwerp, dan blijven alleen die vragen staan */
+document.querySelectorAll('.faqfilter').forEach(f=>{f.hidden=false;
+  const kies=()=>{let eerste=true;const w=f.querySelector(':checked').value;f.parentElement.querySelectorAll('details').forEach(d=>{const mag=!w||d.dataset.onderwerp===w;d.hidden=!mag;d.open=mag&&eerste;if(mag)eerste=false})};
+  f.addEventListener('change',kies);kies()});
 
 /* Rekenhulp voor klanten (/personeel-nodig/): gasten worden mensen, mensen worden een ruime schatting */
 const kost=document.querySelector('.kosten');
@@ -207,10 +215,10 @@ if(kost){
     kost.querySelectorAll('[type=range]').forEach(i=>{const w=i.value+' '+i.dataset.een;i.previousElementSibling.lastElementChild.textContent=w;i.setAttribute('aria-valuetext',w);i.style.setProperty('--v',(i.value-i.min)/(i.max-i.min)*100+'%')});
     let bed=Math.ceil(g/s.dataset.bed);const bar=Math.ceil(g/s.dataset.bar),cap=bed+bar>=8?1:0;bed-=cap;
     ploeg=[['Chief',chief],['Captain',cap],['Bediening',bed],['Bar',bar]].filter(x=>x[1]);
-    const uren=ploeg.reduce((n,x)=>n+x[1],0)*u,stap=uren*t.laag>=1000?100:50;
+    const som=i=>ploeg.reduce((n,x)=>n+x[1]*(t[x[0].toLowerCase()]||t.crew).split(',')[i],0)*u,stap=som(0)>=1000?100:50;
     q('.bonkop').textContent=s.nextElementSibling.textContent+', '+g+' gasten, '+u+' uur';
     q('.bon ul').replaceChildren(...ploeg.map(([a,b])=>{const l=document.createElement('li'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;l.append(x,y);return l}));
-    q('.som b').textContent=eu(Math.floor(uren*t.laag/stap)*stap)+' tot '+eu(Math.ceil(uren*t.hoog/stap)*stap)};
+    q('.som b').textContent=eu(Math.floor(som(0)/stap)*stap)+' tot '+eu(Math.ceil(som(1)/stap)*stap)};
   kost.addEventListener('input',reken);kost.addEventListener('submit',e=>e.preventDefault());
   q('.neem').addEventListener('click',()=>{const f=document.querySelector('.meldform.aanvraag');
     f.querySelectorAll('[data-rol]').forEach(i=>{i.value=(ploeg.find(x=>x[0]===i.dataset.rol)||[0,0])[1]});

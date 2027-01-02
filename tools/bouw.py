@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blog import ARTIKELEN, BLOGPAGINA, VERHAALVRAGEN, VERHALEN  # noqa: E402
+from blog import ARTIKELEN, NIEUWS, BLOGPAGINA, VERHAALVRAGEN, VERHALEN  # noqa: E402
 from inhoud import (CONTACT, KLANTEN, Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED, WERKPUNTEN)
 
@@ -129,7 +129,7 @@ def kruimel_ld(crumbs):
 
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": v, "acceptedAnswer": {"@type": "Answer", "text": tekst(a)}} for v, a in items]}
+        {"@type": "Question", "name": v, "acceptedAnswer": {"@type": "Answer", "text": tekst(a)}} for v, a, *_ in items]}
 
 
 # ------------------------------------------------------------------ bouwstenen
@@ -256,18 +256,18 @@ def meldform(f=""):
 def kostenhulp():
     """Klant maakt een schatting: hoeveel mensen ongeveer, en een ruime band voor de kosten. Nooit een tarief tonen.
     Zonder javascript blijft het voorbeeld staan; js/site.js rekent met dezelfde getallen verder."""
-    s, regels, (laag, hoog) = KLANTEN["regelstart"], KLANTEN["regel"], KLANTEN["schatting"]
+    s, regels, rp = KLANTEN["regelstart"], KLANTEN["regel"], KLANTEN["richtprijs"]
     rg = next(x for x in regels if x[0] == s["soort"])
     bed, bar = -(-s["gasten"] // rg[2]), -(-s["gasten"] // rg[3])
     cap = int(bed + bar >= 8)
-    uren = (bed + bar) * s["uren"]
     bed -= cap
-    stap = 100 if uren * laag >= 1000 else 50
+    som = lambda i: ((bed + bar) * rp["crew"][i] + cap * rp["captain"][i]) * s["uren"]
+    stap = 100 if som(1) >= 1000 else 50
     eu = lambda n: "€" + f"{n:,}".replace(",", ".")
     rij = [(cap, "Captain")] * cap + [(bed, "Bediening"), (bar, "Bar")]
     soort = "".join(f'<label><input type="radio" name="ksoort" value="{w}" data-bed="{a}" data-bar="{b}"{" checked" if w == s["soort"] else ""}><span>{e(n)}</span></label>' for w, n, a, b in regels)
     schuif = lambda naam, tekst, lo, hi, st, v, eenheid: f'<label class="schuif"><span>{tekst} <output>{v} {eenheid}</output></span><input type="range" name="{naam}" min="{lo}" max="{hi}" step="{st}" value="{v}" data-een="{eenheid}"></label>'
-    return f'''<form class="kosten" id="kosten" data-laag="{laag}" data-hoog="{hoog}">
+    return f'''<form class="kosten" id="kosten" {" ".join(f'data-{n}="{x[1]},{x[2]}"' for n, x in rp.items())}>
     <div class="knop"><h3>Maak een schatting</h3><div class="draai" hidden>
       <fieldset><legend>Wat wordt het?</legend><div class="chips drie">{soort}</div></fieldset>
       {schuif("gasten", "Hoeveel gasten", 20, 400, 10, s["gasten"], "gasten")}{schuif("uren", "Hoe lang werkt de crew", 3, 12, 1, s["uren"], "uur")}
@@ -275,7 +275,7 @@ def kostenhulp():
       <p class="klein">Dit is een ruime schatting voor een gewone dag, zonder btw en reiskosten. Je kunt er geen rechten aan ontlenen. De echte prijs staat in je voorstel.</p></div>
     <div class="bon"><small class="bonkop">{rg[1]}, {s["gasten"]} gasten, {s["uren"]} uur</small>
       <ul>{"".join(f"<li><span>{e(a)}</span><b>{n}</b></li>" for n, a in rij)}</ul>
-      <div class="som" aria-live="polite"><span>Reken ongeveer op</span><b>{eu(uren * laag // stap * stap)} tot {eu(-(-uren * hoog // stap) * stap)}</b></div>
+      <div class="som" aria-live="polite"><span>Reken ongeveer op</span><b>{eu(som(1) // stap * stap)} tot {eu(-(-som(2) // stap) * stap)}</b></div>
       <a class="btn p neem" href="#aanvraag">Zet dit in mijn aanvraag</a></div>
   </form>'''
 
@@ -316,7 +316,7 @@ def met_vormen(html):
     n = iter(VORMEN)
 
     def zet(m):
-        if not re.search(r'<div class="kop"><div>(?:<span class="eb[^>]*>[^<]*</span>)?<h2>(?:(?!</h2>).)*</h2></div>\s*</div>', m.group(2)):
+        if not re.search(r'<div class="kop"><div>(?:<span class="eb[^>]*>[^<]*</span>)?<h2>(?:(?!</h2>).)*</h2></div>(?:<p class="hulp">.*?</p>)?\s*</div>', m.group(2)):
             return m.group(0)
         v = next(n, None)
         if not v:
@@ -326,7 +326,7 @@ def met_vormen(html):
         if re.search(r'class="(?:tijdlijn|solrij|toog vanaf)', m.group(2)):  # losse tekst zonder kaart: naast de inhoud blijven
             v += " los"
         # direct na de titel: zo begint de vorm op de hoogte van de foto's of kaarten waar hij achter zit
-        i = re.search(r'<div class="kop"><div>.*?</h2></div>\s*</div>', m.group(2), flags=re.S).end()
+        i = re.search(r'<div class="kop"><div>.*?</h2></div>(?:<p class="hulp">.*?</p>)?\s*</div>', m.group(2), flags=re.S).end()
         return f'{m.group(1)}{m.group(2)[:i]}<i class="vorm v-{v}" aria-hidden="true"></i>{m.group(2)[i:]}'
     return re.sub(r'(<section[^>]*>)(.*?</section>)', zet, html, flags=re.S)
 
@@ -429,11 +429,20 @@ def vac_rel(behalve=None):
                vier=behalve is None)
 
 
+FAQSOORT = [("prijs", "Prijs en betalen"), ("plan", "Plannen"), ("crew", "De crew"), ("regels", "Regels")]
+
+
 def faq(items, titel="Vaak gevraagd"):
-    d = "".join(f'<details><summary>{e(v)}</summary><div><p>{a}</p></div></details>' for v, a in items)
+    """Vragen als (vraag, antwoord) of (vraag, antwoord, soort). Met soorten komen er filterknoppen boven (js/site.js)."""
+    d = "".join(f'<details name="vraag"{" open" if i == 0 else ""}{f' data-onderwerp="{x[2]}"' if len(x) > 2 else ""}><summary>{e(x[0])}</summary><div><p>{x[1]}</p></div></details>' for i, x in enumerate(items))
+    filt = ""
+    if any(len(x) > 2 for x in items):
+        knop = "".join(f'<label><input type="radio" name="faqsoort" value="{w}"{" checked" if w == "prijs" else ""}><span>{n}</span></label>' for w, n in [*FAQSOORT, ("", "Alles")])
+        filt = f'<div class="chips faqfilter" role="group" aria-label="Kies een onderwerp" hidden>{knop}</div>'
+    app = e(f'https://wa.me/{GEG["wa"]}?text={quote("Hoi Bradley, ik heb een vraag.")}')
     return f'''<section class="na" id="vragen"><div class="w">
-  <div class="kop"><div><h2>{titel}</h2></div></div>
-  <div class="faq">{d}</div>
+  <div class="kop"><div><h2>{titel}</h2></div><p class="hulp"><b>Staat je vraag er niet bij?</b>Stel hem gerust aan Bradley.<span><a class="btn p" href="{app}" target="_blank" rel="noopener">App je vraag</a><a href="tel:{GEG["tel"]}">Of bel {GEG["whatsapp"]}</a></span></p></div>
+  <div class="faq">{filt}{d}</div>
 </div></section>'''
 
 
@@ -774,6 +783,12 @@ def blogkaarten(behalve=None):
     return rel(k)
 
 
+def nieuwskaarten():
+    """Nieuws met foto en datum. De nieuwste staat groot bovenaan."""
+    k = "".join(f'<article class="kaart klik"><figure>{foto(a["foto"])}</figure><div><small>{e(a["eb"])}, {datum_nl(a["datum"])}</small><h3><a href="/crew-stories/{a["slug"]}/">{e(a["h1"])}</a></h3><p>{e(a["kort"])}</p><span class="meer">Lees verder</span></div></article>' for a in NIEUWS)
+    return f'<div class="nieuws">{k}</div>'
+
+
 def vertel_link():
     bericht = "Hoi Bradley, ik wil mijn verhaal vertellen voor de site.\n\n" + "\n\n".join(f"{i}. {x}" for i, x in enumerate(VERHAALVRAGEN, 1))
     return e(f'https://wa.me/{GEG["wa"]}?text={quote(bericht)}')
@@ -1082,11 +1097,15 @@ def paginas():
                   + sectie("Van eerste appje tot de eerste gast", f'''<ol class="toog vanaf">{stappen}</ol>
   <div class="wijjij"><div class="wij"><h3>Dit regelen wij</h3>{lijst(k["wij"])}</div><div class="jij"><h3>Dit horen we graag van jou</h3>{lijst(k["jij"])}</div>{tegel("pauze")}</div>''', na=False)
                   + sectie("En als het anders loopt?", '<ul class="twijfels">' + "".join(f"<li><q>{e(a)}</q><p>{e(x)}</p></li>" for a, x in k["alsdan"]) + "</ul>", na=False)
-                  + sectie("Wat kost het?", f'''<p class="lead prijslead">Elke avond is anders, dus je krijgt een voorstel dat bij jouw dienst past. Je ziet de prijs voordat je ja zegt. Wil je alvast een idee? Maak hier een schatting.</p>
+                  + sectie("Wat kost het?", f'''<p class="lead prijslead">Elke avond is anders, dus je krijgt een voorstel dat bij jouw dienst past. Je ziet de prijs voordat je ja zegt. Wil je alvast een idee? Hier kun je ongeveer op rekenen.</p>
+  <dl class="richtprijs">{"".join(f'<div class="r-{w}"><dt>{e(n)}<small>{e(x)}</small></dt><dd>€{a} tot €{b}<small>ongeveer, per persoon per uur</small></dd></div>' for w, (n, a, b, x) in k["richtprijs"].items())}</dl>
   {kostenhulp()}
   <div class="prijs"><div><h3>Hier hoef je niet over na te denken</h3>
   <dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["zonder"])}</dl></div>
   <div class="afzeg"><h3>Toch afzeggen?</h3><ol>{"".join(f"<li><small>{e(a)}</small><b>{e(c)}</b><p>{e(x)}</p></li>" for a, c, x in k["afzeggen"])}</ol></div></div>''', vlak=True)
+                  + f'''<section id="wtta"><div class="w"><h2 class="grootkop">{k["wtta_h2"]}</h2><p class="lead">{e(k["wtta_p"])}</p>
+  <ol class="wtta">{"".join(f"<li><small>{e(a)}</small><h3>{e(b)}</h3><p>{e(c)}</p><p class=\"wij\">{e(d)}</p></li>" for a, b, c, d in k["wtta"])}</ol>
+  <p class="bronregel">Dit is een korte uitleg van 2 januari 2027. Alles staat op <a href="https://www.toelatinguitleenmarkt.nl/inleners" target="_blank" rel="noopener">toelatinguitleenmarkt.nl</a>, de site van de overheid. Of lees <a href="/crew-stories/wtta-personeel-inhuren/">ons artikel over de Wtta</a>.</p></div></section>'''
                   + f'''<section id="aanvraag"><div class="w">
   <div class="kop"><div><span class="eb y">Aanvraag</span><h2>Stel je aanvraag samen</h2></div>
     <p class="lead">Vul in wat je al weet. Je appje schrijft zichzelf en jij verstuurt het in WhatsApp.</p></div>
@@ -1106,7 +1125,9 @@ def paginas():
     hoi = e(f'https://wa.me/{GEG["wa"]}?text={quote("Hoi Bradley, ik heb een vraag.")}')
     deuren = "".join(f'''<a class="deur d-{n}" href="{u}"><small>{e(t)}</small><span><b>{h}</b><em>{e(x)}</em><i aria-hidden="true">→</i></span></a>''' for n, t, h, x, u in k["deuren"])
     plek = "".join(f"<div><dt>{e(t)}</dt><dd>{e(x)}</dd></div>" for t, x in WERKGEBIED["info"])
-    over = "".join(f'<label><input type="radio" name="over" value="{e(z)}"><span>{e(t)}</span></label>' for t, z in k["over"])
+    over = "".join(f'<label><input type="radio" name="over" value="{w}" data-zin="{e(z)}"{" checked" if w == "crew" else ""}><span>{e(t)}</span></label>' for w, t, z, _ in k["over"])
+    daarna = "".join(f'<div class="daarna" data-voor="{w}"><h3>{e(t)}</h3><ol>{"".join(f"<li><b>{e(a)}</b><p>{e(x)}</p></li>" for a, x in st)}</ol></div>' for w, t, _, st in k["over"])
+    twijfel = "".join(f'''<article class="t-{w}"><figure>{foto(f)}</figure><div><h3>{e(t)}</h3><dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in q)}</dl><a class="btn" href="{u}">{e(b)}</a></div></article>''' for w, t, f, b, u, q in k["twijfel"])
     soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u, _ in SOCIALS)
     P.append(dict(pad="contact/", key="contact", nav="Contact", title=k["title"], desc=k["desc"], preload="/img/bradley.webp",
                   ld=[{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact", "url": SITE + "/contact/", "about": {"@id": ORG_ID}}, kruimel_ld(cr), faq_ld(k["faq"])],
@@ -1119,17 +1140,19 @@ def paginas():
       <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail</small><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></div></li></ul></div></div>
   <div class="deuren">{deuren}</div></div>
 </div></div>
-<section id="actief"><div class="w"><div class="actief"><div><h2>{k["plek_h2"]}</h2><p class="lead">{e(k["plek_p"])}</p><dl>{plek}</dl><p>{e(k["elders"])}</p></div>{kaart_plekken(los=True)}</div></div></section>
-<section id="bericht" class="berichtvlak"><div class="w"><div class="tweeluik"><div><h2>{k["bericht_h2"]}</h2><p class="lead">{e(k["bericht_p"])}</p>
-    <dl class="adresblok"><div><dt>Adres</dt><dd>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</dd></div><div><dt>KvK</dt><dd>{GEG["kvk"]}</dd></div><div><dt>Volg ons</dt><dd class="volg">{soc}</dd></div></dl></div>
+<section id="bericht" class="berichtvlak"><div class="w"><div class="tweeluik"><div><h2>{k["bericht_h2"]}</h2><p class="lead">{e(k["bericht_p"])}</p>{daarna}</div>
   <form class="berichtform" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" method="dialog" novalidate><p class="tab"><span>Bericht</span><b>Aan: Bradley</b></p><div class="vak">
     <div class="invul" hidden><fieldset><legend>Waar gaat het over?</legend><div class="chips">{over}</div></fieldset>
+      <div class="snel"><label>Wanneer<input type="text" name="wanneer" maxlength="60" autocomplete="off" placeholder="12 juni"></label><label>Waar<input type="text" name="waar" maxlength="60" autocomplete="off" placeholder="Veghel"></label><label>Gasten<input type="text" name="gasten" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="80"></label></div>
       <label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label>
-      <label>Je bericht<textarea name="bericht" rows="4" maxlength="800" placeholder="Vertel kort wat je wilt weten"></textarea></label></div>
+      <label>Je bericht<textarea name="bericht" rows="3" maxlength="800" placeholder="Vertel kort wat je zoekt of wilt weten"></textarea></label></div>
     <p class="fout" role="alert"></p>
     <a class="wabtn wa ph-no-capture" href="{hoi}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Open je bericht in WhatsApp</span></a>
     <p class="meldnoot">Je verstuurt het zelf in WhatsApp. Deze site bewaart niks. Liever mailen? <a class="meldmail ph-no-capture" href="mailto:{GEG["email"]}">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p></div></form>
-</div></div></section>'''
+</div></div></section>
+<section id="twijfel"><div class="w"><h2 class="grootkop">{k["twijfel_h2"]}</h2><div class="overstreep">{twijfel}</div></div></section>
+<section id="actief"><div class="w"><div class="actief"><div><h2>{k["plek_h2"]}</h2><p class="lead">{e(k["plek_p"])}</p><dl>{plek}</dl><p>{e(k["elders"])}</p></div>{kaart_plekken(los=True)}</div>
+  <dl class="adresblok breed"><div><dt>Adres</dt><dd>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</dd></div><div><dt>KvK</dt><dd>{GEG["kvk"]}</dd></div><div><dt>Volg ons</dt><dd class="volg">{soc}</dd></div></dl></div></section>'''
                   + faq(k["faq"]), wa=""))
 
     # crew stories: opgezet als een tijdschrift, met de mensen eerst en daarna de tips
@@ -1139,20 +1162,25 @@ def paginas():
                   body=f'''<div class="phero blad"><div class="w">
   {kruimel([H, B])}
   <h1>{BLOGPAGINA["h1"]}</h1>
-  <div class="bladbalk"><p>{e(BLOGPAGINA["lead"])}</p><nav aria-label="Op deze pagina"><a href="#mensen">Onze mensen</a><a href="#tips">Tips</a><a href="#vertel">Vertel jouw verhaal</a></nav></div>
+  <div class="bladbalk"><p>{e(BLOGPAGINA["lead"])}</p><nav aria-label="Op deze pagina"><a href="#nieuws">Nieuws</a><a href="#mensen">Onze mensen</a><a href="#tips">Tips</a><a href="#vertel">Vertel jouw verhaal</a></nav></div>
   {uitgelicht()}
 </div></div>'''
+                  + sectie("Nieuws uit <em>de horeca</em>", nieuwskaarten(), id_="nieuws", na=False)
                   + sectie("Echte mensen <em>onze mensen</em>", mensen_blok(), id_="mensen", na=False)
                   + sectie("Tips voor <em>op de vloer</em>", blogkaarten(), id_="tips")
                   + f'''<section id="vertel" class="vertelband"><div class="w"><span class="eb">Werk je bij ons?</span><h2>Vertel <em>jouw verhaal</em></h2>
     <p>Tik op de knop en er staan vijf vragen klaar in WhatsApp. Je leest je verhaal zelf na voordat het online komt.</p>
     <a class="btn" href="{vertel_link()}" target="_blank" rel="noopener">Begin in WhatsApp</a></div></section>'''))
-    for a in ARTIKELEN:
+    for a in NIEUWS + ARTIKELEN:
         cr = [H, B, (a["h1"], f'/crew-stories/{a["slug"]}/')]
         P.append(dict(pad=f'crew-stories/{a["slug"]}/', nav="Crew stories", title=a["title"], desc=a["desc"], preload=f'/img/{a["foto"]}.webp',
                       ld=[blog_ld(a, a["foto"] + ".webp"), kruimel_ld(cr)],
                       body=phero(cr, a["eb"], e(a["h1"]), e(a["lead"]), foto=(a["foto"] + ".webp", FOTO_ALT[a["foto"]]), eby=True)
-                      + artikel(a) + sectie("Lees ook", blogkaarten(a["slug"]))))
+                      + artikel(a) + sectie("Lees ook", blogkaarten(a["slug"]))
+                      + ('''<section class="vertelband"><div class="w"><span class="eb">Crew nodig?</span><h2>Zoek je mensen <em>voor je zaak of feest?</em></h2>
+    <p>Vertel wat je zoekt. Binnen 24 uur hoor je of het kan, en je ziet de prijs voordat je ja zegt.</p>
+    <a class="btn" href="/personeel-nodig/">Bekijk hoe het werkt</a></div></section>''' if a.get("voor") == "klant" else ""),
+                      **({"wa": ""} if a.get("voor") == "klant" else {})))
     for a in VERHALEN:
         cr = [H, B, (a["h1"], f'/crew-stories/{a["slug"]}/')]
         P.append(dict(pad=f'crew-stories/{a["slug"]}/', nav="Crew stories", title=a["title"], desc=a["desc"], preload=f'/img/{a["img"]}',

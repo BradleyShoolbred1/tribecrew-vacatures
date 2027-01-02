@@ -6,10 +6,10 @@ de foto's met tools/afbeeldingen.py klaarmaken. Zolang iemand niets heeft vertel
 """
 
 BLOGPAGINA = {
-    "title": "Crew stories: verhalen en tips uit de horeca | TribeCrew",
-    "desc": "Verhalen van de crew en tips voor je dienst. Lees hoe je bier tapt, wie wat doet achter een festivalbar en wat je meeneemt naar je eerste dienst.",
+    "title": "Crew stories: nieuws, verhalen en tips uit de horeca",
+    "desc": "Nieuws uit de horeca, verhalen van de crew en tips voor je dienst. Lees wat er verandert voor opdrachtgevers en wat je meeneemt naar je eerste dienst.",
     "h1": "Het leven <em>op de vloer</em>",
-    "lead": "Verhalen van de mensen die bij ons werken, en tips voor je eigen dienst.",
+    "lead": "Nieuws uit de horeca, verhalen van de mensen die bij ons werken en tips voor je eigen dienst.",
 }
 
 # Vragen die klaarstaan in WhatsApp als een crewlid zijn verhaal wil vertellen
@@ -36,6 +36,26 @@ VERHALEN = [
                 "Je kent het misschien: je komt op een klus en je kent niemand. Dan wordt het een lange avond. Daarom werk ik met een vaste groep mensen die elkaar leert kennen.",
                 "Een goed team en een volle tent, daar doe ik het voor. Je komt me gewoon tegen op de vloer."]),
         ],
+    },
+]
+
+# Nieuws: de nieuwste bovenaan. "voor": "klant" geeft onderaan een knop naar Crew nodig in plaats van het aanmeldformulier. Alleen feiten met een officiële bron, met de datum erbij. Geen beloftes over onze eigen toelating.
+NIEUWS = [
+    {
+        "slug": "wtta-personeel-inhuren", "voor": "klant", "foto": "duo", "foto2": "buffet", "datum": "2027-01-02", "eb": "Voor opdrachtgevers",
+        "title": "Wtta 2027: dit verandert er als je personeel inhuurt",
+        "desc": "Sinds 1 januari 2027 geldt de Wtta. Lees wat je als opdrachtgever in de horeca nu moet opschrijven en wat er op 1 juli 2027 en 1 januari 2028 verandert.",
+        "h1": "Huur je personeel in? Dit verandert er",
+        "lead": "Sinds 1 januari 2027 is er een nieuwe wet: de Wtta. Huur je mensen in voor je zaak of evenement, dan krijg je er ook mee te maken.",
+        "kort": "De Wtta geldt ook voor bedrijven die mensen inhuren. Dit moet je nu doen, en dit komt er nog aan.",
+        "tekst": [
+            ("Wat is de Wtta?", ["Voluit is het de Wet toelating terbeschikkingstelling van arbeidskrachten. Een bedrijf dat personeel uitleent, heeft daar straks toestemming voor nodig. Die toestemming heet een toelating, en je vraagt hem aan bij de Nederlandse Autoriteit Uitleenmarkt (NAU).", "De wet gaat dus over de uitlener, maar ook over jou als je mensen inhuurt."]),
+            ("Dit moet je nu al doen", ["Schrijf in je administratie op wie je inhuurt en van welk bedrijf diegene komt. Doe dat uiterlijk op de dag dat het werk begint. Je bewaart het minstens 7 jaar, gerekend vanaf het einde van het jaar waarin het werk stopt.", "Huur je crew bij ons, dan krijg je de namen voordat de dienst begint. Zet ze meteen in je administratie, dan ben je klaar."]),
+            ("Dit komt er nog aan", ["<ul><li><b>1 juli 2027:</b> naar verwachting gaat het openbare register open. Daarin zoek je op of een bedrijf personeel mag uitlenen.</li><li><b>1 januari 2028:</b> vanaf dan mag je alleen nog mensen inhuren bij een bedrijf met een toelating of een ontheffing, of bij een bedrijf dat onder de overgangsregeling valt. De Arbeidsinspectie controleert dat.</li></ul>", "Huur je dan toch in bij een bedrijf dat niet mag uitlenen, dan kun je zelf ook een boete krijgen."]),
+            ("Vraag wie de werkgever is", ["Soms zit er een bedrijf tussen. Dat heet doorlenen. Dan moeten alle bedrijven in die rij aan de regels voldoen. Vraag dus altijd bij wie iemand in dienst is.", "Bij ons is dat Staffable, onze payroller. De regels gelden voor hen en voor ons. Wil je weten hoe het ervoor staat? Vraag het gerust aan Bradley, dan krijg je eerlijk antwoord."]),
+            ("Werk je bij ons?", ["Dan hoef jij voor deze wet niks aan te vragen. Dat is werk voor de bedrijven. Hoe je contract en je loon geregeld zijn, lees je op de pagina over <a href=\"/staffable/\">Staffable</a>."]),
+        ],
+        "bron": 'Dit is een korte uitleg van 2 januari 2027 en geen juridisch advies. Alles staat bij de <a href="https://www.toelatinguitleenmarkt.nl/inleners" target="_blank" rel="noopener">NAU</a> en op het <a href="https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-het-uitlenen-en-inlenen-van-personeel-wtta/" target="_blank" rel="noopener">Ondernemersplein</a>.',
     },
 ]
 
