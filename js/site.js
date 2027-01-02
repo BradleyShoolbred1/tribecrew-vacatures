@@ -119,7 +119,7 @@ const leesPlan=zin=>{
   else if(/overmorgen|(?:^|[^\p{L}])morgen(?!\p{L})/u.test(t)){const d=new Date(nu);d.setDate(d.getDate()+(/overmorgen/.test(t)?2:1));u.datum=iso(d)}
   const pl=zin.match(/(?:^|[^\p{L}])(?:in|te|bij)\s+((?:(?:Den|De|Sint|Berg|'s)[ -])?\p{Lu}[\p{L}-]{2,})/u)||zin.match(/(?:^|[^\p{L}])(veghel|gemert|tilburg|zoelen|oss|den bosch|eindhoven|uden|helmond|breda|nijmegen|boxtel|schijndel)(?!\p{L})/iu);
   if(pl&&!/^(jan|feb|maa|apr|mei|jun|jul|aug|sep|okt|nov|dec|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)/i.test(pl[1]))u.plaats=pl[1].replace(/(^|[ ])(\p{L})/gu,(a,b,c)=>b+c.toUpperCase());
-  u.feestdag=/kerst|koningsdag|nieuwjaar|pasen|paasdag|pinkster|hemelvaart/.test(t);u.bouw=/opbouw|afbouw|tent opzetten|podium/.test(t);u.cocktail=/cocktail|barista|koffiebar/.test(t);
+  u.feestdag=/kerst(?!-?\s?(?:borrel|diner|feest|markt|party|lunch))|koningsdag|nieuwjaarsdag|pasen|paasdag|pinkster|hemelvaart/.test(t);u.bouw=/opbouw|afbouw|tent opzetten|podium/.test(t);u.cocktail=/cocktail|barista|koffiebar/.test(t);
   return u};
 const DICHTBIJ=/^(veghel|gemert|tilburg|zoelen|oss)$/i;
 
@@ -252,7 +252,8 @@ if(kost){
     if(u>12)r.push('Langer dan 12 uur achter elkaar mag niemand werken. Dan wisselen we de ploeg af.');
     if(p.datum){const over=Math.round((new Date(p.datum+'T12:00')-new Date(new Date().setHours(12,0,0,0)))/864e5);if(over<7)r.push('Dat is al snel. Bel Bradley even, dan weet je meteen of het nog lukt.')}
     if(p.plaats&&!DICHTBIJ.test(p.plaats))r.push('In '+p.plaats+' hebben we nog geen vaste plek. Vraag het gerust, dan kijken we of het past.');
-    if(p.feestdag)r.push('Op een feestdag ligt de prijs hoger dan hier staat. In je voorstel zie je hoeveel.');
+    /* feestdagen van 2027: 1 januari, Pasen, Koningsdag, Hemelvaart, Pinksteren en Kerst; vaste dagen gelden elk jaar */
+    if(p.datum?/-(01-01|04-27|12-25|12-26)$|^2027-(03-2[89]|05-06|05-1[67])$/.test(p.datum):p.feestdag)r.push('Op een feestdag ligt de prijs hoger dan hier staat. In je voorstel zie je hoeveel.');
     if(p.cocktail)r.push('Een cocktailbartender of barista kan in overleg. Zet het in je aanvraag.');
     if(mens>=15)r.push('Dit is een grote ploeg en we zijn net begonnen. Vraag het op tijd aan, dan zeggen we eerlijk of het lukt.');
     if(heeft('Bar')&&!heeft('Runner')&&g>=150)r.push('Met zoveel gasten is een runner slim. Dan hoeft niemand achter de bar weg om een vat of glazen te halen.');
