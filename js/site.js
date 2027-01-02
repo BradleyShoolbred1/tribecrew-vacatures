@@ -46,9 +46,9 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 
 /* Aanmelden: keuzes en naam in het WhatsApp-bericht zetten. Er gaat niks naar deze site. */
 document.querySelectorAll('.meldform:not(.aanvraag)').forEach(f=>{
-  const knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail'),vb=f.querySelector('.voorbeeld'),ok=f.querySelector('.gelukt'),tip=f.querySelector('.tip');
+  const knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail'),vb=f.querySelector('.voorbeeld'),ok=f.querySelector('.gelukt'),tip=f.querySelector('.tip'),cvtip=f.querySelector('.cvtip');
   /* Alleen met toestemming (js/cookies.js). Nooit de naam, leeftijd of woonplaats zelf, alleen of het veld is ingevuld. */
-  const meet=n=>{const d=new FormData(f);window.posthog?.capture?.(n,{functies:d.getAll('functie'),zoekt:d.get('zoek')||null,samen:!!d.get('samen'),
+  const meet=n=>{const d=new FormData(f);window.posthog?.capture?.(n,{functies:d.getAll('functie'),zoekt:d.get('zoek')||null,samen:!!d.get('samen'),cv:!!d.get('cv'),
     naam_ingevuld:!!(d.get('naam')||'').trim(),leeftijd_ingevuld:!!(d.get('leeftijd')||'').trim(),plaats_ingevuld:!!(d.get('plaats')||'').trim()})};
   const zet=()=>{
     const d=new FormData(f),fu=d.getAll('functie'),echt=fu.filter(x=>x!=='Weet ik nog niet');
@@ -60,14 +60,18 @@ document.querySelectorAll('.meldform:not(.aanvraag)').forEach(f=>{
     if(d.get('samen'))t.push('Ik kom graag samen met een vriend of vriendin.');
     if(jaar)t.push('Ik ben '+jaar+' jaar.');
     if(plaats)t.push('Ik woon in '+plaats+'.');
-    t.push(naam?'Mijn naam is '+naam+'.':'Mijn naam is ');
+    const cv=!!d.get('cv'),slot=naam?'Mijn naam is '+naam+'.':'Mijn naam is ',post=[...t,...(cv?['Mijn cv zit in de bijlage.']:[]),slot];
+    if(cv)t.push('Mijn cv stuur ik hierna in dit gesprek.');
+    t.push(slot);
+    /* Een WhatsApp-link kan geen bestand meesturen: dus uitleggen hoe het wel gaat */
+    cvtip.textContent=cv?'Verstuur eerst je appje. Stuur daarna je cv in hetzelfde gesprek, met het plusje of de paperclip. Een foto van je cv is ook goed.':'';
     /* Vriendelijke tip bij de leeftijd, houdt niemand tegen */
     tip.textContent=jaar.length<2||jaar>16&&jaar<80?'':jaar<17?'Je kunt bij ons beginnen vanaf 17 jaar. App gerust, dan kijken we wat er kan.':'Klopt je leeftijd?';
     /* Laat zien wat er verstuurd wordt, zodra er iets is ingevuld */
-    vb.hidden=!(fu.length||zoek||jaar||plaats||naam||d.get('samen'));vb.lastElementChild.textContent=t.join('\n')+(naam?'':'…');
+    vb.hidden=!(fu.length||zoek||jaar||plaats||naam||cv||d.get('samen'));vb.lastElementChild.textContent=t.join('\n')+(naam?'':'…');
     const b=encodeURIComponent(t.join('\n'));
     knop.href='https://wa.me/'+f.dataset.wa+'?text='+b;
-    mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Aanmelding TribeCrew')+'&body='+b;
+    mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Aanmelding TribeCrew')+'&body='+encodeURIComponent(post.join('\r\n'));
   };
   f.elements.leeftijd.addEventListener('input',e=>{const s=e.target.value.replace(/\D/g,'');if(s!==e.target.value)e.target.value=s});
   /* 'Weet ik nog niet' en een gekozen functie sluiten elkaar uit */
@@ -90,7 +94,7 @@ document.querySelectorAll('.meldform:not(.aanvraag)').forEach(f=>{
   /* Zonder naam: één keer vragen, daarna mag het gewoon */
   let gevraagd=false;
   knop.addEventListener('click',e=>{if(!f.elements.naam.value.trim()&&!gevraagd){e.preventDefault();gevraagd=true;ok.textContent='Vul je naam nog even in, dan weten we wie je bent. Liever niet? Tik dan nog een keer op de knop.';f.elements.naam.focus();return}
-    ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je appje. Gebeurt er niks? Stuur dan een mail via de link hieronder.';meet('whatsapp_geopend')});
+    ok.textContent='WhatsApp gaat open. Druk daar nog op versturen, dan hebben wij je appje. '+(f.elements.cv.checked?'Stuur daarna je cv erachteraan. ':'')+'Gebeurt er niks? Stuur dan een mail via de link hieronder.';meet('whatsapp_geopend')});
   mail.addEventListener('click',()=>meet('mail_geopend'));
   f.addEventListener('change',()=>meet('aanmelden_begonnen'),{once:true});
   /* Knop bij een vacature: die functie staat alvast aangevinkt */

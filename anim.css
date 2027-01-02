@@ -13,8 +13,8 @@ html.anim .btn:active{transform:scale(.96)!important}
 html.anim .wabtn{position:relative}
 html.anim .wabtn svg{transition:transform .45s cubic-bezier(.34,1.6,.5,1)}
 html.anim .wabtn:hover svg{transform:rotate(-12deg) scale(1.08)}
-html.anim .wabtn::after{content:"";position:absolute;left:18px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:2px solid #25d366;opacity:0;pointer-events:none}
-html.anim .wabtn:hover::after{animation:ring 1.2s ease-out infinite}
+html.anim .wabtn::before{content:"";position:absolute;left:18px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:2px solid #25d366;opacity:0;pointer-events:none}
+html.anim .wabtn:hover::before{animation:ring 1.2s ease-out infinite}
 @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
 
 /* magnetische knoppen (alleen met muis) */

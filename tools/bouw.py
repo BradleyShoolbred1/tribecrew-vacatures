@@ -244,7 +244,8 @@ def meldform(f=""):
     <div class="fstap twee">
     <div class="velden"><label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label><label>Je leeftijd<input type="text" name="leeftijd" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2"></label><label>Je woonplaats<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label></div>
     <p class="tip" role="status"></p>
-    <div class="chips samen"><label><input type="checkbox" name="samen" value="1"><span>Ik meld me samen met iemand aan</span></label></div>
+    <div class="chips samen"><label><input type="checkbox" name="cv" value="1"><span>Ik stuur mijn cv mee</span></label><label><input type="checkbox" name="samen" value="1"><span>Ik meld me samen met iemand aan</span></label></div>
+    <p class="cvtip" role="status"></p>
     <div class="voorbeeld ph-no-capture" hidden><small>Dit appje staat straks klaar</small><p></p></div>
     <button type="submit" hidden>Meld je aan</button>
     <a class="wabtn wa ph-no-capture" href="{e(wa(f))}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Meld je aan via WhatsApp</span></a>
