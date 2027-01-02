@@ -23,7 +23,11 @@ const dicht=()=>{if(!balk)return;balk.remove();balk=null;if(vorige)vorige.focus(
 const kies=stat=>{const oud=lees();try{localStorage.setItem(SLEUTEL,JSON.stringify({v:VERSIE,stat,t:Date.now()}))}catch{}
   dicht();stand();if(stat)laad();else if(oud&&oud.stat&&PH){try{Object.keys(localStorage).filter(k=>/^(ph_|__ph)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}location.reload()}};
 const open=vanKnop=>{if(balk)return;balk=document.createElement('section');balk.className='cookies';balk.setAttribute('aria-label','Cookies');
-  balk.innerHTML='<p><b>Cookies</b>We bewaren alleen wat nodig is, zoals je keuze voor licht of donker. '+(PH?'Mogen we ook meten hoe je de site gebruikt? Daar maken we hem beter van. Wat je typt, zien we niet.':'Mogen we later ook meten hoe de site gebruikt wordt?')+' <a href="/cookies/">Lees meer</a></p><div><button type="button" data-k="0">Alleen noodzakelijk</button><button type="button" data-k="1">Alles goed</button></div>';
+  /* zonder innerHTML: de browser weigert tekst die als code binnenkomt (trusted types in de CSP) */
+  const el=(n,x,o)=>Object.assign(document.createElement(n),{textContent:x},o),p=el('p',''),d=el('div','');
+  p.append(el('b','Cookies'),'We bewaren alleen wat nodig is, zoals je keuze voor licht of donker. '+(PH?'Mogen we ook meten hoe je de site gebruikt? Daar maken we hem beter van. Wat je typt, zien we niet.':'Mogen we later ook meten hoe de site gebruikt wordt?')+' ',el('a','Lees meer',{href:'/cookies/'}));
+  [['0','Alleen noodzakelijk'],['1','Alles goed']].forEach(([k,x])=>{const b=el('button',x,{type:'button'});b.dataset.k=k;d.append(b)});
+  balk.append(p,d);
   balk.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k)kies(k.dataset.k==='1')});
   document.body.append(balk);if(vanKnop){vorige=vanKnop;balk.querySelector('button').focus()}};
 document.querySelectorAll('[data-cookies]').forEach(b=>b.addEventListener('click',()=>open(b)));

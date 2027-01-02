@@ -19,7 +19,10 @@
   const knop=()=>{
     const r=document.querySelector('.nav .rechts');if(!r||r.querySelector('.themaknop'))return;
     const b=document.createElement('button');b.type='button';b.className='themaknop';
-    b.innerHTML='<svg class="zon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="maan" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+    const teken=(n,o,...k)=>{const x=document.createElementNS('http://www.w3.org/2000/svg',n);for(const a in o)x.setAttribute(a,o[a]);x.append(...k);return x},
+      vak=(c,...k)=>teken('svg',{class:c,viewBox:'0 0 24 24','aria-hidden':'true'},...k);
+    b.append(vak('zon',teken('circle',{cx:12,cy:12,r:4.5}),teken('path',{d:'M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1'})),
+      vak('maan',teken('path',{d:'M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z'})));
     b.addEventListener('click',()=>{
       const n=h.dataset.thema==='licht'?'donker':'licht';
       if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('wissel');document.startViewTransition(()=>zet(n)).finished.finally(()=>h.classList.remove('wissel'));}else zet(n);

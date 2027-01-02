@@ -269,7 +269,7 @@ def kostenhulp():
     data = lambda b, z, t, g, u, s, p, a: e(json.dumps(dict(bon=b, start=z, tip=t, gasten=g, uren=u, soort=s, per=p, aan=a), ensure_ascii=False))
     keus = "".join(f'<option value="{w}" data-k="{data(*r)}">{e(n)}</option>' for w, n, *r in kl)
     starts = "".join(f'<button type="button" data-start="{w}">{e(n)}</button>' for w, n, *_ in kl)
-    return f'''<form class="kosten" id="kosten" {" ".join(f'data-{n}="{x[1]},{x[2]}"' for n, x in rp.items())}>
+    return f'''<form class="kosten" id="kosten" method="dialog" {" ".join(f'data-{n}="{x[1]},{x[2]}"' for n, x in rp.items())}>
     <div class="knop"><h3>Vertel wat je van plan bent</h3><div class="draai" hidden>
       <label class="vertel" for="plan">Typ het zoals je het zou appen. Wij denken en rekenen meteen mee.</label>
       <textarea id="plan" name="plan" class="ph-no-capture" rows="3" maxlength="300" placeholder="Bijvoorbeeld: bruiloft met 120 gasten op 12 juni in Veghel, van 18.00 tot 01.00 uur"></textarea>
@@ -604,7 +604,8 @@ FONTS = '''<link rel="preload" href="/css/fonts/barlow-condensed-900.woff2" as="
 # Wat een pagina mag laden. Alleen eigen bestanden, dus binnengesmokkelde code draait niet. GitHub Pages kent geen eigen headers, daarom als meta.
 PH_BRON = " https://*.i.posthog.com" if POSTHOG else ""
 CSP = (f"default-src 'none'; script-src 'self'{PH_BRON}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'{PH_BRON}; "
-       f"{'worker-src blob:; ' if POSTHOG else ''}manifest-src 'self'; form-action 'self'; base-uri 'none'")
+       f"{'worker-src blob:; ' if POSTHOG else ''}manifest-src 'self'; form-action 'none'; base-uri 'none'"
+       + ("" if POSTHOG else "; require-trusted-types-for 'script'; trusted-types 'none'"))
 VEILIG = f'''<meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">'''
 
