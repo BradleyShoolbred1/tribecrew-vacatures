@@ -99,6 +99,30 @@ document.querySelectorAll('.meldform:not(.aanvraag)').forEach(f=>{
   addEventListener('pageshow',zet);zet();
 });
 
+/* Uit een gewone zin halen wat we nodig hebben: klus, gasten, tijden, datum, plaats en functies. Blijft op dit scherm */
+const leesPlan=zin=>{
+  const GETAL={twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,twaalf:12,vijftien:15,twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90,honderd:100,tweehonderd:200,driehonderd:300,vierhonderd:400,vijfhonderd:500,duizend:1000};
+  const t=zin.toLowerCase().replace(/[\u2013\u2014]/g,'-').replace(/\p{L}+/gu,w=>Object.hasOwn(GETAL,w)?GETAL[w]:w).replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2'),u={rollen:[],aantal:{}};
+  const WAT=[['borrel',/borrel|receptie|bedrijfsfeest|personeelsfeest|netwerk|opening/],['strand',/strand|terras|beach/],['feest',/bruiloft|trouw|huwelijk|feest|verjaardag|jubileum|communie/],['diner',/diner|buffet|catering|lunch|barbecue|bbq|walking/],['festival',/festival|evenement|event|concert|carnaval|kermis|markt/],['zaak',/restaurant|caf[eé]|kroeg|hotel|lunchroom|rooster|\bziek|\bmis\b|invall/]];
+  const eerst=WAT.map(([n,r])=>[t.search(r),n]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0])[0];if(eerst)u.klus=eerst[1];
+  const ROL={Bar:'bar(?:man|mannen|personeel|keepers?|medewerkers?)?|tap(?:pen|pers?)?',Bediening:'bediening|bedienen|serveren|obers?|serveersters?',Runner:'runners?',Keukenhulp:'keuken(?:hulp(?:en)?)?',Garderobe:'garderobe|jassen',Afwas:'afwas(?:sers?)?|spoelkeuken',Captain:'captain|teamleider',Chief:'chief'};
+  for(const[n,r]of Object.entries(ROL)){if(!new RegExp('(?:^|[^\\p{L}])(?:'+r+')(?!\\p{L})','u').test(t))continue;u.rollen.push(n);
+    const m=t.match(new RegExp('(\\d{1,2})\\s*(?:x\\s*)?(?:(?:mensen|man|personen|medewerkers)\\s+)?(?:nodig\\s+)?(?:(?:voor|achter|in|aan|bij)\\s+)?(?:de\\s+|het\\s+)?(?:'+r+')(?!\\p{L})','u'));if(m&&+m[1])u.aantal[n]=+m[1]}
+  const rest=t.replace(/\d{1,2}\s*(?:mensen|man|personen|medewerkers)\s+(?:nodig|tekort|te kort|personeel|(?:voor|achter|in|aan|bij)\s+(?:de\s+|het\s+)?(?:bar|bediening|keuken|garderobe|afwas))/g,' ');
+  const g=rest.match(/(\d{1,5})(?:\s*(?:-|tot|à|a)\s*(\d{1,5}))?\s*(?:\p{L}+\s+)?(?:gasten|bezoekers|mensen|man|personen|pers|collega['’]?s|genodigden|couverts|vrienden|deelnemers)(?!\p{L})/u);if(g)u.gasten=+(g[2]||g[1]);
+  const T='(\\d{1,2})(?:[.:](\\d{2}))?\\s*(?:uur|u)?',k=t.match(new RegExp('(?:van|vanaf|om)\\s+'+T+'\\s*(?:tot en met|tot|-)\\s*'+T))||t.match(new RegExp('(?:^|[^\\d.:-])'+T+'\\s*(?:tot|-)\\s*(\\d{1,2})(?:[.:](\\d{2})|(?=\\s*(?:uur|u)(?!\\p{L})))','u'));
+  if(k&&+k[1]<=24&&+k[3]<=24&&+(k[2]||0)<60&&+(k[4]||0)<60){const a=k[1]%24*60+ +(k[2]||0),b=k[3]%24*60+ +(k[4]||0),d=(b-a+1440)%1440,z=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(d){u.van=z(a);u.tot=z(b);u.uren=Math.ceil(d/60)}}
+  else{const d=t.match(/(?:(om|vanaf|van|tot)\s+|^|[^\d.:])(\d{1,2})\s*(?:uur|uren)(?!\p{L})/u);if(d&&!d[1]&&+d[2])u.uren=+d[2]}
+  const MND=['jan','feb','maart|mrt','apr','mei','juni|jun','juli|jul','aug','sep','okt','nov','dec'],nu=new Date(),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const dm=t.match(new RegExp('(?:^|\\D)(\\d{1,2})\\s+('+MND.join('|')+')\\p{L}*\\.?(?:\\s+(20\\d\\d))?','u'));
+  if(dm){const m=MND.findIndex(x=>x.split('|').includes(dm[2])),d=new Date(+(dm[3]||nu.getFullYear()),m,+dm[1],12);if(!dm[3]&&iso(d)<iso(nu))d.setFullYear(d.getFullYear()+1);if(d.getDate()===+dm[1])u.datum=iso(d)}
+  else if(/overmorgen|(?:^|[^\p{L}])morgen(?!\p{L})/u.test(t)){const d=new Date(nu);d.setDate(d.getDate()+(/overmorgen/.test(t)?2:1));u.datum=iso(d)}
+  const pl=zin.match(/(?:^|[^\p{L}])(?:in|te|bij)\s+((?:(?:Den|De|Sint|Berg|'s)[ -])?\p{Lu}[\p{L}-]{2,})/u)||zin.match(/(?:^|[^\p{L}])(veghel|gemert|tilburg|zoelen|oss|den bosch|eindhoven|uden|helmond|breda|nijmegen|boxtel|schijndel)(?!\p{L})/iu);
+  if(pl&&!/^(jan|feb|maa|apr|mei|jun|jul|aug|sep|okt|nov|dec|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)/i.test(pl[1]))u.plaats=pl[1].replace(/(^|[ ])(\p{L})/gu,(a,b,c)=>b+c.toUpperCase());
+  u.feestdag=/kerst|koningsdag|nieuwjaar|pasen|paasdag|pinkster|hemelvaart/.test(t);u.bouw=/opbouw|afbouw|tent opzetten|podium/.test(t);u.cocktail=/cocktail|barista|koffiebar/.test(t);
+  return u};
+const DICHTBIJ=/^(veghel|gemert|tilburg|zoelen|oss)$/i;
+
 /* Aanvraag van een klant (/personeel-nodig/): aantallen, datum en tijden in het bericht zetten. Er gaat niks naar deze site. */
 document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
   const q=x=>f.querySelector(x),knop=q('.wabtn'),mail=q('.meldmail'),vb=q('.voorbeeld'),ok=q('.gelukt'),tip=q('.tip'),fout=q('.fout'),el=f.elements;
@@ -134,7 +158,10 @@ document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
     const over=d?Math.round((d-new Date(dag()+'T12:00:00'))/864e5):99,regels=[];
     if(m>=180)regels.push((mens?mens+(mens===1?' persoon':' mensen')+', ':'Dat is ')+duur(m)+(mens===1?'':' per persoon')+(nacht?', tot de volgende dag.':'.'));
     if(over>=0&&over<7)regels.push('Dit is binnen 7 dagen. Stuur je aanvraag gerust, dan kijken we of het nog lukt.');
-    if(tip.textContent!==regels.join(' '))tip.textContent=regels.join(' ');
+    if(mens>=8&&!crew.some(i=>/^C(aptain|hief)$/.test(i.dataset.rol)))regels.push('Vanaf ongeveer 8 mensen raden we een Captain aan. Die staat bij Meer functies.');
+    if(m>=360)regels.push('Bij een dienst vanaf 6 uur vragen we jou om een maaltijd voor de crew.');
+    if(pl.length>2&&!DICHTBIJ.test(pl))regels.push('We werken nu in Veghel, Gemert, Tilburg en Zoelen. Is het ergens anders, dan kijken we eerst of het past.');
+    if(tip.textContent!==regels.join('\n'))tip.textContent=regels.join('\n');
     /* Het voorbeeld groeit mee: alleen wat al is ingevuld */
     const los=s||xtra||crew.length||d||pl||m||el.naam.value.trim();
     vb.classList.toggle('leeg',!los);
@@ -205,28 +232,71 @@ document.querySelectorAll('.faqfilter').forEach(f=>{f.hidden=false;
   const kies=()=>{let eerste=true;const w=f.querySelector(':checked').value;f.parentElement.querySelectorAll('details').forEach(d=>{const mag=!w||d.dataset.onderwerp===w;d.hidden=!mag;d.open=mag&&eerste;if(mag)eerste=false})};
   f.addEventListener('change',kies);kies()});
 
-/* Rekenhulp voor klanten (/personeel-nodig/): gasten worden mensen, mensen worden een ruime schatting */
+/* Rekenhulp voor klanten (/personeel-nodig/): je typt je plan, wij geven advies en een ruime schatting */
 const kost=document.querySelector('.kosten');
 if(kost){
-  const q=x=>kost.querySelector(x),t=kost.dataset,eu=n=>'€'+n.toLocaleString('nl-NL');
-  let ploeg=[];
+  const q=x=>kost.querySelector(x),el=kost.elements,t=kost.dataset,eu=n=>'€'+n.toLocaleString('nl-NL'),maak=(n,k,x)=>{const e=document.createElement(n);if(k)e.className=k;if(x)e.textContent=x;return e};
+  const BASIS={Bar:55,Bediening:25,Runner:120,Keukenhulp:80,Garderobe:120,Afwas:100},rijen=[...kost.querySelectorAll('.bon li')],heel=(i,v)=>+i.value.replace(/\D/g,'')||v;
+  const klus=()=>JSON.parse(el.ksoort.selectedOptions[0].dataset.k);
+  let aan,eigen={},vorig=leesPlan(''),ploeg=[],gegokt=true;
+  const begin=()=>{aan=new Set(klus().aan);eigen={}};
+  rijen.forEach(l=>{const r=l.dataset.r,v=maak('span','hoeveel'),i=maak('input'),knop=(d,s)=>{const b=maak('button','',s);b.type='button';b.setAttribute('aria-label',(d<0?'Eén minder: ':'Eén meer: ')+r);b.onclick=()=>{eigen[r]=Math.max(0,Math.min(99,heel(i,0)+d));if(!eigen[r])aan.delete(r);else aan.add(r);reken();if(!eigen[r])(q('.bij button')||q('.neem')).focus()};return b};
+    i.type='text';i.inputMode='numeric';i.maxLength=2;i.autocomplete='off';i.setAttribute('aria-label','Aantal '+r);i.addEventListener('input',e=>{e.stopPropagation();eigen[r]=heel(i,0);if(eigen[r])aan.add(r);reken()});i.addEventListener('focus',()=>i.select());i.addEventListener('blur',()=>{if(!heel(i,0))aan.delete(r);reken()});
+    v.append(knop(-1,'−'),i,knop(1,'+'));l.lastElementChild.replaceWith(v);
+    const b=maak('button','',r);b.type='button';b.dataset.bij=r;b.onclick=()=>{delete eigen[r];aan.add(r);if(/Ca|Ch/.test(r))eigen[r]=1;reken();l.querySelector('input').focus()};q('.bij').append(b)});
+  const advies=(g,u,mens)=>{const p=vorig,r=[],heeft=x=>ploeg.some(y=>y[0]===x);
+    if(!el.plan.value.trim())return['Vertel erbij wat je viert of doet, hoeveel gasten er komen en hoe laat. Nu zie je een voorbeeld.'];
+    if(gegokt)r.push('Hoeveel gasten verwacht je? We rekenen nu met '+g+' als voorbeeld.');
+    if(p.bouw)r.push('Een tent of podium opbouwen doen we niet. Tafels dekken en een bar inrichten wel.');
+    if(u<3)r.push('Een dienst duurt bij ons minimaal 3 uur. Daar rekenen we nu mee.');
+    if(u>12)r.push('Langer dan 12 uur achter elkaar mag niemand werken. Dan wisselen we de ploeg af.');
+    if(p.datum){const over=Math.round((new Date(p.datum+'T12:00')-new Date(new Date().setHours(12,0,0,0)))/864e5);if(over<7)r.push('Dat is al snel. Bel Bradley even, dan weet je meteen of het nog lukt.')}
+    if(p.plaats&&!DICHTBIJ.test(p.plaats))r.push('In '+p.plaats+' hebben we nog geen vaste plek. Vraag het gerust, dan kijken we of het past.');
+    if(p.feestdag)r.push('Op een feestdag ligt de prijs hoger dan hier staat. In je voorstel zie je hoeveel.');
+    if(p.cocktail)r.push('Een cocktailbartender of barista kan in overleg. Zet het in je aanvraag.');
+    if(mens>=15)r.push('Dit is een grote ploeg en we zijn net begonnen. Vraag het op tijd aan, dan zeggen we eerlijk of het lukt.');
+    if(heeft('Bar')&&!heeft('Runner')&&g>=150)r.push('Met zoveel gasten is een runner slim. Dan hoeft niemand achter de bar weg om een vat of glazen te halen.');
+    if(heeft('Captain')&&!p.rollen.includes('Captain')&&eigen.Captain===undefined)r.push('Vanaf 8 mensen zetten we er een Captain bij. Die stuurt de ploeg aan, zodat jij dat niet hoeft te doen.');
+    if(el.ksoort.value==='diner'&&!heeft('Bediening'))r.push('Eten jullie aan tafel? Reken dan op één iemand in de bediening per 10 tot 15 gasten.');
+    if(u>=6)r.push('Bij een dienst vanaf 6 uur vragen we jou om een maaltijd voor de crew.');
+    if(!p.uren&&!p.van)r.push('Weet je al hoe laat het is? Typ het erbij, dan klopt de schatting beter.');
+    if(!p.datum)r.push('Zet de datum erbij als je die weet. Liefst vragen we 7 dagen om de juiste mensen te vinden.');
+    r.push(klus().tip);return r.slice(0,2)};
   const reken=()=>{
-    const s=q('[name=ksoort]:checked'),g=+kost.elements.gasten.value,u=+kost.elements.uren.value,chief=kost.elements.chief.checked?1:0;
-    kost.querySelectorAll('[type=range]').forEach(i=>{const w=i.value+' '+i.dataset.een;i.previousElementSibling.lastElementChild.textContent=w;i.setAttribute('aria-valuetext',w);i.style.setProperty('--v',(i.value-i.min)/(i.max-i.min)*100+'%')});
-    let bed=Math.ceil(g/s.dataset.bed);const bar=Math.ceil(g/s.dataset.bar),cap=bed+bar>=8?1:0;bed-=cap;
-    ploeg=[['Chief',chief],['Captain',cap],['Bediening',bed],['Bar',bar]].filter(x=>x[1]);
-    const som=i=>ploeg.reduce((n,x)=>n+x[1]*(t[x[0].toLowerCase()]||t.crew).split(',')[i],0)*u,stap=som(0)>=1000?100:50;
-    q('.bonkop').textContent=s.nextElementSibling.textContent+', '+g+' gasten, '+u+' uur';
-    q('.bon ul').replaceChildren(...ploeg.map(([a,b])=>{const l=document.createElement('li'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;l.append(x,y);return l}));
-    q('.som b').textContent=eu(Math.floor(som(0)/stap)*stap)+' tot '+eu(Math.ceil(som(1)/stap)*stap)};
-  kost.addEventListener('input',reken);kost.addEventListener('submit',e=>e.preventDefault());
-  q('.neem').addEventListener('click',()=>{const f=document.querySelector('.meldform.aanvraag');
-    f.querySelectorAll('[data-rol]').forEach(i=>{i.value=(ploeg.find(x=>x[0]===i.dataset.rol)||[0,0])[1]});
-    if(ploeg.some(x=>/Captain|Chief/.test(x[0])))f.querySelector('.meerfn').open=true;
-    const x=f.elements.extra,r='Ongeveer '+kost.elements.gasten.value+' gasten, '+q('[name=ksoort]:checked').nextElementSibling.textContent.toLowerCase()+', '+kost.elements.uren.value+' uur.';
-    if(!x.value.trim()||/^Ongeveer \d+ gasten, /.test(x.value))x.value=r;
+    const k=klus(),per={...BASIS,...k.per},g=heel(el.gasten,0)||k.gasten,echt=heel(el.uren,0)||k.uren,u=Math.max(3,echt),n={};
+    for(const r of Object.keys(per))n[r]=eigen[r]!==undefined?eigen[r]:aan.has(r)?Math.max(1,Math.ceil(g/per[r])):0;
+    const crew=Object.values(n).reduce((a,b)=>a+b,0);n.Chief=eigen.Chief||0;n.Captain=eigen.Captain!==undefined?eigen.Captain:crew>=8?1:0;
+    if(n.Captain&&eigen.Captain===undefined){const m=Object.keys(per).filter(r=>eigen[r]===undefined).reduce((a,b)=>!a||n[b]>n[a]?b:a,'');if(n[m]>1)n[m]--}
+    rijen.forEach(l=>{const r=l.dataset.r,i=l.querySelector('input'),bezig=document.activeElement===i;l.hidden=!n[r]&&!bezig;if(!bezig)i.value=n[r];q('[data-bij="'+r+'"]').hidden=!l.hidden});
+    ploeg=rijen.map(l=>[l.dataset.r,n[l.dataset.r]]).filter(x=>x[1]);
+    const mens=ploeg.reduce((a,x)=>a+x[1],0),som=i=>ploeg.reduce((a,x)=>a+x[1]*(t[x[0].toLowerCase()]||t.crew).split(',')[i],0)*u,stap=som(0)>=1000?100:50,groot=g>600||mens>40;
+    q('.bonkop b').textContent=k.bon;q('.bonkop span').textContent=(el.ksoort.value==='zaak'&&gegokt?'':g+' gasten, ')+u+' uur';
+    q('.som span').textContent=!mens?'Kies eerst wie je nodig hebt':groot?'Zo groot?':'Reken ongeveer op';
+    q('.som b').textContent=!mens?'':groot?'Dat rekenen we samen uit':eu(Math.floor(som(0)/stap)*stap)+' tot '+eu(Math.ceil(som(1)/stap)*stap);
+    const r=advies(g,echt,mens),ul=q('.raad ul');if(ul.textContent!==r.join(''))ul.replaceChildren(...r.map(x=>maak('li','',x)))};
+  /* Alleen overnemen wat er in de zin veranderd is. Wat je zelf hebt aangepast, blijft staan */
+  const typ=()=>{const p=leesPlan(el.plan.value),o=vorig,s=x=>JSON.stringify(x);vorig=p;
+    if(p.klus&&p.klus!==o.klus){el.ksoort.value=p.klus;begin();if(!p.gasten&&gegokt)el.gasten.value=klus().gasten;if(!p.uren)el.uren.value=klus().uren}
+    if(s([p.rollen,p.aantal])!==s([o.rollen,o.aantal])||p.klus!==o.klus){if(p.rollen.length){aan=new Set(p.rollen);eigen={...p.aantal};for(const r of ['Captain','Chief'])if(aan.has(r)&&!eigen[r])eigen[r]=1;if(!p.rollen.some(r=>BASIS[r]))klus().aan.forEach(r=>aan.add(r))}else begin()}
+    if(p.gasten&&p.gasten!==o.gasten){el.gasten.value=p.gasten;gegokt=false}else if(Object.keys(p.aantal).length)gegokt=el.ksoort.value!=='zaak'&&gegokt;
+    if(p.uren&&p.uren!==o.uren)el.uren.value=p.uren;
+    reken()};
+  let wacht;el.plan.addEventListener('input',()=>{clearTimeout(wacht);wacht=setTimeout(typ,250)});
+  el.ksoort.addEventListener('change',()=>{begin();if(gegokt)el.gasten.value=klus().gasten;reken()});
+  el.gasten.addEventListener('input',()=>{gegokt=!heel(el.gasten,0);reken()});el.uren.addEventListener('input',reken);
+  [el.gasten,el.uren].forEach(i=>i.addEventListener('blur',()=>{if(!heel(i,0))i.value=klus()[i.name]}));
+  kost.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;el.plan.value=JSON.parse([...el.ksoort.options].find(o=>o.value===b.dataset.start).dataset.k).start;vorig=leesPlan('');gegokt=true;el.ksoort.value=b.dataset.start;typ();el.plan.focus()});
+  kost.addEventListener('submit',e=>e.preventDefault());
+  let gezet='';
+  q('.neem').addEventListener('click',()=>{clearTimeout(wacht);typ();const f=document.querySelector('.meldform.aanvraag'),fe=f.elements,p=vorig,x=fe.extra,plan=el.plan.value.trim();
+    f.querySelectorAll('[data-rol]').forEach(i=>{i.value=(ploeg.find(y=>y[0]===i.dataset.rol)||[0,0])[1]});
+    if(ploeg.some(y=>!/^(Bar|Bediening|Keukenhulp)$/.test(y[0])))f.querySelector('.meerfn').open=true;
+    f.querySelector('[name=soort][value='+klus().soort+']').checked=true;
+    if(p.datum)fe.datum.value=p.datum;if(p.plaats)fe.plaats.value=p.plaats;if(p.van){fe.van.value=p.van;fe.tot.value=p.tot}
+    const r=plan||'Ongeveer '+el.gasten.value+' gasten, '+el.uren.value+' uur.';
+    if(!x.value.trim()||x.value===gezet)x.value=gezet=r;
     f.dispatchEvent(new Event('input'))});
-  q('.draai').hidden=false;addEventListener('pageshow',reken);reken();
+  q('.draai').hidden=false;q('.bij').hidden=false;begin();addEventListener('pageshow',()=>el.plan.value.trim()?typ():reken());reken();
 }
 
 /* Loon per week uitrekenen (/loon/) */

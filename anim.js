@@ -48,12 +48,17 @@
   if(lijn)addEventListener('load',()=>{
     const st=[...lijn.children];if(!later(lijn))return;
     lijn.classList.add('wacht');
-    const aan=i=>{const smal=innerWidth<=760,r=lijn.getBoundingClientRect(),v=st[i+1]?.getBoundingClientRect();
-      st.slice(0,i+1).forEach(x=>x.classList.add('aan'));
-      lijn.style.setProperty('--tot',v?(smal?(v.top-r.top)/r.height:(v.left-r.left)/r.width):1)};
+    /* lijn en nummers lopen op dezelfde teller: een nummer gaat aan zodra de lijn het raakt, ook als je snel scrolt */
+    let tot=0,doel=0,toen=0,loopt=false;
+    const plek=s=>{const smal=innerWidth<=760,half=smal?29:33,r=lijn.getBoundingClientRect(),v=s.getBoundingClientRect();
+      return Math.max(0,smal?(v.top-r.top-half)/(r.height-half):(v.left-r.left-half)/(r.width-half))};
+    const stap=nu=>{tot=Math.min(doel,tot+Math.min(nu-toen,50)/1100);toen=nu;
+      st.forEach(s=>{if(plek(s)<=tot+.001)s.classList.add('aan')});
+      lijn.style.setProperty('--tot',tot);
+      if(tot<doel)requestAnimationFrame(stap);else loopt=false};
+    const naar=d=>{doel=Math.max(doel,d);if(loopt)return;loopt=true;toen=performance.now();requestAnimationFrame(stap)};
     const kijk=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;kijk.unobserve(x.target);
-      if(innerWidth<=760)aan(st.indexOf(x.target));
-      else{st.forEach(s=>kijk.unobserve(s));st.forEach((s,i)=>setTimeout(aan,i*620,i))}}),{rootMargin:'0px 0px -26% 0px'});
+      naar(innerWidth<=760&&x.target!==st[st.length-1]?plek(x.target):1)}),{rootMargin:'0px 0px -26% 0px'});
     st.forEach(s=>kijk.observe(s))});
 
   /* groeipad: komt het in beeld, dan loopt de lijn in één keer helemaal door */

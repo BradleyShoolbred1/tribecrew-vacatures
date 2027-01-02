@@ -21,6 +21,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from extra import EXTRA  # noqa: E402
 from blog import ARTIKELEN, NIEUWS, BLOGPAGINA, VERHAALVRAGEN, VERHALEN  # noqa: E402
 from inhoud import (CONTACT, KLANTEN, Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED, WERKPUNTEN)
@@ -254,27 +255,31 @@ def meldform(f=""):
 
 
 def kostenhulp():
-    """Klant maakt een schatting: hoeveel mensen ongeveer, en een ruime band voor de kosten. Nooit een tarief tonen.
-    Zonder javascript blijft het voorbeeld staan; js/site.js rekent met dezelfde getallen verder."""
-    s, regels, rp = KLANTEN["regelstart"], KLANTEN["regel"], KLANTEN["richtprijs"]
-    rg = next(x for x in regels if x[0] == s["soort"])
-    bed, bar = -(-s["gasten"] // rg[2]), -(-s["gasten"] // rg[3])
-    cap = int(bed + bar >= 8)
-    bed -= cap
-    som = lambda i: ((bed + bar) * rp["crew"][i] + cap * rp["captain"][i]) * s["uren"]
+    """Klant typt wat hij van plan is. De pagina haalt daar de klus, de gasten, de tijden en de functies uit, geeft advies en rekent mee (js/site.js).
+    Er gaat niks naar een server. De uitkomst is altijd een ruime band, nooit een vast tarief. Zonder javascript blijft het voorbeeld staan."""
+    kl, rp = KLANTEN["klussen"], KLANTEN["richtprijs"]
+    _, _, bon, _, _, gasten, uren, _, per, aan = kl[0]
+    rollen = ["Chief", "Captain", "Bar", "Bediening", "Runner", "Keukenhulp", "Garderobe", "Afwas"]
+    tel = {n: -(-gasten // per[n]) if n in aan else 0 for n in rollen}
+    if sum(tel.values()) >= 8:
+        raise SystemExit("rekenhulp: het voorbeeld zonder javascript kent geen Captain, kies minder gasten")
+    som = lambda i: sum(tel.values()) * rp["crew"][i] * uren
     stap = 100 if som(1) >= 1000 else 50
     eu = lambda n: "€" + f"{n:,}".replace(",", ".")
-    rij = [(cap, "Captain")] * cap + [(bed, "Bediening"), (bar, "Bar")]
-    soort = "".join(f'<label><input type="radio" name="ksoort" value="{w}" data-bed="{a}" data-bar="{b}"{" checked" if w == s["soort"] else ""}><span>{e(n)}</span></label>' for w, n, a, b in regels)
-    schuif = lambda naam, tekst, lo, hi, st, v, eenheid: f'<label class="schuif"><span>{tekst} <output>{v} {eenheid}</output></span><input type="range" name="{naam}" min="{lo}" max="{hi}" step="{st}" value="{v}" data-een="{eenheid}"></label>'
+    data = lambda b, z, t, g, u, s, p, a: e(json.dumps(dict(bon=b, start=z, tip=t, gasten=g, uren=u, soort=s, per=p, aan=a), ensure_ascii=False))
+    keus = "".join(f'<option value="{w}" data-k="{data(*r)}">{e(n)}</option>' for w, n, *r in kl)
+    starts = "".join(f'<button type="button" data-start="{w}">{e(n)}</button>' for w, n, *_ in kl)
     return f'''<form class="kosten" id="kosten" {" ".join(f'data-{n}="{x[1]},{x[2]}"' for n, x in rp.items())}>
-    <div class="knop"><h3>Maak een schatting</h3><div class="draai" hidden>
-      <fieldset><legend>Wat wordt het?</legend><div class="chips drie">{soort}</div></fieldset>
-      {schuif("gasten", "Hoeveel gasten", 20, 400, 10, s["gasten"], "gasten")}{schuif("uren", "Hoe lang werkt de crew", 3, 12, 1, s["uren"], "uur")}
-      <label class="vink"><input type="checkbox" name="chief"><span>Neem ook een Chief mee</span></label></div>
+    <div class="knop"><h3>Vertel wat je van plan bent</h3><div class="draai" hidden>
+      <label class="vertel" for="plan">Typ het zoals je het zou appen. Wij denken en rekenen meteen mee.</label>
+      <textarea id="plan" name="plan" class="ph-no-capture" rows="3" maxlength="300" placeholder="Bijvoorbeeld: bruiloft met 120 gasten op 12 juni in Veghel, van 18.00 tot 01.00 uur"></textarea>
+      <div class="starts" role="group" aria-label="Begin met een voorbeeld"><span>Of begin met een voorbeeld</span>{starts}</div>
+      <div class="raad"><b>Ons advies</b><ul aria-live="polite"></ul></div>
+      <div class="invoer"><label>Soort klus<select name="ksoort">{keus}</select></label><label>Gasten<input type="text" name="gasten" inputmode="numeric" maxlength="4" value="{gasten}" autocomplete="off"></label><label>Uren<input type="text" name="uren" inputmode="numeric" maxlength="2" value="{uren}" autocomplete="off"></label></div></div>
       <p class="klein">Dit is een ruime schatting voor een gewone dag, zonder btw en reiskosten. Je kunt er geen rechten aan ontlenen. De echte prijs staat in je voorstel.</p></div>
-    <div class="bon"><small class="bonkop">{rg[1]}, {s["gasten"]} gasten, {s["uren"]} uur</small>
-      <ul>{"".join(f"<li><span>{e(a)}</span><b>{n}</b></li>" for n, a in rij)}</ul>
+    <div class="bon"><small class="bonkop"><b>{e(bon)}</b><span>{gasten} gasten, {uren} uur</span></small>
+      <ul>{"".join(f'<li data-r="{n}"{"" if tel[n] else " hidden"}><span>{n}</span><b>{tel[n]}</b></li>' for n in rollen)}</ul>
+      <div class="bij" hidden><span>Ook nodig?</span></div>
       <div class="som" aria-live="polite"><span>Reken ongeveer op</span><b>{eu(som(1) // stap * stap)} tot {eu(-(-som(2) // stap) * stap)}</b></div>
       <a class="btn p neem" href="#aanvraag">Zet dit in mijn aanvraag</a></div>
   </form>'''
@@ -705,12 +710,43 @@ def eigen_vragen(p, pad):
     return [(v, " ".join(e(x) for x in paras))] + [f for f in p["faq"] if f[0] != v and (f[0] not in ALGEMEEN or f[0] in mag)]
 
 
+def bedrag(s):
+    """{18x5} wordt het all-in loon van iemand van 18 voor 5 uur."""
+    per = {a[:2]: float(i_.replace(",", ".")) for a, _, i_ in LOON}
+    return re.sub(r"\{(\d\d)x(\d+)\}", lambda m: "€" + f"{per[m[1]] * int(m[2]):,.2f}".translate(str.maketrans(",.", ".,")), s)
+
+
+def eigen_extra(pad):
+    """De blokken uit extra.py: alleen op deze pagina, elk in een vorm die bij het onderwerp past."""
+    uit = []
+    for i, (soort, titel, intro, *r) in enumerate(EXTRA.get(pad, ())):
+        if soort == "gids":
+            rij = "".join(f"<div><dt>{e(a)}</dt><dd>{x}</dd></div>" for a, x in r[1])
+            html = f'<div class="gids{" om" if i % 2 else ""}">{tegel(r[0])}<dl>{rij}</dl></div>'
+        elif soort == "keus":
+            html = '<div class="keus">' + "".join(f'<div><h3>{e(h)}</h3><ul>{"".join(f"<li><span>{x}</span></li>" for x in l)}</ul></div>' for h, l in r[:2]) + "</div>"
+        elif soort == "som":
+            html = f'<dl class="sommen s{len(r[0])}">' + "".join(f"<div><dt>{e(a)}</dt><dd><b>{bedrag(b)}</b>{bedrag(x)}</dd></div>" for a, b, x in r[0]) + "</dl>" + (f'<p class="klein">{bedrag(r[1])}</p>' if r[1] else "")
+        elif soort == "lijn":
+            html = tijdlijn(r[0])
+        elif soort == "woorden":
+            html = '<dl class="ook">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in r[0]) + "</dl>"
+        elif soort == "vergelijk":
+            bol = lambda n: f'<i class="bol b{n}" role="img" aria-label="{("weinig", "gemiddeld", "veel")[n - 1]}"></i>'
+            html = '<table class="vergelijk"><thead><tr><th>Functie</th>' + "".join(f"<th>{e(k)}</th>" for k in r[0]) + "</tr></thead><tbody>" + "".join(
+                f'<tr><th scope="row"><a href="{u}">{e(n)}</a><small>{e(x)}</small></th>' + "".join(f'<td data-kop="{e(k)}">{bol(p)}</td>' for k, p in zip(r[0], ps)) + "</tr>" for n, u, ps, x in r[1]) + "</tbody></table>"
+        else:
+            raise SystemExit(f"onbekende vorm {soort} in extra.py")
+        uit.append(sectie(e(titel), html, na=False, kop_p=e(intro)))
+    return "".join(uit)
+
+
 def landing(pad, nav, p, cr, eb, knop=None, extra="", na_vraag="", ld_extra=(), wa_=None, onder="", eby=False, voor="", beeld=""):
     """Kop (foto, h1, lead) -> het onderwerp van de pagina -> eigen vragen -> aanmelden."""
     vragen = eigen_vragen(p, pad)
     info = sectie(e(p.get("info_h2", "Zo zit het")), info_grid(p["info"], INFOFOTO.get(pad, "")), na=False) if p.get("info") else ""
     body = (phero(cr, eb, e(p["h1"]), e(p["lead"]), knop if knop is not None else knoppen(tweede=("/vacatures/", "Bekijk de vacatures")), beeld=beeld, foto=(p["img"], p["alt"]) if p.get("img") else None, onder=onder, eby=eby)
-            + voor + info + extra + na_vraag + faq(vragen))
+            + voor + info + extra + eigen_extra(pad) + na_vraag + faq(vragen))
     d = dict(pad=pad, nav=nav, title=p["title"], desc=p["desc"], preload=f'/img/{p["img"]}' if p.get("img") else "",
              ld=[*ld_extra, kruimel_ld(cr), faq_ld(vragen)], body=body)
     if wa_:
@@ -1076,7 +1112,7 @@ def paginas():
     fotokop = f'''<div class="phero klantkop"><figure class="groot">{img(k["img"], k["alt"], lazy=False)}</figure><div class="w">
   {kruimel(cr)}
   <div class="tekst"><span class="eb y">Crew nodig?</span><h1>{e(k["h1"])}</h1><p class="lead">{e(k["lead"])}</p>
-    <div class="knoppen"><a class="btn p" href="#aanvraag">Stel je aanvraag samen</a><a class="btn ol" href="tel:{GEG["tel"]}">Bel {GEG["whatsapp"]}</a></div></div>
+    <div class="knoppen"><a class="btn p" href="#kosten">Vertel wat je zoekt</a><a class="btn ol" href="tel:{GEG["tel"]}">Bel {GEG["whatsapp"]}</a></div></div>
   <dl class="kort">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["kort"])}</dl>
 </div></div>'''
     P.append(dict(pad="personeel-nodig/", key="klant", nav="Crew nodig?", title=k["title"], desc=k["desc"], preload=f'/img/{k["img"]}', og=("/img/og-klant.jpg", "TribeCrew: horecapersoneel dat er zin in heeft. Binnen 24 uur antwoord, de prijs hoor je vooraf."),
@@ -1096,6 +1132,9 @@ def paginas():
 </div></div></section>'''
                   + sectie("Van eerste appje tot de eerste gast", f'''<ol class="toog vanaf">{stappen}</ol>
   <div class="wijjij"><div class="wij"><h3>Dit regelen wij</h3>{lijst(k["wij"])}</div><div class="jij"><h3>Dit horen we graag van jou</h3>{lijst(k["jij"])}</div>{tegel("pauze")}</div>''', na=False)
+                  + f'''<section id="zeker"><div class="w"><h2 class="grootkop">{k["zeker_h2"]}</h2><p class="lead">{e(k["zeker_p"])}</p>
+  <div class="zeker">{"".join(f'<div><h3>{e(t)}</h3><p>{e(x)}</p><dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(z)}</dd></div>" for a, z in l)}</dl></div>' for t, x, l in k["zeker"])}</div>
+  <div class="gedaanrij">{kaart_plekken(True)}<div class="gedaan"><h3>{e(k["gedaan_h3"])}</h3><dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["gedaan"])}</dl></div></div></div></section>'''
                   + sectie("En als het anders loopt?", '<ul class="twijfels">' + "".join(f"<li><q>{e(a)}</q><p>{e(x)}</p></li>" for a, x in k["alsdan"]) + "</ul>", na=False)
                   + sectie("Wat kost het?", f'''<p class="lead prijslead">Elke avond is anders, dus je krijgt een voorstel dat bij jouw dienst past. Je ziet de prijs voordat je ja zegt. Wil je alvast een idee? Hier kun je ongeveer op rekenen.</p>
   <dl class="richtprijs">{"".join(f'<div class="r-{w}"><dt>{e(n)}<small>{e(x)}</small></dt><dd>€{a} tot €{b}<small>ongeveer, per persoon per uur</small></dd></div>' for w, (n, a, b, x) in k["richtprijs"].items())}</dl>
@@ -1215,7 +1254,7 @@ def paginas():
                   ld=[kruimel_ld(cr)],
                   body=phero(cr, "Privacy", "Zo gaan we om met je gegevens", "Als je op een vacature reageert of mensen bij ons aanvraagt, krijgen we gegevens van je. Hier lees je wat we daarmee doen. Kort en zonder kleine lettertjes.", eby=True)
                   + f'''<section><div class="w" id="privacy">
-  <p style="color:var(--mut)">Versie december 2026</p>
+  <p style="color:var(--mut)">Versie januari 2027</p>
   <h2>Wie zijn wij</h2>
   <p>{e(GEG["handelsnaam"])}<br>{GEG["straat"]}, {GEG["postcode"]} {GEG["plaats"]}<br>KvK-nummer: {GEG["kvk"]}<br>Vragen over je gegevens: {pc}</p>
   <p>Hieronder lees je eerst hoe het werkt als je solliciteert. Vraag je mensen aan voor je evenement of zaak? Ga dan naar <a href="#klanten">het stuk voor klanten</a>.</p>
@@ -1233,7 +1272,7 @@ def paginas():
   <p>Alleen de mensen van TribeCrew die met werving bezig zijn. We gebruiken WhatsApp, e-mail en een eigen systeem om sollicitaties bij te houden. De bedrijven achter die diensten slaan je gegevens voor ons op, maar gebruiken ze niet voor zichzelf. Aan een opdrachtgever geven we je gegevens pas door als je daar zelf mee akkoord bent.</p>
   <p>Ga je bij ons aan de slag, dan werken we met twee bedrijven. <strong>Fleks</strong> is onze planningsapp: daarin staan je naam, contactgegevens, beschikbaarheid, diensten en uren. <strong>Staffable</strong> is onze payroller en op papier je werkgever: zij krijgen de gegevens die nodig zijn voor je contract en je loon. Hoe Staffable met je gegevens omgaat, staat in <a href="https://www.staffable.eu/privacyvoorwaarden/" target="_blank" rel="noopener">hun privacyvoorwaarden</a>.</p>
   <h2 id="klanten">Vraag je mensen bij ons aan?</h2>
-  <p>Dan krijgen we je naam, je telefoonnummer of e-mailadres, je bedrijf als je dat invult, en wat je over je evenement vertelt: de datum, de plaats, de tijden en wie je nodig hebt. Die gegevens komen pas bij ons binnen als je het appje of de mail zelf verstuurt.</p>
+  <p>Dan krijgen we je naam, je telefoonnummer of e-mailadres, je bedrijf als je dat invult, en wat je over je evenement vertelt: de datum, de plaats, de tijden en wie je nodig hebt. Die gegevens komen pas bij ons binnen als je het appje of de mail zelf verstuurt. Dat geldt ook voor wat je in de rekenhulp typt: dat blijft op je eigen scherm.</p>
   <p>We gebruiken ze om je te antwoorden, een voorstel te maken en de diensten te regelen. Niet voor reclame, en we verkopen ze aan niemand. Alleen de mensen van TribeCrew die je aanvraag regelen kunnen erbij. De crew die bij jou werkt, krijgt te zien wat nodig is voor de dienst, zoals de plek en bij wie ze zich melden.</p>
   <p>We bewaren je aanvraag niet langer dan nodig is. Werken we voor je, dan moeten we de facturen van de Belastingdienst zeven jaar bewaren.</p>
   <h2>Jouw rechten</h2>

@@ -692,17 +692,17 @@ KLANTEN = {
     ],
     # (foto, titel, tekst, taken, naam in het formulier)
     "functies": [
-        ("bar", "Achter de bar", "Houdt de rij in beweging en maakt er een praatje bij.", ["Tappen, inschenken en afrekenen", "Koeling bijvullen", "Bij twijfel om een ID vragen"], "Bar"),
-        ("level-crew", "Bediening", "Vaak de eerste die je gasten zien en de laatste die gedag zegt.", ["Gasten ontvangen", "Drankjes en eten uitserveren", "Tafels en zaal netjes houden"], "Bediening"),
+        ("bar", "Achter de bar", "Houdt de rij in beweging en maakt er een praatje bij.", ["Tappen, inschenken en afrekenen", "De koeling aanvullen voordat hij leeg is", "Bij twijfel om een ID vragen"], "Bar"),
+        ("level-crew", "Bediening", "Vaak de eerste die je gasten zien en de laatste die gedag zegt.", ["Bestellingen opnemen en uitserveren", "Zien wie er droogstaat, ook zonder opgestoken hand", "Afruimen terwijl het feest doorgaat"], "Bediening"),
         ("runner", "Partycatering", "Van een lege zaal naar een gedekte tafel, en weer terug.", ["Tafels dekken en bar inrichten", "Buffet en glazen aanvullen", "Na afloop opruimen"], "Partycatering"),
         ("keuken", "Keukenhulp", "Zorgt dat de kok kan koken en de borden de deur uit gaan.", ["Helpen met voorbereiden", "Helpen met uitgeven", "De afwas laten doorlopen"], "Keukenhulp"),
     ],
     # zonder foto, onder de vier kaarten
     "meer": [
         ("Runner", "Loopt met glazen, drank en eten tussen de opslag, de keuken en de bar."),
-        ("Gastheer of gastvrouw", "Ontvangt je gasten en helpt ze op weg."),
-        ("Garderobe", "Neemt de jassen aan en geeft ze na afloop weer terug."),
-        ("Afwas", "Houdt de spoelkeuken draaiend, zodat er schone glazen en borden zijn."),
+        ("Gastheer of gastvrouw", "Je gasten worden bij de deur begroet, ook als jij nog binnen bezig bent."),
+        ("Garderobe", "Scheelt een rij bij de deur, vooral als iedereen tegelijk naar huis wil."),
+        ("Afwas", "Voorkomt dat je halverwege de avond zonder schone glazen staat."),
         ("Specialist", "Zoek je een cocktailbartender, een barista of iemand voor de kassa? Dat kan in overleg."),
     ],
     # keuzes in het aanvraagformulier
@@ -731,29 +731,65 @@ KLANTEN = {
         ("Weet de crew wel wat ze moeten doen?", "Ja. Ze krijgen vooraf uitleg over de plek, de taken en jouw huisregels. Wie net begint, heeft een buddy naast zich."),
         ("Wat als jullie het niet kunnen?", "Dan hoor je dat meteen. We beloven alleen wat we waar kunnen maken."),
     ],
+    # zekerheid voor een opdrachtgever. Staffable noemen we hier bewust niet bij naam.
+    # LET OP: de regel over de overgangsregeling is opgegeven door Bradley op 2 januari 2027, de bevestiging hebben we niet gezien.
+    "zeker_h2": "Dit is al <em>geregeld</em>",
+    "zeker_p": "Je haalt mensen in huis die je nog niet kent. Dan wil je weten dat het goed zit, op de vloer en op papier.",
+    "zeker": [
+        ("Jij krijgt er geen personeelszaken bij", "Onze crew staat niet bij jou op de loonlijst.", [
+            ("Contract", "Iedereen heeft een contract voordat hij bij jou begint."),
+            ("Loon en belasting", "Loon, belasting, premies en pensioen worden voor je geregeld. Het zit in de prijs."),
+            ("Ziek", "Het loon bij ziekte is niet voor jouw rekening."),
+            ("Ervaring", "De loonadministratie ligt bij een partij die dat al meer dan twintig jaar voor de horeca doet."),
+        ]),
+        ("Je weet wie er staat", "Ook als het je eerste keer met ons is.", [
+            ("Gecheckt", "Van iedereen is het ID gecontroleerd voor de eerste dienst."),
+            ("Namen vooraf", "Je weet wie er komt en hoe laat, en kunt dat meteen in je administratie zetten."),
+            ("Leeftijd", "Is iemand 17, dan plannen we binnen de regels voor die leeftijd."),
+        ]),
+    ],
+    "gedaan_h3": "Wat we al doen",
+    "gedaan": [
+        ("4", "plekken waar we nu werken: Veghel, Gemert, Tilburg en Zoelen"),
+        ("2019", "sinds dat jaar staat Bradley zelf op de vloer"),
+        ("Wtta", "we vallen onder de overgangsregeling van de nieuwe wet voor het uitlenen van personeel"),
+    ],
     "stappen": [
         ("Jij vertelt wat je zoekt", "Vul hieronder je aanvraag in, of bel gewoon even. Weet je nog niet hoeveel mensen je nodig hebt? Dan denken we mee."),
         ("We bellen binnen 24 uur", "We nemen je avond door: wat er moet gebeuren, hoe laat, en of we er de juiste mensen voor hebben."),
         ("Je krijgt een voorstel", "Met de functies, de tijden en de prijs. Ben je akkoord, dan plannen we de crew in en krijg je de namen."),
         ("De crew staat er", "In zwarte kleding en met uitleg over jouw plek. Wie bij ons begint, loopt de eerste dienst met een buddy mee."),
     ],
-    "wij": ["De juiste mensen zoeken bij jouw dienst", "Vooraf doorgeven wie er komt en hoe laat", "Het contract, het loon en alle werkgeverslasten", "Crew in nette, zwarte kleding",
-            "Uitleg vooraf over de plek, de taken en je huisregels", "De uren bijhouden, jij tekent ze na afloop af", "Vervanging zoeken als er iemand uitvalt"],
-    "jij": ["Wat voor avond het is en hoeveel gasten je verwacht", "Het adres en waar de crew zich kan melden", "Wat er geschonken en geserveerd wordt", "Wie er op de dag zelf het aanspreekpunt is", "Of er drinkwater is, en een maaltijd bij een dienst vanaf 6 uur",
+    "wij": ["Vooraf zeggen wie ervaring heeft en wie nog leert", "Doorgeven wie er komt en hoe laat", "Crew in zwarte kleding, of in die van jou",
+            "Uitleg vooraf over de plek, de taken en je huisregels", "De uren bijhouden in onze planning", "Vervanging zoeken als er iemand uitvalt"],
+    "jij": ["Wat voor avond het is en hoeveel gasten je verwacht", "Waar de crew zich meldt en kan parkeren", "Wat er geschonken en geserveerd wordt", "Wie er op de dag zelf het aanspreekpunt is", "Of jij een maaltijd regelt bij een dienst vanaf 6 uur",
             "Of er iets bijzonders is, zoals een allergie of een eigen kassa"],
-    "zonder": [("Geen aanbetaling", "Je betaalt achteraf, binnen 14 dagen na de factuur."), ("Pauzes zijn gratis", "Je betaalt alleen de uren dat er gewerkt wordt."),
-               ("Geen verrassingen", "Loon en werkgeverslasten zitten in de prijs. Reiskosten en btw staan apart op je voorstel.")],
-    # vuistregel voor de rekenhulp: (waarde, naam, gasten per medewerker bediening, gasten per medewerker bar, uitleg)
-    "regel": [("borrel", "Borrel of feest", 25, 55), ("buffet", "Buffet", 22, 55), ("diner", "Diner aan tafel", 12, 50)],
-    "regelstart": {"soort": "borrel", "gasten": 150, "uren": 6},
+    "zonder": [("Geen aanbetaling", "Je betaalt achteraf, binnen 14 dagen na de factuur."), ("Geen rekening die niet klopt", "Na de dienst teken jij de uren af. Die uren komen op de factuur."),
+               ("Geen toeslag in het weekend", "Ook voor een avond of nacht betaal je niet extra. Alleen op een feestdag ligt de prijs hoger.")],
+    # rekenhulp: per klus een voorbeeldzin om mee te beginnen, een eigen tip en het aantal gasten per medewerker (vuistregel).
+    # (waarde, op de knop, op de bon, voorbeeldzin, tip, gasten, uren, keuze in het formulier, {functie: gasten per medewerker}, wat er vooraf aan staat)
+    "klussen": [
+        ("festival", "Evenement of festival", "Jouw evenement", "Een festival met 200 bezoekers, van 14.00 tot 22.00 uur", "Een rij die door moet lopen en koeling die nooit leeg mag zijn. Daar zetten we de meeste mensen op.", 200, 8, "evenement",
+         {"Bar": 55, "Runner": 120, "Bediening": 60, "Garderobe": 150}, ["Bar", "Runner"]),
+        ("strand", "Strand of terras", "Jouw strandtent of terras", "Een drukke dag op het strand met 120 gasten, van 13.00 tot 20.00 uur", "De zon breekt door en ineens zit alles vol. Wij lopen mee met je eigen team, zodat niemand lang hoeft te wachten.", 120, 7, "zaak",
+         {"Bediening": 25, "Bar": 55, "Keukenhulp": 80, "Afwas": 100}, ["Bediening", "Bar"]),
+        ("feest", "Bruiloft of feest", "Jouw feest", "Een bruiloft met 100 gasten, van 19.00 tot 01.00 uur", "Jij hoort op de dansvloer te staan en niet achter de bar. Wij houden de glazen vol.", 100, 6, "feest",
+         {"Bediening": 25, "Bar": 55, "Garderobe": 100, "Afwas": 100}, ["Bediening", "Bar"]),
+        ("borrel", "Bedrijfsborrel", "Jouw borrel", "Een bedrijfsborrel met 80 gasten, van 16.00 tot 20.00 uur", "Rondgaan met drankjes en hapjes, en daarna alles weer netjes. Jij hebt tijd voor je gasten.", 80, 4, "evenement",
+         {"Bediening": 25, "Bar": 55, "Garderobe": 100}, ["Bediening", "Bar"]),
+        ("diner", "Diner of catering", "Jouw diner", "Een diner voor 60 gasten, van 17.00 tot 22.00 uur", "Alle borden tegelijk op tafel vraagt meer handen dan je denkt. Daarom rekenen we hier met meer bediening.", 60, 5, "diner",
+         {"Bediening": 12, "Bar": 50, "Keukenhulp": 50, "Afwas": 60}, ["Bediening", "Keukenhulp"]),
+        ("zaak", "Gat in je rooster", "Jouw zaak", "Ik mis 2 mensen in de bediening, van 17.00 tot 22.00 uur", "Iemand ziek of een drukker weekend dan gedacht? Vraag dan alleen de plek die je mist.", 50, 5, "zaak",
+         {"Bediening": 25, "Bar": 55, "Keukenhulp": 80, "Afwas": 100}, ["Bediening"]),
+    ],
     # ruime richtprijzen per uur, altijd minstens 5 euro ertussen. Nooit een vast tarief op de site zetten.
     "richtprijs": {"crew": ("Crew", 30, 36, "Bediening, bar en keukenhulp"), "captain": ("Captain", 34, 40, "Werkt mee en stuurt de ploeg aan"), "chief": ("Chief", 39, 46, "Verantwoordelijk voor de hele crew")},
     "wtta_h2": "Nieuwe regels <em>voor inhuren</em>",
     "wtta_p": "Sinds 1 januari 2027 is er een nieuwe wet: de Wtta. Die geldt voor bedrijven die personeel uitlenen, en ook voor jou als je als bedrijf personeel inhuurt. Dit moet je weten.",
     "wtta": [
         ("Nu al", "Schrijf op wie je inhuurt", "Zet in je administratie wie er komt werken en van welk bedrijf. Doe dat uiterlijk op de dag dat het werk begint, en bewaar het minstens 7 jaar.", "Je krijgt de namen van ons voordat de dienst begint."),
-        ("Vanaf 1 juli 2027", "Kijk in het register", "Dan gaat naar verwachting een openbaar register open. Daarin zie je welke bedrijven personeel mogen uitlenen.", "Vraag ons gerust hoe het er bij ons voor staat."),
-        ("Vanaf 1 januari 2028", "Huur alleen in bij wie mag uitlenen", "Dat is een bedrijf met een toelating of een ontheffing, of een bedrijf dat onder de overgangsregeling valt. Doe je dat niet, dan kun je een boete krijgen.", "Dit geldt ook voor ons en voor Staffable, waar onze crew in dienst is."),
+        ("Vanaf 1 juli 2027", "Kijk in het register", "Dan gaat naar verwachting een openbaar register open. Daarin zie je welke bedrijven personeel mogen uitlenen.", "Je kunt ons daar dan ook opzoeken. Wij sturen je de link."),
+        ("Vanaf 1 januari 2028", "Huur alleen in bij wie mag uitlenen", "Dat is een bedrijf met een toelating of een ontheffing, of een bedrijf dat onder de overgangsregeling valt. Doe je dat niet, dan kun je een boete krijgen.", "Wij vallen nu onder de overgangsregeling."),
     ],
     # lijn met afzeggen: (wanneer, wat betaal je, uitleg)
     "afzeggen": [
@@ -762,14 +798,14 @@ KLANTEN = {
         ("Binnen 48 uur", "100%", "Zo kort van tevoren is er voor hen bijna geen andere dienst meer."),
     ],
     "faq": [
-        ("Wanneer hoor ik iets?", "Binnen 24 uur nadat je je aanvraag hebt gestuurd. Heb je haast? Bel dan even.", "plan"),
+        ("Kan ik later minder mensen nemen?", "Ja. Tot 4 dagen vooraf kost dat niks. Daarna gelden dezelfde regels als bij afzeggen, met minimaal 3 uur per persoon.", "plan"),
         ("Hoe ver van tevoren moet ik aanvragen?", "Liefst 7 dagen vooraf, dan hebben we tijd om de juiste mensen te vinden. Is het korter dag? Bel gerust, dan kijken we wat er nog kan.", "plan"),
         ("Wat kost het?", "Dat hangt af van de functies, de tijden en het aantal mensen. Reken voor crew op ongeveer €30 tot €36 per persoon per uur, zonder btw en reiskosten. In de <a href=\"#kosten\">rekenhulp</a> zie je wat dat voor jouw avond betekent. De echte prijs staat in je voorstel, en die zie je voordat je akkoord geeft.", "prijs"),
         ("Hoeveel mensen heb ik nodig?", "Reken bij een borrel ongeveer op één iemand in de bediening per 25 gasten, bij een buffet één per 20 tot 25 en bij een diner aan tafel één per 10 tot 15. Achter de bar is dat ongeveer één per 50 tot 60 gasten. Het blijft een vuistregel, dus we kijken altijd met je mee.", "plan"),
         ("Komen er reiskosten bij?", "Ja, voor de rit vanaf Oss, heen en terug. Ze staan apart op je voorstel, zodat je precies ziet waar je voor betaalt.", "prijs"),
         ("Wat kost het op een feestdag?", "Op een feestdag ligt de prijs hoger. Hoeveel dat is, staat vooraf in je voorstel.", "prijs"),
         ("Hoe betaal ik?", "Achteraf, binnen 14 dagen na de factuur. Een aanbetaling hoeft niet. Na de dienst teken je eerst de uren af, zodat je weet dat de rekening klopt.", "prijs"),
-        ("Wat als er iemand ziek wordt?", "Dan bellen we je direct en zoeken we vervanging.", "crew"),
+        ("Betaal ik door als er iemand ziek is?", "Nee. Je betaalt alleen de uren van wie er echt staat. Valt er bij ons iemand uit, dan rekenen we die uren niet.", "prijs"),
         ("Wanneer heb ik een Captain of Chief nodig?", "Een Captain raden we aan vanaf ongeveer 8 mensen. Een Chief is handig bij een groot evenement, of als de crew op meer plekken tegelijk staat.", "crew"),
         ("Waar werken jullie?", "Nu in <a href=\"/werkgebied/\">Veghel, Gemert, Tilburg en Zoelen</a>. Is jouw evenement ergens anders? Vraag het gerust, dan kijken we of het past.", "plan"),
         ("Hoeveel mensen kunnen jullie sturen?", "Dat hangt af van de datum en de functies. We zijn net begonnen, dus we beloven liever minder dan te veel.", "crew"),
@@ -789,7 +825,7 @@ WERKPUNTEN = {
                   ("Leren", "Dienblad, bestellen, afrekenen. Dat leer je in je eerste diensten.")],
     "bar": [("Vanaf 17", "Ook met 17 jaar sta je gewoon achter de bar."), ("Tempo", "De rij blijft lopen omdat iedereen weet waar hij staat."),
             ("Tappen", "Nog nooit gedaan? Dat leer je bij ons snel.")],
-    "partycatering": [("Opbouwen", "Je begint in een lege tent en maakt er een feest van."), ("Bezig zijn", "Halen, brengen en aanvullen. Stilstaan doe je weinig."),
+    "partycatering": [("Klaarzetten", "Je begint bij lege tafels en maakt er een feest van."), ("Bezig zijn", "Halen, brengen en aanvullen. Stilstaan doe je weinig."),
                       ("Samen", "Klaarzetten en afruimen doe je met de hele ploeg.")],
     "keukenhulp": [("Achter", "Je werkt achter de schermen, maar zonder jou gaat er geen bord uit."), ("Ritme", "Voorbereiden, uitgeven, afwassen. Je weet wat er komt."),
                    ("Samen", "Een keuken draait alleen als je elkaar helpt.")],
