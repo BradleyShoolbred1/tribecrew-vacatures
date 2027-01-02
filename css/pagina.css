@@ -913,3 +913,91 @@ main .wiekaart .kaart{display:flex;padding:0 20px 20px;min-height:0}main .wiekaa
 }
 /* lichte weergave */
 html[data-thema=licht] .wijjij .jij{background:#fff;border-color:rgba(20,16,18,.1)}html[data-thema=licht] :is(.ook div,.prijs dl div){border-color:rgba(20,16,18,.18)}html[data-thema=licht] .erbij{border-color:#b45a00}
+
+/* ==== punten in lijstjes: een ruitje uit het patroon, niet het logo ==== */
+html .zonlijst li:nth-child(n)::before,html .start li:nth-child(n)::before{width:10px;height:10px;border-radius:2px;background:var(--y);transform:rotate(45deg);filter:none}
+html .zonlijst li:nth-child(n)::before{left:5px;top:calc(.5lh - 5px)}html .wiekaart .zonlijst li:nth-child(n)::before{left:3px}html .wiekaart .zonlijst li{padding-left:27px}
+html .start li:nth-child(n)::before{margin:8px 0 0 5px}
+html main .afspraak .kaart li:nth-child(n)::before{width:10px;height:10px;margin:9px 0 0 4px;border-radius:2px;background:#141012!important;transform:rotate(45deg);filter:none}
+html main .afspraak .kaart+.kaart li:nth-child(n)::before{background:#fff!important}
+html[data-thema=licht] :is(.zonlijst,.start) li:nth-child(n)::before{background:#d96a00}
+
+html .wijjij .wij li:nth-child(n)::before,html[data-thema=licht] .wijjij .wij li:nth-child(n)::before{left:2px;top:.34em;width:18px;height:10px;border-radius:0;background:none;transform:rotate(-45deg) scale(.85)}
+/* ==== aanvraag: knoppen, tellers en vakken op dezelfde twee kolommen ==== */
+.meldform.aanvraag{--tussen:20px}
+.aanvraag .invul .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px var(--tussen)}.aanvraag .invul .chips span{height:100%;min-height:50px;justify-content:center;text-align:center;padding:9px 12px}
+.aanvraag .invul .chips label:last-child:nth-child(odd){grid-column:1/-1}
+.aanvraag .aantallen{gap:0 var(--tussen)}.meldform.aanvraag .velden.vier{gap:16px var(--tussen)}
+.aanvraag legend{margin-bottom:16px}.aanvraag legend i{width:34px;height:34px}
+.aanvraag .meerfn summary{gap:4px 12px}.aanvraag .meerfn summary::before{width:34px;height:34px;line-height:33px;font-size:20px}
+@media(max-width:760px){.meldform.aanvraag{--tussen:12px}.aanvraag .invul .chips{gap:8px var(--tussen)}.aanvraag .invul .chips span{padding:9px 8px}}
+/* ==== stappenlijn: elke stap een eigen kleur, en de lijn loopt van 1 naar 4 ==== */
+html .toog.vanaf li:nth-child(1)::before{background:#fcd21a}html .toog.vanaf li:nth-child(n)::before{color:#141012}.toog.vanaf li:nth-child(2)::before{background:#fbab12}.toog.vanaf li:nth-child(3)::before{background:#f6861f}.toog.vanaf li:nth-child(4)::before{background:#ff5c98}
+.toog.vanaf::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:44px;height:22px;border-radius:8px;background:#241c1e}html[data-thema=licht] .toog.vanaf::after{background:#dcd3cd}.toog.vanaf{isolation:isolate}
+.toog.wacht::before{clip-path:inset(-40px calc(100% - var(--tot,0)*100%) -60px -20px round 8px);transition:clip-path .62s linear}
+.toog.wacht li>*{transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}.toog.wacht li:not(.aan)>*{opacity:.22;transform:translateY(14px)}
+.toog.wacht li::before{transition:background .25s,color .25s}html .toog.wacht li:not(.aan):nth-child(n)::before{background:#3a2f31;color:#cfc6c2}html[data-thema=licht] .toog.wacht li:not(.aan):nth-child(n)::before{background:#dcd3cd;color:#574e4b}
+.toog.wacht li.aan::before{animation:stapaan .6s cubic-bezier(.16,1,.3,1)}@keyframes stapaan{0%{transform:scale(.8)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media(max-width:760px){.toog.vanaf::after{top:0;bottom:0;left:21px;right:auto;width:16px;height:auto}.toog.wacht::before{clip-path:inset(-20px -40px calc(100% - var(--tot,0)*100%) -40px round 8px)}}
+.aanvraag .velden.vier label{align-content:end}
+/* ==== Captain en Chief ==== */
+.leiding{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.leiding article{display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:linear-gradient(150deg,#ffd53a,#fbc40c 45%,#f9a708);color:#141012;--ink:#141012}.leiding .l-chief{background:linear-gradient(150deg,#ff6ba1,#ff4f8f 50%,#f2387c)}
+.leiding figure{margin:0;aspect-ratio:16/11;overflow:hidden}.leiding figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}.leiding .l-chief figure img{object-position:50% 12%}
+.leiding article>div{flex:1;display:flex;flex-direction:column;padding:clamp(22px,2.6vw,36px)}.leiding small{font-weight:700;font-size:17px}.leiding h3{margin:4px 0 10px;font:900 clamp(48px,5.4vw,76px)/.92 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#141012}
+.leiding p{margin:0 0 16px;color:#141012;font-size:18px;line-height:1.5}.leiding .zonlijst{margin-bottom:24px}html .leiding .zonlijst li{color:#141012;font-weight:600}
+.leiding .onder{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;border-top:2px solid rgba(20,16,18,.18);font-weight:600}.leiding .onder b{font:900 34px/1 "Barlow Condensed",Impact,sans-serif}
+html .leiding a.erbij:any-link{margin:0;padding:12px 24px;background:#141012;border-color:#141012;color:#fff}
+.teamlink{margin-top:20px!important}
+/* ==== rekenhulp ==== */
+.kosten{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;margin-bottom:clamp(50px,7vw,84px);padding:clamp(22px,3.4vw,46px);border-radius:30px;background:#141012;border:1px solid rgba(251,211,19,.35);color:#ddd4d1;--ink:#efede9;scroll-margin-top:110px}
+.kosten h3{margin:0 0 22px;font:900 clamp(36px,4vw,54px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#efede9}.kosten fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}.kosten legend{font-weight:700;font-size:18px;color:#efede9;padding:0;margin-bottom:12px}.kosten .schuif{margin-bottom:14px}.kosten .schuif>span{margin-bottom:4px}
+.kosten .vink{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:700;font-size:18px;color:#efede9;cursor:pointer}.kosten .vink input{width:26px;height:26px;margin:0;accent-color:#fbd313;flex:none}.kosten .klein{margin:14px 0 0;color:#b4a8a4;max-width:58ch}
+.bon{position:relative;padding:34px 30px 30px;background:#efede9;color:#141012;--ink:#141012;border-radius:10px 10px 22px 22px;transform:rotate(1.1deg);box-shadow:0 30px 50px -22px rgba(0,0,0,.9)}
+.bon::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:conic-gradient(from 135deg at 50% 0,#efede9 90deg,transparent 0) 0 0/20px 10px repeat-x}
+.bonkop{display:block;font-size:17px;font-weight:600;color:#574e4b}.bon ul{list-style:none;margin:16px 0;padding:0}.bon li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1.5px dashed rgba(20,16,18,.24);font-size:17.5px;color:#141012}.bon li b,.bon .inc b,.bon .pg b{font-variant-numeric:tabular-nums}
+.som{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;font-weight:700}.som b{font:900 clamp(46px,4.6vw,66px)/1 "Barlow Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums}.bon p{margin:6px 0 0;color:#141012;font-size:16.5px}.bon .neem{margin-top:20px;width:100%;justify-content:center;box-sizing:border-box;text-align:center}
+.prijs h3{margin:0 0 18px;font:900 34px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+@media(max-width:900px){.kosten{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.leiding{grid-template-columns:minmax(0,1fr);gap:14px}.leiding .onder{align-items:stretch;flex-direction:column}html .leiding a.erbij:any-link{text-align:center}.kosten{margin-left:-6px;margin-right:-6px;padding:24px 18px 28px}.kosten .schuif>span{font-size:16.5px}.bon{transform:none;padding:26px 20px 22px}}
+/* ==== lijstjes: elk soort lijst zijn eigen teken. Ruitje = taken, vinkje = wat je krijgt, pijltje = wat we vragen, cijfer = stappen ==== */
+html :is(.vinkjes,.leiding .zonlijst) li:nth-child(n)::before,html .afspraak .kaart:first-child li:nth-child(n)::before{width:18px;height:10px;border-radius:0;background:none!important;border:solid var(--teken,#fbd313);border-width:0 0 3px 3px;box-sizing:border-box;transform:rotate(-45deg) scale(.85)}
+html :is(.vinkjes,.leiding .zonlijst) li:nth-child(n)::before{left:2px;top:calc(.5lh - 7px)}html .leiding .zonlijst{--teken:#141012}html[data-thema=licht] .vinkjes{--teken:#b45a00}html main .afspraak .kaart:first-child li:nth-child(n)::before{--teken:#141012;margin:8px 0 0 1px;width:18px;height:10px;border-radius:0}
+html .wijjij .jij li:nth-child(n)::before,html main .afspraak .kaart+.kaart li:nth-child(n)::before{width:11px;height:11px;border-radius:0;background:none!important;border:solid var(--teken,#ff5c98);border-width:3px 3px 0 0;box-sizing:border-box;transform:rotate(45deg)}html .wijjij .jij li:nth-child(n)::before{left:1px}html main .afspraak .kaart+.kaart li:nth-child(n)::before{--teken:#fff;margin:9px 0 0 1px}html[data-thema=licht] .wijjij .jij{--teken:#d0105c}
+.cijferlijst{counter-reset:c}html .cijferlijst li{counter-increment:c;padding-left:46px}html .cijferlijst li:nth-child(n)::before,html[data-thema=licht] .cijferlijst li:nth-child(n)::before{content:counter(c);left:0;top:calc(.5lh - 9px);margin:0;width:28px;height:28px;border-radius:50%;background:#fbd313;color:#141012;display:grid;place-items:center;transform:none;font:900 19px/1 "Barlow Condensed",Impact,sans-serif}
+/* ==== contact ==== */
+.tweeluik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(36px,6vw,90px);align-items:center}
+.contactkop h1{font-size:clamp(72px,10.4vw,168px);line-height:.84;margin:10px 0 22px}.contactkop h1 em{display:block;font-style:normal;color:#fbd313}
+.metring{display:flex;align-items:center;gap:clamp(20px,3vw,40px);margin-top:34px}.embleem.foto{position:relative;flex:none;width:clamp(170px,16vw,230px);margin:0}.embleem.foto i{overflow:hidden;background:#241a1c}.embleem.foto i img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.contactkop .lijntjes{margin:0;min-width:0}.contactkop .lijntjes a{white-space:nowrap}
+.deuren{display:grid;gap:22px}.deur{display:block;color:#141012;text-decoration:none;transition:transform .35s cubic-bezier(.2,.9,.3,1)}html .deur:any-link{color:#141012}
+.deur small{display:inline-block;padding:13px 24px 15px;border-radius:20px 20px 0 0;font-weight:700;font-size:16px;margin-bottom:-1px}.deur>span{position:relative;display:block;padding:clamp(24px,2.8vw,38px);border-radius:0 30px 30px 30px;min-height:190px;box-sizing:border-box}
+.d-crew small{background:#ffd53a}.d-crew>span{background:linear-gradient(165deg,#ffd53a,#fbc40c 50%,#f99d08)}.d-werk small{background:#ff6ba1}.d-werk>span{background:linear-gradient(165deg,#ff6ba1,#ff4f8f 55%,#f2387c)}
+.deur b{display:block;font:900 clamp(52px,5.6vw,84px)/.88 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}.deur em{display:block;margin-top:16px;padding-right:80px;font-style:normal;font-weight:600;font-size:17.5px;line-height:1.4}
+.deur i{position:absolute;right:28px;bottom:28px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#141012;color:#fff;font:700 24px/1 "Bricolage Grotesque",sans-serif;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.deur:focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:30px}@media(hover:hover){.deur:hover{transform:translateY(-5px)}.deur:hover i{transform:translateX(7px)}}
+.actief{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(34px,5vw,80px);align-items:center}.actief h2 em,.berichtvlak h2 em{font-style:normal;color:#fbd313}.actief .lead{margin:16px 0 22px}
+.actief dl{margin:0 0 22px}.actief dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.16)}.actief dt{font-weight:700;font-size:19px;color:var(--ink)}.actief dd{margin:0}
+.plekkaart.gebied{display:block;padding:clamp(14px,2.4vw,34px);border-radius:32px;background:#171113;border:1px solid rgba(255,255,255,.1);--ink:#efede9;--mut:#b4a8a4}.gebied .vlek{fill:rgba(251,211,19,.09);stroke:rgba(251,211,19,.5);stroke-width:3;stroke-dasharray:3 12;stroke-linecap:round}.gebied .thuis circle{fill:#ff5c98}
+@media(prefers-reduced-motion:no-preference){.gebied .lijnen path{animation:rij 1.5s linear infinite}.gebied .thuis circle{animation:klop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}@keyframes rij{to{stroke-dashoffset:-22.2}}@keyframes klop{50%{transform:scale(1.25)}}
+.berichtvlak{background:#efede9;color:#4a4240;--ink:#141012;--mut:#574e4b;padding:clamp(70px,10vh,120px) 0}.berichtvlak h2{color:#141012}.berichtvlak h2 em{color:#d0105c}.berichtvlak .tweeluik{align-items:start}.berichtvlak .lead{margin:16px 0 30px;color:#4a4240}
+.adresblok{margin:0;max-width:440px}.adresblok div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(20,16,18,.18)}.adresblok dt{font-weight:700;color:#141012}.adresblok dd{margin:0;color:#4a4240}.volg{display:flex;flex-wrap:wrap;gap:6px 16px}html .volg a:any-link{color:#141012;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:3px 0}
+.berichtform{color:#ddd4d1}.berichtform .tab{display:inline-flex;gap:clamp(20px,4vw,64px);align-items:center;margin:0 0 -1px;padding:16px 26px 18px;border-radius:22px 22px 0 0;background:#1d1517;color:#ddd4d1;font-size:16px}.berichtform .tab b{font:900 23px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#fbd313}
+.berichtform{filter:drop-shadow(0 28px 34px rgba(20,16,18,.3))}.berichtform .vak{padding:30px clamp(20px,2.6vw,36px) 28px;border-radius:0 28px 28px 28px;background:#1d1517}.berichtform .fout{margin:0 0 12px;color:#ffb3cd;font-weight:600;max-width:none}.berichtform .fout:empty{display:none}.berichtform .meldnoot{margin:18px 0 0;max-width:none;font-size:14.5px;line-height:1.55;color:#b4a8a4}html .berichtform .meldnoot a:any-link{color:#fbd313}
+.berichtform fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}.berichtform legend{padding:0;margin-bottom:12px}.berichtform legend,.berichtform label{font-weight:700;color:#efede9}.berichtform .invul>label{display:block;margin-bottom:18px}
+.berichtform :is(input[type=text],textarea){display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:13px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);color:#efede9;font:inherit;font-weight:400;font-size:17px;line-height:1.45}.berichtform textarea{resize:vertical;min-height:120px}.berichtform ::placeholder{color:#a99d99;opacity:1}.berichtform :is(input[type=text],textarea):focus{outline:3px solid #fbd313;outline-offset:1px}
+@media(max-width:980px){.tweeluik,.actief{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.metring{flex-direction:column;align-items:flex-start}.deur i{right:20px;bottom:20px}.berichtform .tab{padding:14px 20px 16px}}
+.actief h2,.berichtvlak h2{font:900 clamp(44px,5.4vw,80px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}
+.berichtform .chips span{color:#efede9}.berichtform .chips input:checked+span{color:#141012}
+html[data-thema=licht] .actief h2 em{color:#b45a00}html[data-thema=licht] .actief dl div{border-color:rgba(20,16,18,.18)}
+#bericht+#vragen{padding-top:clamp(70px,11vh,120px)}
+.gebied .lijnen path{stroke:#fbd313}
+/* Captain en Chief: compacte kaarten, foto links */
+.leiding article{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);border-radius:26px}.leiding figure{aspect-ratio:auto;height:100%;position:relative}.leiding figure img{position:absolute;inset:0}html .leiding .l-regiomanager figure img{object-position:42% 30%}html .leiding .l-chief figure img{object-position:66% 30%}
+.leiding article>div{padding:22px 24px 24px}.leiding small{font-size:15.5px}.leiding h3{font-size:clamp(34px,3.2vw,44px);margin:2px 0 8px}.leiding p{font-size:16.5px;line-height:1.45;margin-bottom:12px}.leiding .zonlijst{margin-bottom:16px;font-size:16px}.leiding .zonlijst li{margin-bottom:6px}
+.leiding .onder{display:block;padding-top:0;border:0}html .leiding a.erbij:any-link{display:inline-block;padding:10px 20px;font-size:15.5px}
+.prijslead{max-width:62ch;margin:0 0 30px}.som{display:block;container-type:inline-size}.som b{display:block;margin-top:4px;white-space:nowrap;font-size:min(10.6cqi,50px)}
+@media(max-width:1080px){.leiding{gap:14px}.leiding article{grid-template-columns:minmax(0,1fr)}.leiding figure{aspect-ratio:2/1;height:auto}}
+@media(max-width:760px){.leiding article>div{padding:18px 20px 22px}}
+@media(max-width:1080px){html .leiding .l-chief figure img{object-position:50% 4%}html .leiding .l-regiomanager figure img{object-position:50% 20%}}

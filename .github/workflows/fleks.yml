@@ -12,7 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      # vaste versie (v4), zodat niemand er ongemerkt andere code achter kan zetten
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Diensten ophalen
         env:
           FLEKS_API_KEY: ${{ secrets.FLEKS_API_KEY }}

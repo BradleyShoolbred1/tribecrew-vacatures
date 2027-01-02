@@ -43,6 +43,19 @@
   if(document.readyState==='complete')begin();else addEventListener('load',begin);
 
 
+  /* stappenlijn op Crew nodig: de lijn loopt van 1 naar 4 en zet elke stap aan. Op de telefoon loopt hij mee met het scrollen */
+  const lijn=document.querySelector('.toog.vanaf');
+  if(lijn)addEventListener('load',()=>{
+    const st=[...lijn.children];if(!later(lijn))return;
+    lijn.classList.add('wacht');
+    const aan=i=>{const smal=innerWidth<=760,r=lijn.getBoundingClientRect(),v=st[i+1]?.getBoundingClientRect();
+      st.slice(0,i+1).forEach(x=>x.classList.add('aan'));
+      lijn.style.setProperty('--tot',v?(smal?(v.top-r.top)/r.height:(v.left-r.left)/r.width):1)};
+    const kijk=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;kijk.unobserve(x.target);
+      if(innerWidth<=760)aan(st.indexOf(x.target));
+      else{st.forEach(s=>kijk.unobserve(s));st.forEach((s,i)=>setTimeout(aan,i*620,i))}}),{rootMargin:'0px 0px -26% 0px'});
+    st.forEach(s=>kijk.observe(s))});
+
   /* groeipad: komt het in beeld, dan loopt de lijn in één keer helemaal door */
   const pad=document.querySelector('.pad'),lvls=pad?$$('.lvl',pad):[];
   const rij=document.querySelector('.rij');

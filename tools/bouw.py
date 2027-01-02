@@ -22,7 +22,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blog import ARTIKELEN, BLOGPAGINA, VERHAALVRAGEN, VERHALEN  # noqa: E402
-from inhoud import (KLANTEN, Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
+from inhoud import (CONTACT, KLANTEN, Q, AFSPRAKEN, POSTHOG, ZOEKPAGINAS, DOELGROEPEN, FLEKSPAGINA, CREWPAGINA, GEG, GROEIPAGINA, LEVELS, LOON, LOON_MAX, LOON_MIN, LOONPAGINA, OMLEIDINGEN, STAFFABLEPAGINA,  # noqa: E402
                     OVERPAGINA, OUDERS, DIENST, GESPREK, LIGGING, PLEK, PLEKKEN, STICKERS, TIJDLIJN, SOLPAGINA, STAPPEN, TEAM, TEAMPAGINA, VAC, VACATURES, WERKGEBIED, WERKPUNTEN)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -147,7 +147,7 @@ DIENSTEN = '''<section id="diensten" class="na" hidden><div class="w">
 NAV = [("Home", "/", ()), ("Crew nodig?", "/personeel-nodig/", ()),
        ("Vacatures", "/vacatures/", (("Alle vacatures", "/vacatures/"), ("Loon", "/loon/"), ("Voor wie", "/#voor-wie"))),
        ("Over ons", "/over-tribecrew/", (("Ons verhaal", "/over-tribecrew/#verhaal"), ("Het team", "/team/"), ("Doorgroeien", "/groeien/"))),
-       ("Crew stories", "/crew-stories/", ()), ("Contact", "#contact", ())]
+       ("Crew stories", "/crew-stories/", ()), ("Contact", "/contact/", ())]
 ONDER = {"Loon": "Vacatures", "Voor wie": "Vacatures"}  # pagina's die in de balk onder een ander kopje vallen
 
 
@@ -161,8 +161,8 @@ def navlink(n, p, sub, aan):
             f'<div class="submenu" id="{i}">{items}</div></div>')
 
 
-def header(aan, klant=False):
-    knop = '<a class="btn y cta" href="#aanvraag">Vraag crew aan</a>' if klant else '<a class="btn y cta" href="#aanmelden">Meld je aan</a>'
+def header(aan, klant=False, contact=False):
+    knop = '<a class="btn y cta" href="#aanvraag">Vraag crew aan</a>' if klant else '<a class="btn y cta" href="/#aanmelden">Meld je aan</a>' if contact else '<a class="btn y cta" href="#aanmelden">Meld je aan</a>'
     links = "".join(navlink(n, p, sub, aan) for n, p, sub in NAV)
     return f'''<header><nav class="nav" aria-label="Hoofdmenu">
   <a class="brand" href="/" aria-label="TribeCrew, naar de homepage"><img src="/img/logo-donker.svg" alt="TribeCrew" width="46" height="51"><small>event and hospitality crew</small></a>
@@ -180,9 +180,11 @@ SOCIALS = [
 ]
 
 
-def footer(klant=False):
+def footer(klant=False, contact=False):
     fknop = ("""<a class="btn y fknop" href="#aanvraag">Vraag crew aan</a><p class="fklant">Wil je zelf werken? <a href="/vacatures/">Bekijk de vacatures</a></p>""" if klant else
              """<a class="btn y fknop" href="#aanmelden">Meld je aan</a><p class="fklant">Zoek je mensen? <a href="/personeel-nodig/">Voor opdrachtgevers</a></p>""")
+    if contact:
+        fknop = fknop.replace("#aanmelden", "/#aanmelden")
     soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener" aria-label="TribeCrew op {n}"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">{d}</svg></a></li>' for n, u, d in SOCIALS)
     vac = "".join(f'<li><a href="/vacatures/{v["slug"]}/">{e(v["f"])}</a></li>' for v in VAC)
     zoek = "".join(f'<li><a href="/{z["slug"]}/">{e(z["kaarttitel"])}</a></li>' for z in ZOEKPAGINAS)
@@ -199,7 +201,6 @@ def footer(klant=False):
   </div>
   <div class="fplaatsen"><h3>Hier werken we nu</h3><ul>{plekken}</ul></div>
   <div class="onder"><span>{e(GEG["handelsnaam"])} · KvK {GEG["kvk"]}</span><span><a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a></span></div>
-  <p class="sfeer">De foto's van Bradley en het team zijn van onszelf. De rest is sfeerbeeld.</p>
 </div></footer>'''
 
 
@@ -249,6 +250,33 @@ def meldform(f=""):
     <p class="gelukt" role="status"></p>
     <p class="meldnoot">Je verstuurt het appje zelf in WhatsApp. Liever mailen? <a class="meldmail ph-no-capture" href="mailto:{GEG["email"]}?subject=Aanmelding%20TribeCrew">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p>
     </div>
+  </form>'''
+
+
+def kostenhulp():
+    """Klant maakt een schatting: hoeveel mensen ongeveer, en een ruime band voor de kosten. Nooit een tarief tonen.
+    Zonder javascript blijft het voorbeeld staan; js/site.js rekent met dezelfde getallen verder."""
+    s, regels, (laag, hoog) = KLANTEN["regelstart"], KLANTEN["regel"], KLANTEN["schatting"]
+    rg = next(x for x in regels if x[0] == s["soort"])
+    bed, bar = -(-s["gasten"] // rg[2]), -(-s["gasten"] // rg[3])
+    cap = int(bed + bar >= 8)
+    uren = (bed + bar) * s["uren"]
+    bed -= cap
+    stap = 100 if uren * laag >= 1000 else 50
+    eu = lambda n: "€" + f"{n:,}".replace(",", ".")
+    rij = [(cap, "Captain")] * cap + [(bed, "Bediening"), (bar, "Bar")]
+    soort = "".join(f'<label><input type="radio" name="ksoort" value="{w}" data-bed="{a}" data-bar="{b}"{" checked" if w == s["soort"] else ""}><span>{e(n)}</span></label>' for w, n, a, b in regels)
+    schuif = lambda naam, tekst, lo, hi, st, v, eenheid: f'<label class="schuif"><span>{tekst} <output>{v} {eenheid}</output></span><input type="range" name="{naam}" min="{lo}" max="{hi}" step="{st}" value="{v}" data-een="{eenheid}"></label>'
+    return f'''<form class="kosten" id="kosten" data-laag="{laag}" data-hoog="{hoog}">
+    <div class="knop"><h3>Maak een schatting</h3><div class="draai" hidden>
+      <fieldset><legend>Wat wordt het?</legend><div class="chips drie">{soort}</div></fieldset>
+      {schuif("gasten", "Hoeveel gasten", 20, 400, 10, s["gasten"], "gasten")}{schuif("uren", "Hoe lang werkt de crew", 3, 12, 1, s["uren"], "uur")}
+      <label class="vink"><input type="checkbox" name="chief"><span>Neem ook een Chief mee</span></label></div>
+      <p class="klein">Dit is een ruime schatting voor een gewone dag, zonder btw en reiskosten. Je kunt er geen rechten aan ontlenen. De echte prijs staat in je voorstel.</p></div>
+    <div class="bon"><small class="bonkop">{rg[1]}, {s["gasten"]} gasten, {s["uren"]} uur</small>
+      <ul>{"".join(f"<li><span>{e(a)}</span><b>{n}</b></li>" for n, a in rij)}</ul>
+      <div class="som" aria-live="polite"><span>Reken ongeveer op</span><b>{eu(uren * laag // stap * stap)} tot {eu(-(-uren * hoog // stap) * stap)}</b></div>
+      <a class="btn p neem" href="#aanvraag">Zet dit in mijn aanvraag</a></div>
   </form>'''
 
 
@@ -317,7 +345,7 @@ def meldblok():
     return f'''<section id="aanmelden" class="meld"><div class="w">
   <div class="meldtekst"><span class="eb y">Aanmelden</span><h2>Meld je aan in één minuut</h2>
     <p class="lead">Tik aan wat je leuk vindt en stuur je appje. Binnen 2 werkdagen hoor je van ons.</p>
-    <ul class="zonlijst"><li>Ervaring is niet nodig</li><li>Je kunt beginnen vanaf 17 jaar</li><li>Een cv hoeft niet, maar geeft je wel meer kans</li><li>Je loon elke week op je rekening</li></ul>{BRADLEYKAART}</div>
+    <ul class="zonlijst vinkjes"><li>Ervaring is niet nodig</li><li>Je kunt beginnen vanaf 17 jaar</li><li>Een cv hoeft niet, maar geeft je wel meer kans</li><li>Je loon elke week op je rekening</li></ul>{BRADLEYKAART}</div>
   {meldform()}
 </div></section>'''
 
@@ -527,6 +555,7 @@ def kop(p):
     robots = "noindex,follow" if p.get("noindex") else "index,follow,max-image-preview:large"
     can = "" if p.get("noindex") else f'<link rel="canonical" href="{url}">\n'
     lds = "\n".join(ld(x) for x in p.get("ld", []))
+    og, og_alt = p.get("og") or (OG_IMG, "TribeCrew: kom bij de crew. Bijbaan in horeca en op evenementen, in Veghel, Gemert, Tilburg en Zoelen.")
     pre = f'<link rel="preload" as="image" href="{p["preload"]}" fetchpriority="high">\n' if p.get("preload") else ""
     return f'''<title>{e(p["title"])}</title>
 <meta name="description" content="{e(p["desc"])}">
@@ -541,14 +570,14 @@ def kop(p):
 <meta property="og:title" content="{e(p.get("og_title", p["title"]))}">
 <meta property="og:description" content="{e(p["desc"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}{OG_IMG}">
+<meta property="og:image" content="{SITE}{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TribeCrew: kom bij de crew. Bijbaan in horeca en op evenementen, in Veghel, Gemert, Tilburg en Zoelen.">
+<meta property="og:image:alt" content="{e(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(p.get("og_title", p["title"]))}">
 <meta name="twitter:description" content="{e(p["desc"])}">
-<meta name="twitter:image" content="{SITE}{OG_IMG}">
+<meta name="twitter:image" content="{SITE}{og}">
 <noscript><style>.meldform :is(fieldset,.velden,.samen){{display:none}}</style></noscript>
 {pre}{lds}'''
 
@@ -558,11 +587,20 @@ FONTS = '''<link rel="preload" href="/css/fonts/barlow-condensed-900.woff2" as="
 <link href="/css/fonts.css" rel="stylesheet">'''
 
 
+# Wat een pagina mag laden. Alleen eigen bestanden, dus binnengesmokkelde code draait niet. GitHub Pages kent geen eigen headers, daarom als meta.
+PH_BRON = " https://*.i.posthog.com" if POSTHOG else ""
+CSP = (f"default-src 'none'; script-src 'self'{PH_BRON}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'{PH_BRON}; "
+       f"{'worker-src blob:; ' if POSTHOG else ''}manifest-src 'self'; form-action 'self'; base-uri 'none'")
+VEILIG = f'''<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">'''
+
+
 def pagina(p, v):
     return f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+{VEILIG}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {kop(p)}
 {FONTS}
@@ -573,7 +611,7 @@ def pagina(p, v):
 <script src="/thema.js?v={v}"></script>
 </head>
 <body data-p="{p.get("key", "sub")}">
-{header(p.get("nav", ""), p.get("key") == "klant")}
+{header(p.get("nav", ""), p.get("key") == "klant", p.get("key") == "contact")}
 
 <main id="top">
 {met_vormen(p["body"])}
@@ -582,7 +620,7 @@ def pagina(p, v):
 
 <a href="#top" class="naarboven" aria-label="Terug naar boven">↑</a>
 
-{footer(p.get("key") == "klant")}
+{footer(p.get("key") == "klant", p.get("key") == "contact")}
 <script src="/js/site.js?v={v}" defer></script>
 <script src="/js/cookies.js" defer></script>
 <script src="/anim.js?v={v}" defer></script>
@@ -602,8 +640,9 @@ def info_grid(items, naam=""):
     return f'<div class="metfoto">{tegel(naam)}{g}</div>' if naam else g
 
 
-def kaart_plekken():
-    """Kaart met de plekken waar we werken, op de juiste plaats ten opzichte van elkaar, met stippellijnen vanuit Oss."""
+def kaart_plekken(los=False):
+    """Kaart met de plekken waar we werken, op de juiste plaats ten opzichte van elkaar, met stippellijnen vanuit Oss.
+    los=True geeft alleen de tekening, met een gebied eromheen (contactpagina)."""
     xy = lambda n: (round((LIGGING[n][1] - 5.091) * 0.62 * 1080 + 70), round((51.91 - LIGGING[n][0]) * 1080 + 50))
     ox, oy = xy("Oss")
     lijnen = punten = ""
@@ -617,6 +656,8 @@ def kaart_plekken():
         if thuis:
             ty = y - 10
         punten += (f'<g{" class=\"thuis\"" if thuis else ""}><circle cx="{x}" cy="{y}" r="{15 if thuis else 11}"/><text x="{tx}" y="{ty}" text-anchor="{anker}">{n}{' <tspan class="bij">thuisbasis</tspan>' if thuis else ""}</text></g>')
+    if los:
+        return f'''<div class="plekkaart gebied"><svg viewBox="-50 -50 720 620" role="img" aria-label="Kaart met Oss als thuisbasis en stippellijnen naar {PLEK}"><path class="vlek" d="M-22 350C-50 170 110 -24 300 -28S600 70 645 250 620 530 430 540 20 560 -22 350Z"/><g class="lijnen">{lijnen}</g>{punten}</svg></div>'''
     return f'''<div class="kaart plekkaart">
     <div><h3>Vanuit Oss naar je dienst</h3><p>Oss is onze thuisbasis, maar je diensten zijn op de vier plekken eromheen.</p><p>Je hoeft niet op alle plekken te werken. Kijk vooral of je er kunt komen en 's avonds laat ook weer thuis kunt komen. Je krijgt €0,23 per kilometer.</p></div>
     <svg viewBox="0 0 590 480" role="img" aria-label="Kaart met Oss als thuisbasis en stippellijnen naar {PLEK}"><g class="lijnen">{lijnen}</g>{punten}</svg>
@@ -888,22 +929,22 @@ def paginas():
                     kop_p="Je hebt je aangemeld voor een dienst. En dan?")
            + sectie("Zo begin je", '''<div class="grid2 metteg">
     ''' + tegel("tussenjaar") + '''
-    <div class="kaart"><h3>De app installeren</h3><ul class="zonlijst"><li>Ben je aangenomen, dan krijg je een uitnodiging voor Fleks.</li><li>Zoek op Fleks in de <a href="https://apps.apple.com/nl/app/fleks/id1390468228" target="_blank" rel="noopener">App Store</a> of in <a href="https://play.google.com/store/apps/details?id=com.fleksworks.general&amp;hl=nl" target="_blank" rel="noopener">Google Play</a> en download de app.</li><li>Maak je account aan en controleer je gegevens.</li><li>Geef door wanneer je kunt werken.</li></ul></div>
+    <div class="kaart"><h3>De app installeren</h3><ol class="zonlijst cijferlijst"><li>Ben je aangenomen, dan krijg je een uitnodiging voor Fleks.</li><li>Zoek op Fleks in de <a href="https://apps.apple.com/nl/app/fleks/id1390468228" target="_blank" rel="noopener">App Store</a> of in <a href="https://play.google.com/store/apps/details?id=com.fleksworks.general&amp;hl=nl" target="_blank" rel="noopener">Google Play</a> en download de app.</li><li>Maak je account aan en controleer je gegevens.</li><li>Geef door wanneer je kunt werken.</li></ol></div>
     <div class="kaart"><h3>Handig om te doen</h3><ul class="zonlijst"><li>Zet meldingen aan, dan mis je geen nieuwe diensten.</li><li>Houd bij wanneer je kunt. Dan vragen we je niet voor dagen dat je les hebt.</li><li>Kijk de dag ervoor nog even naar de tijd en het adres.</li><li>Kun je toch niet? Meld je af, uiterlijk 48 uur voor je dienst.</li></ul></div>
   </div>''', eb="Aan de slag", id_="beginnen", vlak=True))
 
     p = STAFFABLEPAGINA
     zoinfo("staffable/", "Staffable", "Onze payroller", p, ("#wie-doet-wat", "Wie doet wat?"),
            sectie("Wie doet wat?", '''<div class="grid2">
-    <div class="kaart"><h3>Hiervoor ben je bij TribeCrew</h3><ul class="zonlijst"><li>Solliciteren en kennismaken</li><li>Je planning en je diensten in <a href="/fleks/">Fleks</a></li><li>Uitleg en begeleiding op de vloer</li><li>Een vraag over je uren</li><li><a href="/groeien/">Doorgroeien</a> van Crew tot Chief</li></ul></div>
-    <div class="kaart"><h3>Hiervoor zorgt Staffable</h3><ul class="zonlijst"><li>Je arbeidscontract</li><li>Je loon op je rekening</li><li>Je loonstrook en je jaaropgave</li><li>Loonheffing, premies en pensioen</li><li>Begeleiding als je langer ziek bent</li></ul></div>
+    <div class="kaart"><h3>Hiervoor ben je bij TribeCrew</h3><ul class="zonlijst vinkjes"><li>Solliciteren en kennismaken</li><li>Je planning en je diensten in <a href="/fleks/">Fleks</a></li><li>Uitleg en begeleiding op de vloer</li><li>Een vraag over je uren</li><li><a href="/groeien/">Doorgroeien</a> van Crew tot Chief</li></ul></div>
+    <div class="kaart"><h3>Hiervoor zorgt Staffable</h3><ul class="zonlijst vinkjes"><li>Je arbeidscontract</li><li>Je loon op je rekening</li><li>Je loonstrook en je jaaropgave</li><li>Loonheffing, premies en pensioen</li><li>Begeleiding als je langer ziek bent</li></ul></div>
   </div>''', eb="Taken", id_="wie-doet-wat", na=False,
                   kop_p="Je hebt met twee bedrijven te maken. Wij zijn er voor je werk, Staffable voor de papieren en het geld.")
            + sectie("Van kennismaking tot contract", stapkaarten(p["stappen"], "grid4"), eb="Stap voor stap", id_="stappen",
                     kop_p="Dit regel je één keer, voordat je begint.")
            + sectie("Dit heb je nodig", '''<div class="grid2 metteg">
     ''' + tegel("captain") + '''
-    <div class="kaart"><h3>Leg dit klaar</h3><ul class="zonlijst"><li>Een geldig paspoort of een geldige ID-kaart</li><li>Je burgerservicenummer (BSN)</li><li>Je bankpas, voor je rekeningnummer</li><li>Je keuze voor de loonheffingskorting</li></ul></div>
+    <div class="kaart"><h3>Leg dit klaar</h3><ul class="zonlijst vinkjes"><li>Een geldig paspoort of een geldige ID-kaart</li><li>Je burgerservicenummer (BSN)</li><li>Je bankpas, voor je rekeningnummer</li><li>Je keuze voor de loonheffingskorting</li></ul></div>
     <div class="kaart"><h3>Let hierop</h3><ul class="zonlijst"><li>Stuur je ID of BSN nooit mee als je solliciteert. We vragen er pas om als je bent aangenomen.</li><li>Lees je contract voordat je tekent.</li><li>Kom je van buiten de EU? Dan is er ook een bewijs nodig dat je in Nederland mag werken.</li><li>Wat er met je gegevens gebeurt, lees je in onze <a href="/privacy/">privacyverklaring</a>.</li></ul></div>
   </div>''', eb="Papieren", id_="nodig", vlak=True)
            + sectie("Zo lees je je loonstrook", uitleglijst(p["loonstrook"]), eb="Je loonstrook", id_="loonstrook",
@@ -1013,6 +1054,9 @@ def paginas():
     soorten = "".join(f'''<article class="soort klik f-{n}"><figure>{foto(n)}</figure><div><h3><a href="#aanvraag" data-soort="{w}">{e(t)}</a></h3><p>{e(x)}</p><ul aria-label="Denk aan">{"".join(f"<li>{e(d)}</li>" for d in l)}</ul></div></article>''' for n, t, x, l, w in k["soorten"])
     functies = "".join(f'''<article class="kaart f-{n}">{foto(n)}<h3>{e(t)}</h3><p>{e(x)}</p>{lijst(l)}<a class="erbij" href="#aanvraag" data-erbij="{e(r)}">Zet in mijn aanvraag</a></article>''' for n, t, x, l, r in k["functies"])
     br = k["bradley"]
+    lfoto = lambda n: img("kevin.webp", "Kevin van Krugten, Chief bij TribeCrew, in het zwart achter de bar") if n == "chief" else foto(n)
+    leiding = "".join(f'''<article class="l-{n}"><figure>{lfoto(n)}</figure><div><small>{e(w)}</small><h3>{e(t)}</h3><p>{e(x)}</p>{lijst(l)}
+      <div class="onder"><a class="erbij" href="#aanvraag" data-erbij="{e(r)}">Zet in mijn aanvraag</a></div></div></article>''' for n, t, w, x, l, r in k["leiding"])
     stappen = "".join(f"<li><h3>{e(t)}</h3><p>{e(x)}</p></li>" for t, x in k["stappen"])
     fotokop = f'''<div class="phero klantkop"><figure class="groot">{img(k["img"], k["alt"], lazy=False)}</figure><div class="w">
   {kruimel(cr)}
@@ -1020,7 +1064,7 @@ def paginas():
     <div class="knoppen"><a class="btn p" href="#aanvraag">Stel je aanvraag samen</a><a class="btn ol" href="tel:{GEG["tel"]}">Bel {GEG["whatsapp"]}</a></div></div>
   <dl class="kort">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["kort"])}</dl>
 </div></div>'''
-    P.append(dict(pad="personeel-nodig/", key="klant", nav="Crew nodig?", title=k["title"], desc=k["desc"], preload=f'/img/{k["img"]}',
+    P.append(dict(pad="personeel-nodig/", key="klant", nav="Crew nodig?", title=k["title"], desc=k["desc"], preload=f'/img/{k["img"]}', og=("/img/og-klant.jpg", "TribeCrew: horecapersoneel dat er zin in heeft. Binnen 24 uur antwoord, de prijs hoor je vooraf."),
                   ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Horecapersoneel voor evenementen en horeca", "serviceType": "Horecapersoneel",
                        "description": k["desc"], "url": SITE + "/personeel-nodig/", "areaServed": ORG["areaServed"], "provider": {"@id": ORG_ID, "@type": "EmploymentAgency", "name": "TribeCrew"}},
                       kruimel_ld(cr), faq_ld(k["faq"])],
@@ -1028,16 +1072,20 @@ def paginas():
                   + sectie("Waar kunnen we je mee helpen?", f'<div class="soorten">{soorten}</div>', na=False, kop_p="Tik aan wat bij jou past. Dan staat het alvast in je aanvraag.")
                   + sectie("Wie heb je nodig?", f'''<div class="rel vier wiekaart">{functies}</div>
   <h3 class="ookkop">Deze mensen kun je er ook bij vragen</h3><dl class="ook">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["meer"])}</dl>''', vlak=True)
+                  + sectie(k["leiding_h2"], f'<div class="leiding">{leiding}</div>', id_="leiding", na=False, kop_p=k["leiding_p"])
                   + f'''<section id="bradley"><div class="w"><div class="metbradley">
   <figure>{img("bradley.webp", OVERPAGINA["alt"])}<figcaption><b>Bradley Shoolbred</b>Oprichter van TribeCrew</figcaption></figure>
   <div><h2>{e(br["h2"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in br["p"])}
     <div class="knoppen"><a class="btn p" href="tel:{GEG["tel"]}">Bel Bradley</a><a class="btn ol" href="{kwa}" target="_blank" rel="noopener">App Bradley</a></div>
-    <div class="ookkevin"><span>{img("kevin.webp", "Kevin van Krugten in het zwart achter de bar")}</span><p><b>Kevin van Krugten, Chief</b>{e(br["kevin"])} <a href="/team/">Bekijk het team</a></p></div></div>
+    <p class="teamlink"><a href="/team/">Bekijk het hele team</a></p></div>
 </div></div></section>'''
                   + sectie("Van eerste appje tot de eerste gast", f'''<ol class="toog vanaf">{stappen}</ol>
   <div class="wijjij"><div class="wij"><h3>Dit regelen wij</h3>{lijst(k["wij"])}</div><div class="jij"><h3>Dit horen we graag van jou</h3>{lijst(k["jij"])}</div>{tegel("pauze")}</div>''', na=False)
-                  + sectie("Wat kost het?", f'''<div class="prijs"><div><p class="lead">Je krijgt de prijs voordat je ja zegt. Elke avond is anders, dus we maken een voorstel dat bij jouw dienst past. Daar kijken we naar:</p>
-  <dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["prijs"])}</dl></div>
+                  + sectie("En als het anders loopt?", '<ul class="twijfels">' + "".join(f"<li><q>{e(a)}</q><p>{e(x)}</p></li>" for a, x in k["alsdan"]) + "</ul>", na=False)
+                  + sectie("Wat kost het?", f'''<p class="lead prijslead">Elke avond is anders, dus je krijgt een voorstel dat bij jouw dienst past. Je ziet de prijs voordat je ja zegt. Wil je alvast een idee? Maak hier een schatting.</p>
+  {kostenhulp()}
+  <div class="prijs"><div><h3>Hier hoef je niet over na te denken</h3>
+  <dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(x)}</dd></div>" for a, x in k["zonder"])}</dl></div>
   <div class="afzeg"><h3>Toch afzeggen?</h3><ol>{"".join(f"<li><small>{e(a)}</small><b>{e(c)}</b><p>{e(x)}</p></li>" for a, c, x in k["afzeggen"])}</ol></div></div>''', vlak=True)
                   + f'''<section id="aanvraag"><div class="w">
   <div class="kop"><div><span class="eb y">Aanvraag</span><h2>Stel je aanvraag samen</h2></div>
@@ -1052,6 +1100,37 @@ def paginas():
     <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail</small><a href="{kmail}">{GEG["email"]}</a></div></li></ul></div>
   <figure class="slotfoto">{foto("duo")}</figure>
 </div></div>'''))
+
+    # contact: twee ingangen, de kaart en een kort bericht aan Bradley
+    k, cr = CONTACT, [H, ("Contact", "/contact/")]
+    hoi = e(f'https://wa.me/{GEG["wa"]}?text={quote("Hoi Bradley, ik heb een vraag.")}')
+    deuren = "".join(f'''<a class="deur d-{n}" href="{u}"><small>{e(t)}</small><span><b>{h}</b><em>{e(x)}</em><i aria-hidden="true">→</i></span></a>''' for n, t, h, x, u in k["deuren"])
+    plek = "".join(f"<div><dt>{e(t)}</dt><dd>{e(x)}</dd></div>" for t, x in WERKGEBIED["info"])
+    over = "".join(f'<label><input type="radio" name="over" value="{e(z)}"><span>{e(t)}</span></label>' for t, z in k["over"])
+    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u, _ in SOCIALS)
+    P.append(dict(pad="contact/", key="contact", nav="Contact", title=k["title"], desc=k["desc"], preload="/img/bradley.webp",
+                  ld=[{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact", "url": SITE + "/contact/", "about": {"@id": ORG_ID}}, kruimel_ld(cr), faq_ld(k["faq"])],
+                  body=f'''<div class="phero contactkop"><div class="w">
+  {kruimel(cr)}
+  <div class="tweeluik"><div><span class="eb y">Contact</span><h1>Zin in <em>koffie?</em></h1><p class="lead">{e(k["lead"])}</p>
+    <div class="metring"><div class="embleem foto" aria-hidden="true"><svg class="ring" viewBox="0 0 400 400"><defs><path id="rond" d="M200 200m-164 0a164 164 0 1 1 328 0a164 164 0 1 1 -328 0"/></defs><text><textPath href="#rond" textLength="1015">Bel gerust • App gerust • Mail gerust • </textPath></text></svg><i>{img("bradley.webp", "", lazy=False)}</i></div>
+      <ul class="lijntjes"><li>{ic}<path d="M6 3h3.5l1.7 4.6-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L21 14.5V18a3 3 0 0 1-3.2 3A16 16 0 0 1 3 6.2 3 3 0 0 1 6 3Z"/></svg><div><small>Bel Bradley</small><a href="tel:{GEG["tel"]}">{GEG["whatsapp"]}</a></div></li>
+      <li>{WA_SVG.format(s=24)}<div><small>App Bradley</small><a href="{hoi}" target="_blank" rel="noopener">{GEG["whatsapp"]}</a></div></li>
+      <li>{ic}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><div><small>Mail</small><a href="mailto:{GEG["email"]}">{GEG["email"]}</a></div></li></ul></div></div>
+  <div class="deuren">{deuren}</div></div>
+</div></div>
+<section id="actief"><div class="w"><div class="actief"><div><h2>{k["plek_h2"]}</h2><p class="lead">{e(k["plek_p"])}</p><dl>{plek}</dl><p>{e(k["elders"])}</p></div>{kaart_plekken(los=True)}</div></div></section>
+<section id="bericht" class="berichtvlak"><div class="w"><div class="tweeluik"><div><h2>{k["bericht_h2"]}</h2><p class="lead">{e(k["bericht_p"])}</p>
+    <dl class="adresblok"><div><dt>Adres</dt><dd>{GEG["straat"]}<br>{GEG["postcode"]} {GEG["plaats"]}</dd></div><div><dt>KvK</dt><dd>{GEG["kvk"]}</dd></div><div><dt>Volg ons</dt><dd class="volg">{soc}</dd></div></dl></div>
+  <form class="berichtform" data-wa="{GEG["wa"]}" data-mail="{GEG["email"]}" method="dialog" novalidate><p class="tab"><span>Bericht</span><b>Aan: Bradley</b></p><div class="vak">
+    <div class="invul" hidden><fieldset><legend>Waar gaat het over?</legend><div class="chips">{over}</div></fieldset>
+      <label>Je naam<input type="text" name="naam" autocomplete="name" maxlength="60"></label>
+      <label>Je bericht<textarea name="bericht" rows="4" maxlength="800" placeholder="Vertel kort wat je wilt weten"></textarea></label></div>
+    <p class="fout" role="alert"></p>
+    <a class="wabtn wa ph-no-capture" href="{hoi}" target="_blank" rel="noopener">{WA_SVG.format(s=30)}<span>Open je bericht in WhatsApp</span></a>
+    <p class="meldnoot">Je verstuurt het zelf in WhatsApp. Deze site bewaart niks. Liever mailen? <a class="meldmail ph-no-capture" href="mailto:{GEG["email"]}">Stuur een mail</a>. Lees ook hoe we met <a href="/privacy/">je gegevens</a> omgaan.</p></div></form>
+</div></div></section>'''
+                  + faq(k["faq"]), wa=""))
 
     # crew stories: opgezet als een tijdschrift, met de mensen eerst en daarna de tips
     B = ("Crew stories", "/crew-stories/")
@@ -1178,6 +1257,7 @@ def bouw_home():
     f = ROOT / "index.html"
     doc = f.read_text(encoding="utf-8")
     doc = vervang(doc, "kop", home_kop())
+    doc = re.sub(r'(<meta charset="utf-8">\n)(?:<meta http-equiv="Content-Security-Policy"[^>]*>\n<meta name="referrer"[^>]*>\n)?', lambda m: m.group(1) + VEILIG + "\n", doc, count=1)
     doc = vervang(doc, "stickers", stickers())
     doc = vervang(doc, "band", band_html())
     doc = vervang(doc, "meld", meldblok())
@@ -1203,6 +1283,7 @@ def omleiding(naar):
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+{VEILIG}
 <title>Deze pagina is verhuisd | TribeCrew</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{SITE}{naar}">

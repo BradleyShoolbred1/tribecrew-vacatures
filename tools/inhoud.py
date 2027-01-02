@@ -703,11 +703,10 @@ KLANTEN = {
         ("Gastheer of gastvrouw", "Ontvangt je gasten en helpt ze op weg."),
         ("Garderobe", "Neemt de jassen aan en geeft ze na afloop weer terug."),
         ("Afwas", "Houdt de spoelkeuken draaiend, zodat er schone glazen en borden zijn."),
-        ("Captain", "Stuurt de crew aan op de vloer en verdeelt het werk. Dan hoef jij dat niet te doen."),
-        ("Specialist", "Zoek je bijvoorbeeld een cocktailbartender? Dat kan in overleg."),
+        ("Specialist", "Zoek je een cocktailbartender, een barista of iemand voor de kassa? Dat kan in overleg."),
     ],
     # keuzes in het aanvraagformulier
-    "kies": ["Bediening", "Bar", "Partycatering", "Keukenhulp", "Runner", "Gastheer of gastvrouw", "Garderobe", "Afwas", "Captain", "Specialist in overleg"],
+    "kies": ["Bediening", "Bar", "Partycatering", "Keukenhulp", "Runner", "Gastheer of gastvrouw", "Garderobe", "Afwas", "Captain", "Chief", "Specialist in overleg"],
     # (waarde, naam op de knop, in het appje: ik zoek mensen voor ...)
     "soortkies": [("feest", "Feest of bruiloft", "mijn feest of bruiloft"), ("evenement", "Evenement of festival", "mijn evenement"),
                   ("zaak", "Café, restaurant of terras", "mijn zaak"), ("diner", "Diner of catering", "een diner of catering"), ("anders", "Iets anders", "")],
@@ -715,23 +714,39 @@ KLANTEN = {
         "h2": "Je belt met iemand die zelf in de horeca staat",
         "p": ["Bradley werkt sinds 2019 op de vloer. Hij weet hoe het is als de bar vol staat, de glazen opraken en er ook nog een vat leeg is. Daarom vraagt hij eerst hoe jouw avond eruitziet, en dan pas hoeveel mensen je wilt.",
               "TribeCrew is nieuw. Dat zeggen we er gewoon bij. Je hoort dus eerlijk wat er kan. Lukt het niet op jouw datum, dan weet je dat op tijd en kun je verder zoeken."],
-        "kevin": "Is verantwoordelijk voor de crew en werkt zelf ook mee op de vloer.",
     },
+    # leiding op de vloer: (foto, naam, wanneer, tekst, voordelen, naam in het formulier)
+    "leiding_h2": "Wie houdt het overzicht?",
+    "leiding_p": "Jij wilt bij je gasten zijn en niet de hele avond vragen van personeel beantwoorden. Neem daarom leiding mee.",
+    "leiding": [
+        ("regiomanager", "Captain", "Vanaf ongeveer 8 mensen", "Een Captain werkt gewoon mee en stuurt ondertussen de ploeg aan.",
+         ["Verdeelt de taken en houdt het overzicht", "Ziet waar het druk wordt en schuift mensen door", "Jij hebt één iemand op de vloer voor al je vragen"], "Captain"),
+        ("chief", "Chief", "Voor grote evenementen", "Een Chief is verantwoordelijk voor de hele crew, ook als die op meer plekken staat. Kevin van Krugten is onze Chief.",
+         ["Houdt alle bars en plekken tegelijk in de gaten", "De Captains kunnen bij de Chief terecht, en jij ook", "Gaat er iets mis, dan pakt de Chief het op en kun jij door"], "Chief"),
+    ],
+    # zorg van een klant en ons antwoord
+    "alsdan": [
+        ("Wat als er iemand ziek wordt?", "Dan bellen we je meteen en zoeken we vervanging. Jij hoeft niet zelf rond te bellen."),
+        ("Wat als het niet goed gaat met iemand?", "Zeg het meteen tegen de Captain, of bel Bradley. Daar mag je ons op aanspreken, en dan lossen we het samen op."),
+        ("Weet de crew wel wat ze moeten doen?", "Ja. Ze krijgen vooraf uitleg over de plek, de taken en jouw huisregels. Wie net begint, heeft een buddy naast zich."),
+        ("Wat als jullie het niet kunnen?", "Dan hoor je dat meteen. We beloven alleen wat we waar kunnen maken."),
+    ],
     "stappen": [
         ("Jij vertelt wat je zoekt", "Vul hieronder je aanvraag in, of bel gewoon even. Weet je nog niet hoeveel mensen je nodig hebt? Dan denken we mee."),
         ("We bellen binnen 24 uur", "We nemen je avond door: wat er moet gebeuren, hoe laat, en of we er de juiste mensen voor hebben."),
-        ("Je krijgt een voorstel", "Met de functies, de tijden en de prijs. Pas als jij akkoord bent, plannen we de crew in."),
+        ("Je krijgt een voorstel", "Met de functies, de tijden en de prijs. Ben je akkoord, dan plannen we de crew in en krijg je de namen."),
         ("De crew staat er", "In zwarte kleding en met uitleg over jouw plek. Wie bij ons begint, loopt de eerste dienst met een buddy mee."),
     ],
-    "wij": ["De juiste mensen zoeken bij jouw dienst", "De planning en de tijden, in onze app Fleks", "Het contract en het loon van de crew, via onze payroller Staffable",
-            "Crew in nette, zwarte kleding", "Uitleg vooraf: waar, hoe laat en wat er van ze verwacht wordt", "Een Captain op de vloer, als je die erbij vraagt"],
-    "jij": ["Wat voor avond het is en hoeveel gasten je verwacht", "Het adres en waar de crew zich kan melden", "Wat er geschonken en geserveerd wordt", "Wie er op de dag zelf het aanspreekpunt is",
+    "wij": ["De juiste mensen zoeken bij jouw dienst", "Vooraf doorgeven wie er komt en hoe laat", "Het contract, het loon en alle werkgeverslasten", "Crew in nette, zwarte kleding",
+            "Uitleg vooraf over de plek, de taken en je huisregels", "De uren bijhouden, jij tekent ze na afloop af", "Vervanging zoeken als er iemand uitvalt"],
+    "jij": ["Wat voor avond het is en hoeveel gasten je verwacht", "Het adres en waar de crew zich kan melden", "Wat er geschonken en geserveerd wordt", "Wie er op de dag zelf het aanspreekpunt is", "Of er drinkwater is, en een maaltijd bij een dienst vanaf 6 uur",
             "Of er iets bijzonders is, zoals een allergie of een eigen kassa"],
-    "prijs": [
-        ("De functie", "Bar, bediening, keuken, of ook een Captain erbij."),
-        ("De uren", "Hoe laat het begint en hoe lang het duurt. Minimaal 3 uur per persoon."),
-        ("Het aantal mensen", "We kijken samen wat je echt nodig hebt."),
-    ],
+    "zonder": [("Geen aanbetaling", "Je betaalt achteraf, binnen 14 dagen na de factuur."), ("Pauzes zijn gratis", "Je betaalt alleen de uren dat er gewerkt wordt."),
+               ("Geen verrassingen", "Loon en werkgeverslasten zitten in de prijs. Reiskosten en btw staan apart op je voorstel.")],
+    # vuistregel voor de rekenhulp: (waarde, naam, gasten per medewerker bediening, gasten per medewerker bar, uitleg)
+    "regel": [("borrel", "Borrel of feest", 25, 55), ("buffet", "Buffet", 22, 55), ("diner", "Diner aan tafel", 12, 50)],
+    "regelstart": {"soort": "borrel", "gasten": 150, "uren": 6},
+    "schatting": (29, 36),  # ruime band voor de schatting, geen tarief
     # lijn met afzeggen: (wanneer, wat betaal je, uitleg)
     "afzeggen": [
         ("Tot 4 dagen vooraf", "Gratis", "Plannen veranderen. Zeg het op tijd en je betaalt niks."),
@@ -741,12 +756,19 @@ KLANTEN = {
     "faq": [
         ("Wanneer hoor ik iets?", "Binnen 24 uur nadat je je aanvraag hebt gestuurd. Heb je haast? Bel dan even."),
         ("Hoe ver van tevoren moet ik aanvragen?", "Liefst 7 dagen vooraf, dan hebben we tijd om de juiste mensen te vinden. Is het korter dag? Bel gerust, dan kijken we wat er nog kan."),
-        ("Wat kost het?", "Dat hangt af van de functies, de tijden en het aantal mensen. Je krijgt de prijs voordat je akkoord geeft."),
-        ("Hoeveel mensen heb ik nodig?", "Dat verschilt per avond. Vertel hoeveel gasten je verwacht en wat je schenkt en serveert, dan denken we met je mee."),
+        ("Wat kost het?", "Dat hangt af van de functies, de tijden en het aantal mensen. In de <a href=\"#kosten\">rekenhulp</a> krijg je een ruime schatting. De echte prijs staat in je voorstel, en die zie je voordat je akkoord geeft."),
+        ("Hoeveel mensen heb ik nodig?", "Reken bij een borrel ongeveer op één iemand in de bediening per 25 gasten, bij een buffet één per 20 tot 25 en bij een diner aan tafel één per 10 tot 15. Achter de bar is dat ongeveer één per 50 tot 60 gasten. Het blijft een vuistregel, dus we kijken altijd met je mee."),
+        ("Komen er reiskosten bij?", "Ja, voor de rit vanaf Oss, heen en terug. Ze staan apart op je voorstel, zodat je precies ziet waar je voor betaalt."),
+        ("Wat kost het op een feestdag?", "Op een feestdag ligt de prijs hoger. Hoeveel dat is, staat vooraf in je voorstel."),
+        ("Hoe betaal ik?", "Achteraf, binnen 14 dagen na de factuur. Een aanbetaling hoeft niet. Na de dienst teken je eerst de uren af, zodat je weet dat de rekening klopt."),
+        ("Wat als er iemand ziek wordt?", "Dan bellen we je direct en zoeken we vervanging."),
+        ("Wanneer heb ik een Captain of Chief nodig?", "Een Captain raden we aan vanaf ongeveer 8 mensen. Een Chief is handig bij een groot evenement, of als de crew op meer plekken tegelijk staat."),
         ("Waar werken jullie?", "Nu in <a href=\"/werkgebied/\">Veghel, Gemert, Tilburg en Zoelen</a>. Is jouw evenement ergens anders? Vraag het gerust, dan kijken we of het past."),
         ("Hoeveel mensen kunnen jullie sturen?", "Dat hangt af van de datum en de functies. We zijn net begonnen, dus we beloven liever minder dan te veel."),
         ("Hebben jullie mensen ervaring?", "Dat verschilt per persoon. Vertel wat je zoekt, dan zeggen we vooraf wie er ervaring heeft en wie nog leert."),
         ("Werken er ook mensen onder de 18?", "Dat kan, we nemen mensen aan vanaf 17 jaar. Zij stoppen voor 23.00 uur. Daar houden we rekening mee in de planning."),
+        ("Kan de crew onze eigen kleding dragen?", "Ja, dat kan. Zorg dan dat de kleding er voor de dienst is. Anders komen ze in het zwart, met dichte zwarte schoenen."),
+        ("Kan ik zelf diensten inplannen?", "Ja. Huur je vaker mensen in, dan krijg je toegang tot onze planning. Daar zet je zelf een dienst in. Hij staat vast zodra wij hem bevestigen."),
         ("Doen jullie ook op- en afbouw?", "Nee. Een tent opzetten of een podium bouwen doen we niet. Tafels dekken, een bar inrichten en na afloop opruimen wel."),
     ],
 }
@@ -761,4 +783,26 @@ WERKPUNTEN = {
                       ("Samen", "Klaarzetten en afruimen doe je met de hele ploeg.")],
     "keukenhulp": [("Achter", "Je werkt achter de schermen, maar zonder jou gaat er geen bord uit."), ("Ritme", "Voorbereiden, uitgeven, afwassen. Je weet wat er komt."),
                    ("Samen", "Een keuken draait alleen als je elkaar helpt.")],
+}
+
+# Contact (/contact/): opzet uit het ontwerp in Figma, met onze eigen plekken
+CONTACT = {
+    "title": "Contact met TribeCrew: bel, app of mail Bradley",
+    "desc": "Zoek je crew of wil je bij ons werken? Bel, app of mail Bradley van TribeCrew in Oss. Bekijk ook waar we nu werken: Veghel, Gemert, Tilburg en Zoelen.",
+    "lead": "Zoek je crew, of wil je bij ons werken? Kies hieronder wat bij je past. Je mag Bradley ook gewoon bellen of appen.",
+    "deuren": [
+        ("crew", "Voor opdrachtgevers", "Ik zoek <br>crew", "Je hoort binnen 24 uur of het kan.", "/personeel-nodig/"),
+        ("werk", "Vanaf 17 jaar", "Ik wil <br>werken", "Een cv hoeft niet. Je hoort binnen 2 werkdagen van ons.", "/#aanmelden"),
+    ],
+    "plek_h2": "Hier zijn we <em>actief</em>",
+    "plek_p": "Oss is onze thuisbasis. Op deze vier plekken staan we nu met onze crew.",
+    "elders": "Is jouw feest of zaak ergens anders? Vraag het gerust. We zeggen eerlijk of het lukt.",
+    "bericht_h2": "Kort <em>is goed</em>",
+    "bericht_p": "Typ wat je wilt weten. Je bericht gaat via WhatsApp of mail, en Bradley leest het zelf.",
+    "over": [("Crew nodig", "crew voor mijn evenement of zaak"), ("Werken bij TribeCrew", "werken bij TribeCrew"), ("Iets anders", "")],
+    "faq": [
+        ("Hoe snel krijg ik antwoord?", "Zoek je crew, dan hoor je binnen 24 uur of het kan. Heb je gesolliciteerd, dan reageren we binnen 2 werkdagen."),
+        ("Kan ik langskomen?", "Ja, maar spreek het eerst even af. We zijn vaak op een klus, en dan sta je voor een dichte deur."),
+        ("Ik werk al bij TribeCrew. Waar moet ik zijn?", "Je diensten staan in <a href=\"/fleks/\">Fleks</a> en je loon en contract lopen via <a href=\"/staffable/\">Staffable</a>. Voor al het andere app je Bradley."),
+    ],
 }

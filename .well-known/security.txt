@@ -1,0 +1,4 @@
+Contact: mailto:info@tribecrew.nl
+Expires: 2027-12-31T22:59:00.000Z
+Preferred-Languages: nl, en
+Canonical: https://tribecrew.nl/.well-known/security.txt

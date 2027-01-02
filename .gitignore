@@ -1,3 +1,11 @@
 tools/beeld/*.png
 __pycache__/
 .claude/
+# horen nooit in een openbare repo
+*.pdf
+*.docx
+*.xlsx
+*.csv
+.env*
+*.pem
+*.key

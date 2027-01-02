@@ -158,6 +158,11 @@ document.querySelectorAll('.meldform.aanvraag').forEach(f=>{
   document.addEventListener('click',e=>{const a=e.target.closest('[data-soort],[data-erbij]');if(!a)return;
     if(a.dataset.soort)f.querySelector('[name=soort][value='+a.dataset.soort+']').checked=true;
     else{const i=velden.find(x=>x.dataset.rol===a.dataset.erbij);if(!aantal(i))i.value=1}zet()});
+  /* Eigen link per soort klant, bijvoorbeeld /personeel-nodig/?voor=festival: kop en eerste keuze passen zich aan */
+  const voor={bruiloft:'feest',festival:'evenement',cafe:'zaak',restaurant:'zaak',terras:'zaak',catering:'diner'},
+    koppen={feest:'Horecapersoneel voor jouw feest',bruiloft:'Horecapersoneel voor jullie bruiloft',evenement:'Horecapersoneel voor je evenement',festival:'Horecapersoneel voor je festival',zaak:'Horecapersoneel voor jouw zaak',cafe:'Horecapersoneel voor jouw café',restaurant:'Horecapersoneel voor je restaurant',terras:'Horecapersoneel voor jouw terras',diner:'Horecapersoneel voor je diner',catering:'Horecapersoneel voor je catering'},
+    wens=(new URLSearchParams(location.search).get('voor')||'').toLowerCase();
+  if(Object.hasOwn(koppen,wens)){document.querySelector('.klantkop h1').textContent=koppen[wens];f.querySelector('[name=soort][value='+(voor[wens]||wens)+']').checked=true}
   el.datum.min=dag();q('.invul').hidden=false;addEventListener('pageshow',zet);zet();
 });
 
@@ -179,6 +184,42 @@ if(open_)fetch('/data/diensten.json',{cache:'no-cache'}).then(r=>r.json()).then(
 /* Crew inloggen: op een telefoon alleen de knop van je eigen appwinkel */
 const soort=/android/i.test(navigator.userAgent)?'android':/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':'';
 if(soort)document.querySelectorAll('[data-app]').forEach(a=>{if(a.dataset.app!==soort)a.remove();else a.textContent='Open de app'});
+
+/* Kort bericht aan Bradley (/contact/). Je verstuurt het zelf in WhatsApp of mail, de site bewaart niks */
+document.querySelectorAll('.berichtform').forEach(f=>{
+  const el=f.elements,knop=f.querySelector('.wabtn'),mail=f.querySelector('.meldmail'),fout=f.querySelector('.fout');
+  const zet=()=>{const o=f.querySelector('[name=over]:checked')?.value,n=el.naam.value.trim(),b=el.bericht.value.trim(),
+    t='Hoi Bradley,'+(o?' ik heb een vraag over '+o+'.':'')+(b?'\n\n'+b:'')+(n?'\n\nGroetjes, '+n:'');
+    knop.href='https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t);
+    mail.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Bericht via tribecrew.nl')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));if(b)fout.textContent=''};
+  const mag=e=>{zet();if(el.bericht.value.trim())return;e.preventDefault();fout.textContent='Typ eerst nog even je bericht.';el.bericht.focus()};
+  knop.addEventListener('click',mag);mail.addEventListener('click',mag);f.addEventListener('input',zet);f.addEventListener('submit',e=>e.preventDefault());
+  f.querySelector('.invul').hidden=false;addEventListener('pageshow',zet);zet();
+});
+
+/* Rekenhulp voor klanten (/personeel-nodig/): gasten worden mensen, mensen worden een ruime schatting */
+const kost=document.querySelector('.kosten');
+if(kost){
+  const q=x=>kost.querySelector(x),t=kost.dataset,eu=n=>'€'+n.toLocaleString('nl-NL');
+  let ploeg=[];
+  const reken=()=>{
+    const s=q('[name=ksoort]:checked'),g=+kost.elements.gasten.value,u=+kost.elements.uren.value,chief=kost.elements.chief.checked?1:0;
+    kost.querySelectorAll('[type=range]').forEach(i=>{const w=i.value+' '+i.dataset.een;i.previousElementSibling.lastElementChild.textContent=w;i.setAttribute('aria-valuetext',w);i.style.setProperty('--v',(i.value-i.min)/(i.max-i.min)*100+'%')});
+    let bed=Math.ceil(g/s.dataset.bed);const bar=Math.ceil(g/s.dataset.bar),cap=bed+bar>=8?1:0;bed-=cap;
+    ploeg=[['Chief',chief],['Captain',cap],['Bediening',bed],['Bar',bar]].filter(x=>x[1]);
+    const uren=ploeg.reduce((n,x)=>n+x[1],0)*u,stap=uren*t.laag>=1000?100:50;
+    q('.bonkop').textContent=s.nextElementSibling.textContent+', '+g+' gasten, '+u+' uur';
+    q('.bon ul').replaceChildren(...ploeg.map(([a,b])=>{const l=document.createElement('li'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;l.append(x,y);return l}));
+    q('.som b').textContent=eu(Math.floor(uren*t.laag/stap)*stap)+' tot '+eu(Math.ceil(uren*t.hoog/stap)*stap)};
+  kost.addEventListener('input',reken);kost.addEventListener('submit',e=>e.preventDefault());
+  q('.neem').addEventListener('click',()=>{const f=document.querySelector('.meldform.aanvraag');
+    f.querySelectorAll('[data-rol]').forEach(i=>{i.value=(ploeg.find(x=>x[0]===i.dataset.rol)||[0,0])[1]});
+    if(ploeg.some(x=>/Captain|Chief/.test(x[0])))f.querySelector('.meerfn').open=true;
+    const x=f.elements.extra,r='Ongeveer '+kost.elements.gasten.value+' gasten, '+q('[name=ksoort]:checked').nextElementSibling.textContent.toLowerCase()+', '+kost.elements.uren.value+' uur.';
+    if(!x.value.trim()||/^Ongeveer \d+ gasten, /.test(x.value))x.value=r;
+    f.dispatchEvent(new Event('input'))});
+  q('.draai').hidden=false;addEventListener('pageshow',reken);reken();
+}
 
 /* Loon per week uitrekenen (/loon/) */
 const rek=document.querySelector('.rekenaar');

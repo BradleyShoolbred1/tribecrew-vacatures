@@ -214,6 +214,11 @@ def main():
             continue
 
         # taal
+        # beveiliging: elke pagina heeft de regel over wat hij mag laden, en geen ingesloten code (die zou geblokkeerd worden)
+        veilig = "script-src 'self'" in pg.meta.get("Content-Security-Policy", "")
+        r.regel("✓" if veilig else "X", "beveiligingsregel (CSP)" + ("" if veilig else " ontbreekt"))
+        for s in re.findall(r"<script(?![^>]*(?:\bsrc=|ld\+json))[^>]*>|<\w+[^>]*\son\w+=\"", p.read_text(encoding="utf-8")):
+            r.regel("X", f"ingesloten code: {s[:60]}")
         r.regel("✓" if pg.lang == "nl" else "X", f'lang="{pg.lang}"' + ("" if pg.lang == "nl" else ' (moet "nl" zijn)'))
 
         # titel
